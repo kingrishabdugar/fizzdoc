@@ -117,6 +117,7 @@ const ICON_PATHS: Record<ToolOp, string> = {
   collage: '<rect x="3" y="3" width="8" height="18" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/>',
   'redact-pdf': '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><rect x="7" y="12" width="10" height="3" fill="currentColor"/><path d="M7 18h6"/>',
   'scan-pdf': '<path d="M5 3h14v8H5z"/><path d="M3 11h18v4H3z"/><path d="M7 15v6h10v-6"/><path d="M9 18h6"/>',
+  'doc-scanner': SCAN,
   'ocr-pdf': SCAN,
   'image-ocr': SCAN,
   'pdf-to-word': CONVERT,
@@ -218,6 +219,7 @@ const OP_ENGINES: Partial<Record<ToolOp, Engine[]>> = {
   'mermaid-image': ['Mermaid'],
   qr: ['uqr', 'ZXing', 'pdf-lib'],
   'qr-scan': ['ZXing'],
+  'doc-scanner': ['Canvas', 'pdf-lib'],
   'image-convert': ['Canvas', 'fflate'],
   'photo-edit': ['Canvas'],
   'id-photo': ['Canvas', 'ONNX Runtime'],
@@ -410,7 +412,7 @@ function workspaceHtml(c: Copy, tool: Tool) {
               ? { label: c.t('ws.pagesRotate'), placeholder: c.t('ws.pagesAll') }
               : null;
   // The QR generator starts from typing, not a file: tools/qr.ts builds its own form here.
-  if (tool.op === 'qr' || tool.op === 'qr-scan')
+  if (tool.op === 'qr' || tool.op === 'qr-scan' || tool.op === 'doc-scanner')
     return `<section class="workspace wide" id="workspace" aria-label="${esc(tool.name)}"><div id="${tool.op}"${tool.preset?.kind ? ` data-kind="${esc(tool.preset.kind)}"` : ''}></div></section>`;
   const { accept, choose, multiple } = input(c, tool);
   return `
