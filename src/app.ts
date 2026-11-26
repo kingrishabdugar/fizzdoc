@@ -100,6 +100,7 @@ function setUp(op: ToolOp) {
   const EDITORS: Partial<Record<ToolOp, (file: File, viewer: HTMLElement) => Promise<Editor>>> = {
     'edit-pdf': async (file, view) => (await import('./tools/edit-pdf')).openEditor(file, view),
     'audio-split': async (file, view) => (await import('./tools/audio-split')).openSplitter(file, view),
+    'video-quick': async (file, view) => (await import('./tools/video-quick')).openVideoQuick(file, view, options()),
     'remove-bg': async (file, view) => (await import('./tools/remove-bg')).openBackgroundEditor(file, view, options()),
     'photo-edit': async (file, view) => (await import('./tools/photo-edit')).openPhotoEditor(file, view),
     collage: async (_, view) => (await import('./tools/collage')).openCollage(files, view),
@@ -211,6 +212,7 @@ function setUp(op: ToolOp) {
     exif: async (_, o) => (await editor!.ready).save(o, progressLabel),
     'redact-image': async (_, o) => (await editor!.ready).save(o, progressLabel),
     'audio-split': async () => (await editor!.ready).save({}, progressLabel),
+    'video-quick': async (_, o) => (await editor!.ready).save(o, progressLabel),
     'audio-merge': async (f) => {
       const { parseAudio, write, formatTime, extension } = await import('./engine/audio');
       const tracks = await Promise.all(f.map(async (file) => parseAudio(new Uint8Array(await file.arrayBuffer()))));

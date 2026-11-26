@@ -43,7 +43,8 @@ export type ToolOp =
   | 'transcribe'
   | 'exif'
   | 'redact-image'
-  | 'doc-scanner';
+  | 'doc-scanner'
+  | 'video-quick';
 export type Format = 'pdf' | 'word' | 'excel' | 'powerpoint' | 'image' | 'audio';
 
 export const SITE = {
@@ -2053,6 +2054,91 @@ TOOLS.push(
       ...PRIVACY_FAQ,
     ],
   },
+  {
+    op: 'video-quick',
+    format: 'audio',
+    slug: 'video-editor',
+    name: 'Video Editor',
+    summary: 'Trim, mute, boost volume, rotate, extract audio, or compress MP4 and WebM clips.',
+    action: 'Export video',
+    title: 'Free Video Editor — Trim, Mute, Rotate, Compress Online | Fizzdoc',
+    description:
+      'Trim, mute, boost volume, rotate, extract audio, or compress MP4 and WebM videos in your browser. Free, offline, no upload, no watermark.',
+    h1: 'Edit videos in your browser without uploading them',
+    lede: 'Trim, mute, boost volume, rotate, extract audio, or shrink MP4 and WebM clips on your own device using WebCodecs. No upload, no watermark, no sign-up.',
+    steps: [
+      'Choose a video file (MP4, MOV, WebM or MKV).',
+      'Pick your action: trim start and end times, rotate, mute or boost volume, compress for WhatsApp, or extract audio.',
+      'Click “Export video” and download the finished file straight from your browser.',
+    ],
+    faq: [
+      [
+        'Which browsers and formats are supported?',
+        'Any modern browser with WebCodecs (Chrome, Edge, Safari, and recent Firefox). It opens MP4, MOV, WebM, and MKV files and saves H.264 MP4 or VP9 WebM.',
+      ],
+      [
+        'Will a long 1080p video crash my phone?',
+        'Large clips need a lot of memory to re-encode in a phone browser. Fizzdoc warns you before starting and lets you cap output resolution at 720p or 480p or trim a shorter section.',
+      ],
+      ...PRIVACY_FAQ,
+    ],
+    input: { accept: 'video/*,.mp4,.m4v,.mov,.webm,.mkv' },
+    preset: { mode: 'trim' },
+  },
+  {
+    op: 'video-quick',
+    format: 'audio',
+    slug: 'compress-video',
+    name: 'Compress Video',
+    summary: 'Shrink an MP4, MOV, or WebM video to fit 16 MB for WhatsApp or any target size.',
+    action: 'Compress video',
+    title: 'Compress Video Free — Shrink MP4 to 16 MB for WhatsApp | Fizzdoc',
+    description:
+      'Shrink MP4, MOV, and WebM videos to fit 16 MB for WhatsApp or any target size right in your browser. Free, private, no upload, no watermark.',
+    h1: 'Compress video for WhatsApp without uploading it',
+    lede: 'Pick a target file size such as 16 MB for WhatsApp, optionally cap resolution to 720p or 480p, and re-encode right in your browser.',
+    steps: [
+      'Choose an MP4, MOV, or WebM video from your device.',
+      'Set your target size in MB (16 MB for WhatsApp by default) and optional resolution cap.',
+      'Click “Compress video” and download the smaller file.',
+    ],
+    faq: [
+      [
+        'How does the 16 MB WhatsApp preset work?',
+        'Fizzdoc calculates a safe video and audio bitrate from your clip length so the finished MP4 stays under 16 MB, automatically stepping down to 720p or 480p for longer clips.',
+      ],
+      ...PRIVACY_FAQ,
+    ],
+    input: { accept: 'video/*,.mp4,.m4v,.mov,.webm,.mkv' },
+    preset: { mode: 'compress' },
+  },
+  {
+    op: 'video-quick',
+    format: 'audio',
+    slug: 'extract-audio-from-video',
+    name: 'Extract Audio from Video',
+    summary: 'Pull the sound track out of an MP4, MOV, or WebM video as M4A, MP3, or WAV.',
+    action: 'Extract audio',
+    title: 'Extract Audio from Video Free — MP4 to M4A, MP3 or WAV | Fizzdoc',
+    description:
+      'Pull the audio track out of an MP4, WebM, or MOV video as M4A, MP3, or WAV inside your browser. Free, private, no upload, works offline.',
+    h1: 'Extract audio from video without uploading it',
+    lede: 'Save the sound track from any MP4, MOV, or WebM video as M4A, MP3, or WAV directly on your device, with optional trim and volume boost.',
+    steps: [
+      'Choose a video file with an audio track.',
+      'Pick M4A, MP3, or WAV and optionally trim the start and end times or adjust volume.',
+      'Click “Extract audio” and download the audio file.',
+    ],
+    faq: [
+      [
+        'Which audio format should I pick?',
+        'M4A (AAC) is compact and plays on phones and laptops. Pick WAV for lossless editing, or MP3 if your browser supports MP3 WebCodecs encoding.',
+      ],
+      ...PRIVACY_FAQ,
+    ],
+    input: { accept: 'video/*,.mp4,.m4v,.mov,.webm,.mkv' },
+    preset: { mode: 'extract-audio' },
+  },
 );
 
 // Word, Excel and PowerPoint files (and Google Docs, Sheets and Slides downloaded as them) are ZIP
@@ -2634,6 +2720,27 @@ const KEYWORDS: Record<string, string[]> = {
     'scan paper to pdf in browser',
     'perspective crop document pdf',
     'camscanner alternative free',
+  ],
+  'video-editor': [
+    'free video editor no upload',
+    'trim video online free',
+    'mute video in browser',
+    'rotate mp4 video free',
+    'boost video volume online',
+  ],
+  'compress-video': [
+    'compress video for whatsapp',
+    'compress mp4 to 16mb free',
+    'shrink video file size online',
+    'video compressor no upload',
+    'reduce video size in browser',
+  ],
+  'extract-audio-from-video': [
+    'extract audio from video free',
+    'mp4 to mp3 no upload',
+    'video to m4a converter free',
+    'strip audio from mp4 browser',
+    'save sound from video online',
   ],
 };
 for (const tool of TOOLS) tool.keywords = KEYWORDS[tool.slug];

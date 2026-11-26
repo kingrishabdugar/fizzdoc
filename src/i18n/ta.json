@@ -3938,6 +3938,48 @@
         "perspective crop document pdf",
         "camscanner alternative free"
       ]
+    },
+    "video-editor": {
+      "name": "Video Editor",
+      "summary": "Trim, mute, boost volume, rotate, extract audio, or compress MP4 and WebM clips.",
+      "action": "Export video",
+      "title": "Free Video Editor — Trim, Mute, Rotate, Compress Online | Fizzdoc",
+      "description": "Trim, mute, boost volume, rotate, extract audio, or compress MP4 and WebM videos in your browser. Free, offline, no upload, no watermark.",
+      "keywords": [
+        "free video editor no upload",
+        "trim video online free",
+        "mute video in browser",
+        "rotate mp4 video free",
+        "boost video volume online"
+      ]
+    },
+    "compress-video": {
+      "name": "Compress Video",
+      "summary": "Shrink an MP4, MOV, or WebM video to fit 16 MB for WhatsApp or any target size.",
+      "action": "Compress video",
+      "title": "Compress Video Free — Shrink MP4 to 16 MB for WhatsApp | Fizzdoc",
+      "description": "Shrink MP4, MOV, and WebM videos to fit 16 MB for WhatsApp or any target size right in your browser. Free, private, no upload, no watermark.",
+      "keywords": [
+        "compress video for whatsapp",
+        "compress mp4 to 16mb free",
+        "shrink video file size online",
+        "video compressor no upload",
+        "reduce video size in browser"
+      ]
+    },
+    "extract-audio-from-video": {
+      "name": "Extract Audio from Video",
+      "summary": "Pull the sound track out of an MP4, MOV, or WebM video as M4A, MP3, or WAV.",
+      "action": "Extract audio",
+      "title": "Extract Audio from Video Free — MP4 to M4A, MP3 or WAV | Fizzdoc",
+      "description": "Pull the audio track out of an MP4, WebM, or MOV video as M4A, MP3, or WAV inside your browser. Free, private, no upload, works offline.",
+      "keywords": [
+        "extract audio from video free",
+        "mp4 to mp3 no upload",
+        "video to m4a converter free",
+        "strip audio from mp4 browser",
+        "save sound from video online"
+      ]
     }
   }
 }
