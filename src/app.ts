@@ -103,6 +103,7 @@ function setUp(op: ToolOp) {
     'remove-bg': async (file, view) => (await import('./tools/remove-bg')).openBackgroundEditor(file, view, options()),
     'photo-edit': async (file, view) => (await import('./tools/photo-edit')).openPhotoEditor(file, view),
     collage: async (_, view) => (await import('./tools/collage')).openCollage(files, view),
+    'id-photo': async (file, view) => (await import('./tools/id-photo')).openIdPhoto(file, view),
     view: async (file, view) => (await import('./tools/viewer')).openViewer(file, view),
     'redact-pdf': async (file, view) => {
       const redactor = await (await import('./tools/redact-pdf')).openRedactor(file, view);
@@ -204,6 +205,7 @@ function setUp(op: ToolOp) {
     'remove-bg': async (_, o) => (await editor!.ready).save(o, progressLabel),
     'photo-edit': async (_, o) => (await editor!.ready).save(o, progressLabel),
     collage: async (_, o) => (await editor!.ready).save(o, progressLabel),
+    'id-photo': async (_, o) => (await editor!.ready).save(o, progressLabel),
     'audio-split': async () => (await editor!.ready).save({}, progressLabel),
     'audio-merge': async (f) => {
       const { parseAudio, write, formatTime, extension } = await import('./engine/audio');

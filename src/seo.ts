@@ -111,6 +111,7 @@ const ICON_PATHS: Record<ToolOp, string> = {
   qr: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/>',
   'qr-scan': '<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/>',
   view: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',
+  'id-photo': '<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7.5 18c.8-2.3 2.5-3.5 4.5-3.5s3.7 1.2 4.5 3.5"/>',
   collage: '<rect x="3" y="3" width="8" height="18" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/>',
   'redact-pdf': '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><rect x="7" y="12" width="10" height="3" fill="currentColor"/><path d="M7 18h6"/>',
   'scan-pdf': '<path d="M5 3h14v8H5z"/><path d="M3 11h18v4H3z"/><path d="M7 15v6h10v-6"/><path d="M9 18h6"/>',
@@ -217,6 +218,7 @@ const OP_ENGINES: Partial<Record<ToolOp, Engine[]>> = {
   'qr-scan': ['ZXing'],
   'image-convert': ['Canvas', 'fflate'],
   'photo-edit': ['Canvas'],
+  'id-photo': ['Canvas', 'ONNX Runtime'],
   collage: ['Canvas'],
   view: ['pdf.js', 'fflate'],
   'audio-split': ['Web Audio', 'fflate'],
@@ -256,7 +258,7 @@ const proofHtml = (c: Copy, tool?: Tool) => `
 // File cards beside the home hero; draggable, they spring back when released.
 // The photo tools people come for most, as four big cards right under the home page's hero. Each card's
 // drawing is plain CSS (no words), so nothing needs translating but the section's title and intro.
-const CREATE = ['photo-editor', 'collage-maker', 'remove-background', 'whatsapp-sticker-maker'];
+const CREATE = ['photo-editor', 'collage-maker', 'passport-photo-maker', 'remove-background', 'whatsapp-sticker-maker'];
 const createHtml = (c: Copy) => `
 <section class="section create" aria-labelledby="create-title">
   <div class="section-head"><h2 id="create-title">${esc(c.t('home.createTitle'))}</h2><p>${esc(c.t('home.createLede'))}</p></div>
@@ -408,7 +410,7 @@ function workspaceHtml(c: Copy, tool: Tool) {
     return `<section class="workspace wide" id="workspace" aria-label="${esc(tool.name)}"><div id="${tool.op}"${tool.preset?.kind ? ` data-kind="${esc(tool.preset.kind)}"` : ''}></div></section>`;
   const { accept, choose, multiple } = input(c, tool);
   return `
-<section class="workspace${['edit-pdf', 'redact-pdf', 'audio-split', 'remove-bg', 'photo-edit', 'collage', 'view'].includes(tool.op) ? ' wide' : ''}" id="workspace" data-multiple="${multiple}" aria-label="${esc(tool.name)}">
+<section class="workspace${['edit-pdf', 'redact-pdf', 'audio-split', 'remove-bg', 'photo-edit', 'collage', 'id-photo', 'view'].includes(tool.op) ? ' wide' : ''}" id="workspace" data-multiple="${multiple}" aria-label="${esc(tool.name)}">
   <label class="drop" id="drop">
     <input id="file-input" type="file" accept="${accept}"${multiple ? ' multiple' : ''}>
     <span class="drop-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m6 10 6-6 6 6"/><path d="M4 20h16"/></svg></span>
@@ -416,7 +418,7 @@ function workspaceHtml(c: Copy, tool: Tool) {
     <span>${esc(c.t(multiple ? 'ws.dropMany' : 'ws.dropOne'))}</span>
   </label>
   <ol id="file-list" class="file-list" aria-label="${esc(c.t('ws.files'))}"></ol>
-  ${['edit-pdf', 'redact-pdf', 'image-ocr', 'audio-split', 'remove-bg', 'photo-edit', 'collage', 'view'].includes(tool.op) ? '<div id="viewer" class="viewer"></div>' : ''}
+  ${['edit-pdf', 'redact-pdf', 'image-ocr', 'audio-split', 'remove-bg', 'photo-edit', 'collage', 'id-photo', 'view'].includes(tool.op) ? '<div id="viewer" class="viewer"></div>' : ''}
   ${multiple ? `<p class="hint" id="reorder-hint" hidden>${esc(c.t('ws.reorder'))}</p>` : ''}
   <div class="options">
     ${
@@ -595,7 +597,7 @@ const VERB = /^(Add|Compress|Convert|Cut|Delete|Edit|Extract|Merge|Protect|Redac
 /** Names that keep their capital in a sentence ("How to remove Word metadata"). */
 const PROPER = new Set(['Word', 'Excel', 'PowerPoint', 'Markdown', 'Mermaid', 'WhatsApp', 'Aadhaar']);
 /** The photo tools, linked to each other first under "More tools". */
-const PHOTO_TOOLS = ['photo-editor', 'collage-maker', 'remove-background', 'make-background-white', 'blur-background', 'whatsapp-sticker-maker', 'compress-image', 'resize-image', 'convert-image', 'remove-gif-background', 'remove-video-background'];
+const PHOTO_TOOLS = ['photo-editor', 'collage-maker', 'passport-photo-maker', 'remove-background', 'make-background-white', 'blur-background', 'whatsapp-sticker-maker', 'compress-image', 'resize-image', 'convert-image', 'remove-gif-background', 'remove-video-background'];
 const howTo = (c: Copy, tool: Tool) => {
   if (c.lang !== 'en') return c.t('tool.how', { tool: tool.name });
   if (VERB.test(tool.name)) return `How to ${tool.name.replace(/\b[A-Z][a-z]+\b/g, (word) => (PROPER.has(word) ? word : word.toLowerCase()))}`;
