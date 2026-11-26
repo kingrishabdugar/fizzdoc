@@ -104,6 +104,8 @@ function setUp(op: ToolOp) {
     'photo-edit': async (file, view) => (await import('./tools/photo-edit')).openPhotoEditor(file, view),
     collage: async (_, view) => (await import('./tools/collage')).openCollage(files, view),
     'id-photo': async (file, view) => (await import('./tools/id-photo')).openIdPhoto(file, view),
+    exif: async (_, view) => (await import('./tools/exif-redact')).openExifViewer(files, view),
+    'redact-image': async (file, view) => (await import('./tools/exif-redact')).openImageRedactor(file, view),
     view: async (file, view) => (await import('./tools/viewer')).openViewer(file, view),
     'redact-pdf': async (file, view) => {
       const redactor = await (await import('./tools/redact-pdf')).openRedactor(file, view);
@@ -206,6 +208,8 @@ function setUp(op: ToolOp) {
     'photo-edit': async (_, o) => (await editor!.ready).save(o, progressLabel),
     collage: async (_, o) => (await editor!.ready).save(o, progressLabel),
     'id-photo': async (_, o) => (await editor!.ready).save(o, progressLabel),
+    exif: async (_, o) => (await editor!.ready).save(o, progressLabel),
+    'redact-image': async (_, o) => (await editor!.ready).save(o, progressLabel),
     'audio-split': async () => (await editor!.ready).save({}, progressLabel),
     'audio-merge': async (f) => {
       const { parseAudio, write, formatTime, extension } = await import('./engine/audio');
@@ -225,7 +229,7 @@ function setUp(op: ToolOp) {
     const open = EDITORS[op];
     if (!open) return;
     // The collage follows the whole list in place: adding, removing or reordering photos.
-    if (op === 'collage' && editor && files.length) return void editor.ready.then((e) => e.update?.(files), () => {});
+    if ((op === 'collage' || op === 'exif') && editor && files.length) return void editor.ready.then((e) => e.update?.(files), () => {});
     if (editor?.file === files[0]) return;
     editor?.ready.then((e) => e.destroy(), () => {});
     viewer!.replaceChildren();

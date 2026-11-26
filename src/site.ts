@@ -40,7 +40,9 @@ export type ToolOp =
   | 'watermark-pdf'
   | 'audio-split'
   | 'audio-merge'
-  | 'transcribe';
+  | 'transcribe'
+  | 'exif'
+  | 'redact-image';
 export type Format = 'pdf' | 'word' | 'excel' | 'powerpoint' | 'image' | 'audio';
 
 export const SITE = {
@@ -1959,6 +1961,68 @@ TOOLS.push(
     ],
     input: { accept: 'image/png,.png', multiple: true },
   },
+  {
+    op: 'exif',
+    format: 'image',
+    slug: 'exif-viewer-remover',
+    name: 'EXIF Viewer & Remover',
+    summary: 'Inspect camera, date and GPS location tags, then strip all metadata.',
+    action: 'Remove metadata',
+    input: { accept: 'image/*', multiple: true },
+    title: 'Free EXIF Viewer & Metadata Remover — No Upload | Fizzdoc',
+    description:
+      'View and remove EXIF, GPS location, camera model and date metadata from JPG, PNG and WebP photos free in your browser. Batch supported, nothing uploaded.',
+    h1: 'View and remove photo EXIF and GPS data without uploading',
+    lede: 'Inspect hidden camera, date and GPS location tags in plain words, then strip all metadata losslessly from one photo or a whole batch.',
+    steps: [
+      'Select one or more photos from your phone or computer.',
+      'Review any camera, date or GPS location tags found (no external map is loaded).',
+      'Click “Remove metadata” to download clean copies with all EXIF and GPS stripped.',
+    ],
+    faq: [
+      PRIVACY_FAQ[0],
+      [
+        'Does removing EXIF lower JPEG quality?',
+        'No. For JPEG files, Fizzdoc strips only metadata segments (EXIF, XMP, IPTC and comments) and keeps the original image pixels untouched.',
+      ],
+      [
+        'Can I clean multiple photos at once?',
+        'Yes. Select several photos to strip metadata from all of them and download a single ZIP file.',
+      ],
+      PRIVACY_FAQ[1],
+    ],
+  },
+  {
+    op: 'redact-image',
+    format: 'image',
+    slug: 'redact-image',
+    name: 'Redact Image',
+    summary: 'Black out or blur faces, text and sensitive areas permanently.',
+    action: 'Download redacted image',
+    input: { accept: 'image/*' },
+    title: 'Free Image Redactor — Blur or Black Out Areas, No Upload | Fizzdoc',
+    description:
+      'Permanently blur or black out faces, license plates, addresses and private details in a photo free in your browser. Keyboard accessible, nothing uploaded.',
+    h1: 'Blur or black out parts of an image without uploading it',
+    lede: 'Draw solid black boxes or permanent blur over sensitive areas on your device. Pixels are flattened on export and EXIF metadata is removed.',
+    steps: [
+      'Choose a photo from your device.',
+      'Pick Black box or Blur, then drag over sensitive areas (or press Add box and move with arrow keys).',
+      'Click “Download redacted image” to save a permanently flattened copy.',
+    ],
+    faq: [
+      PRIVACY_FAQ[0],
+      [
+        'Can someone undo the blur or black box later?',
+        'No. Fizzdoc flattens the redactions directly into the exported image pixels and removes EXIF metadata.',
+      ],
+      [
+        'Can I use the image redactor with a keyboard?',
+        'Yes. Click Add box, then use arrow keys (Shift for bigger steps), + / - to resize, and Delete to remove a box.',
+      ],
+      PRIVACY_FAQ[1],
+    ],
+  },
 );
 
 // Word, Excel and PowerPoint files (and Google Docs, Sheets and Slides downloaded as them) are ZIP
@@ -2519,7 +2583,21 @@ const KEYWORDS: Record<string, string[]> = {
     'make presentation smaller for email',
     'shrink PPTX',
     'compress PowerPoint free'
-  ]
+  ],
+  'exif-viewer-remover': [
+    'exif viewer online free',
+    'remove exif data from photo',
+    'strip gps metadata image',
+    'photo metadata remover',
+    'view image exif without upload',
+  ],
+  'redact-image': [
+    'redact image online free',
+    'blur face in photo free',
+    'black out text in image',
+    'censor photo without upload',
+    'hide sensitive info image',
+  ],
 };
 for (const tool of TOOLS) tool.keywords = KEYWORDS[tool.slug];
 
