@@ -1,6 +1,6 @@
 // The MCP server end to end, over the real protocol: every tool runs on the fixtures and the files it
 // writes are opened and checked, not just found.
-import { copyFile, mkdtemp, readFile, writeFile } from 'node:fs/promises';
+import { copyFile, mkdtemp, readFile, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,6 +10,7 @@ import { PDFDocument } from 'pdf-lib';
 import { strFromU8, unzipSync } from 'fflate';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { STAR_NOTE, createServer } from '../mcp/src/server';
+import { describe as describeError } from '../mcp/src/tools';
 import { parseAudio } from '../src/engine/audio';
 
 let dir: string;
@@ -194,5 +195,47 @@ describe('fizzdoc MCP server', () => {
     const coreAfter = strFromU8(entriesAfter['docProps/core.xml'] ?? new Uint8Array());
     expect(coreAfter).not.toMatch(/<dc:creator[^>]*>[^<]+<\/dc:creator>/);
     expect(Object.keys(entriesAfter)).toContain('word/document.xml');
+  });
+
+  it('sets explicit tool annotations on every tool', async () => {
+    const { tools } = await client.listTools();
+    for (const tool of tools) {
+      expect(typeof tool.annotations?.readOnlyHint, tool.name).toBe('boolean');
+      expect(typeof tool.annotations?.destructiveHint, tool.name).toBe('boolean');
+      expect(typeof tool.annotations?.idempotentHint, tool.name).toBe('boolean');
+      expect(typeof tool.annotations?.openWorldHint, tool.name).toBe('boolean');
+    }
+  });
+
+  it('masks passwords in fallback errors and enforces FIZZDOC_ROOT against .. and symlinks', async () => {
+    const masked = describeError(new Error('qpdf --password=super-secret-value failed'));
+    expect(masked).toContain('password=[redacted]');
+    expect(masked).not.toContain('super-secret-value');
+
+    const rootDir = await mkdtemp(join(tmpdir(), 'fizzdoc-root-'));
+    const inside = join(rootDir, 'inside.pdf');
+    await copyFile(at('sized.pdf'), inside);
+    const escapeLink = join(rootDir, 'escape.pdf');
+    await symlink(at('sized.pdf'), escapeLink);
+
+    process.env.FIZZDOC_ROOT = rootDir;
+    try {
+      const ok = await call('pdf_info', { file: inside });
+      expect(ok.isError).toBe(false);
+
+      const outsideInput = await call('pdf_info', { file: join(rootDir, '..', 'outside.pdf') });
+      expect(outsideInput.isError).toBe(true);
+      expect(outsideInput.text).toContain('FIZZDOC_ROOT');
+
+      const symlinkInput = await call('pdf_info', { file: escapeLink });
+      expect(symlinkInput.isError).toBe(true);
+      expect(symlinkInput.text).toContain('FIZZDOC_ROOT');
+
+      const outsideOutput = await call('rotate_pdf', { file: inside, angle: 90, output: join(rootDir, '..', 'escaped.pdf') });
+      expect(outsideOutput.isError).toBe(true);
+      expect(outsideOutput.text).toContain('FIZZDOC_ROOT');
+    } finally {
+      delete process.env.FIZZDOC_ROOT;
+    }
   });
 });

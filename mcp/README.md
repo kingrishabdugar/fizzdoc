@@ -99,6 +99,22 @@ npm run build:mcp
 
 Then use `node /path/to/fizzdoc/mcp/dist/server.js` as the command in any of the setups above.
 
+## Security
+
+- **Restrict file access with `FIZZDOC_ROOT`:** set `FIZZDOC_ROOT` to a folder path if you want to confine all reads and writes to one directory. Symlinks and `..` paths that resolve outside that folder are rejected.
+  ```json
+  {
+    "mcpServers": {
+      "fizzdoc": {
+        "command": "npx",
+        "args": ["-y", "fizzdoc-mcp"],
+        "env": { "FIZZDOC_ROOT": "/path/to/working-folder" }
+      }
+    }
+  }
+  ```
+- **Password redaction:** fallback error messages mask `password=...` values so passwords are not echoed back to the client.
+
 ## Develop
 
 The tools live in [`src/tools.ts`](src/tools.ts) and call the same engines as the website (`../src/engine`). [`src/server.ts`](src/server.ts) describes them for agents. Tests in [`../tests/mcp.test.ts`](../tests/mcp.test.ts) run every tool over the real protocol and check the files it writes:

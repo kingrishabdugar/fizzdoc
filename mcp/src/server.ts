@@ -45,7 +45,7 @@ export function createServer() {
     };
 
   const writes = { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false };
-  const reads = { readOnlyHint: true, openWorldHint: false };
+  const reads = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 
   // --- PDF -----------------------------------------------------------------------------------
 
