@@ -3976,6 +3976,34 @@
         "strip audio from mp4 browser",
         "save sound from video online"
       ]
+    },
+    "merge-videos": {
+      "name": "Merge Videos",
+      "summary": "Join multiple MP4, MOV, or WebM clips, change speed, reverse playback, or resize to 9:16.",
+      "action": "Merge & export",
+      "title": "Merge Videos Free — Join MP4 Clips, Speed, Reverse | Fizzdoc",
+      "description": "Merge multiple MP4, MOV, or WebM clips, change video speed, reverse playback, or resize to 9:16 for Reels and Shorts in your browser. Free, no upload.",
+      "keywords": [
+        "merge videos online free no upload",
+        "join mp4 clips in browser",
+        "change video speed online free",
+        "reverse video online no watermark",
+        "combine video files locally"
+      ]
+    },
+    "video-for-reels": {
+      "name": "Resize Video for Reels",
+      "summary": "Reframe MP4, MOV, or WebM clips to 9:16 for Reels and Shorts or 1:1 square with crop or pad.",
+      "action": "Export video",
+      "title": "Resize Video for Reels Free — 9:16 Shorts and 1:1 | Fizzdoc",
+      "description": "Reframe MP4, MOV, or WebM videos to 9:16 for Reels and Shorts or 1:1 square with crop or pad right in your browser. Free, offline, no upload.",
+      "keywords": [
+        "resize video to 9:16 free",
+        "make video for reels online",
+        "convert landscape video to shorts",
+        "crop video to 1:1 square free",
+        "aspect ratio video converter browser"
+      ]
     }
   }
 }

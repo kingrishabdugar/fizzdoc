@@ -107,6 +107,7 @@ function setUp(op: ToolOp) {
     'id-photo': async (file, view) => (await import('./tools/id-photo')).openIdPhoto(file, view),
     exif: async (_, view) => (await import('./tools/exif-redact')).openExifViewer(files, view),
     'redact-image': async (file, view) => (await import('./tools/exif-redact')).openImageRedactor(file, view),
+    'video-merge': async (_, view) => (await import('./tools/video-merge')).openVideoMerge(files, view, options()),
     view: async (file, view) => (await import('./tools/viewer')).openViewer(file, view),
     'redact-pdf': async (file, view) => {
       const redactor = await (await import('./tools/redact-pdf')).openRedactor(file, view);
@@ -211,6 +212,7 @@ function setUp(op: ToolOp) {
     'id-photo': async (_, o) => (await editor!.ready).save(o, progressLabel),
     exif: async (_, o) => (await editor!.ready).save(o, progressLabel),
     'redact-image': async (_, o) => (await editor!.ready).save(o, progressLabel),
+    'video-merge': async (_, o) => (await editor!.ready).save(o, progressLabel),
     'audio-split': async () => (await editor!.ready).save({}, progressLabel),
     'video-quick': async (_, o) => (await editor!.ready).save(o, progressLabel),
     'audio-merge': async (f) => {
@@ -232,6 +234,7 @@ function setUp(op: ToolOp) {
     if (!open) return;
     // The collage follows the whole list in place: adding, removing or reordering photos.
     if ((op === 'collage' || op === 'exif') && editor && files.length) return void editor.ready.then((e) => e.update?.(files), () => {});
+    if ((op === 'collage' || op === 'video-merge') && editor && files.length) return void editor.ready.then((e) => e.update?.(files), () => {});
     if (editor?.file === files[0]) return;
     editor?.ready.then((e) => e.destroy(), () => {});
     viewer!.replaceChildren();

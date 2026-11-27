@@ -265,6 +265,7 @@ export const UI = {
   'error.BACKGROUND_FAILED': 'Removing the background stopped unexpectedly, usually because this device ran out of memory. Try a smaller picture, or close other tabs and try again.',
   'error.BAD_VIDEO': 'This browser can’t read this video. Try an MP4 or WebM file, or the latest Chrome or Edge.',
   'error.NO_VIDEO_ENCODER': 'This browser can’t save videos. Please use the latest Chrome, Edge or Safari.',
+  'error.VIDEO_TOO_LONG': 'Reversing a video longer than 20 seconds can exceed browser memory. Trim a shorter clip first.',
   'error.IMAGE_TOO_LARGE': 'This picture is too big for this browser to save at that size. Choose a smaller size under “Size”.',
   'error.NO_DIAGRAM': 'Paste your Mermaid code, or choose a .mmd or .md file.',
   'error.BAD_DIAGRAM': 'The diagram code has a mistake: {detail}',

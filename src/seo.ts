@@ -106,6 +106,7 @@ const ICON_PATHS: Record<ToolOp, string> = {
   'audio-merge': '<path d="M3 12h2M7 9v6M11 6v12"/><path d="M14 12h7M18 9l3 3-3 3"/>',
   transcribe: '<path d="M3 11v2M6.5 8v8M10 10v4"/><path d="M14 7h7M14 12h7M14 17h4"/>',
   'video-quick': '<rect x="2" y="5" width="15" height="14" rx="2"/><path d="m17 9 5-3v12l-5-3z"/>',
+  'video-merge': '<rect x="2" y="4" width="9" height="16" rx="1.5"/><rect x="13" y="4" width="9" height="16" rx="1.5"/>',
   'edit-pdf': '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
   'remove-bg': '<path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><circle cx="12" cy="9.5" r="2.8"/><path d="M7 18a5 5 0 0 1 10 0"/>',
   'photo-edit': '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
@@ -231,6 +232,7 @@ const OP_ENGINES: Partial<Record<ToolOp, Engine[]>> = {
   'audio-split': ['Web Audio', 'fflate'],
   'audio-merge': ['Web Audio', 'fflate'],
   'video-quick': ['Mediabunny'],
+  'video-merge': ['Canvas', 'Web Audio'],
   // Word, Excel and PowerPoint files are ZIP archives of XML.
   'office-clean': ['fflate'],
   'office-images': ['fflate'],
@@ -352,6 +354,7 @@ function optionsHtml(c: Copy, tool: Tool) {
     }`;
   if (tool.op === 'remove-bg' && tool.preset?.format === 'sticker') return '<input type="hidden" name="format" value="sticker">';
   if (tool.op === 'video-quick' && mode) return `<input type="hidden" name="mode" value="${esc(mode)}">`;
+  if (tool.op === 'video-merge' && tool.preset?.aspect) return `<input type="hidden" name="aspect" value="${esc(tool.preset.aspect)}">`;
   if (tool.op === 'remove-bg')
     return `<label>${esc(c.t('ws.saveAs'))}<select name="format">${option('auto', c.t('ws.fmtAuto'))}${option('png', c.t('ws.fmtPng'))}${option('jpg', c.t('ws.fmtJpeg'))}${option('webp', c.t('ws.fmtWebp'))}</select></label>`;
   if (tool.op === 'photo-edit' || tool.op === 'collage')
@@ -419,7 +422,7 @@ function workspaceHtml(c: Copy, tool: Tool) {
     return `<section class="workspace wide" id="workspace" aria-label="${esc(tool.name)}"><div id="${tool.op}"${tool.preset?.kind ? ` data-kind="${esc(tool.preset.kind)}"` : ''}></div></section>`;
   const { accept, choose, multiple } = input(c, tool);
   return `
-<section class="workspace${['edit-pdf', 'redact-pdf', 'audio-split', 'remove-bg', 'photo-edit', 'collage', 'id-photo', 'view', 'exif', 'redact-image', 'video-quick'].includes(tool.op) ? ' wide' : ''}" id="workspace" data-multiple="${multiple}" aria-label="${esc(tool.name)}">
+<section class="workspace${['edit-pdf', 'redact-pdf', 'audio-split', 'remove-bg', 'photo-edit', 'collage', 'id-photo', 'view', 'exif', 'redact-image', 'video-quick', 'video-merge'].includes(tool.op) ? ' wide' : ''}" id="workspace" data-multiple="${multiple}" aria-label="${esc(tool.name)}">
   <label class="drop" id="drop">
     <input id="file-input" type="file" accept="${accept}"${multiple ? ' multiple' : ''}>
     <span class="drop-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m6 10 6-6 6 6"/><path d="M4 20h16"/></svg></span>
@@ -427,7 +430,7 @@ function workspaceHtml(c: Copy, tool: Tool) {
     <span>${esc(c.t(multiple ? 'ws.dropMany' : 'ws.dropOne'))}</span>
   </label>
   <ol id="file-list" class="file-list" aria-label="${esc(c.t('ws.files'))}"></ol>
-  ${['edit-pdf', 'redact-pdf', 'image-ocr', 'audio-split', 'remove-bg', 'photo-edit', 'collage', 'id-photo', 'view', 'exif', 'redact-image', 'video-quick'].includes(tool.op) ? '<div id="viewer" class="viewer"></div>' : ''}
+  ${['edit-pdf', 'redact-pdf', 'image-ocr', 'audio-split', 'remove-bg', 'photo-edit', 'collage', 'id-photo', 'view', 'exif', 'redact-image', 'video-quick', 'video-merge'].includes(tool.op) ? '<div id="viewer" class="viewer"></div>' : ''}
   ${multiple ? `<p class="hint" id="reorder-hint" hidden>${esc(c.t('ws.reorder'))}</p>` : ''}
   <div class="options">
     ${

@@ -44,7 +44,8 @@ export type ToolOp =
   | 'exif'
   | 'redact-image'
   | 'doc-scanner'
-  | 'video-quick';
+  | 'video-quick'
+  | 'video-merge';
 export type Format = 'pdf' | 'word' | 'excel' | 'powerpoint' | 'image' | 'audio';
 
 export const SITE = {
@@ -2139,6 +2140,64 @@ TOOLS.push(
     input: { accept: 'video/*,.mp4,.m4v,.mov,.webm,.mkv' },
     preset: { mode: 'extract-audio' },
   },
+  {
+    op: 'video-merge',
+    format: 'audio',
+    slug: 'merge-videos',
+    name: 'Merge Videos',
+    summary: 'Join multiple MP4, MOV, or WebM clips, change speed, reverse playback, or resize to 9:16.',
+    action: 'Merge & export',
+    title: 'Merge Videos Free — Join MP4 Clips, Speed, Reverse | Fizzdoc',
+    description:
+      'Merge multiple MP4, MOV, or WebM clips, change video speed, reverse playback, or resize to 9:16 for Reels and Shorts in your browser. Free, no upload.',
+    h1: 'Merge videos and change speed without uploading them',
+    lede: 'Join clips in any order, speed up or slow down playback (0.25x to 4x), reverse short clips, or reframe for Reels and Shorts right in your browser.',
+    steps: [
+      'Add one or more MP4, MOV, or WebM video clips and arrange their order.',
+      'Choose an aspect ratio (Original, 9:16 Reels, 1:1 Square), speed, or reverse playback.',
+      'Click “Merge & export” to render and download your finished video locally.',
+    ],
+    faq: [
+      [
+        'Can I merge videos with different resolutions?',
+        'Yes. Fizzdoc frames every clip onto a single canvas using crop-to-fill or padded fit so clips with different sizes join smoothly.',
+      ],
+      [
+        'Why is reverse playback limited on long clips?',
+        'Reversing requires buffering decoded frames in memory. Keep reversed clips short (under 20 seconds) and use 720p on phones to avoid running out of memory.',
+      ],
+      ...PRIVACY_FAQ,
+    ],
+    input: { accept: 'video/*,.mp4,.m4v,.mov,.webm,.mkv', multiple: true },
+    preset: { aspect: 'original' },
+  },
+  {
+    op: 'video-merge',
+    format: 'audio',
+    slug: 'video-for-reels',
+    name: 'Resize Video for Reels',
+    summary: 'Reframe MP4, MOV, or WebM clips to 9:16 for Reels and Shorts or 1:1 square with crop or pad.',
+    action: 'Export video',
+    title: 'Resize Video for Reels Free — 9:16 Shorts and 1:1 | Fizzdoc',
+    description:
+      'Reframe MP4, MOV, or WebM videos to 9:16 for Reels and Shorts or 1:1 square with crop or pad right in your browser. Free, offline, no upload.',
+    h1: 'Resize video to 9:16 for Reels and Shorts without uploading',
+    lede: 'Convert landscape or square clips into vertical 9:16 Reels and YouTube Shorts, 1:1 square, or 4:5 portrait with clean crop or coloured padding on your own device.',
+    steps: [
+      'Choose one or more video clips from your device.',
+      'Pick 9:16 Reels / Shorts, 1:1 Square, or 4:5 Portrait and choose Crop to fill or Fit with background pad.',
+      'Click “Export video” to save the reframed clip with no watermark.',
+    ],
+    faq: [
+      [
+        'What is the difference between Crop and Pad?',
+        'Crop fills the entire 9:16 frame by trimming the sides of a wide video. Pad keeps the entire original frame visible and adds a solid background colour above and below.',
+      ],
+      ...PRIVACY_FAQ,
+    ],
+    input: { accept: 'video/*,.mp4,.m4v,.mov,.webm,.mkv', multiple: true },
+    preset: { aspect: '9:16' },
+  },
 );
 
 // Word, Excel and PowerPoint files (and Google Docs, Sheets and Slides downloaded as them) are ZIP
@@ -2741,6 +2800,20 @@ const KEYWORDS: Record<string, string[]> = {
     'video to m4a converter free',
     'strip audio from mp4 browser',
     'save sound from video online',
+  ],
+  'merge-videos': [
+    'merge videos online free no upload',
+    'join mp4 clips in browser',
+    'change video speed online free',
+    'reverse video online no watermark',
+    'combine video files locally',
+  ],
+  'video-for-reels': [
+    'resize video to 9:16 free',
+    'make video for reels online',
+    'convert landscape video to shorts',
+    'crop video to 1:1 square free',
+    'aspect ratio video converter browser',
   ],
 };
 for (const tool of TOOLS) tool.keywords = KEYWORDS[tool.slug];
