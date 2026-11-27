@@ -46,7 +46,8 @@ export type ToolOp =
   | 'doc-scanner'
   | 'video-quick'
   | 'video-merge'
-  | 'video-timeline';
+  | 'video-timeline'
+  | 'video-fx';
 export type Format = 'pdf' | 'word' | 'excel' | 'powerpoint' | 'image' | 'audio';
 
 export const SITE = {
@@ -2251,6 +2252,58 @@ TOOLS.push(
     ],
     input: { accept: 'video/*,.mp4,.m4v,.mov,.webm,.mkv' },
   },
+  {
+    op: 'video-fx',
+    format: 'audio',
+    slug: 'video-filters-effects',
+    name: 'Video Filters & Effects',
+    summary: 'Apply colour filters, transitions, stickers, picture-in-picture, voice-over, and voice effects.',
+    action: 'Export video',
+    title: 'Video Filters and Effects Free — PiP, Stickers, Voice | Fizzdoc',
+    description:
+      'Apply video filters, transitions, stickers, picture-in-picture, voice-over, and voice changer effects to MP4 and WebM in your browser. Free, no upload.',
+    h1: 'Add video filters, stickers, and PiP without uploading',
+    lede: 'Style MP4, MOV, or WebM clips with colour filters, fade/wipe/zoom transitions, stickers, picture-in-picture overlays, voice-over, and voice changer effects locally.',
+    steps: [
+      'Choose a video file (MP4, MOV, or WebM).',
+      'Pick a colour filter, transition, sticker, picture-in-picture overlay, or record a voice-over with voice effects.',
+      'Click “Export video” to render and download your clip with no watermark.',
+    ],
+    faq: [
+      [
+        'Can I layer a photo or second video as Picture-in-Picture?',
+        'Yes. Choose any image or video file in the Picture-in-Picture picker and select which corner to place it in.',
+      ],
+      ...PRIVACY_FAQ,
+    ],
+    input: { accept: 'video/*,.mp4,.m4v,.mov,.webm,.mkv' },
+  },
+  {
+    op: 'video-fx',
+    format: 'audio',
+    slug: 'video-voiceover',
+    name: 'Video Voice-over & Changer',
+    summary: 'Record or add a voice-over to MP4/WebM with built-in chipmunk, deep, robot, and echo voice effects.',
+    action: 'Export video',
+    title: 'Add Voiceover to Video Free — Record and Voice Changer | Fizzdoc',
+    description:
+      'Record a voice-over or add audio to MP4 and WebM videos with built-in voice changer effects (deep, chipmunk, robot, echo) in your browser. Free, no upload.',
+    h1: 'Record voice-over and change voice on video locally',
+    lede: 'Record narration straight from your microphone or upload an audio file, apply chipmunk, deep, robot, or echo voice effects, and save a new video without uploading.',
+    steps: [
+      'Choose an MP4, MOV, or WebM video from your device.',
+      'Click “Record voice-over” (or choose an audio file) and pick a voice changer preset if desired.',
+      'Click “Export video” to mix and download your narrated video.',
+    ],
+    faq: [
+      [
+        'Does my microphone recording get uploaded anywhere?',
+        'No. Your voice-over stays in browser memory, is mixed locally with WebCodecs, and is cleared as soon as you close the tab.',
+      ],
+      ...PRIVACY_FAQ,
+    ],
+    input: { accept: 'video/*,.mp4,.m4v,.mov,.webm,.mkv' },
+  },
 );
 
 // Word, Excel and PowerPoint files (and Google Docs, Sheets and Slides downloaded as them) are ZIP
@@ -2881,6 +2934,20 @@ const KEYWORDS: Record<string, string[]> = {
     'add song to video no watermark',
     'adjust video and music volume free',
     'put mp3 on video in browser',
+  ],
+  'video-filters-effects': [
+    'video filters online free no upload',
+    'picture in picture video editor browser',
+    'add stickers to video no watermark',
+    'video transitions online free',
+    'cinematic filter mp4 locally',
+  ],
+  'video-voiceover': [
+    'add voiceover to video online free',
+    'video voice changer in browser',
+    'record narration over mp4 no upload',
+    'chipmunk deep robot voice video free',
+    'dub video locally no watermark',
   ],
 };
 for (const tool of TOOLS) tool.keywords = KEYWORDS[tool.slug];

@@ -108,6 +108,7 @@ const ICON_PATHS: Record<ToolOp, string> = {
   'video-quick': '<rect x="2" y="5" width="15" height="14" rx="2"/><path d="m17 9 5-3v12l-5-3z"/>',
   'video-merge': '<rect x="2" y="4" width="9" height="16" rx="1.5"/><rect x="13" y="4" width="9" height="16" rx="1.5"/>',
   'video-timeline': '<path d="M4 6h16M4 12h10M4 18h14"/><circle cx="18" cy="12" r="2"/>',
+  'video-fx': '<path d="m12 3 2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/>',
   'edit-pdf': '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
   'remove-bg': '<path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><circle cx="12" cy="9.5" r="2.8"/><path d="M7 18a5 5 0 0 1 10 0"/>',
   'photo-edit': '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
@@ -235,6 +236,7 @@ const OP_ENGINES: Partial<Record<ToolOp, Engine[]>> = {
   'video-quick': ['Mediabunny'],
   'video-merge': ['Mediabunny'],
   'video-timeline': ['Mediabunny'],
+  'video-fx': ['Canvas', 'Web Audio'],
   // Word, Excel and PowerPoint files are ZIP archives of XML.
   'office-clean': ['fflate'],
   'office-images': ['fflate'],
@@ -424,7 +426,7 @@ function workspaceHtml(c: Copy, tool: Tool) {
     return `<section class="workspace wide" id="workspace" aria-label="${esc(tool.name)}"><div id="${tool.op}"${tool.preset?.kind ? ` data-kind="${esc(tool.preset.kind)}"` : ''}></div></section>`;
   const { accept, choose, multiple } = input(c, tool);
   return `
-<section class="workspace${['edit-pdf', 'redact-pdf', 'audio-split', 'remove-bg', 'photo-edit', 'collage', 'id-photo', 'view', 'exif', 'redact-image', 'video-quick', 'video-merge', 'video-timeline'].includes(tool.op) ? ' wide' : ''}" id="workspace" data-multiple="${multiple}" aria-label="${esc(tool.name)}">
+<section class="workspace${['edit-pdf', 'redact-pdf', 'audio-split', 'remove-bg', 'photo-edit', 'collage', 'id-photo', 'view', 'exif', 'redact-image', 'video-quick', 'video-merge', 'video-timeline', 'video-fx'].includes(tool.op) ? ' wide' : ''}" id="workspace" data-multiple="${multiple}" aria-label="${esc(tool.name)}">
   <label class="drop" id="drop">
     <input id="file-input" type="file" accept="${accept}"${multiple ? ' multiple' : ''}>
     <span class="drop-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m6 10 6-6 6 6"/><path d="M4 20h16"/></svg></span>
@@ -432,7 +434,7 @@ function workspaceHtml(c: Copy, tool: Tool) {
     <span>${esc(c.t(multiple ? 'ws.dropMany' : 'ws.dropOne'))}</span>
   </label>
   <ol id="file-list" class="file-list" aria-label="${esc(c.t('ws.files'))}"></ol>
-  ${['edit-pdf', 'redact-pdf', 'image-ocr', 'audio-split', 'remove-bg', 'photo-edit', 'collage', 'id-photo', 'view', 'exif', 'redact-image', 'video-quick', 'video-merge', 'video-timeline'].includes(tool.op) ? '<div id="viewer" class="viewer"></div>' : ''}
+  ${['edit-pdf', 'redact-pdf', 'image-ocr', 'audio-split', 'remove-bg', 'photo-edit', 'collage', 'id-photo', 'view', 'exif', 'redact-image', 'video-quick', 'video-merge', 'video-timeline', 'video-fx'].includes(tool.op) ? '<div id="viewer" class="viewer"></div>' : ''}
   ${multiple ? `<p class="hint" id="reorder-hint" hidden>${esc(c.t('ws.reorder'))}</p>` : ''}
   <div class="options">
     ${

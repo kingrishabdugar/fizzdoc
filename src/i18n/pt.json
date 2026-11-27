@@ -4032,6 +4032,34 @@
         "adjust video and music volume free",
         "put mp3 on video in browser"
       ]
+    },
+    "video-filters-effects": {
+      "name": "Video Filters & Effects",
+      "summary": "Apply colour filters, transitions, stickers, picture-in-picture, voice-over, and voice effects.",
+      "action": "Export video",
+      "title": "Video Filters and Effects Free — PiP, Stickers, Voice | Fizzdoc",
+      "description": "Apply video filters, transitions, stickers, picture-in-picture, voice-over, and voice changer effects to MP4 and WebM in your browser. Free, no upload.",
+      "keywords": [
+        "video filters online free no upload",
+        "picture in picture video editor browser",
+        "add stickers to video no watermark",
+        "video transitions online free",
+        "cinematic filter mp4 locally"
+      ]
+    },
+    "video-voiceover": {
+      "name": "Video Voice-over & Changer",
+      "summary": "Record or add a voice-over to MP4/WebM with built-in chipmunk, deep, robot, and echo voice effects.",
+      "action": "Export video",
+      "title": "Add Voiceover to Video Free — Record and Voice Changer | Fizzdoc",
+      "description": "Record a voice-over or add audio to MP4 and WebM videos with built-in voice changer effects (deep, chipmunk, robot, echo) in your browser. Free, no upload.",
+      "keywords": [
+        "add voiceover to video online free",
+        "video voice changer in browser",
+        "record narration over mp4 no upload",
+        "chipmunk deep robot voice video free",
+        "dub video locally no watermark"
+      ]
     }
   }
 }

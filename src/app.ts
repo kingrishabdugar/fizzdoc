@@ -102,6 +102,7 @@ function setUp(op: ToolOp) {
     'audio-split': async (file, view) => (await import('./tools/audio-split')).openSplitter(file, view),
     'video-quick': async (file, view) => (await import('./tools/video-quick')).openVideoQuick(file, view, options()),
     'video-timeline': async (file, view) => (await import('./tools/video-timeline')).openVideoTimeline(file, view),
+    'video-fx': async (file, view) => (await import('./tools/video-fx')).openVideoFx(file, view),
     'remove-bg': async (file, view) => (await import('./tools/remove-bg')).openBackgroundEditor(file, view, options()),
     'photo-edit': async (file, view) => (await import('./tools/photo-edit')).openPhotoEditor(file, view),
     collage: async (_, view) => (await import('./tools/collage')).openCollage(files, view),
@@ -217,6 +218,7 @@ function setUp(op: ToolOp) {
     'audio-split': async () => (await editor!.ready).save({}, progressLabel),
     'video-quick': async (_, o) => (await editor!.ready).save(o, progressLabel),
     'video-timeline': async (_, o) => (await editor!.ready).save(o, progressLabel),
+    'video-fx': async (_, o) => (await editor!.ready).save(o, progressLabel),
     'audio-merge': async (f) => {
       const { parseAudio, write, formatTime, extension } = await import('./engine/audio');
       const tracks = await Promise.all(f.map(async (file) => parseAudio(new Uint8Array(await file.arrayBuffer()))));
