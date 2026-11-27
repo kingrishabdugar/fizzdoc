@@ -4008,6 +4008,34 @@
         "crop video to 1:1 square free",
         "aspect ratio video converter browser"
       ]
+    },
+    "add-text-to-video": {
+      "name": "Add Text to Video",
+      "summary": "Add timed captions or titles, fade in and out, and mix background music into MP4 or WebM.",
+      "action": "Export video",
+      "title": "Add Text to Video Free — Timed Captions, Fade, Music | Fizzdoc",
+      "description": "Add timed text overlays, fade in and out, or background music to MP4, MOV, and WebM videos in your browser. Free, offline, no upload, no watermark.",
+      "keywords": [
+        "add text to video free no watermark",
+        "timed text overlay video browser",
+        "video fade in fade out online",
+        "put caption on mp4 no upload",
+        "add title to video locally"
+      ]
+    },
+    "add-music-to-video": {
+      "name": "Add Music to Video",
+      "summary": "Mix background music into an MP4, MOV, or WebM video with per-track volume sliders and fades.",
+      "action": "Export video",
+      "title": "Add Music to Video Free — Mix Audio, Volume and Fade | Fizzdoc",
+      "description": "Mix background music into an MP4, MOV, or WebM video with per-track volume sliders and smooth fade in and out right in your browser. Free, no upload.",
+      "keywords": [
+        "add music to video online free",
+        "mix background audio into mp4",
+        "add song to video no watermark",
+        "adjust video and music volume free",
+        "put mp3 on video in browser"
+      ]
     }
   }
 }

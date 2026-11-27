@@ -45,7 +45,8 @@ export type ToolOp =
   | 'redact-image'
   | 'doc-scanner'
   | 'video-quick'
-  | 'video-merge';
+  | 'video-merge'
+  | 'video-timeline';
 export type Format = 'pdf' | 'word' | 'excel' | 'powerpoint' | 'image' | 'audio';
 
 export const SITE = {
@@ -2198,6 +2199,58 @@ TOOLS.push(
     input: { accept: 'video/*,.mp4,.m4v,.mov,.webm,.mkv', multiple: true },
     preset: { aspect: '9:16' },
   },
+  {
+    op: 'video-timeline',
+    format: 'audio',
+    slug: 'add-text-to-video',
+    name: 'Add Text to Video',
+    summary: 'Add timed captions or titles, fade in and out, and mix background music into MP4 or WebM.',
+    action: 'Export video',
+    title: 'Add Text to Video Free — Timed Captions, Fade, Music | Fizzdoc',
+    description:
+      'Add timed text overlays, fade in and out, or background music to MP4, MOV, and WebM videos in your browser. Free, offline, no upload, no watermark.',
+    h1: 'Add text overlays and fades to video without uploading',
+    lede: 'Place timed text captions or titles at the top, center, or bottom of your clip, add smooth fade in and out, and optionally mix background music locally.',
+    steps: [
+      'Choose an MP4, MOV, or WebM video from your device.',
+      'Add one or more timed text overlays with start/end seconds, position, and colour, plus optional music and fades.',
+      'Click “Export video” to render and download the finished clip with no watermark.',
+    ],
+    faq: [
+      [
+        'Can I add multiple text captions at different timestamps?',
+        'Yes. Click “+ Add text overlay” to create as many timed captions as you need, each with its own start time, end time, position, and colour.',
+      ],
+      ...PRIVACY_FAQ,
+    ],
+    input: { accept: 'video/*,.mp4,.m4v,.mov,.webm,.mkv' },
+  },
+  {
+    op: 'video-timeline',
+    format: 'audio',
+    slug: 'add-music-to-video',
+    name: 'Add Music to Video',
+    summary: 'Mix background music into an MP4, MOV, or WebM video with per-track volume sliders and fades.',
+    action: 'Export video',
+    title: 'Add Music to Video Free — Mix Audio, Volume and Fade | Fizzdoc',
+    description:
+      'Mix background music into an MP4, MOV, or WebM video with per-track volume sliders and smooth fade in and out right in your browser. Free, no upload.',
+    h1: 'Add background music to video without uploading it',
+    lede: 'Layer an MP3, M4A, or WAV soundtrack over your video, balance original video volume and music volume separately, loop shorter tracks, and add smooth fades.',
+    steps: [
+      'Choose your video file (MP4, MOV, or WebM).',
+      'Pick a background music file, adjust Video volume and Music volume sliders, and set fade in/out seconds.',
+      'Click “Export video” to save the mixed video straight from your browser.',
+    ],
+    faq: [
+      [
+        'What happens if my music track is shorter than the video?',
+        'Leave “Loop music if shorter than video” checked and Fizzdoc seamlessly repeats the track to cover the full clip.',
+      ],
+      ...PRIVACY_FAQ,
+    ],
+    input: { accept: 'video/*,.mp4,.m4v,.mov,.webm,.mkv' },
+  },
 );
 
 // Word, Excel and PowerPoint files (and Google Docs, Sheets and Slides downloaded as them) are ZIP
@@ -2814,6 +2867,20 @@ const KEYWORDS: Record<string, string[]> = {
     'convert landscape video to shorts',
     'crop video to 1:1 square free',
     'aspect ratio video converter browser',
+  ],
+  'add-text-to-video': [
+    'add text to video free no watermark',
+    'timed text overlay video browser',
+    'video fade in fade out online',
+    'put caption on mp4 no upload',
+    'add title to video locally',
+  ],
+  'add-music-to-video': [
+    'add music to video online free',
+    'mix background audio into mp4',
+    'add song to video no watermark',
+    'adjust video and music volume free',
+    'put mp3 on video in browser',
   ],
 };
 for (const tool of TOOLS) tool.keywords = KEYWORDS[tool.slug];
