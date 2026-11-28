@@ -25,9 +25,9 @@ export async function openExifViewer(initialFiles: File[], viewer: HTMLElement):
     optsBar.append(l);
     return cb;
   };
-  const cbExif = mkCheck('Remove EXIF & GPS (camera, date, location)');
-  const cbXmp = mkCheck('Remove XMP history');
-  const cbOther = mkCheck('Remove IPTC & comments');
+  const cbExif = mkCheck(t('ex.optExif'));
+  const cbXmp = mkCheck(t('ex.optXmp'));
+  const cbOther = mkCheck(t('ex.optOther'));
 
   const body = element('div', 'bg-group');
   viewer.append(optsBar, body);
@@ -43,16 +43,15 @@ export async function openExifViewer(initialFiles: File[], viewer: HTMLElement):
         const warn = element(
           'p',
           'bg-note',
-          `Location found: ${info.gps.lat}, ${info.gps.lon} (no external map is loaded; click Remove metadata to strip it).`,
+          t('ex.gps', { lat: info.gps.lat, lon: info.gps.lon }),
         );
         card.append(warn);
       }
       const pairs: [string, string | undefined][] = [
-        ['Camera make', info.make],
-        ['Camera model', info.model],
-        ['Date taken', info.date],
-        ['Software', info.software],
-        ['Orientation', info.orientation ? String(info.orientation) : undefined],
+        [t('ex.make'), info.make],
+        [t('ex.model'), info.model],
+        [t('ex.date'), info.date],
+        [t('ex.software'), info.software],
       ];
       const present = pairs.filter(([, v]) => v);
       if (present.length) {
@@ -60,7 +59,7 @@ export async function openExifViewer(initialFiles: File[], viewer: HTMLElement):
         for (const [k, v] of present) list.append(element('li', '', `${k}: ${v}`));
         card.append(list);
       } else if (!info.gps) {
-        card.append(element('p', 'bg-note', info.hasMetadata ? 'Metadata segment present (XMP/IPTC/comment); ready to strip.' : 'No EXIF or GPS tags found in this image.'));
+        card.append(element('p', 'bg-note', t(info.hasMetadata ? 'ex.otherOnly' : 'ex.none')));
       }
       body.append(card);
     }
@@ -100,23 +99,23 @@ export async function openImageRedactor(file: File, viewer: HTMLElement): Promis
   viewer.innerHTML = '';
   viewer.className = 'viewer bg-editor pe-editor';
   const top = element('div', 'pe-top');
-  const note = element('span', 'bg-note', 'Drag on the image to redact, or press Add box and use arrow keys.');
+  const note = element('span', 'bg-note', t('ri.hint'));
   top.append(note, saveButton(t('ws.download')));
 
   const stage = element('div', 'bg-stage');
   const canvas = element('canvas', 'bg-canvas');
   canvas.tabIndex = 0;
   canvas.setAttribute('role', 'img');
-  canvas.setAttribute('aria-label', 'Image redactor canvas. Use arrow keys to move the selected box, +/- to resize, Delete to remove.');
+  canvas.setAttribute('aria-label', t('ri.canvas'));
   stage.append(canvas);
 
   const controls = element('div', 'bg-group pe-panel');
-  const modeRow = row('Redaction style', 'bg-row');
-  const blackBtn = button('Black box');
-  const blurBtn = button('Blur');
-  const addBtn = button('Add box');
-  const delBtn = button('Remove selected');
-  const clearBtn = button('Clear all');
+  const modeRow = row(t('ri.style'), 'bg-row');
+  const blackBtn = button(t('ri.black'));
+  const blurBtn = button(t('bg.blur'));
+  const addBtn = button(t('ri.add'));
+  const delBtn = button(t('ri.remove'));
+  const clearBtn = button(t('ri.clear'));
 
   blackBtn.onclick = () => { mode = 'black'; if (selected >= 0) boxes[selected].mode = 'black'; sync(); schedule(); };
   blurBtn.onclick = () => { mode = 'blur'; if (selected >= 0) boxes[selected].mode = 'blur'; sync(); schedule(); };
@@ -238,7 +237,7 @@ export async function openImageRedactor(file: File, viewer: HTMLElement): Promis
     blurBtn.setAttribute('aria-pressed', String(mode === 'blur'));
     delBtn.disabled = selected < 0;
     clearBtn.disabled = boxes.length === 0;
-    note.textContent = `${boxes.length} redaction box${boxes.length === 1 ? '' : 'es'} · drag or use keyboard`;
+    note.textContent = t('ri.count', { n: boxes.length });
   }
 
   sync();
@@ -251,7 +250,7 @@ export async function openImageRedactor(file: File, viewer: HTMLElement): Promis
       const type = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
       const ext = type === 'image/png' ? 'png' : 'jpg';
       const blob = await out.convertToBlob({ type, quality: 0.92 });
-      return { blob, name: `${baseName(file)}-redacted.${ext}`, summary: `Redacted ${boxes.length} region${boxes.length === 1 ? '' : 's'} (flattened, metadata removed).` };
+      return { blob, name: `${baseName(file)}-redacted.${ext}`, summary: `${source.width} × ${source.height} px · Metadata removed` };
     },
     destroy() {
       source.close();

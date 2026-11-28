@@ -101,3 +101,15 @@ describe('exif reader and lossless JPEG stripper', () => {
     expect(strippedCom.length).toBe(4);
   });
 });
+
+describe('stripJpegMetadata rotation', () => {
+  it('keeps only the rotation tag, so cleaned phone photos stay upright', () => {
+    // SOI, an EXIF block with Orientation 6 (stored sideways), a comment, then image data.
+    const exif = [0xff, 0xe1, 0, 34, 0x45, 0x78, 0x69, 0x66, 0, 0, 0x4d, 0x4d, 0, 0x2a, 0, 0, 0, 8, 0, 1, 0x01, 0x12, 0, 3, 0, 0, 0, 1, 0, 6, 0, 0, 0, 0, 0, 0];
+    const jpeg = new Uint8Array([0xff, 0xd8, ...exif, 0xff, 0xfe, 0, 4, 0x68, 0x69, 0xff, 0xda, 0, 4, 1, 2, 0xff, 0xd9]);
+    const out = stripJpegMetadata(jpeg);
+    expect(readExif(out).orientation).toBe(6);
+    expect(out.includes(0xfe)).toBe(false);
+    expect(readExif(stripJpegMetadata(jpeg, { exif: false })).orientation).toBe(6);
+  });
+});

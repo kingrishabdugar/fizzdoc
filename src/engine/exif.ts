@@ -124,11 +124,17 @@ export interface StripOptions {
   iptcAndComments?: boolean;
 }
 
+/** A tiny EXIF block holding only the rotation (Orientation tag). */
+const orientationOnly = (turn: number) =>
+  new Uint8Array([0xff, 0xe1, 0, 34, 0x45, 0x78, 0x69, 0x66, 0, 0, 0x4d, 0x4d, 0, 0x2a, 0, 0, 0, 8, 0, 1, 0x01, 0x12, 0, 3, 0, 0, 0, 1, 0, turn, 0, 0, 0, 0, 0, 0]);
+
 /** Losslessly strips all or selected metadata segments (EXIF/GPS, XMP, IPTC, COM) from a JPEG. */
 export function stripJpegMetadata(bytes: Uint8Array, opts: StripOptions = {}): Uint8Array {
   const dropExif = opts.exif ?? true;
   const dropXmp = opts.xmp ?? true;
   const dropOther = opts.iptcAndComments ?? true;
+  // Phone photos are often stored sideways with a rotation tag; keep just that tag so they stay upright.
+  const turn = dropExif ? readExif(bytes).orientation : undefined;
   if (bytes.length < 4 || bytes[0] !== 0xff || bytes[1] !== 0xd8) return bytes;
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   const chunks: Uint8Array[] = [bytes.subarray(0, 2)];
@@ -155,8 +161,10 @@ export function stripJpegMetadata(bytes: Uint8Array, opts: StripOptions = {}): U
     let drop = false;
     if (marker === 0xe1) {
       const header = readAscii(view, pos + 4, 6);
-      if (header === 'Exif') drop = dropExif;
-      else drop = dropXmp;
+      if (header === 'Exif') {
+        drop = dropExif;
+        if (drop && turn && turn > 1 && turn <= 8) chunks.push(orientationOnly(turn));
+      } else drop = dropXmp;
     } else if (marker === 0xed || marker === 0xfe) {
       drop = dropOther;
     }
@@ -193,7 +201,7 @@ export async function stripImageMetadata(files: File[], opts: StripOptions = {})
   if (files.length === 1) {
     const cleaned = await cleanOneImage(files[0], opts);
     const blob = new Blob([cleaned.bytes.buffer as ArrayBuffer], { type: cleaned.type });
-    return { blob, name: cleaned.name, summary: 'Metadata removed (EXIF, GPS, camera info).' };
+    return { blob, name: cleaned.name, summary: 'Metadata removed' };
   }
   const entries: Record<string, Uint8Array> = {};
   for (const f of files) {
@@ -205,5 +213,5 @@ export async function stripImageMetadata(files: File[], opts: StripOptions = {})
   }
   const zipped = zipSync(entries, { level: 0 });
   const blob = new Blob([zipped.buffer as ArrayBuffer], { type: 'application/zip' });
-  return { blob, name: 'fizzdoc-clean-images.zip', summary: `Cleaned ${files.length} images (all EXIF & GPS stripped).` };
+  return { blob, name: 'fizzdoc-clean-images.zip', summary: `${files.length} images · Metadata removed` };
 }
