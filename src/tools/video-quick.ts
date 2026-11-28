@@ -9,6 +9,7 @@ import {
 } from '../engine/video-quick';
 import type { Output } from '../engine/local';
 
+import { t } from '../i18n';
 import { bringIntoView, element as el } from './editor-ui';
 
 export async function openVideoQuick(file: File, root: HTMLElement, preset: Record<string, string> = {}) {
@@ -32,13 +33,13 @@ export async function openVideoQuick(file: File, root: HTMLElement, preset: Reco
   const meta = el(
     'p',
     'hint',
-    `${info.width}×${info.height} · ${info.duration.toFixed(1)}s · ${mb} MB · ${info.hasAudio ? 'Has audio' : 'No audio track'}`,
+    `${info.width} × ${info.height} · ${info.duration.toFixed(1)} s · ${mb} MB${info.hasAudio ? '' : ` · ${t('vq.noAudio')}`}`,
   );
 
   wrap.append(video, meta);
 
   if (!risk.ok && risk.warning) {
-    const warn = el('p', 'status', risk.warning);
+    const warn = el('p', 'status', t(risk.warning));
     warn.setAttribute('role', 'status');
     wrap.append(warn);
   }
@@ -47,12 +48,12 @@ export async function openVideoQuick(file: File, root: HTMLElement, preset: Reco
   const defaultMode = preset.mode || 'trim';
 
   // Mode selector
-  const modeLabel = el('label', '', 'Action');
+  const modeLabel = el('label', '', t('vq.action'));
   const modeSelect = el('select');
   for (const [val, label] of [
-    ['trim', 'Trim & quick edit'],
-    ['compress', 'Compress for WhatsApp (16 MB)'],
-    ['extract-audio', 'Extract audio (M4A / MP3 / WAV)'],
+    ['trim', t('vq.modeTrim')],
+    ['compress', t('vq.modeCompress')],
+    ['extract-audio', t('vq.modeAudio')],
   ] as const) {
     const opt = Object.assign(el('option', '', label), { value: val, selected: val === defaultMode });
     modeSelect.append(opt);
@@ -60,7 +61,7 @@ export async function openVideoQuick(file: File, root: HTMLElement, preset: Reco
   modeLabel.append(modeSelect);
 
   // Trim start / end
-  const startLabel = el('label', '', 'Start (sec)');
+  const startLabel = el('label', '', t('vq.start'));
   const startInput = Object.assign(el('input'), {
     type: 'number',
     min: '0',
@@ -70,7 +71,7 @@ export async function openVideoQuick(file: File, root: HTMLElement, preset: Reco
   });
   startLabel.append(startInput);
 
-  const endLabel = el('label', '', 'End (sec)');
+  const endLabel = el('label', '', t('vq.end'));
   const endInput = Object.assign(el('input'), {
     type: 'number',
     min: '0.1',
@@ -80,23 +81,23 @@ export async function openVideoQuick(file: File, root: HTMLElement, preset: Reco
   });
   endLabel.append(endInput);
 
-  const setStartBtn = Object.assign(el('button', 'button', 'Set start from playhead'), { type: 'button' as const });
+  const setStartBtn = Object.assign(el('button', 'button', t('au.setStart')), { type: 'button' as const });
   setStartBtn.onclick = () => {
     startInput.value = video.currentTime.toFixed(2);
   };
-  const setEndBtn = Object.assign(el('button', 'button', 'Set end from playhead'), { type: 'button' as const });
+  const setEndBtn = Object.assign(el('button', 'button', t('au.setEnd')), { type: 'button' as const });
   setEndBtn.onclick = () => {
     endInput.value = video.currentTime.toFixed(2);
   };
 
   // Rotate
-  const rotLabel = el('label', '', 'Rotate');
+  const rotLabel = el('label', '', t('vq.rotate'));
   const rotSelect = el('select');
   for (const [val, label] of [
-    ['0', 'None (0°)'],
-    ['90', '90° clockwise'],
+    ['0', t('vq.rotNone')],
+    ['90', t('vq.rotRight')],
     ['180', '180°'],
-    ['270', '270° clockwise'],
+    ['270', t('vq.rotLeft')],
   ] as const) {
     rotSelect.append(Object.assign(el('option', '', label), { value: val }));
   }
@@ -105,17 +106,17 @@ export async function openVideoQuick(file: File, root: HTMLElement, preset: Reco
   // Audio controls
   const muteLabel = el('label', 'check');
   const muteInput = Object.assign(el('input'), { type: 'checkbox' });
-  muteLabel.append(muteInput, ' Mute audio');
+  muteLabel.append(muteInput, ` ${t('vq.mute')}`);
 
-  const volLabel = el('label', '', 'Volume: 100%');
+  const volLabel = el('label', '', t('vq.volume', { n: 100 }));
   const volInput = Object.assign(el('input'), { type: 'range', min: '25', max: '400', step: '5', value: '100' });
   volInput.oninput = () => {
-    volLabel.firstChild!.textContent = `Volume: ${volInput.value}%`;
+    volLabel.firstChild!.textContent = t('vq.volume', { n: volInput.value });
   };
   volLabel.append(volInput);
 
   // Target size (MB) for compression
-  const targetLabel = el('label', '', 'Target size (MB)');
+  const targetLabel = el('label', '', t('vq.target'));
   const targetInput = Object.assign(el('input'), {
     type: 'number',
     min: '1',
@@ -126,12 +127,12 @@ export async function openVideoQuick(file: File, root: HTMLElement, preset: Reco
   targetLabel.append(targetInput);
 
   // Max resolution cap (helps avoid phone crashes on 1080p clips)
-  const capLabel = el('label', '', 'Max resolution');
+  const capLabel = el('label', '', t('vq.cap'));
   const capSelect = el('select');
   for (const [val, label] of [
-    ['0', 'Original'],
-    ['720', '720p (lighter on phones)'],
-    ['480', '480p (smallest)'],
+    ['0', t('pe.original')],
+    ['720', t('vq.cap720')],
+    ['480', t('vq.cap480')],
   ] as const) {
     const opt = Object.assign(el('option', '', label), {
       value: val,
@@ -142,12 +143,12 @@ export async function openVideoQuick(file: File, root: HTMLElement, preset: Reco
   capLabel.append(capSelect);
 
   // Audio extract format
-  const audioFmtLabel = el('label', '', 'Audio format');
+  const audioFmtLabel = el('label', '', t('vq.audioFormat'));
   const audioFmtSelect = el('select');
   for (const [val, label] of [
     ['m4a', 'M4A (AAC)'],
     ['mp3', 'MP3'],
-    ['wav', 'WAV (uncompressed)'],
+    ['wav', t('vq.wav')],
   ] as const) {
     audioFmtSelect.append(Object.assign(el('option', '', label), { value: val }));
   }

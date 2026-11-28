@@ -230,7 +230,7 @@ const OP_ENGINES: Partial<Record<ToolOp, Engine[]>> = {
   view: ['pdf.js', 'fflate'],
   'audio-split': ['Web Audio', 'fflate'],
   'audio-merge': ['Web Audio', 'fflate'],
-  'video-quick': ['Web Audio'],
+  'video-quick': ['Mediabunny'],
   // Word, Excel and PowerPoint files are ZIP archives of XML.
   'office-clean': ['fflate'],
   'office-images': ['fflate'],

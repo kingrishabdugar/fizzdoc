@@ -36,8 +36,8 @@ export interface QuickVideoInfo {
 
 export interface MemoryAssessment {
   ok: boolean;
-  /** Plain-language guidance when the clip is heavy for a phone or low-RAM browser. */
-  warning?: string;
+  /** Which warning to show (a key in src/i18n.ts) when the clip is heavy for a phone or low-memory browser. */
+  warning?: 'vq.memBig' | 'vq.memLong' | 'vq.memHeavy';
   /** Recommended maximum output height to keep memory use safe. */
   suggestedMaxHeight?: number;
 }
@@ -104,21 +104,21 @@ export function estimateMemoryRisk(input: {
   if (fileSize > 250 * 1024 * 1024) {
     return {
       ok: false,
-      warning: 'This video is over 250 MB. Processing it in a mobile browser may run out of memory — trim a shorter section or scale down to 720p first.',
+      warning: 'vq.memBig',
       suggestedMaxHeight: 720,
     };
   }
   if (isFullHdOrHigher && duration >= 90 && memGb <= 4) {
     return {
       ok: false,
-      warning: 'A 1080p clip over 90 seconds can exceed phone browser memory during full re-encoding. Trim a shorter clip or enable 720p downscaling.',
+      warning: 'vq.memLong',
       suggestedMaxHeight: 720,
     };
   }
   if (pixels * Math.max(1, duration) > 1920 * 1080 * 300) {
     return {
       ok: false,
-      warning: 'Long high-resolution clips use a lot of browser memory. Consider trimming or scaling to 720p.',
+      warning: 'vq.memHeavy',
       suggestedMaxHeight: 720,
     };
   }
