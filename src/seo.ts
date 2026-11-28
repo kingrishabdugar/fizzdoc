@@ -236,7 +236,7 @@ const OP_ENGINES: Partial<Record<ToolOp, Engine[]>> = {
   'video-quick': ['Mediabunny'],
   'video-merge': ['Mediabunny'],
   'video-timeline': ['Mediabunny'],
-  'video-fx': ['Canvas', 'Web Audio'],
+  'video-fx': ['Mediabunny'],
   // Word, Excel and PowerPoint files are ZIP archives of XML.
   'office-clean': ['fflate'],
   'office-images': ['fflate'],

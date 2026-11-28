@@ -4,9 +4,9 @@ import {
   computePipRect,
   estimateFxMemoryRisk,
   filterCss,
-  resamplePcmRate,
   transitionProgress,
 } from '../src/engine/video-fx';
+import { resamplePcmRate } from '../src/engine/video-merge';
 
 describe('video-fx engine helpers', () => {
   it('maps filter presets to Canvas 2D CSS filter strings', () => {

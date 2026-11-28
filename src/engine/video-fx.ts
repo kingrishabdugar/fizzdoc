@@ -17,6 +17,7 @@ import {
   canEncodeAudio,
   canEncodeVideo,
 } from 'mediabunny';
+import { resamplePcmRate } from './video-merge';
 import { LocalError, baseName, type Output as ToolOutput } from './local';
 
 export type VideoFilter = 'none' | 'bw' | 'vintage' | 'vivid' | 'warm' | 'cool' | 'cinematic';
@@ -45,7 +46,7 @@ export interface FxVideoInfo {
 
 export interface FxMemoryAssessment {
   ok: boolean;
-  warning?: string;
+  warning?: 'vq.memBig' | 'vf.memPip';
   suggestedMaxHeight?: number;
 }
 
@@ -130,22 +131,6 @@ export function computePipRect(
  * - robot: 55 Hz ring modulation
  * - echo: 180 ms feedback delay
  */
-/** Linearly resamples mono PCM from one sample rate to another (e.g. 44.1 kHz <-> 48 kHz). */
-export function resamplePcmRate(samples: Float32Array, fromRate: number, toRate: number): Float32Array {
-  if (!samples.length || fromRate <= 0 || toRate <= 0 || fromRate === toRate) return samples.slice();
-  const ratio = fromRate / toRate;
-  const outLen = Math.max(1, Math.round(samples.length / ratio));
-  const out = new Float32Array(outLen);
-  for (let i = 0; i < outLen; i++) {
-    const pos = i * ratio;
-    const lo = Math.min(samples.length - 1, Math.floor(pos));
-    const hi = Math.min(samples.length - 1, lo + 1);
-    const frac = pos - lo;
-    out[i] = samples[lo] * (1 - frac) + samples[hi] * frac;
-  }
-  return out;
-}
-
 export function applyVoiceEffect(pcm: Float32Array, sampleRate: number, effect: VoiceEffect): Float32Array {
   const len = pcm.length;
   if (effect === 'none' || len === 0) return pcm.slice();
@@ -205,14 +190,14 @@ export function estimateFxMemoryRisk(input: {
   if (input.fileSize > 250 * 1024 * 1024) {
     return {
       ok: false,
-      warning: 'This video is over 250 MB. Rendering effects in a phone browser may run out of memory — cap resolution at 720p or trim first.',
+      warning: 'vq.memBig',
       suggestedMaxHeight: 720,
     };
   }
   if (pixels >= 1920 * 1080 && (input.duration >= 90 || (input.hasPip && input.duration >= 45)) && memGb <= 4) {
     return {
       ok: false,
-      warning: 'Rendering 1080p effects or picture-in-picture on a phone can exceed browser memory. Enable 720p downscaling for a safe export.',
+      warning: 'vf.memPip',
       suggestedMaxHeight: 720,
     };
   }

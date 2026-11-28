@@ -10,6 +10,7 @@ import {
 } from '../engine/video-fx';
 import type { Output } from '../engine/local';
 
+import { t } from '../i18n';
 import { bringIntoView, element as el } from './editor-ui';
 
 export async function openVideoFx(file: File, root: HTMLElement) {
@@ -26,72 +27,72 @@ export async function openVideoFx(file: File, root: HTMLElement) {
   video.style.background = '#000';
 
   const mb = (info.fileSize / (1024 * 1024)).toFixed(2);
-  const meta = el('p', 'hint', `${info.width}×${info.height} · ${info.duration.toFixed(1)}s · ${mb} MB`);
+  const meta = el('p', 'hint', `${info.width} × ${info.height} · ${info.duration.toFixed(1)} s · ${mb} MB`);
   const status = el('p', 'status');
   status.setAttribute('role', 'status');
-  if (!risk.ok && risk.warning) status.textContent = risk.warning;
+  if (!risk.ok && risk.warning) status.textContent = t(risk.warning);
   wrap.append(video, meta, status);
 
   const controls = el('div', 'options');
 
   // Filter
-  const filterLabel = el('label', '', 'Colour filter');
+  const filterLabel = el('label', '', t('vf.filter'));
   const filterSelect = el('select');
   for (const [v, l] of [
-    ['none', 'None'],
-    ['bw', 'Black & white'],
-    ['vintage', 'Vintage'],
-    ['vivid', 'Vivid'],
-    ['warm', 'Warm'],
-    ['cool', 'Cool'],
-    ['cinematic', 'Cinematic'],
+    ['none', t('vq.rotNone')],
+    ['bw', t('vf.bw')],
+    ['vintage', t('vf.vintage')],
+    ['vivid', t('vf.vivid')],
+    ['warm', t('vf.warm')],
+    ['cool', t('vf.cool')],
+    ['cinematic', t('vf.cinematic')],
   ] as const) {
     filterSelect.append(Object.assign(el('option', '', l), { value: v }));
   }
   filterLabel.append(filterSelect);
 
   // Transition
-  const transLabel = el('label', '', 'Transition (in & out)');
+  const transLabel = el('label', '', t('vf.transition'));
   const transSelect = el('select');
   for (const [v, l] of [
-    ['none', 'None'],
-    ['fade', 'Fade'],
-    ['wipe-left', 'Wipe left'],
-    ['zoom', 'Zoom'],
+    ['none', t('vq.rotNone')],
+    ['fade', t('vf.fade')],
+    ['wipe-left', t('vf.wipe')],
+    ['zoom', t('pe.zoom')],
   ] as const) {
     transSelect.append(Object.assign(el('option', '', l), { value: v }));
   }
   transLabel.append(transSelect);
 
-  const transSecLabel = el('label', '', 'Transition length (s)');
+  const transSecLabel = el('label', '', t('vf.transitionLength'));
   const transSecInput = Object.assign(el('input'), { type: 'number', min: '0', max: '5', step: '0.2', value: '0.8' });
   transSecLabel.append(transSecInput);
 
   // Sticker (emoji/text + optional PNG)
-  const stickerLabel = el('label', '', 'Sticker (emoji or short text)');
-  const stickerInput = Object.assign(el('input'), { type: 'text', placeholder: 'e.g. 🔥 or NEW' });
+  const stickerLabel = el('label', '', t('vf.sticker'));
+  const stickerInput = Object.assign(el('input'), { type: 'text', placeholder: '🔥' });
   stickerLabel.append(stickerInput);
 
   let stickerImage: File | null = null;
-  const stickerImgLabel = el('label', '', 'Sticker image (optional PNG)');
+  const stickerImgLabel = el('label', '', t('vf.stickerImage'));
   const stickerImgInput = Object.assign(el('input'), { type: 'file', accept: 'image/*' });
   stickerImgInput.onchange = () => (stickerImage = stickerImgInput.files?.[0] ?? null);
   stickerImgLabel.append(stickerImgInput);
 
   // Picture-in-Picture
   let pipFile: File | null = null;
-  const pipLabel = el('label', '', 'Picture-in-Picture (video or image)');
+  const pipLabel = el('label', '', t('vf.pip'));
   const pipInput = Object.assign(el('input'), { type: 'file', accept: 'video/*,image/*' });
   pipInput.onchange = () => (pipFile = pipInput.files?.[0] ?? null);
   pipLabel.append(pipInput);
 
-  const pipCornerLabel = el('label', '', 'PiP corner');
+  const pipCornerLabel = el('label', '', t('vf.pipCorner'));
   const pipCornerSelect = el('select');
   for (const [v, l] of [
-    ['bottom-right', 'Bottom right'],
-    ['bottom-left', 'Bottom left'],
-    ['top-right', 'Top right'],
-    ['top-left', 'Top left'],
+    ['bottom-right', t('vf.bottomRight')],
+    ['bottom-left', t('vf.bottomLeft')],
+    ['top-right', t('vf.topRight')],
+    ['top-left', t('vf.topLeft')],
   ] as const) {
     pipCornerSelect.append(Object.assign(el('option', '', l), { value: v }));
   }
@@ -103,8 +104,8 @@ export async function openVideoFx(file: File, root: HTMLElement) {
   let recStream: MediaStream | null = null;
 
   const recActions = el('div', 'actions');
-  const recBtn = Object.assign(el('button', 'button', 'Record voice-over'), { type: 'button' as const });
-  const stopRecBtn = Object.assign(el('button', 'button', 'Stop recording'), { type: 'button' as const });
+  const recBtn = Object.assign(el('button', 'button', t('vf.record')), { type: 'button' as const });
+  const stopRecBtn = Object.assign(el('button', 'button', t('vf.stop')), { type: 'button' as const });
   stopRecBtn.hidden = true;
   recActions.append(recBtn, stopRecBtn);
 
@@ -122,44 +123,44 @@ export async function openVideoFx(file: File, root: HTMLElement) {
         recStream = null;
         recBtn.hidden = false;
         stopRecBtn.hidden = true;
-        status.textContent = `Voice-over recorded (${(voiceoverBlob.size / 1024).toFixed(1)} KB).`;
+        status.textContent = t('vf.recorded');
       };
       recorder.start();
       recBtn.hidden = true;
       stopRecBtn.hidden = false;
-      status.textContent = 'Recording voice-over… click “Stop recording” when done.';
+      status.textContent = t('vf.recording');
     } catch {
-      status.textContent = 'Microphone unavailable or permission denied. You can choose an audio file instead.';
+      status.textContent = t('vf.noMic');
     }
   };
   stopRecBtn.onclick = () => recorder?.stop();
 
-  const voFileLabel = el('label', '', 'Or choose voice-over audio');
+  const voFileLabel = el('label', '', t('vf.voiceFile'));
   const voFileInput = Object.assign(el('input'), { type: 'file', accept: 'audio/*' });
   voFileInput.onchange = () => {
     voiceoverBlob = voFileInput.files?.[0] ?? null;
   };
   voFileLabel.append(voFileInput);
 
-  const voiceFxLabel = el('label', '', 'Voice changer');
+  const voiceFxLabel = el('label', '', t('vf.voice'));
   const voiceFxSelect = el('select');
   for (const [v, l] of [
-    ['none', 'None (natural)'],
-    ['chipmunk', 'Chipmunk (high pitch)'],
-    ['deep', 'Deep voice'],
-    ['robot', 'Robot'],
-    ['echo', 'Echo'],
+    ['none', t('vf.natural')],
+    ['chipmunk', t('vf.high')],
+    ['deep', t('vf.deep')],
+    ['robot', t('vf.robot')],
+    ['echo', t('vf.echo')],
   ] as const) {
     voiceFxSelect.append(Object.assign(el('option', '', l), { value: v }));
   }
   voiceFxLabel.append(voiceFxSelect);
 
-  const capLabel = el('label', '', 'Max resolution');
+  const capLabel = el('label', '', t('vq.cap'));
   const capSelect = el('select');
   for (const [val, label] of [
-    ['0', 'Original'],
-    ['720', '720p (lighter on phones)'],
-    ['480', '480p (smallest)'],
+    ['0', t('pe.original')],
+    ['720', t('vq.cap720')],
+    ['480', t('vq.cap480')],
   ] as const) {
     capSelect.append(Object.assign(el('option', '', label), { value: val, selected: !risk.ok && risk.suggestedMaxHeight === Number(val) }));
   }
@@ -167,7 +168,7 @@ export async function openVideoFx(file: File, root: HTMLElement) {
 
   const muteOrigLabel = el('label', 'check');
   const muteOrigInput = Object.assign(el('input'), { type: 'checkbox' });
-  muteOrigLabel.append(muteOrigInput, ' Mute original video audio');
+  muteOrigLabel.append(muteOrigInput, ` ${t('vf.muteOriginal')}`);
 
   controls.append(
     filterLabel,
