@@ -9,6 +9,8 @@ import {
   type Quad,
   type ScanFilter,
 } from '../engine/doc-scanner';
+import { t } from '../i18n';
+import { element } from './editor-ui';
 
 interface ScannedPage {
   jpeg: Uint8Array;
@@ -17,24 +19,19 @@ interface ScannedPage {
   thumbUrl: string;
 }
 
-const el = <K extends keyof HTMLElementTagNameMap>(tag: K, className = '', text = '') => {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (text) node.textContent = text;
-  return node;
-};
+const el = element;
 const btn = (text: string, className = 'button') => Object.assign(el('button', className, text), { type: 'button' as const });
 
 export function openDocScanner(root: HTMLElement) {
   const controls = el('div', 'actions');
-  const camBtn = btn('Open camera', 'button primary');
-  const captureBtn = btn('Capture page', 'button primary');
+  const camBtn = btn(t('ds.camera'), 'button primary');
+  const captureBtn = btn(t('ds.capture'), 'button primary');
   captureBtn.hidden = true;
-  const stopCamBtn = btn('Close camera');
+  const stopCamBtn = btn(t('ds.closeCamera'));
   stopCamBtn.hidden = true;
-  const photoBtn = btn('Choose photo');
+  const photoBtn = btn(t('ds.choose'));
   const fileInput = Object.assign(el('input'), { type: 'file', accept: 'image/*', multiple: true, hidden: true });
-  fileInput.setAttribute('aria-label', 'Choose document photos');
+  fileInput.setAttribute('aria-label', t('ds.choose'));
   controls.append(camBtn, captureBtn, stopCamBtn, photoBtn, fileInput);
 
   const status = el('p', 'status');
@@ -59,16 +56,17 @@ export function openDocScanner(root: HTMLElement) {
   canvas.style.borderRadius = '8px';
   canvas.style.cursor = 'crosshair';
   canvas.tabIndex = 0;
-  canvas.setAttribute('aria-label', 'Document corner editor: drag any of the 4 corners to align page edges');
+  canvas.setAttribute('role', 'img');
+  canvas.setAttribute('aria-label', t('ds.canvas'));
 
   const filterRow = el('div', 'options');
-  const filterLabel = el('label', '', 'Filter');
+  const filterLabel = el('label', '', t('ds.filter'));
   const filterSelect = el('select');
   for (const [val, label] of [
-    ['magic', 'Magic colour'],
-    ['bw', 'Black & white'],
-    ['gray', 'Grayscale'],
-    ['original', 'Original'],
+    ['magic', t('ds.magic')],
+    ['bw', t('ds.bw')],
+    ['gray', t('ds.gray')],
+    ['original', t('pe.original')],
   ] as const) {
     filterSelect.append(Object.assign(el('option', '', label), { value: val }));
   }
@@ -76,18 +74,18 @@ export function openDocScanner(root: HTMLElement) {
   filterRow.append(filterLabel);
 
   const editorActions = el('div', 'actions');
-  const autoBtn = btn('Auto-detect corners');
-  const resetBtn = btn('Full image');
-  const addPageBtn = btn('Flatten & add page', 'button primary');
+  const autoBtn = btn(t('ds.auto'));
+  const resetBtn = btn(t('ds.full'));
+  const addPageBtn = btn(t('ds.add'), 'button primary');
   editorActions.append(autoBtn, resetBtn, addPageBtn);
   editorWrap.append(canvas, filterRow, editorActions);
 
   // Multi-page tray + Save PDF
   const pagesWrap = el('div', 'doc-scanner-pages');
   pagesWrap.hidden = true;
-  const pagesTitle = el('p', 'hint', 'Scanned pages (0)');
+  const pagesTitle = el('p', 'hint');
   const pagesList = el('ol', 'file-list');
-  const savePdfBtn = btn('Download PDF', 'button primary');
+  const savePdfBtn = btn(t('ds.download'), 'button primary');
   pagesWrap.append(pagesTitle, pagesList, savePdfBtn);
 
   root.replaceChildren(controls, status, video, editorWrap, pagesWrap);
@@ -151,7 +149,7 @@ export function openDocScanner(root: HTMLElement) {
     sourceImageData = ctx.getImageData(0, 0, cw, ch);
     quad = detectPageQuad(sourceImageData.data, cw, ch);
     editorWrap.hidden = false;
-    status.textContent = 'Drag the 4 corners if needed, choose a filter, then click “Flatten & add page”.';
+    status.textContent = t('ds.adjust');
     drawEditor();
   };
 
@@ -221,20 +219,20 @@ export function openDocScanner(root: HTMLElement) {
 
   const renderPages = () => {
     pagesWrap.hidden = pages.length === 0;
-    pagesTitle.textContent = `Scanned pages (${pages.length})`;
+    pagesTitle.textContent = t('ds.pages', { n: pages.length });
     pagesList.replaceChildren();
     pages.forEach((p, idx) => {
       const li = el('li');
       li.style.display = 'flex';
       li.style.alignItems = 'center';
       li.style.gap = '10px';
-      const img = Object.assign(el('img'), { src: p.thumbUrl, alt: `Scanned page ${idx + 1}` });
+      const img = Object.assign(el('img'), { src: p.thumbUrl, alt: t('ds.page', { n: idx + 1 }) });
       img.style.height = '56px';
       img.style.borderRadius = '4px';
-      const label = el('span', '', `Page ${idx + 1} (${p.width}×${p.height})`);
+      const label = el('span', '', t('ds.page', { n: idx + 1 }));
       const up = btn('↑');
       up.disabled = idx === 0;
-      up.setAttribute('aria-label', `Move page ${idx + 1} up`);
+      up.setAttribute('aria-label', t('ds.up', { n: idx + 1 }));
       up.onclick = () => {
         if (idx === 0) return;
         [pages[idx - 1], pages[idx]] = [pages[idx], pages[idx - 1]];
@@ -242,13 +240,13 @@ export function openDocScanner(root: HTMLElement) {
       };
       const down = btn('↓');
       down.disabled = idx === pages.length - 1;
-      down.setAttribute('aria-label', `Move page ${idx + 1} down`);
+      down.setAttribute('aria-label', t('ds.down', { n: idx + 1 }));
       down.onclick = () => {
         if (idx === pages.length - 1) return;
         [pages[idx], pages[idx + 1]] = [pages[idx + 1], pages[idx]];
         renderPages();
       };
-      const del = btn('Remove');
+      const del = btn(t('app.remove'));
       del.onclick = () => {
         URL.revokeObjectURL(p.thumbUrl);
         pages.splice(idx, 1);
@@ -268,9 +266,9 @@ export function openDocScanner(root: HTMLElement) {
       captureBtn.hidden = false;
       stopCamBtn.hidden = false;
       camBtn.hidden = true;
-      status.textContent = 'Point your camera at the page and click “Capture page”.';
+      status.textContent = t('ds.point');
     } catch {
-      status.textContent = 'Camera unavailable or permission denied. Choose a photo instead.';
+      status.textContent = t('ds.noCamera');
     }
   };
 
@@ -289,7 +287,7 @@ export function openDocScanner(root: HTMLElement) {
     loadBitmapIntoEditor(bmp, bmp.width, bmp.height);
     bmp.close();
     if (photoQueue.length) {
-      status.textContent = `Adjust corners and click “Flatten & add page” (${photoQueue.length} more photo${photoQueue.length === 1 ? '' : 's'} queued).`;
+      status.textContent = t('ds.queued', { n: photoQueue.length });
     }
     return true;
   };
@@ -323,7 +321,7 @@ export function openDocScanner(root: HTMLElement) {
 
   addPageBtn.onclick = async () => {
     if (!sourceImageData || !quad) return;
-    status.textContent = 'Flattening and enhancing page…';
+    status.textContent = t('ds.working');
     try {
       const { width: outW, height: outH } = estimateOutputSize(quad, 1800);
       const flat = warpPerspective(sourceImageData.data, sourceImageData.width, sourceImageData.height, quad, outW, outH);
@@ -341,21 +339,21 @@ export function openDocScanner(root: HTMLElement) {
       pages.push({ jpeg, width: outW, height: outH, thumbUrl: URL.createObjectURL(blob) });
       renderPages();
       if (!(await loadNextQueuedPhoto())) {
-        status.textContent = `Added page ${pages.length}. Capture another photo or click “Download PDF”.`;
+        status.textContent = t('ds.added', { n: pages.length });
       }
     } catch {
-      status.textContent = 'Could not flatten that corner selection. Adjust the 4 corners so they form a valid rectangle.';
+      status.textContent = t('ds.bad');
     }
   };
 
   savePdfBtn.onclick = async () => {
     if (!pages.length) return;
-    status.textContent = 'Building PDF…';
+    status.textContent = t('ds.building');
     const pdfBytes = await buildScannedPdf(pages);
     const url = URL.createObjectURL(new Blob([pdfBytes as Uint8Array<ArrayBuffer>], { type: 'application/pdf' }));
     Object.assign(el('a'), { href: url, download: 'scanned-document.pdf' }).click();
     setTimeout(() => URL.revokeObjectURL(url), 10_000);
-    status.textContent = `Saved scanned-document.pdf (${pages.length} ${pages.length === 1 ? 'page' : 'pages'}).`;
+    status.textContent = t('ds.saved', { n: pages.length });
   };
 
   addEventListener('pagehide', stopCamera);
