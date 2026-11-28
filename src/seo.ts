@@ -258,7 +258,7 @@ const proofHtml = (c: Copy, tool?: Tool) => `
 // File cards beside the home hero; draggable, they spring back when released.
 // The photo tools people come for most, as four big cards right under the home page's hero. Each card's
 // drawing is plain CSS (no words), so nothing needs translating but the section's title and intro.
-const CREATE = ['photo-editor', 'collage-maker', 'passport-photo-maker', 'remove-background', 'whatsapp-sticker-maker'];
+const CREATE = ['photo-editor', 'collage-maker', 'remove-background', 'whatsapp-sticker-maker'];
 const createHtml = (c: Copy) => `
 <section class="section create" aria-labelledby="create-title">
   <div class="section-head"><h2 id="create-title">${esc(c.t('home.createTitle'))}</h2><p>${esc(c.t('home.createLede'))}</p></div>
