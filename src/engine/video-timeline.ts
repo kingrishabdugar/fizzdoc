@@ -17,6 +17,8 @@ import {
   canEncodeAudio,
   canEncodeVideo,
 } from 'mediabunny';
+import { resamplePcmRate } from './video-merge';
+import { estimateMemoryRisk } from './video-quick';
 import { LocalError, baseName, type Output as ToolOutput } from './local';
 
 export type OverlayPosition = 'top' | 'center' | 'bottom';
@@ -37,12 +39,6 @@ export interface TimelineVideoInfo {
   duration: number;
   hasAudio: boolean;
   fileSize: number;
-}
-
-export interface TimelineMemoryAssessment {
-  ok: boolean;
-  warning?: string;
-  suggestedMaxHeight?: number;
 }
 
 export interface VideoTimelineJob {
@@ -88,22 +84,6 @@ export function fadeFactor(timeSec: number, duration: number, fadeInSec: number,
  * Mixes a video's audio channel with an optional background music channel using
  * per-track volumes, optional looping, smooth fade in/out, and soft clipping into [-1, 1].
  */
-/** Linearly resamples mono PCM from one sample rate to another (e.g. 44.1 kHz music -> 48 kHz video). */
-export function resamplePcmRate(samples: Float32Array, fromRate: number, toRate: number): Float32Array {
-  if (!samples.length || fromRate <= 0 || toRate <= 0 || fromRate === toRate) return samples.slice();
-  const ratio = fromRate / toRate;
-  const outLen = Math.max(1, Math.round(samples.length / ratio));
-  const out = new Float32Array(outLen);
-  for (let i = 0; i < outLen; i++) {
-    const pos = i * ratio;
-    const lo = Math.min(samples.length - 1, Math.floor(pos));
-    const hi = Math.min(samples.length - 1, lo + 1);
-    const frac = pos - lo;
-    out[i] = samples[lo] * (1 - frac) + samples[hi] * frac;
-  }
-  return out;
-}
-
 export function mixAudioTracks(
   videoPcm: Float32Array,
   musicPcm: Float32Array | null,
@@ -137,32 +117,8 @@ export function mixAudioTracks(
   return out;
 }
 
-/** Flags long 1080p clips on <= 4 GB mobile devices or > 250 MB files before rendering. */
-export function estimateTimelineMemoryRisk(input: {
-  width: number;
-  height: number;
-  duration: number;
-  fileSize: number;
-  deviceMemoryGb?: number;
-}): TimelineMemoryAssessment {
-  const memGb = input.deviceMemoryGb ?? 4;
-  const pixels = Math.max(1, input.width * input.height);
-  if (input.fileSize > 250 * 1024 * 1024) {
-    return {
-      ok: false,
-      warning: 'This video is over 250 MB. Rendering overlays and audio mix in a phone browser may run out of memory — cap output resolution at 720p or trim first.',
-      suggestedMaxHeight: 720,
-    };
-  }
-  if (pixels >= 1920 * 1080 && input.duration >= 90 && memGb <= 4) {
-    return {
-      ok: false,
-      warning: 'A 1080p clip over 90 seconds can exceed phone browser memory during full re-encoding. Enable 720p downscaling for a safe export.',
-      suggestedMaxHeight: 720,
-    };
-  }
-  return { ok: true };
-}
+/** Same phone-memory check as the quick video editor. */
+export const estimateTimelineMemoryRisk = estimateMemoryRisk;
 
 const openInput = (file: File) => new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
 

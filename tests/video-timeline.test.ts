@@ -4,9 +4,9 @@ import {
   estimateTimelineMemoryRisk,
   fadeFactor,
   mixAudioTracks,
-  resamplePcmRate,
   type TextOverlay,
 } from '../src/engine/video-timeline';
+import { resamplePcmRate } from '../src/engine/video-merge';
 
 describe('video-timeline engine helpers', () => {
   it('filters active non-empty text overlays by timestamp', () => {
