@@ -8,57 +8,58 @@ import {
 } from '../engine/video-merge';
 import type { Output } from '../engine/local';
 
+import { t } from '../i18n';
 import { bringIntoView, element as el } from './editor-ui';
 
 export async function openVideoMerge(initialFiles: File[], root: HTMLElement, preset: Record<string, string> = {}) {
   let currentFiles = [...initialFiles];
   const wrap = el('div', 'video-merge');
-  const metaLine = el('p', 'hint', 'Inspecting clips…');
+  const metaLine = el('p', 'hint');
   const warningLine = el('p', 'status');
   warningLine.setAttribute('role', 'status');
   warningLine.hidden = true;
 
   const controls = el('div', 'options');
 
-  const aspectLabel = el('label', '', 'Canvas / Aspect');
+  const aspectLabel = el('label', '', t('vm.aspect'));
   const aspectSelect = el('select');
   const defaultAspect = (preset.aspect as AspectPreset) || 'original';
   for (const [val, label] of [
-    ['original', 'Original size'],
-    ['9:16', 'Reels / Shorts (9:16)'],
-    ['1:1', 'Square (1:1)'],
-    ['4:5', 'Instagram Portrait (4:5)'],
-    ['16:9', 'Widescreen (16:9)'],
+    ['original', t('vm.original')],
+    ['9:16', t('vm.reels')],
+    ['1:1', t('vm.square')],
+    ['4:5', t('vm.portrait')],
+    ['16:9', t('vm.wide')],
   ] as const) {
     aspectSelect.append(Object.assign(el('option', '', label), { value: val, selected: val === defaultAspect }));
   }
   aspectLabel.append(aspectSelect);
 
-  const fitLabel = el('label', '', 'Framing');
+  const fitLabel = el('label', '', t('vm.fit'));
   const fitSelect = el('select');
   for (const [val, label] of [
-    ['crop', 'Crop to fill'],
-    ['pad', 'Fit with background pad'],
+    ['crop', t('vm.crop')],
+    ['pad', t('vm.pad')],
   ] as const) {
     fitSelect.append(Object.assign(el('option', '', label), { value: val }));
   }
   fitLabel.append(fitSelect);
 
-  const padLabel = el('label', '', 'Pad colour');
+  const padLabel = el('label', '', t('vm.padColor'));
   const padInput = Object.assign(el('input'), { type: 'color', value: '#000000' });
   padLabel.append(padInput);
 
-  const speedLabel = el('label', '', 'Speed');
+  const speedLabel = el('label', '', t('vm.speed'));
   const speedSelect = el('select');
   for (const [val, label] of [
-    ['0.25', '0.25× (very slow)'],
-    ['0.5', '0.5× (slow-mo)'],
+    ['0.25', '0.25×'],
+    ['0.5', '0.5×'],
     ['0.75', '0.75×'],
-    ['1', '1× (normal)'],
+    ['1', t('vm.normal')],
     ['1.25', '1.25×'],
     ['1.5', '1.5×'],
-    ['2', '2× (fast)'],
-    ['4', '4× (timelapse)'],
+    ['2', '2×'],
+    ['4', '4×'],
   ] as const) {
     speedSelect.append(Object.assign(el('option', '', label), { value: val, selected: val === '1' }));
   }
@@ -66,18 +67,18 @@ export async function openVideoMerge(initialFiles: File[], root: HTMLElement, pr
 
   const reverseLabel = el('label', 'check');
   const reverseInput = Object.assign(el('input'), { type: 'checkbox' });
-  reverseLabel.append(reverseInput, ' Reverse playback');
+  reverseLabel.append(reverseInput, ` ${t('vm.reverse')}`);
 
   const muteLabel = el('label', 'check');
   const muteInput = Object.assign(el('input'), { type: 'checkbox' });
-  muteLabel.append(muteInput, ' Mute audio');
+  muteLabel.append(muteInput, ` ${t('vq.mute')}`);
 
-  const capLabel = el('label', '', 'Max resolution');
+  const capLabel = el('label', '', t('vq.cap'));
   const capSelect = el('select');
   for (const [val, label] of [
-    ['0', 'Original'],
-    ['720', '720p (lighter on phones)'],
-    ['480', '480p (smallest)'],
+    ['0', t('pe.original')],
+    ['720', t('vq.cap720')],
+    ['480', t('vq.cap480')],
   ] as const) {
     capSelect.append(Object.assign(el('option', '', label), { value: val }));
   }
@@ -100,11 +101,11 @@ export async function openVideoMerge(initialFiles: File[], root: HTMLElement, pr
       const metas = await inspectClips(currentFiles);
       const totalDur = metas.reduce((s, m) => s + m.duration, 0);
       const totalMb = (metas.reduce((s, m) => s + m.fileSize, 0) / (1024 * 1024)).toFixed(2);
-      metaLine.textContent = `${metas.length} ${metas.length === 1 ? 'clip' : 'clips'} · ${totalDur.toFixed(1)}s total · ${totalMb} MB`;
+      metaLine.textContent = t('vm.meta', { n: metas.length, s: totalDur.toFixed(1), mb: totalMb });
       const deviceMemoryGb = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
       const risk = estimateMergeMemoryRisk({ clips: metas, reverse: reverseInput.checked, deviceMemoryGb });
       if (!risk.ok && risk.warning) {
-        warningLine.textContent = risk.warning;
+        warningLine.textContent = t(risk.warning);
         warningLine.hidden = false;
         if (risk.suggestedMaxHeight && capSelect.value === '0') {
           capSelect.value = String(risk.suggestedMaxHeight);
@@ -113,7 +114,7 @@ export async function openVideoMerge(initialFiles: File[], root: HTMLElement, pr
         warningLine.hidden = true;
       }
     } catch {
-      metaLine.textContent = `${currentFiles.length} file(s) ready`;
+      metaLine.textContent = '';
     }
   };
 

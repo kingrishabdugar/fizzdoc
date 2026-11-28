@@ -32,7 +32,8 @@ export interface ClipMeta {
 
 export interface MergeMemoryAssessment {
   ok: boolean;
-  warning?: string;
+  /** Which warning to show (a key in src/i18n.ts). */
+  warning?: 'vm.memReverse' | 'vm.memBig' | 'vm.memLong';
   suggestedMaxHeight?: number;
 }
 
@@ -134,21 +135,21 @@ export function estimateMergeMemoryRisk(input: {
   if (input.reverse && (totalDuration > 20 || maxPixels >= 1920 * 1080)) {
     return {
       ok: false,
-      warning: 'Reversing video holds frames in browser memory. Keep reversed clips under 20 seconds and enable 720p or 480p downscaling on phones.',
+      warning: 'vm.memReverse',
       suggestedMaxHeight: 720,
     };
   }
   if (totalBytes > 250 * 1024 * 1024) {
     return {
       ok: false,
-      warning: 'Total input size is over 250 MB. Processing this much video in a mobile browser may run out of memory — use fewer clips or scale down to 720p.',
+      warning: 'vm.memBig',
       suggestedMaxHeight: 720,
     };
   }
   if (maxPixels >= 1920 * 1080 && totalDuration >= 90 && memGb <= 4) {
     return {
       ok: false,
-      warning: 'Merging 1080p clips longer than 90 seconds can exceed phone browser memory. Scale down to 720p or 480p for a safe export.',
+      warning: 'vm.memLong',
       suggestedMaxHeight: 720,
     };
   }
@@ -273,7 +274,8 @@ export async function mergeAndTransformVideos(files: File[], job: VideoMergeJob)
     throw new LocalError('VIDEO_TOO_LONG');
   }
   const reversedBitmaps: ImageBitmap[] = [];
-  const audioChunks: { left: Float32Array; right: Float32Array; sampleRate: number }[] = [];
+  // One entry per clip, so a clip without sound gets silence and the clips after it stay in sync.
+  const audioChunks: { left: Float32Array; right: Float32Array; sampleRate: number; seconds: number }[] = [];
 
   try {
     for (let idx = 0; idx < files.length; idx++) {
@@ -308,6 +310,8 @@ export async function mergeAndTransformVideos(files: File[], job: VideoMergeJob)
         }
 
         // Collect audio if enabled
+        const clipSeconds = frameCount / fps;
+        let collected = false;
         if (audioSource && meta.hasAudio) {
           const at = await input.getPrimaryAudioTrack();
           if (at && (await at.canDecode())) {
@@ -344,10 +348,13 @@ export async function mergeAndTransformVideos(files: File[], job: VideoMergeJob)
                 left: resamplePcmForSpeed(left, speed),
                 right: resamplePcmForSpeed(right, speed),
                 sampleRate: sr,
+                seconds: clipSeconds,
               });
+              collected = true;
             }
           }
         }
+        if (audioSource && !collected) audioChunks.push({ left: new Float32Array(0), right: new Float32Array(0), sampleRate: 0, seconds: clipSeconds });
       } finally {
         input.dispose();
       }
@@ -364,17 +371,19 @@ export async function mergeAndTransformVideos(files: File[], job: VideoMergeJob)
       reversedBitmaps.length = 0;
     }
 
-    if (audioSource && audioChunks.length) {
-      const sr = audioChunks[0].sampleRate;
-      const normalized = audioChunks.map((c) =>
-        c.sampleRate === sr
-          ? c
-          : {
-              left: resamplePcmRate(c.left, c.sampleRate, sr),
-              right: resamplePcmRate(c.right, c.sampleRate, sr),
-              sampleRate: sr,
-            },
-      );
+    if (audioSource && audioChunks.some((c) => c.sampleRate)) {
+      const sr = audioChunks.find((c) => c.sampleRate)!.sampleRate;
+      // Same rate for every clip, and exactly as long as the clip's video (silence where there was none).
+      const normalized = audioChunks.map((c) => {
+        const length = Math.round(c.seconds * sr);
+        const fit = (pcm: Float32Array) => {
+          const out = new Float32Array(length);
+          const resampled = c.sampleRate && c.sampleRate !== sr ? resamplePcmRate(pcm, c.sampleRate, sr) : pcm;
+          out.set(resampled.subarray(0, length));
+          return out;
+        };
+        return { left: fit(c.left), right: fit(c.right) };
+      });
       const totalLen = normalized.reduce((s, c) => s + c.left.length, 0);
       let left: Float32Array = new Float32Array(totalLen);
       let right: Float32Array = new Float32Array(totalLen);

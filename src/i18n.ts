@@ -731,6 +731,23 @@ export const UI = {
   'vq.cap480': '480p (smallest)',
   'vq.audioFormat': 'Audio format',
   'vq.wav': 'WAV (uncompressed)',
+  'vm.memReverse': 'Reversing keeps every frame in memory, so it works for up to 20 seconds. On phones, pick 720p or 480p.',
+  'vm.memBig': 'These videos add up to over 250 MB, which may be too much for a phone browser. Use fewer clips, or pick 720p.',
+  'vm.memLong': 'Joining 1080p clips longer than 90 seconds may be too much for a phone browser. Pick 720p or 480p.',
+  'vm.aspect': 'Shape',
+  'vm.original': 'Same as the first clip',
+  'vm.reels': 'Reels and Shorts (9:16)',
+  'vm.square': 'Square (1:1)',
+  'vm.portrait': 'Portrait (4:5)',
+  'vm.wide': 'Widescreen (16:9)',
+  'vm.fit': 'Fit',
+  'vm.crop': 'Fill the frame (crop the edges)',
+  'vm.pad': 'Show all (add bars)',
+  'vm.padColor': 'Bar colour',
+  'vm.speed': 'Speed',
+  'vm.normal': '1× (normal)',
+  'vm.reverse': 'Play backwards',
+  'vm.meta': 'Clips: {n} · {s} s in all · {mb} MB',
 };
 export type UiKey = keyof typeof UI;
 export type Strings = Partial<Record<UiKey, string>>;
