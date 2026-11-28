@@ -7,7 +7,7 @@ import { convertImages } from '../engine/compress';
 import { DPI, ID_PRESETS, setJpegDpi, sheetLayout, type IdPreset, type SheetKind } from '../engine/id-photo';
 import { baseName, type Output } from '../engine/local';
 import { frame } from '../engine/photo';
-import { t } from '../i18n';
+import { t, type UiKey } from '../i18n';
 import { bringIntoView, button, decode, element, row, saveButton, slider, throttle } from './editor-ui';
 
 export interface IdPhotoEditor {
@@ -15,11 +15,11 @@ export interface IdPhotoEditor {
   destroy: () => void;
 }
 
-const BACKDROPS: { id: string; label: string; color: string | null }[] = [
-  { id: 'original', label: 'Original', color: null },
-  { id: 'white', label: 'White', color: '#ffffff' },
-  { id: 'blue', label: 'Light blue', color: '#d8ecff' },
-  { id: 'grey', label: 'Light grey', color: '#e5e7eb' },
+const BACKDROPS: { label: UiKey; color: string | null }[] = [
+  { label: 'pe.original', color: null },
+  { label: 'bg.white', color: '#ffffff' },
+  { label: 'id.blue', color: '#d8ecff' },
+  { label: 'id.grey', color: '#e5e7eb' },
 ];
 
 export async function openIdPhoto(file: File, viewer: HTMLElement): Promise<IdPhotoEditor> {
@@ -38,21 +38,21 @@ export async function openIdPhoto(file: File, viewer: HTMLElement): Promise<IdPh
   viewer.innerHTML = '';
   viewer.className = 'viewer bg-editor pe-editor';
   const top = element('div', 'pe-top');
-  const status = element('span', 'bg-note', `${preset.widthPx} × ${preset.heightPx} px · 300 DPI`);
+  const status = element('span', 'bg-note');
   top.append(status, saveButton(t('ws.download')));
 
   const stage = element('div', 'bg-stage');
   const canvas = element('canvas', 'bg-canvas');
   canvas.setAttribute('role', 'img');
-  canvas.setAttribute('aria-label', 'Passport photo preview');
+  canvas.setAttribute('aria-label', t('id.preview'));
   stage.append(canvas);
 
   const controls = element('div', 'bg-group pe-panel');
 
   // Preset picker
-  const presetRow = row('Size & country', 'bg-row');
+  const presetRow = row(t('id.size'), 'bg-row');
   const presetBtns = ID_PRESETS.map((p) => {
-    const b = button(p.label);
+    const b = button(t(`id.${p.id}` as UiKey));
     b.onclick = () => {
       preset = p;
       sync();
@@ -63,13 +63,13 @@ export async function openIdPhoto(file: File, viewer: HTMLElement): Promise<IdPh
   });
 
   // Background picker (triggers on-device removeBackground only when a solid colour is chosen)
-  const bgRow = row('Background (on-device AI)', 'bg-row');
+  const bgRow = row(t('id.background'), 'bg-row');
   const bgBtns = BACKDROPS.map((item) => {
-    const b = button(item.label);
+    const b = button(t(item.label));
     b.onclick = async () => {
       if (item.color && !cutout && !busyBg) {
         busyBg = true;
-        status.textContent = 'Removing background on your device…';
+        status.textContent = t('id.removing');
         let bmp: ImageBitmap | null = null;
         try {
           bmp = await createImageBitmap(file);
@@ -80,7 +80,7 @@ export async function openIdPhoto(file: File, viewer: HTMLElement): Promise<IdPh
           c.getContext('2d')!.putImageData(imgData, 0, 0);
           cutout = c;
         } catch {
-          status.textContent = 'Background removal failed on this device. Try a smaller photo or keep Original.';
+          status.textContent = t('id.removeFailed');
           return;
         } finally {
           bmp?.close();
@@ -96,11 +96,11 @@ export async function openIdPhoto(file: File, viewer: HTMLElement): Promise<IdPh
   });
 
   // Zoom slider + guide toggle
-  const zoomSlider = slider('Zoom', 1, 3, 0.05, (v) => `${v.toFixed(2)}×`, (v) => {
+  const zoomSlider = slider(t('pe.zoom'), 1, 3, 0.05, (v) => `${v.toFixed(2)}×`, (v) => {
     zoom = v;
     schedule();
   });
-  const guideBtn = button('Head guide');
+  const guideBtn = button(t('id.guide'));
   guideBtn.onclick = () => {
     showGuide = !showGuide;
     sync();
@@ -108,8 +108,8 @@ export async function openIdPhoto(file: File, viewer: HTMLElement): Promise<IdPh
   };
 
   // Sheet & KB cap
-  const sheetRow = row('Output layout', 'bg-row');
-  const sheetOpts: [SheetKind, string][] = [['single', 'Single photo'], ['4x6', '4 × 6 in sheet'], ['a4', 'A4 print sheet']];
+  const sheetRow = row(t('id.layout'), 'bg-row');
+  const sheetOpts: [SheetKind, string][] = [['single', t('id.single')], ['4x6', t('id.sheet4x6')], ['a4', t('id.sheetA4')]];
   const sheetBtns = sheetOpts.map(([k, label]) => {
     const b = button(label);
     b.onclick = () => {
@@ -121,8 +121,8 @@ export async function openIdPhoto(file: File, viewer: HTMLElement): Promise<IdPh
     return { k, b };
   });
 
-  const kbRow = row('File size limit (single JPG)', 'bg-row');
-  const kbOpts: [number, string][] = [[0, 'Best quality'], [50, 'Under 50 KB'], [20, 'Under 20 KB'], [100, 'Under 100 KB']];
+  const kbRow = row(t('id.limit'), 'bg-row');
+  const kbOpts: [number, string][] = [[0, t('id.best')], [20, t('id.under', { kb: 20 })], [50, t('id.under', { kb: 50 })], [100, t('id.under', { kb: 100 })]];
   const kbBtns = kbOpts.map(([kb, label]) => {
     const b = button(label);
     b.onclick = () => {
@@ -153,6 +153,18 @@ export async function openIdPhoto(file: File, viewer: HTMLElement): Promise<IdPh
   });
   const endDrag = () => { drag = null; };
   canvas.addEventListener('pointerup', endDrag);
+  // Arrow keys move the photo inside the frame, for people who don't use a mouse.
+  canvas.tabIndex = 0;
+  canvas.addEventListener('keydown', (e) => {
+    const step = (e.shiftKey ? 0.05 : 0.01) / zoom;
+    const moves: Record<string, [number, number]> = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
+    const move = moves[e.key];
+    if (!move) return;
+    e.preventDefault();
+    cx = Math.min(1, Math.max(0, cx + move[0]));
+    cy = Math.min(1, Math.max(0, cy + move[1]));
+    schedule();
+  });
   canvas.addEventListener('pointercancel', endDrag);
 
   function renderSingle(ctx: CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D, w: number, h: number) {
@@ -219,7 +231,7 @@ export async function openIdPhoto(file: File, viewer: HTMLElement): Promise<IdPh
       status.textContent = `${preset.widthPx} × ${preset.heightPx} px · ${DPI} DPI`;
     } else {
       const l = sheetLayout(preset, sheet);
-      status.textContent = `${l.cells.length} copies on ${sheet === '4x6' ? '4 × 6 in' : 'A4'} · ${DPI} DPI`;
+      status.textContent = t('id.copies', { n: l.cells.length, sheet: sheet === '4x6' ? '4 × 6 in' : 'A4', dpi: DPI });
     }
   }
 
