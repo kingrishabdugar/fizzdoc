@@ -3,7 +3,7 @@
   "name": "io.github.kingrishabdugar/fizzdoc",
   "title": "Fizzdoc",
   "description": "Local PDF, audio and Office tools for AI agents. Files never leave your computer.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "repository": {
     "url": "https://github.com/kingrishabdugar/fizzdoc",
     "source": "github",
@@ -13,7 +13,7 @@
     {
       "registryType": "npm",
       "identifier": "fizzdoc-mcp",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "transport": {
         "type": "stdio"
       },
