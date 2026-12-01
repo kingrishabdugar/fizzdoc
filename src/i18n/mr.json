@@ -3924,6 +3924,20 @@
         "censor photo without upload",
         "hide sensitive info image"
       ]
+    },
+    "document-scanner": {
+      "name": "Document Scanner",
+      "summary": "Scan paper pages with your camera or photos, flatten corners, apply filters, and save as PDF.",
+      "action": "Download PDF",
+      "title": "Document Scanner Free — Photo to Clean PDF in Browser | Fizzdoc",
+      "description": "Scan paper documents from your camera or photos into a clean multi-page PDF with perspective fix and filters. Free, offline, no upload.",
+      "keywords": [
+        "free document scanner online",
+        "photo to pdf scanner no upload",
+        "scan paper to pdf in browser",
+        "perspective crop document pdf",
+        "camscanner alternative free"
+      ]
     }
   }
 }

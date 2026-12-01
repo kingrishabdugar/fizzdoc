@@ -42,7 +42,8 @@ export type ToolOp =
   | 'audio-merge'
   | 'transcribe'
   | 'exif'
-  | 'redact-image';
+  | 'redact-image'
+  | 'doc-scanner';
 export type Format = 'pdf' | 'word' | 'excel' | 'powerpoint' | 'image' | 'audio';
 
 export const SITE = {
@@ -2023,6 +2024,35 @@ TOOLS.push(
       PRIVACY_FAQ[1],
     ],
   },
+  {
+    op: 'doc-scanner',
+    format: 'pdf',
+    slug: 'document-scanner',
+    name: 'Document Scanner',
+    summary: 'Scan paper pages with your camera or photos, flatten corners, apply filters, and save as PDF.',
+    action: 'Download PDF',
+    title: 'Document Scanner Free — Photo to Clean PDF in Browser | Fizzdoc',
+    description:
+      'Scan paper documents from your camera or photos into a clean multi-page PDF with perspective fix and filters. Free, offline, no upload.',
+    h1: 'Scan paper documents to PDF without uploading them',
+    lede: 'Capture pages with your camera or pick photos, adjust the 4 page corners, flatten perspective, apply Magic colour, B&W or grayscale filters, and combine pages into one PDF on your device.',
+    steps: [
+      'Tap “Open camera” to capture a page, or click “Choose photo” to pick an existing image.',
+      'Adjust the auto-detected 4 corners if needed, choose a filter (Magic colour, Black & white, or Grayscale), and click “Flatten & add page”.',
+      'Repeat for more pages, then click “Download PDF” to save your multi-page document.',
+    ],
+    faq: [
+      [
+        'Does the scanner send my camera photos to a server?',
+        'No. Camera capture, corner detection, perspective flattening, filtering, and PDF creation all happen inside your browser tab.',
+      ],
+      [
+        'Which filter should I pick?',
+        'Magic colour whitens paper and sharpens text while keeping coloured stamps and signatures. Black & white uses adaptive thresholding for crisp photocopy-style scans.',
+      ],
+      ...PRIVACY_FAQ,
+    ],
+  },
 );
 
 // Word, Excel and PowerPoint files (and Google Docs, Sheets and Slides downloaded as them) are ZIP
@@ -2597,6 +2627,13 @@ const KEYWORDS: Record<string, string[]> = {
     'black out text in image',
     'censor photo without upload',
     'hide sensitive info image',
+  ],
+  'document-scanner': [
+    'free document scanner online',
+    'photo to pdf scanner no upload',
+    'scan paper to pdf in browser',
+    'perspective crop document pdf',
+    'camscanner alternative free',
   ],
 };
 for (const tool of TOOLS) tool.keywords = KEYWORDS[tool.slug];
