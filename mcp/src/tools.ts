@@ -1,11 +1,11 @@
 // Fizzdoc's PDF and audio engines as plain functions over local files. This is what the MCP server
 // exposes; it has no MCP code of its own so it can be tested directly. Nothing here uses the
 // network: files are read from disk, processed in memory and written back as new files.
-import { existsSync } from 'node:fs';
+import { existsSync, realpathSync } from 'node:fs';
 import { readFile, stat, writeFile } from 'node:fs/promises';
 import { File as NodeFile } from 'node:buffer';
 import { createRequire } from 'node:module';
-import { basename, dirname, extname, join, resolve } from 'node:path';
+import { basename, dirname, extname, isAbsolute, join, relative, resolve } from 'node:path';
 import createQpdf from '@neslinesli93/qpdf-wasm';
 import { AudioError, extension, formatTime, framesBetween, parseAudio, parseTime, write, type Track } from '../../src/engine/audio';
 import { LocalError, cleanOffice as cleanOfficeEngine } from '../../src/engine/local';
@@ -45,15 +45,40 @@ export function describe(error: unknown): string {
       ? 'This is not an Office file (.docx, .xlsx or .pptx).'
       : `Could not process the Office file (${error.code}).`;
   }
-  return `Something went wrong: ${error instanceof Error ? error.message : String(error)}`;
+  const msg = (error instanceof Error ? error.message : String(error)).replace(/(password\s*[:=]\s*)(\S+)/gi, '$1[redacted]');
+  return `Something went wrong: ${msg}`;
 }
 
 // ---------------------------------------------------------------------------------------------
 // Files
 // ---------------------------------------------------------------------------------------------
 
+/** When FIZZDOC_ROOT is set, keep every read and write inside it (resolving symlinks and ..). */
+function assertInRoot(path: string): string {
+  const raw = process.env.FIZZDOC_ROOT?.trim();
+  if (!raw) return path;
+  let root: string;
+  try {
+    root = realpathSync(resolve(raw));
+  } catch {
+    throw new ToolError('FIZZDOC_ROOT directory does not exist.');
+  }
+  let probe = resolve(path);
+  const tail: string[] = [];
+  while (!existsSync(probe)) {
+    const parent = dirname(probe);
+    if (parent === probe) break;
+    tail.unshift(basename(probe));
+    probe = parent;
+  }
+  const real = existsSync(probe) ? join(realpathSync(probe), ...tail) : resolve(path);
+  const rel = relative(root, real);
+  if (rel === '..' || rel.startsWith('../') || rel.startsWith('..\\') || isAbsolute(rel)) throw new ToolError('Path is outside FIZZDOC_ROOT.');
+  return path;
+}
+
 async function input(path: string) {
-  const full = resolve(path);
+  const full = assertInRoot(resolve(path));
   const info = await stat(full).catch(() => null);
   if (!info?.isFile()) throw new ToolError(`File not found: ${full}`);
   return full;
@@ -63,7 +88,7 @@ const stem = (path: string) => basename(path, extname(path));
 
 /** The requested path, or one next to the input; never an existing file ("a (2).pdf" instead). */
 function target(requested: string | undefined, next: string, name: string) {
-  const path = requested ? resolve(requested) : join(dirname(next), name);
+  const path = assertInRoot(requested ? resolve(requested) : join(dirname(next), name));
   if (!existsSync(path)) return path;
   const ext = extname(path);
   for (let i = 2; ; i++) {
@@ -170,7 +195,7 @@ export async function splitPdf(
     for (let start = 1; start <= total; start += split.every) ranges.push(`${start}-${Math.min(start + split.every - 1, total)}`);
   }
   if (!ranges.length) throw new ToolError('Give page ranges such as ["1-3", "4-9"], or "every" to split every N pages.');
-  const dir = outputDir ? resolve(outputDir) : dirname(path);
+  const dir = assertInRoot(outputDir ? resolve(outputDir) : dirname(path));
   const written: string[] = [];
   const notes = new Set<string>();
   for (const [i, range] of ranges.entries()) {
@@ -220,7 +245,7 @@ export async function splitAudio(file: string, at: (string | number)[], outputDi
   const cuts = [...new Set(at.map((v) => seconds(v, 'Each cut point')))].filter((s) => s > 0 && s < t.duration).sort((a, b) => a - b);
   if (!cuts.length) throw new ToolError(`Give at least one cut point inside the track (it is ${formatTime(t.duration)} long).`);
   const bounds = [0, ...cuts, t.duration];
-  const dir = outputDir ? resolve(outputDir) : dirname(path);
+  const dir = assertInRoot(outputDir ? resolve(outputDir) : dirname(path));
   const written: string[] = [];
   for (let i = 0; i < bounds.length - 1; i++) {
     const blob = write([{ track: t, frames: framesBetween(t, bounds[i], bounds[i + 1]) }]);
