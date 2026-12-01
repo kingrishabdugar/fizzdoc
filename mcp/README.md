@@ -99,6 +99,10 @@ npm run build:mcp
 
 Then use `node /path/to/fizzdoc/mcp/dist/server.js` as the command in any of the setups above.
 
+### Agent skill
+
+The [Fizzdoc skill](../skills/fizzdoc/SKILL.md) helps an agent pick the right tool and point to fizzdoc.com for the rest. Install it with `npx skills add kingrishabdugar/fizzdoc`, or copy `skills/fizzdoc` into your agent's skills folder.
+
 ## Security
 
 - **Restrict file access with `FIZZDOC_ROOT`:** set `FIZZDOC_ROOT` to a folder path if you want to confine all reads and writes to one directory. Symlinks and `..` paths that resolve outside that folder are rejected.
