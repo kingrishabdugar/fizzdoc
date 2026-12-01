@@ -3938,6 +3938,132 @@
         "perspective crop document pdf",
         "camscanner alternative free"
       ]
+    },
+    "video-editor": {
+      "name": "Video Editor",
+      "summary": "Trim, mute, boost volume, rotate, extract audio, or compress MP4 and WebM clips.",
+      "action": "Export video",
+      "title": "Free Video Editor — Trim, Mute, Rotate, Compress Online | Fizzdoc",
+      "description": "Trim, mute, boost volume, rotate, extract audio, or compress MP4 and WebM videos in your browser. Free, offline, no upload, no watermark.",
+      "keywords": [
+        "free video editor no upload",
+        "trim video online free",
+        "mute video in browser",
+        "rotate mp4 video free",
+        "boost video volume online"
+      ]
+    },
+    "compress-video": {
+      "name": "Compress Video",
+      "summary": "Shrink an MP4, MOV, or WebM video to fit 16 MB for WhatsApp or any target size.",
+      "action": "Compress video",
+      "title": "Compress Video Free — Shrink MP4 to 16 MB for WhatsApp | Fizzdoc",
+      "description": "Shrink MP4, MOV, and WebM videos to fit 16 MB for WhatsApp or any target size right in your browser. Free, private, no upload, no watermark.",
+      "keywords": [
+        "compress video for whatsapp",
+        "compress mp4 to 16mb free",
+        "shrink video file size online",
+        "video compressor no upload",
+        "reduce video size in browser"
+      ]
+    },
+    "extract-audio-from-video": {
+      "name": "Extract Audio from Video",
+      "summary": "Pull the sound track out of an MP4, MOV, or WebM video as M4A, MP3, or WAV.",
+      "action": "Extract audio",
+      "title": "Extract Audio from Video Free — MP4 to M4A, MP3 or WAV | Fizzdoc",
+      "description": "Pull the audio track out of an MP4, WebM, or MOV video as M4A, MP3, or WAV inside your browser. Free, private, no upload, works offline.",
+      "keywords": [
+        "extract audio from video free",
+        "mp4 to mp3 no upload",
+        "video to m4a converter free",
+        "strip audio from mp4 browser",
+        "save sound from video online"
+      ]
+    },
+    "merge-videos": {
+      "name": "Merge Videos",
+      "summary": "Join multiple MP4, MOV, or WebM clips, change speed, reverse playback, or resize to 9:16.",
+      "action": "Merge & export",
+      "title": "Merge Videos Free — Join MP4 Clips, Speed, Reverse | Fizzdoc",
+      "description": "Merge multiple MP4, MOV, or WebM clips, change video speed, reverse playback, or resize to 9:16 for Reels and Shorts in your browser. Free, no upload.",
+      "keywords": [
+        "merge videos online free no upload",
+        "join mp4 clips in browser",
+        "change video speed online free",
+        "reverse video online no watermark",
+        "combine video files locally"
+      ]
+    },
+    "video-for-reels": {
+      "name": "Resize Video for Reels",
+      "summary": "Reframe MP4, MOV, or WebM clips to 9:16 for Reels and Shorts or 1:1 square with crop or pad.",
+      "action": "Export video",
+      "title": "Resize Video for Reels Free — 9:16 Shorts and 1:1 | Fizzdoc",
+      "description": "Reframe MP4, MOV, or WebM videos to 9:16 for Reels and Shorts or 1:1 square with crop or pad right in your browser. Free, offline, no upload.",
+      "keywords": [
+        "resize video to 9:16 free",
+        "make video for reels online",
+        "convert landscape video to shorts",
+        "crop video to 1:1 square free",
+        "aspect ratio video converter browser"
+      ]
+    },
+    "add-text-to-video": {
+      "name": "Add Text to Video",
+      "summary": "Add timed captions or titles, fade in and out, and mix background music into MP4 or WebM.",
+      "action": "Export video",
+      "title": "Add Text to Video Free — Timed Captions, Fade, Music | Fizzdoc",
+      "description": "Add timed text overlays, fade in and out, or background music to MP4, MOV, and WebM videos in your browser. Free, offline, no upload, no watermark.",
+      "keywords": [
+        "add text to video free no watermark",
+        "timed text overlay video browser",
+        "video fade in fade out online",
+        "put caption on mp4 no upload",
+        "add title to video locally"
+      ]
+    },
+    "add-music-to-video": {
+      "name": "Add Music to Video",
+      "summary": "Mix background music into an MP4, MOV, or WebM video with per-track volume sliders and fades.",
+      "action": "Export video",
+      "title": "Add Music to Video Free — Mix Audio, Volume and Fade | Fizzdoc",
+      "description": "Mix background music into an MP4, MOV, or WebM video with per-track volume sliders and smooth fade in and out right in your browser. Free, no upload.",
+      "keywords": [
+        "add music to video online free",
+        "mix background audio into mp4",
+        "add song to video no watermark",
+        "adjust video and music volume free",
+        "put mp3 on video in browser"
+      ]
+    },
+    "video-filters-effects": {
+      "name": "Video Filters & Effects",
+      "summary": "Apply colour filters, transitions, stickers, picture-in-picture, voice-over, and voice effects.",
+      "action": "Export video",
+      "title": "Video Filters and Effects Free — PiP, Stickers, Voice | Fizzdoc",
+      "description": "Apply video filters, transitions, stickers, picture-in-picture, voice-over, and voice changer effects to MP4 and WebM in your browser. Free, no upload.",
+      "keywords": [
+        "video filters online free no upload",
+        "picture in picture video editor browser",
+        "add stickers to video no watermark",
+        "video transitions online free",
+        "cinematic filter mp4 locally"
+      ]
+    },
+    "video-voiceover": {
+      "name": "Video Voice-over & Changer",
+      "summary": "Record or add a voice-over to MP4/WebM with built-in chipmunk, deep, robot, and echo voice effects.",
+      "action": "Export video",
+      "title": "Add Voiceover to Video Free — Record and Voice Changer | Fizzdoc",
+      "description": "Record a voice-over or add audio to MP4 and WebM videos with built-in voice changer effects (deep, chipmunk, robot, echo) in your browser. Free, no upload.",
+      "keywords": [
+        "add voiceover to video online free",
+        "video voice changer in browser",
+        "record narration over mp4 no upload",
+        "chipmunk deep robot voice video free",
+        "dub video locally no watermark"
+      ]
     }
   }
 }

@@ -43,7 +43,11 @@ export type ToolOp =
   | 'transcribe'
   | 'exif'
   | 'redact-image'
-  | 'doc-scanner';
+  | 'doc-scanner'
+  | 'video-quick'
+  | 'video-merge'
+  | 'video-timeline'
+  | 'video-fx';
 export type Format = 'pdf' | 'word' | 'excel' | 'powerpoint' | 'image' | 'audio';
 
 export const SITE = {
@@ -2053,6 +2057,253 @@ TOOLS.push(
       ...PRIVACY_FAQ,
     ],
   },
+  {
+    op: 'video-quick',
+    format: 'audio',
+    slug: 'video-editor',
+    name: 'Video Editor',
+    summary: 'Trim, mute, boost volume, rotate, extract audio, or compress MP4 and WebM clips.',
+    action: 'Export video',
+    title: 'Free Video Editor — Trim, Mute, Rotate, Compress Online | Fizzdoc',
+    description:
+      'Trim, mute, boost volume, rotate, extract audio, or compress MP4 and WebM videos in your browser. Free, offline, no upload, no watermark.',
+    h1: 'Edit videos in your browser without uploading them',
+    lede: 'Trim, mute, boost volume, rotate, extract audio, or shrink MP4 and WebM clips on your own device using WebCodecs. No upload, no watermark, no sign-up.',
+    steps: [
+      'Choose a video file (MP4, MOV, WebM or MKV).',
+      'Pick your action: trim start and end times, rotate, mute or boost volume, compress for WhatsApp, or extract audio.',
+      'Click “Export video” and download the finished file straight from your browser.',
+    ],
+    faq: [
+      [
+        'Which browsers and formats are supported?',
+        'Any modern browser with WebCodecs (Chrome, Edge, Safari, and recent Firefox). It opens MP4, MOV, WebM, and MKV files and saves H.264 MP4 or VP9 WebM.',
+      ],
+      [
+        'Will a long 1080p video crash my phone?',
+        'Large clips need a lot of memory to re-encode in a phone browser. Fizzdoc warns you before starting and lets you cap output resolution at 720p or 480p or trim a shorter section.',
+      ],
+      ...PRIVACY_FAQ,
+    ],
+    input: { accept: 'video/*,.mp4,.m4v,.mov,.webm,.mkv' },
+    preset: { mode: 'trim' },
+  },
+  {
+    op: 'video-quick',
+    format: 'audio',
+    slug: 'compress-video',
+    name: 'Compress Video',
+    summary: 'Shrink an MP4, MOV, or WebM video to fit 16 MB for WhatsApp or any target size.',
+    action: 'Compress video',
+    title: 'Compress Video Free — Shrink MP4 to 16 MB for WhatsApp | Fizzdoc',
+    description:
+      'Shrink MP4, MOV, and WebM videos to fit 16 MB for WhatsApp or any target size right in your browser. Free, private, no upload, no watermark.',
+    h1: 'Compress video for WhatsApp without uploading it',
+    lede: 'Pick a target file size such as 16 MB for WhatsApp, optionally cap resolution to 720p or 480p, and re-encode right in your browser.',
+    steps: [
+      'Choose an MP4, MOV, or WebM video from your device.',
+      'Set your target size in MB (16 MB for WhatsApp by default) and optional resolution cap.',
+      'Click “Compress video” and download the smaller file.',
+    ],
+    faq: [
+      [
+        'How does the 16 MB WhatsApp preset work?',
+        'Fizzdoc calculates a safe video and audio bitrate from your clip length so the finished MP4 stays under 16 MB, automatically stepping down to 720p or 480p for longer clips.',
+      ],
+      ...PRIVACY_FAQ,
+    ],
+    input: { accept: 'video/*,.mp4,.m4v,.mov,.webm,.mkv' },
+    preset: { mode: 'compress' },
+  },
+  {
+    op: 'video-quick',
+    format: 'audio',
+    slug: 'extract-audio-from-video',
+    name: 'Extract Audio from Video',
+    summary: 'Pull the sound track out of an MP4, MOV, or WebM video as M4A, MP3, or WAV.',
+    action: 'Extract audio',
+    title: 'Extract Audio from Video Free — MP4 to M4A, MP3 or WAV | Fizzdoc',
+    description:
+      'Pull the audio track out of an MP4, WebM, or MOV video as M4A, MP3, or WAV inside your browser. Free, private, no upload, works offline.',
+    h1: 'Extract audio from video without uploading it',
+    lede: 'Save the sound track from any MP4, MOV, or WebM video as M4A, MP3, or WAV directly on your device, with optional trim and volume boost.',
+    steps: [
+      'Choose a video file with an audio track.',
+      'Pick M4A, MP3, or WAV and optionally trim the start and end times or adjust volume.',
+      'Click “Extract audio” and download the audio file.',
+    ],
+    faq: [
+      [
+        'Which audio format should I pick?',
+        'M4A (AAC) is compact and plays on phones and laptops. Pick WAV for lossless editing, or MP3 if your browser supports MP3 WebCodecs encoding.',
+      ],
+      ...PRIVACY_FAQ,
+    ],
+    input: { accept: 'video/*,.mp4,.m4v,.mov,.webm,.mkv' },
+    preset: { mode: 'extract-audio' },
+  },
+  {
+    op: 'video-merge',
+    format: 'audio',
+    slug: 'merge-videos',
+    name: 'Merge Videos',
+    summary: 'Join multiple MP4, MOV, or WebM clips, change speed, reverse playback, or resize to 9:16.',
+    action: 'Merge & export',
+    title: 'Merge Videos Free — Join MP4 Clips, Speed, Reverse | Fizzdoc',
+    description:
+      'Merge multiple MP4, MOV, or WebM clips, change video speed, reverse playback, or resize to 9:16 for Reels and Shorts in your browser. Free, no upload.',
+    h1: 'Merge videos and change speed without uploading them',
+    lede: 'Join clips in any order, speed up or slow down playback (0.25x to 4x), reverse short clips, or reframe for Reels and Shorts right in your browser.',
+    steps: [
+      'Add one or more MP4, MOV, or WebM video clips and arrange their order.',
+      'Choose an aspect ratio (Original, 9:16 Reels, 1:1 Square), speed, or reverse playback.',
+      'Click “Merge & export” to render and download your finished video locally.',
+    ],
+    faq: [
+      [
+        'Can I merge videos with different resolutions?',
+        'Yes. Fizzdoc frames every clip onto a single canvas using crop-to-fill or padded fit so clips with different sizes join smoothly.',
+      ],
+      [
+        'Why is reverse playback limited on long clips?',
+        'Reversing requires buffering decoded frames in memory. Keep reversed clips short (under 20 seconds) and use 720p on phones to avoid running out of memory.',
+      ],
+      ...PRIVACY_FAQ,
+    ],
+    input: { accept: 'video/*,.mp4,.m4v,.mov,.webm,.mkv', multiple: true },
+    preset: { aspect: 'original' },
+  },
+  {
+    op: 'video-merge',
+    format: 'audio',
+    slug: 'video-for-reels',
+    name: 'Resize Video for Reels',
+    summary: 'Reframe MP4, MOV, or WebM clips to 9:16 for Reels and Shorts or 1:1 square with crop or pad.',
+    action: 'Export video',
+    title: 'Resize Video for Reels Free — 9:16 Shorts and 1:1 | Fizzdoc',
+    description:
+      'Reframe MP4, MOV, or WebM videos to 9:16 for Reels and Shorts or 1:1 square with crop or pad right in your browser. Free, offline, no upload.',
+    h1: 'Resize video to 9:16 for Reels and Shorts without uploading',
+    lede: 'Convert landscape or square clips into vertical 9:16 Reels and YouTube Shorts, 1:1 square, or 4:5 portrait with clean crop or coloured padding on your own device.',
+    steps: [
+      'Choose one or more video clips from your device.',
+      'Pick 9:16 Reels / Shorts, 1:1 Square, or 4:5 Portrait and choose Crop to fill or Fit with background pad.',
+      'Click “Export video” to save the reframed clip with no watermark.',
+    ],
+    faq: [
+      [
+        'What is the difference between Crop and Pad?',
+        'Crop fills the entire 9:16 frame by trimming the sides of a wide video. Pad keeps the entire original frame visible and adds a solid background colour above and below.',
+      ],
+      ...PRIVACY_FAQ,
+    ],
+    input: { accept: 'video/*,.mp4,.m4v,.mov,.webm,.mkv', multiple: true },
+    preset: { aspect: '9:16' },
+  },
+  {
+    op: 'video-timeline',
+    format: 'audio',
+    slug: 'add-text-to-video',
+    name: 'Add Text to Video',
+    summary: 'Add timed captions or titles, fade in and out, and mix background music into MP4 or WebM.',
+    action: 'Export video',
+    title: 'Add Text to Video Free — Timed Captions, Fade, Music | Fizzdoc',
+    description:
+      'Add timed text overlays, fade in and out, or background music to MP4, MOV, and WebM videos in your browser. Free, offline, no upload, no watermark.',
+    h1: 'Add text overlays and fades to video without uploading',
+    lede: 'Place timed text captions or titles at the top, center, or bottom of your clip, add smooth fade in and out, and optionally mix background music locally.',
+    steps: [
+      'Choose an MP4, MOV, or WebM video from your device.',
+      'Add one or more timed text overlays with start/end seconds, position, and colour, plus optional music and fades.',
+      'Click “Export video” to render and download the finished clip with no watermark.',
+    ],
+    faq: [
+      [
+        'Can I add multiple text captions at different timestamps?',
+        'Yes. Click “+ Add text overlay” to create as many timed captions as you need, each with its own start time, end time, position, and colour.',
+      ],
+      ...PRIVACY_FAQ,
+    ],
+    input: { accept: 'video/*,.mp4,.m4v,.mov,.webm,.mkv' },
+  },
+  {
+    op: 'video-timeline',
+    format: 'audio',
+    slug: 'add-music-to-video',
+    name: 'Add Music to Video',
+    summary: 'Mix background music into an MP4, MOV, or WebM video with per-track volume sliders and fades.',
+    action: 'Export video',
+    title: 'Add Music to Video Free — Mix Audio, Volume and Fade | Fizzdoc',
+    description:
+      'Mix background music into an MP4, MOV, or WebM video with per-track volume sliders and smooth fade in and out right in your browser. Free, no upload.',
+    h1: 'Add background music to video without uploading it',
+    lede: 'Layer an MP3, M4A, or WAV soundtrack over your video, balance original video volume and music volume separately, loop shorter tracks, and add smooth fades.',
+    steps: [
+      'Choose your video file (MP4, MOV, or WebM).',
+      'Pick a background music file, adjust Video volume and Music volume sliders, and set fade in/out seconds.',
+      'Click “Export video” to save the mixed video straight from your browser.',
+    ],
+    faq: [
+      [
+        'What happens if my music track is shorter than the video?',
+        'Leave “Loop music if shorter than video” checked and Fizzdoc seamlessly repeats the track to cover the full clip.',
+      ],
+      ...PRIVACY_FAQ,
+    ],
+    input: { accept: 'video/*,.mp4,.m4v,.mov,.webm,.mkv' },
+  },
+  {
+    op: 'video-fx',
+    format: 'audio',
+    slug: 'video-filters-effects',
+    name: 'Video Filters & Effects',
+    summary: 'Apply colour filters, transitions, stickers, picture-in-picture, voice-over, and voice effects.',
+    action: 'Export video',
+    title: 'Video Filters and Effects Free — PiP, Stickers, Voice | Fizzdoc',
+    description:
+      'Apply video filters, transitions, stickers, picture-in-picture, voice-over, and voice changer effects to MP4 and WebM in your browser. Free, no upload.',
+    h1: 'Add video filters, stickers, and PiP without uploading',
+    lede: 'Style MP4, MOV, or WebM clips with colour filters, fade/wipe/zoom transitions, stickers, picture-in-picture overlays, voice-over, and voice changer effects locally.',
+    steps: [
+      'Choose a video file (MP4, MOV, or WebM).',
+      'Pick a colour filter, transition, sticker, picture-in-picture overlay, or record a voice-over with voice effects.',
+      'Click “Export video” to render and download your clip with no watermark.',
+    ],
+    faq: [
+      [
+        'Can I layer a photo or second video as Picture-in-Picture?',
+        'Yes. Choose any image or video file in the Picture-in-Picture picker and select which corner to place it in.',
+      ],
+      ...PRIVACY_FAQ,
+    ],
+    input: { accept: 'video/*,.mp4,.m4v,.mov,.webm,.mkv' },
+  },
+  {
+    op: 'video-fx',
+    format: 'audio',
+    slug: 'video-voiceover',
+    name: 'Video Voice-over & Changer',
+    summary: 'Record or add a voice-over to MP4/WebM with built-in chipmunk, deep, robot, and echo voice effects.',
+    action: 'Export video',
+    title: 'Add Voiceover to Video Free — Record and Voice Changer | Fizzdoc',
+    description:
+      'Record a voice-over or add audio to MP4 and WebM videos with built-in voice changer effects (deep, chipmunk, robot, echo) in your browser. Free, no upload.',
+    h1: 'Record voice-over and change voice on video locally',
+    lede: 'Record narration straight from your microphone or upload an audio file, apply chipmunk, deep, robot, or echo voice effects, and save a new video without uploading.',
+    steps: [
+      'Choose an MP4, MOV, or WebM video from your device.',
+      'Click “Record voice-over” (or choose an audio file) and pick a voice changer preset if desired.',
+      'Click “Export video” to mix and download your narrated video.',
+    ],
+    faq: [
+      [
+        'Does my microphone recording get uploaded anywhere?',
+        'No. Your voice-over stays in browser memory, is mixed locally with WebCodecs, and is cleared as soon as you close the tab.',
+      ],
+      ...PRIVACY_FAQ,
+    ],
+    input: { accept: 'video/*,.mp4,.m4v,.mov,.webm,.mkv' },
+  },
 );
 
 // Word, Excel and PowerPoint files (and Google Docs, Sheets and Slides downloaded as them) are ZIP
@@ -2634,6 +2885,69 @@ const KEYWORDS: Record<string, string[]> = {
     'scan paper to pdf in browser',
     'perspective crop document pdf',
     'camscanner alternative free',
+  ],
+  'video-editor': [
+    'free video editor no upload',
+    'trim video online free',
+    'mute video in browser',
+    'rotate mp4 video free',
+    'boost video volume online',
+  ],
+  'compress-video': [
+    'compress video for whatsapp',
+    'compress mp4 to 16mb free',
+    'shrink video file size online',
+    'video compressor no upload',
+    'reduce video size in browser',
+  ],
+  'extract-audio-from-video': [
+    'extract audio from video free',
+    'mp4 to mp3 no upload',
+    'video to m4a converter free',
+    'strip audio from mp4 browser',
+    'save sound from video online',
+  ],
+  'merge-videos': [
+    'merge videos online free no upload',
+    'join mp4 clips in browser',
+    'change video speed online free',
+    'reverse video online no watermark',
+    'combine video files locally',
+  ],
+  'video-for-reels': [
+    'resize video to 9:16 free',
+    'make video for reels online',
+    'convert landscape video to shorts',
+    'crop video to 1:1 square free',
+    'aspect ratio video converter browser',
+  ],
+  'add-text-to-video': [
+    'add text to video free no watermark',
+    'timed text overlay video browser',
+    'video fade in fade out online',
+    'put caption on mp4 no upload',
+    'add title to video locally',
+  ],
+  'add-music-to-video': [
+    'add music to video online free',
+    'mix background audio into mp4',
+    'add song to video no watermark',
+    'adjust video and music volume free',
+    'put mp3 on video in browser',
+  ],
+  'video-filters-effects': [
+    'video filters online free no upload',
+    'picture in picture video editor browser',
+    'add stickers to video no watermark',
+    'video transitions online free',
+    'cinematic filter mp4 locally',
+  ],
+  'video-voiceover': [
+    'add voiceover to video online free',
+    'video voice changer in browser',
+    'record narration over mp4 no upload',
+    'chipmunk deep robot voice video free',
+    'dub video locally no watermark',
   ],
 };
 for (const tool of TOOLS) tool.keywords = KEYWORDS[tool.slug];
