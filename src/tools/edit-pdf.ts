@@ -71,8 +71,12 @@ function continuesLine(prev: TextItemLike, item: TextItemLike): boolean {
   const endY = pf + (pb / size) * prev.width;
   const dist = Math.hypot(item.transform[4] - endX, item.transform[5] - endY);
   const sameSize = Math.abs(runFontSize(item.transform) - size) < size * 0.35;
-  return sameSize && dist < size * 0.9;
+  // A bold label and its regular value are separate boxes, so each keeps its own font when edited.
+  return sameSize && dist < size * 0.9 && item.fontName === prev.fontName;
 }
+
+/** A space wider than about two normal spaces: how web pages printed to PDF lay out table columns. */
+const isGap = (item: TextItemLike) => !item.str.trim() && item.width > runFontSize(item.transform) * 0.6;
 
 /** Groups adjacent same-line text items (as returned by pdf.js getTextContent) into editable runs. */
 export function groupTextRuns(items: TextItemLike[]): TextRun[] {
@@ -97,6 +101,10 @@ export function groupTextRuns(items: TextItemLike[]): TextRun[] {
   for (const item of items) {
     if (!item.str) {
       if (item.hasEOL) flush();
+      continue;
+    }
+    if (isGap(item)) {
+      flush();
       continue;
     }
     if (current.length && !continuesLine(current[current.length - 1], item)) flush();
@@ -391,7 +399,17 @@ export async function openEditor(file: File, viewer: HTMLElement): Promise<Edito
     await page.render({ canvas: state.canvas, canvasContext: context, viewport }).promise;
     if (!state.rendered) {
       const content = await page.getTextContent();
-      const items = (content.items as unknown as TextItemLike[]).filter((item) => typeof item.str === 'string');
+      // pdf.js names fonts "g_d0_f2"; the real name ("Arial-BoldMT") says bold, italic or serif.
+      // Standard fonts that aren't embedded have no name, only bold / italic flags.
+      const fonts = page.commonObjs as unknown as { has(id: string): boolean; get(id: string): { name?: string; bold?: boolean; italic?: boolean } };
+      const realName = (id: string) => {
+        if (!fonts.has(id)) return id;
+        const font = fonts.get(id);
+        return `${font.name || id}${font.bold ? ' bold' : ''}${font.italic ? ' italic' : ''}`;
+      };
+      const items = (content.items as unknown as TextItemLike[])
+        .filter((item) => typeof item.str === 'string')
+        .map((item) => ({ ...item, fontName: realName(item.fontName) }));
       state.runs = groupTextRuns(items);
     }
     state.rendered = true;
