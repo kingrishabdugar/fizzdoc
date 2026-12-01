@@ -51,14 +51,14 @@ export function createServer() {
 
   server.registerTool(
     'pdf_info',
-    { title: 'PDF info', description: 'Page count and size of a PDF.', inputSchema: { file }, annotations: reads },
+    { title: 'PDF info', description: 'Read-only check of a PDF: returns its path, file size in bytes and page count as JSON. Call it before page tools to learn how many pages there are. Nothing is written. An encrypted PDF returns no page count (with a note) until its password is known; a file that is not a PDF returns an error.', inputSchema: { file }, annotations: reads },
     handle(({ file }) => tools.pdfInfo(file)),
   );
   server.registerTool(
     'merge_pdf',
     {
       title: 'Merge PDF',
-      description: 'Combine PDFs into one, in the order given. Form fields, links and the first file’s bookmarks are kept.',
+      description: 'Join two or more PDFs into one new PDF, in the order given. Use this to combine files; to pick pages from one file use extract_pdf_pages. Form fields, links and the first file’s bookmarks are kept. Returns the saved path and the total page count; inputs are not changed and an existing file is never overwritten ("name (2).pdf" is used instead).',
       inputSchema: {
         files: z.array(z.string()).min(2).describe('PDF paths, in order.'),
         output,
@@ -72,7 +72,7 @@ export function createServer() {
     'split_pdf',
     {
       title: 'Split PDF',
-      description: 'Split a PDF into several files: one per page range, or every N pages.',
+      description: 'Split one PDF into several new PDFs: one file per page range, or one every N pages. Use this when you want several output files; for a single file of chosen pages use extract_pdf_pages. Returns the list of saved paths. The input is not changed; give the password for an encrypted PDF.',
       inputSchema: {
         file,
         ranges: z.array(z.string()).optional().describe('One file per range, e.g. ["1-3", "4-9", "10-"].'),
@@ -88,7 +88,7 @@ export function createServer() {
     'extract_pdf_pages',
     {
       title: 'Extract PDF pages',
-      description: 'Save the chosen pages as a new PDF, in the order given.',
+      description: 'Copy chosen pages of a PDF into one new PDF, in the order typed ("3, 1-2" puts page 3 first). Use this to keep some pages; to drop pages use delete_pdf_pages, and for many output files use split_pdf. Returns the saved path and page count. The input is not changed; give the password for an encrypted PDF.',
       inputSchema: { file, pages: range('Pages to keep'), output, password },
       annotations: writes,
     },
@@ -98,7 +98,7 @@ export function createServer() {
     'reorder_pdf_pages',
     {
       title: 'Reorder PDF pages',
-      description: 'Rearrange pages. List them in the new order; pages left out are dropped, so end with e.g. "4-" to keep the rest.',
+      description: 'Save a new PDF with the pages in a new order. List every page in the order wanted; pages left out are dropped, so end with e.g. "4-" to keep the rest. Use this to move pages; to only remove pages use delete_pdf_pages. Returns the saved path and page count; the input is not changed.',
       inputSchema: { file, order: range('The new page order, e.g. "3, 1-2, 4-"'), output, password },
       annotations: writes,
     },
@@ -108,7 +108,7 @@ export function createServer() {
     'delete_pdf_pages',
     {
       title: 'Delete PDF pages',
-      description: 'Remove pages from a PDF and save the rest as a new file.',
+      description: 'Save a new PDF without the listed pages; all other pages keep their order. Use this to drop pages; to keep only a few use extract_pdf_pages. Returns the saved path and remaining page count. The input is not changed, and deleting every page is refused.',
       inputSchema: { file, pages: range('Pages to delete'), output, password },
       annotations: writes,
     },
@@ -118,7 +118,7 @@ export function createServer() {
     'rotate_pdf',
     {
       title: 'Rotate PDF',
-      description: 'Rotate all or some pages clockwise, without re-rendering them.',
+      description: 'Save a new PDF with all or some pages turned clockwise by 90, 180 or 270 degrees. Only the page rotation flag changes, so text and images keep full quality. Returns the saved path; the input is not changed.',
       inputSchema: {
         file,
         angle: z.union([z.literal(90), z.literal(180), z.literal(270)]).describe('Clockwise degrees.'),
@@ -134,7 +134,7 @@ export function createServer() {
     'protect_pdf',
     {
       title: 'Password protect PDF',
-      description: 'Encrypt a PDF with AES-256 so it needs a password to open.',
+      description: 'Save a password-protected copy of a PDF, encrypted with AES-256, so it needs that password to open. Use unlock_pdf for the reverse. Returns the saved path; the original file is left unprotected and unchanged. Give the current password if the PDF is already encrypted.',
       inputSchema: { file, new_password: z.string().min(1).describe('The password to set.'), output, password },
       annotations: writes,
     },
@@ -144,7 +144,7 @@ export function createServer() {
     'unlock_pdf',
     {
       title: 'Unlock PDF',
-      description: 'Remove the password from a PDF the user is allowed to open. The current password is required.',
+      description: 'Save a copy of an encrypted PDF without its password, for a file the user is allowed to open. The current password is required; a wrong password returns an error and writes nothing. Use protect_pdf to add a password. Returns the saved path; the input is not changed.',
       inputSchema: { file, password: z.string().describe("The PDF's current password."), output },
       annotations: writes,
     },
@@ -154,7 +154,7 @@ export function createServer() {
     'remove_pdf_metadata',
     {
       title: 'Remove PDF metadata',
-      description: 'Save a copy without hidden metadata such as author, title, creator app and XMP data.',
+      description: 'Save a copy of a PDF without hidden metadata: author, title, subject, keywords, creator and producer apps, dates and XMP data. Page content is not changed. Use clean_office for Word, Excel and PowerPoint files. Returns the saved path; the input is not changed.',
       inputSchema: { file, output, password },
       annotations: writes,
     },
@@ -166,14 +166,14 @@ export function createServer() {
   const time = z.union([z.string(), z.number()]);
   server.registerTool(
     'audio_info',
-    { title: 'Audio info', description: 'Format, duration, sample rate and channels of an MP3 or M4A file.', inputSchema: { file }, annotations: reads },
+    { title: 'Audio info', description: 'Read-only check of an MP3 or M4A file: returns format, duration (as 1:23 and in seconds), sample rate in Hz and channel count as JSON. Call it before trim_audio or split_audio to know the track length. Nothing is written; other audio formats return an error.', inputSchema: { file }, annotations: reads },
     handle(({ file }) => tools.audioInfo(file)),
   );
   server.registerTool(
     'trim_audio',
     {
       title: 'Trim audio',
-      description: 'Keep only the part between two times of an MP3 or M4A, without re-encoding.',
+      description: 'Save a new MP3 or M4A with only the part between a start and end time, cut without re-encoding so quality is unchanged. Use this for one clip; for several parts use split_audio. Returns the saved path and the kept range; the input is not changed.',
       inputSchema: {
         file,
         start: time.describe('Start time, like "0:30" or 30.'),
@@ -188,7 +188,7 @@ export function createServer() {
     'split_audio',
     {
       title: 'Split audio',
-      description: 'Cut an MP3 or M4A into parts at the given times, without re-encoding. Two cut points make three parts.',
+      description: 'Cut an MP3 or M4A into several new files at the given times, without re-encoding. Two cut points make three parts; points outside the track are ignored. Use trim_audio to keep a single clip. Returns the saved paths; the input is not changed.',
       inputSchema: {
         file,
         at: z.array(time).min(1).describe('Cut points, like ["1:30", "3:00"].'),
@@ -202,7 +202,7 @@ export function createServer() {
     'merge_audio',
     {
       title: 'Merge audio',
-      description: 'Join MP3 files, or M4A files, into one track in the order given, without re-encoding. They must share the same audio settings.',
+      description: 'Join two or more MP3 files, or two or more M4A files, into one track in the order given, without re-encoding. The files must share the same format, sample rate and channels; otherwise an error explains the mismatch. Returns the saved path and total duration; inputs are not changed.',
       inputSchema: { files: z.array(z.string()).min(2).describe('Audio paths, in order.'), output },
       annotations: writes,
     },
@@ -215,7 +215,7 @@ export function createServer() {
     'clean_office',
     {
       title: 'Remove Office metadata',
-      description: 'Save a copy of a .docx, .xlsx or .pptx without author, editor, company, title or the embedded thumbnail. The content is untouched.',
+      description: 'Save a copy of a .docx, .xlsx or .pptx without author, last editor, company, manager, title, subject, keywords and the embedded thumbnail. The document content is untouched. Use remove_pdf_metadata for PDFs. Returns the saved path; the input is not changed.',
       inputSchema: { file, output },
       annotations: writes,
     },
