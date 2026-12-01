@@ -72,6 +72,18 @@ describe('groupTextRuns', () => {
     expect(runs).toEqual([]);
   });
 
+  it('splits at a very wide space, the way web pages printed to PDF space out table columns', () => {
+    // "Name : Asha" then a 120-unit space, then "Age : 30": two boxes, not one row-wide box.
+    const runs = groupTextRuns([item('Name : Asha', 15, 700, 50), item(' ', 65, 700, 120), item('Age : 30', 185, 700, 40, true)]);
+    expect(runs.map((r) => r.text)).toEqual(['Name : Asha', 'Age : 30']);
+  });
+
+  it('keeps a bold label and its regular value in separate boxes', () => {
+    const runs = groupTextRuns([item('Name', 15, 700, 22, false, 12, 'Helvetica bold'), item(': Asha', 37, 700, 30, true, 12, 'Helvetica')]);
+    expect(runs.map((r) => [r.text, r.fontName])).toEqual([['Name', 'Helvetica bold'], [': Asha', 'Helvetica']]);
+    expect(mapStandardFont(runs[0].fontName)).toBe('HelveticaBold');
+  });
+
   it('ignores marked-content items that carry no str field', () => {
     const items: TextItemLike[] = [item('A', 0, 0, 10), { str: '', hasEOL: false, transform: [1, 0, 0, 1, 0, 0], width: 0, height: 0, fontName: 'x' }, item('B', 10, 0, 10, true)];
     expect(groupTextRuns(items)[0].text).toBe('AB');
