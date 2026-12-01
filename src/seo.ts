@@ -601,7 +601,7 @@ const VERB = /^(Add|Compress|Convert|Cut|Delete|Edit|Extract|Merge|Protect|Redac
 /** Names that keep their capital in a sentence ("How to remove Word metadata"). */
 const PROPER = new Set(['Word', 'Excel', 'PowerPoint', 'Markdown', 'Mermaid', 'WhatsApp', 'Aadhaar']);
 /** The photo tools, linked to each other first under "More tools". */
-const PHOTO_TOOLS = ['photo-editor', 'collage-maker', 'passport-photo-maker', 'exif-viewer-remover', 'redact-image', 'remove-background', 'make-background-white', 'blur-background', 'whatsapp-sticker-maker', 'compress-image', 'resize-image', 'convert-image', 'remove-gif-background', 'remove-video-background'];
+const PHOTO_TOOLS = ['photo-editor', 'collage-maker', 'remove-background', 'make-background-white', 'blur-background', 'whatsapp-sticker-maker', 'compress-image', 'resize-image', 'convert-image', 'passport-photo-maker', 'exif-viewer-remover', 'redact-image', 'remove-gif-background', 'remove-video-background'];
 const howTo = (c: Copy, tool: Tool) => {
   if (c.lang !== 'en') return c.t('tool.how', { tool: tool.name });
   if (VERB.test(tool.name)) return `How to ${tool.name.replace(/\b[A-Z][a-z]+\b/g, (word) => (PROPER.has(word) ? word : word.toLowerCase()))}`;
