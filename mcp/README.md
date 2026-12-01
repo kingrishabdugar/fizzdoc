@@ -8,6 +8,7 @@ Ask Claude Code, Codex, Claude Desktop, Cursor or any other [MCP](https://modelc
 
 - **Local only.** Files are read from disk and new files are written next to them. No network, no telemetry, no account.
 - **Never overwrites.** An existing name gets a new file like `report (2).pdf`.
+- **Current MCP.** Speaks the 2026-07-28 spec and still answers older clients; every tool returns structured results (`summary`, `written`, `notes`), and the [Fizzdoc skill](../skills/fizzdoc/SKILL.md) is also served over MCP's skills extension.
 - **Same engines as [fizzdoc.com](https://fizzdoc.com).** qpdf keeps forms, links and bookmarks; audio is cut and joined without re-encoding.
 
 ⭐ **If Fizzdoc helps you, please [star it on GitHub](https://github.com/kingrishabdugar/fizzdoc)** — it's free, and stars help other people find it.

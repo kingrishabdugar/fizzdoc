@@ -4,12 +4,12 @@ import { copyFile, mkdtemp, readFile, symlink, writeFile } from 'node:fs/promise
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { Client } from '@modelcontextprotocol/sdk/client/index.js';
-import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
+import { Client, InMemoryTransport } from '@modelcontextprotocol/client';
 import { PDFDocument } from 'pdf-lib';
 import { strFromU8, unzipSync } from 'fflate';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { STAR_NOTE, createServer } from '../mcp/src/server';
+import { SkillsClient } from '@modelcontextprotocol/client/ext/skills';
+import { STAR_NOTE, createServer, loadSkill } from '../mcp/src/server';
 import { describe as describeError } from '../mcp/src/tools';
 import { parseAudio } from '../src/engine/audio';
 
@@ -54,7 +54,7 @@ beforeAll(async () => {
   doc.setAuthor('Alice Example');
   await writeFile(at('sized.pdf'), await doc.save());
 
-  const server = createServer();
+  const server = createServer(await loadSkill());
   const [a, b] = InMemoryTransport.createLinkedPair();
   client = new Client({ name: 'test', version: '1' });
   await Promise.all([server.connect(a), client.connect(b)]);
@@ -272,6 +272,23 @@ describe('fizzdoc MCP server', () => {
     const qr = await call('make_qr_code', { text: 'https://fizzdoc.com', output: at('code.svg') });
     expect(qr.saved).toEqual([at('code.svg')]);
     expect(await readFile(qr.saved[0], 'utf8')).toMatch(/^<svg width="\d+" height="\d+"/);
+  });
+
+  it('returns structured results that match the output schema', async () => {
+    const { tools } = await client.listTools();
+    expect(tools.filter((t) => t.outputSchema).length).toBe(26);
+    const result = (await client.callTool({ name: 'rotate_pdf', arguments: { file: at('sized.pdf'), angle: 90 } })) as { structuredContent?: { summary: string; written: string[]; notes: string[] } };
+    expect(result.structuredContent?.written).toHaveLength(1);
+    expect(result.structuredContent?.summary).toMatch(/3 pages/);
+  });
+
+  it('serves the Fizzdoc skill over the MCP skills extension', async () => {
+    const skills = new SkillsClient(client);
+    expect(skills.supported).toBe(true);
+    const { skills: entries } = await skills.list();
+    expect(entries.map((e) => e.uri)).toEqual(['skill://fizzdoc/SKILL.md']);
+    const manifest = await skills.read(entries[0]!);
+    expect(JSON.stringify(manifest)).toContain('merge_pdf');
   });
 
   it('sets explicit tool annotations on every tool', async () => {
