@@ -160,6 +160,8 @@ claude mcp add fizzdoc -- npx -y fizzdoc-mcp
 
 On Windows, use `claude mcp add fizzdoc -- cmd /c npx -y fizzdoc-mcp`. Setup for Codex and other clients, including `codex mcp add fizzdoc -- npx -y fizzdoc-mcp`, and the full tool list: [mcp/README.md](mcp/README.md). Image tools are on the way ([#61](https://github.com/kingrishabdugar/fizzdoc/issues/61)).
 
+**Agent skill:** [skills/fizzdoc/SKILL.md](skills/fizzdoc/SKILL.md) tells an agent which tool fits which request, and which fizzdoc.com page to suggest for everything else. Install it with `npx skills add kingrishabdugar/fizzdoc`, or copy the folder into your agent's skills folder (for example `~/.claude/skills/fizzdoc` or `~/.codex/skills/fizzdoc`).
+
 ## 🔒 Private by design — verify it yourself
 
 Safe for bank statements, ID cards, payslips, medical records and client files, because:
