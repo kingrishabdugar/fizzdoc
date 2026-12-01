@@ -39,6 +39,12 @@ beforeAll(async () => {
     'tone.m4a',
     'tone-48k.mp3',
     'report.docx',
+    'text-only.pdf',
+    'data.csv',
+    'sheet.xlsx',
+    'exif.jpg',
+    'photo.jpg',
+    'photo.png',
   ]) {
     await copyFile(fixture(name), at(name));
   }
@@ -74,6 +80,19 @@ describe('fizzdoc MCP server', () => {
         'split_pdf',
         'trim_audio',
         'unlock_pdf',
+        'extract_office_images',
+        'word_to_markdown',
+        'word_to_html',
+        'excel_to_csv',
+        'excel_to_json',
+        'csv_to_excel',
+        'json_to_excel',
+        'pdf_to_text',
+        'add_page_numbers',
+        'watermark_pdf',
+        'images_to_pdf',
+        'remove_image_metadata',
+        'make_qr_code',
       ].sort(),
     );
     for (const tool of tools) expect(tool.description!.length, tool.name).toBeGreaterThan(20);
@@ -195,6 +214,64 @@ describe('fizzdoc MCP server', () => {
     const coreAfter = strFromU8(entriesAfter['docProps/core.xml'] ?? new Uint8Array());
     expect(coreAfter).not.toMatch(/<dc:creator[^>]*>[^<]+<\/dc:creator>/);
     expect(Object.keys(entriesAfter)).toContain('word/document.xml');
+  });
+
+  it('converts Word, Excel, CSV and JSON and the outputs read back', async () => {
+    const md = await call('word_to_markdown', { file: at('report.docx') });
+    expect(md.saved[0]).toMatch(/\.md$/);
+    expect((await readFile(md.saved[0], 'utf8')).trim().length).toBeGreaterThan(20);
+    const html = await call('word_to_html', { file: at('report.docx') });
+    expect(await readFile(html.saved[0], 'utf8')).toMatch(/<html[\s\S]*data:image\/png/);
+    const images = await call('extract_office_images', { file: at('report.docx') });
+    expect(Object.keys(unzipSync(new Uint8Array(await readFile(images.saved[0]))))).toEqual(['image1.png']);
+
+    const xlsx = await call('csv_to_excel', { file: at('data.csv') });
+    const csv = await call('excel_to_csv', { file: xlsx.saved[0] });
+    expect(await readFile(csv.saved[0], 'utf8')).toContain('"Smith, Jane"');
+    const json = await call('excel_to_json', { file: xlsx.saved[0] });
+    const rows = JSON.parse(await readFile(json.saved[0], 'utf8'));
+    expect(JSON.stringify(rows)).toContain('Smith, Jane');
+    const back = await call('json_to_excel', { file: json.saved[0] });
+    expect(back.isError).toBe(false);
+    expect(unzipSync(new Uint8Array(await readFile(back.saved[0])))['xl/workbook.xml']).toBeTruthy();
+
+    await writeFile(at('broken.json'), '[{"a": 1},\n {"a": }]');
+    const bad = await call('json_to_excel', { file: at('broken.json') });
+    expect(bad.isError).toBe(true);
+    expect(bad.text).toContain('valid JSON');
+  });
+
+  it('extracts PDF text, numbers pages and watermarks', async () => {
+    const txt = await call('pdf_to_text', { file: at('text-only.pdf') });
+    expect((await readFile(txt.saved[0], 'utf8')).trim().length).toBeGreaterThan(5);
+    const blank = await call('pdf_to_text', { file: at('sized.pdf') });
+    expect(blank.isError).toBe(true);
+    expect(blank.text).toContain('OCR');
+
+    const numbered = await call('add_page_numbers', { file: at('sized.pdf'), style: 'page-of' });
+    expect(await widths(numbered.saved[0])).toEqual([100, 200, 300]);
+    expect((await readFile(numbered.saved[0])).length).toBeGreaterThan((await readFile(at('sized.pdf'))).length);
+
+    const marked = await call('watermark_pdf', { file: at('sized.pdf'), text: 'DRAFT' });
+    expect(await widths(marked.saved[0])).toEqual([100, 200, 300]);
+    const hindi = await call('watermark_pdf', { file: at('sized.pdf'), text: 'मसौदा' });
+    expect(hindi.isError).toBe(true);
+    expect(hindi.text).toContain('fizzdoc.com/watermark-pdf');
+  });
+
+  it('makes a PDF from images, strips photo GPS and saves a QR code', async () => {
+    const made = await call('images_to_pdf', { files: [at('photo.jpg'), at('photo.png')] });
+    expect((await pdf(made.saved[0])).getPageCount()).toBe(2);
+    expect((await call('images_to_pdf', { files: [at('notes.webp')] })).isError).toBe(true);
+
+    const { readExif } = await import('../src/engine/exif');
+    expect(readExif(new Uint8Array(await readFile(at('exif.jpg')))).gps).toBeTruthy();
+    const clean = await call('remove_image_metadata', { file: at('exif.jpg') });
+    expect(readExif(new Uint8Array(await readFile(clean.saved[0]))).gps).toBeFalsy();
+
+    const qr = await call('make_qr_code', { text: 'https://fizzdoc.com', output: at('code.svg') });
+    expect(qr.saved).toEqual([at('code.svg')]);
+    expect(await readFile(qr.saved[0], 'utf8')).toMatch(/^<svg width="\d+" height="\d+"/);
   });
 
   it('sets explicit tool annotations on every tool', async () => {

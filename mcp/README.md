@@ -2,7 +2,7 @@
 
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/github-com-kingrishabdugar-fizzdoc-tree-main-mcp)
 
-**Fizzdoc's PDF, audio and Office tools for AI agents — your files never leave your computer.**
+**Fizzdoc's PDF, audio, Office, spreadsheet and photo tools for AI agents — your files never leave your computer.**
 
 Ask Claude Code, Codex, Claude Desktop, Cursor or any other [MCP](https://modelcontextprotocol.io) client to *"merge these PDFs"*, *"cut the first 30 seconds of this MP3"* or *"remove the author name before I send this"*. The agent calls Fizzdoc on your machine instead of uploading your file to a website or writing a throwaway script.
 
@@ -30,6 +30,16 @@ Ask Claude Code, Codex, Claude Desktop, Cursor or any other [MCP](https://modelc
 | `merge_audio` | Join MP3 files, or M4A files, into one |
 | `audio_info` | Format, duration, sample rate, channels |
 | `clean_office` | Strip author, editor, company and title from a .docx, .xlsx or .pptx |
+| `extract_office_images` | Save every picture in a .docx, .xlsx or .pptx into a ZIP |
+| `word_to_markdown` / `word_to_html` | Convert a .docx to Markdown, or to one HTML file |
+| `excel_to_csv` / `excel_to_json` | Convert an .xlsx to CSV (a ZIP for several sheets) or JSON |
+| `csv_to_excel` / `json_to_excel` | Convert CSV or JSON to an .xlsx |
+| `pdf_to_text` | Save a PDF's text as .txt or .md |
+| `add_page_numbers` | Number every page of a PDF |
+| `watermark_pdf` | Diagonal text watermark on every page (Latin letters) |
+| `images_to_pdf` | JPG and PNG images to one PDF, a page per image |
+| `remove_image_metadata` | Strip GPS, camera and date from a JPG without re-encoding |
+| `make_qr_code` | A QR code for a link or text, as SVG |
 
 Page ranges look like `1-3, 8` (a trailing `-` means "to the end"). Times look like `1:30`, `90` or `1:02:03.5`.
 

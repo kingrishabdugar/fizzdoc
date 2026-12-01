@@ -8,7 +8,13 @@ import { createRequire } from 'node:module';
 import { basename, dirname, extname, isAbsolute, join, relative, resolve } from 'node:path';
 import createQpdf from '@neslinesli93/qpdf-wasm';
 import { AudioError, extension, formatTime, framesBetween, parseAudio, parseTime, write, type Track } from '../../src/engine/audio';
-import { LocalError, cleanOffice as cleanOfficeEngine } from '../../src/engine/local';
+import { csvToXlsx, jsonToXlsx, pdfToText as pdfToTextEngine, xlsxToCsv, xlsxToJson } from '../../src/engine/convert';
+import { stripJpegMetadata } from '../../src/engine/exif';
+import { LocalError, cleanOffice as cleanOfficeEngine, extractOfficeImages as extractOfficeImagesEngine, imagesToPdf as imagesToPdfEngine, type Output } from '../../src/engine/local';
+import { docxToHtmlFile } from '../../src/engine/office';
+import { docxToMarkdown } from '../../src/engine/office-markdown';
+import { DEFAULT_STYLE, svg as qrSvg } from '../../src/engine/qr';
+import { addPageNumbers as addPageNumbersEngine, type NumberPosition, watermarkPdf as watermarkPdfEngine, winAnsiSafe } from '../../src/engine/stamp';
 import { PdfError, countPages, runJob, type Job, type Qpdf } from '../../src/engine/pdf';
 import { UI, type UiKey } from '../../src/i18n';
 
@@ -41,9 +47,10 @@ export function describe(error: unknown): string {
   }
   if (error instanceof AudioError) return ui(`error.${error.code}`).replace('{detail}', error.detail);
   if (error instanceof LocalError) {
-    return error.code === 'NOT_OFFICE'
-      ? 'This is not an Office file (.docx, .xlsx or .pptx).'
-      : `Could not process the Office file (${error.code}).`;
+    if (error.code === 'NOT_OFFICE') return 'This is not an Office file (.docx, .xlsx or .pptx).';
+    const text = ui(`error.${error.code}`);
+    if (text.startsWith('error.')) return `Could not process the file (${error.code}).`;
+    return text.replace(/\{(\w+)\}/g, (m, k) => String(error.vars?.[k] ?? m));
   }
   const msg = (error instanceof Error ? error.message : String(error)).replace(/(password\s*[:=]\s*)(\S+)/gi, '$1[redacted]');
   return `Something went wrong: ${msg}`;
@@ -265,24 +272,87 @@ export async function mergeAudio(files: string[], output?: string): Promise<Resu
 }
 
 // ---------------------------------------------------------------------------------------------
-// Office (ZIP packages; metadata removal touches only docProps/*.xml, so content is untouched)
+// Engines shared with the website: they take a File and return an Output (blob + file name)
 // ---------------------------------------------------------------------------------------------
 
-const OFFICE_TYPES: Record<string, string> = {
+const TYPES: Record<string, string> = {
   '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
   '.xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
   '.pptx': 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+  '.pdf': 'application/pdf',
+  '.csv': 'text/csv',
+  '.json': 'application/json',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.png': 'image/png',
 };
 
+// Node's File and the DOM File the engines were written for have the same shape; cast across.
+type EngineFile = Parameters<typeof cleanOfficeEngine>[0];
+const asFile = async (path: string) =>
+  new NodeFile([await readFile(path)], basename(path), { type: TYPES[extname(path).toLowerCase()] ?? '' }) as unknown as EngineFile;
+
+/** Runs a website engine on local files and saves its output next to the first one. */
+async function run(files: string[], engine: (files: EngineFile[]) => Promise<Output>, output?: string): Promise<Result> {
+  const paths = await Promise.all(files.map(input));
+  const result = await engine(await Promise.all(paths.map(asFile)));
+  const written = await save(target(output, paths[0], result.name), result.blob);
+  return { written: [written], summary: result.summary, notes: (result.notes ?? []).map(ui) };
+}
+const one = (engine: (file: EngineFile) => Promise<Output>) => (file: string, output?: string) => run([file], ([f]) => engine(f), output);
+
 /** Saves a copy of a .docx, .xlsx or .pptx without author, editor, company, title or thumbnail. */
-export async function cleanOffice(file: string, output?: string): Promise<Result> {
+export const cleanOffice = one(cleanOfficeEngine);
+export const extractOfficeImages = one(extractOfficeImagesEngine);
+export const wordToMarkdown = one(docxToMarkdown);
+export const wordToHtml = one(docxToHtmlFile);
+/** One CSV per sheet (a ZIP when there are several). */
+export const excelToCsv = one(xlsxToCsv);
+export const excelToJson = one(xlsxToJson);
+export const csvToExcel = one(csvToXlsx);
+export const jsonToExcel = one(jsonToXlsx);
+export async function pdfToText(file: string, format: 'txt' | 'md' = 'txt', output?: string) {
+  // pdf.js loads its worker from a file next to it, which a bundle doesn't have; hand it the module instead.
+  const g = globalThis as { pdfjsWorker?: unknown };
+  // @ts-expect-error the worker module ships without types
+  g.pdfjsWorker ??= await import('pdfjs-dist/legacy/build/pdf.worker.mjs');
+  return run([file], ([f]) => pdfToTextEngine(f, { format }), output);
+}
+
+export function addPageNumbers(file: string, options: { position?: NumberPosition; start?: number; style?: 'number' | 'page-of' }, output?: string) {
+  return run([file], ([f]) => addPageNumbersEngine(f, options), output);
+}
+
+export function watermarkPdf(file: string, text: string, opacity?: number, output?: string) {
+  // The website draws other scripts with the browser's fonts; Node has no canvas for that.
+  if (winAnsiSafe(text) !== text) throw new ToolError('Here the watermark can only use Latin letters, digits and punctuation. For Hindi, Chinese, emoji and other scripts use https://fizzdoc.com/watermark-pdf/');
+  return run([file], ([f]) => watermarkPdfEngine(f, { text, opacity }), output);
+}
+
+/** One page per image, in the order given; JPG and PNG are embedded as they are. */
+export async function imagesToPdf(files: string[], output?: string) {
+  if (!files.length) throw new ToolError('Give at least one JPG or PNG image.');
+  if (files.some((f) => !/\.(jpe?g|png)$/i.test(f))) throw new ToolError('images_to_pdf works with JPG and PNG here. For WebP, HEIC and other formats use https://fizzdoc.com/jpg-to-pdf/');
+  return run(files, imagesToPdfEngine, output);
+}
+
+/** Removes camera, date, GPS and editing data from a JPEG without re-encoding it; the rotation is kept. */
+export async function removeImageMetadata(file: string, output?: string): Promise<Result> {
   const path = await input(file);
-  const name = basename(path);
-  const type = OFFICE_TYPES[extname(path).toLowerCase()] ?? 'application/octet-stream';
-  // Node's File and the DOM File the engine was written for have the same shape; cast across.
-  type EngineFile = Parameters<typeof cleanOfficeEngine>[0];
-  const fileObj = new NodeFile([await readFile(path)], name, { type }) as unknown as EngineFile;
-  const result = await cleanOfficeEngine(fileObj);
-  const written = await save(target(output, path, result.name), result.blob);
-  return { written: [written], summary: result.summary, notes: [] };
+  if (!/\.jpe?g$/i.test(path)) throw new ToolError('remove_image_metadata works with JPG photos here (lossless). For PNG, WebP and HEIC use https://fizzdoc.com/exif-viewer-remover/');
+  const raw = new Uint8Array(await readFile(path));
+  if (raw[0] !== 0xff || raw[1] !== 0xd8) throw new ToolError('This is not a JPEG file.');
+  const written = await save(target(output, path, `${stem(path)}-clean.jpg`), stripJpegMetadata(raw));
+  return { written: [written], summary: 'Metadata removed', notes: [] };
+}
+
+/** A QR code as an SVG file (sharp at any size, prints well). Defaults to qr-code.svg in the working directory. */
+export async function makeQrCode(text: string, output?: string): Promise<Result> {
+  if (!text.trim()) throw new ToolError('Give the text or link to put in the QR code.');
+  if (new TextEncoder().encode(text).length > 2000) throw new ToolError('That is too much text for a QR code that phones can scan; keep it under about 2,000 bytes.');
+  const code = qrSvg(text, DEFAULT_STYLE);
+  // The engine's SVG has only a viewBox; give it a print-friendly size (16 px per square).
+  const sized = code.svg.replace('<svg ', `<svg width="${code.width * 16}" height="${code.height * 16}" `);
+  const written = await save(target(output, join(process.cwd(), 'x'), 'qr-code.svg'), new TextEncoder().encode(sized));
+  return { written: [written], summary: 'QR code saved as SVG', notes: [] };
 }

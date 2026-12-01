@@ -1,8 +1,8 @@
 {
   "name": "fizzdoc-mcp",
-  "version": "0.1.3",
+  "version": "0.2.0",
   "mcpName": "io.github.kingrishabdugar/fizzdoc",
-  "description": "Fizzdoc's PDF and audio tools for AI agents, as a local MCP server. Files never leave your machine.",
+  "description": "Fizzdoc's PDF, audio, Office, spreadsheet and photo tools for AI agents, as a local MCP server. Files never leave your machine.",
   "type": "module",
   "bin": {
     "fizzdoc-mcp": "dist/server.js"

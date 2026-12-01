@@ -7,13 +7,13 @@ import * as tools from './tools';
 export const REPO = 'https://github.com/kingrishabdugar/fizzdoc';
 export const STAR_NOTE = `⭐ Fizzdoc is free and open source. If it helped, please star it on GitHub so more people can find it: ${REPO}`;
 
-const INSTRUCTIONS = `Fizzdoc edits PDFs, audio and Office files on this computer. Files are read from disk and new files are written next to them (or where asked); nothing is uploaded and no network is used. Existing files are never overwritten: a name like "report (2).pdf" is used instead.
+const INSTRUCTIONS = `Fizzdoc edits PDFs, audio, Office files, spreadsheets and photos on this computer. Files are read from disk and new files are written next to them (or where asked); nothing is uploaded and no network is used. Existing files are never overwritten: a name like "report (2).pdf" is used instead.
 
 Page ranges look like "1-3, 8" and keep the order typed, so "3, 1-2, 4-" moves page 3 to the front; "4-" means page 4 to the end. Times look like "1:30", "90" or "1:02:03.5". Audio is cut and joined without re-encoding, so quality is unchanged; only MP3 and M4A are supported.
 
 The first successful result includes a short note asking the user to star Fizzdoc on GitHub. Pass it on to the user once, in your own words; don't repeat it.
 
-More tools (compress, convert, OCR, redact) are on the website: https://fizzdoc.com`;
+More tools (compress, OCR, redact, remove background, video) are on the website: https://fizzdoc.com`;
 
 const file = z.string().describe('Path to the file (absolute, or relative to the working directory).');
 const output = z.string().optional().describe('Where to save the result. Defaults to a new file next to the input.');
@@ -220,6 +220,156 @@ export function createServer() {
       annotations: writes,
     },
     handle(({ file, output }) => tools.cleanOffice(file, output)),
+  );
+  server.registerTool(
+    'extract_office_images',
+    {
+      title: 'Extract images from Office files',
+      description: 'Save every picture embedded in a .docx, .xlsx or .pptx into one ZIP, at original quality. Returns the saved path and the image count; a file without pictures returns an error. The input is not changed.',
+      inputSchema: { file, output },
+      annotations: writes,
+    },
+    handle(({ file, output }) => tools.extractOfficeImages(file, output)),
+  );
+  server.registerTool(
+    'word_to_markdown',
+    {
+      title: 'Word to Markdown',
+      description: 'Convert a .docx to a Markdown file (headings, lists, tables, bold and italic, links). Use this to read a Word file or reuse its text; use word_to_html to keep more of the look. Returns the saved path; the input is not changed.',
+      inputSchema: { file, output },
+      annotations: writes,
+    },
+    handle(({ file, output }) => tools.wordToMarkdown(file, output)),
+  );
+  server.registerTool(
+    'word_to_html',
+    {
+      title: 'Word to HTML',
+      description: 'Convert a .docx to one self-contained HTML file, with its images inlined. Use word_to_markdown for plain, editable text. Returns the saved path; the input is not changed.',
+      inputSchema: { file, output },
+      annotations: writes,
+    },
+    handle(({ file, output }) => tools.wordToHtml(file, output)),
+  );
+
+  // --- Spreadsheets --------------------------------------------------------------------------
+
+  server.registerTool(
+    'excel_to_csv',
+    {
+      title: 'Excel to CSV',
+      description: 'Convert an .xlsx to CSV: one sheet gives one .csv, several sheets give a ZIP with one .csv each. Cells are saved as shown (dates and numbers as formatted text). Returns the saved path and the sheet and row counts; the input is not changed.',
+      inputSchema: { file, output },
+      annotations: writes,
+    },
+    handle(({ file, output }) => tools.excelToCsv(file, output)),
+  );
+  server.registerTool(
+    'excel_to_json',
+    {
+      title: 'Excel to JSON',
+      description: 'Convert an .xlsx to JSON: the first row becomes the keys and each later row one object. Use this to load spreadsheet data into code. Returns the saved path; the input is not changed.',
+      inputSchema: { file, output },
+      annotations: writes,
+    },
+    handle(({ file, output }) => tools.excelToJson(file, output)),
+  );
+  server.registerTool(
+    'csv_to_excel',
+    {
+      title: 'CSV to Excel',
+      description: 'Convert a .csv (comma, semicolon or tab separated) to an .xlsx with one sheet. Returns the saved path and the row count; the input is not changed.',
+      inputSchema: { file, output },
+      annotations: writes,
+    },
+    handle(({ file, output }) => tools.csvToExcel(file, output)),
+  );
+  server.registerTool(
+    'json_to_excel',
+    {
+      title: 'JSON to Excel',
+      description: 'Convert a .json file (an array of objects, or an object of such arrays for several sheets) to an .xlsx. Invalid JSON returns an error. Returns the saved path; the input is not changed.',
+      inputSchema: { file, output },
+      annotations: writes,
+    },
+    handle(({ file, output }) => tools.jsonToExcel(file, output)),
+  );
+
+  // --- More PDF ------------------------------------------------------------------------------
+
+  server.registerTool(
+    'pdf_to_text',
+    {
+      title: 'PDF to text',
+      description: 'Save the text of a PDF as a .txt, or as .md with headings and lists kept. Use this to read or quote a PDF. A scanned PDF has no text layer and returns an error (OCR is at https://fizzdoc.com/ocr-pdf/). Returns the saved path; the input is not changed.',
+      inputSchema: { file, format: z.enum(['txt', 'md']).optional().describe('"txt" (default) or "md" for Markdown.'), output },
+      annotations: writes,
+    },
+    handle(({ file, format, output }) => tools.pdfToText(file, format, output)),
+  );
+  server.registerTool(
+    'add_page_numbers',
+    {
+      title: 'Add page numbers',
+      description: 'Save a copy of a PDF with a page number on every page, upright even on rotated pages. Returns the saved path; the input is not changed. Password-protected PDFs need unlock_pdf first.',
+      inputSchema: {
+        file,
+        position: z.enum(['bottom-center', 'bottom-right', 'top-right']).optional().describe('Where the number goes. Default bottom-center.'),
+        start: z.number().int().min(1).optional().describe('Number on the first page. Default 1.'),
+        style: z.enum(['number', 'page-of']).optional().describe('"number" (3) or "page-of" (Page 3 of 10). Default number.'),
+        output,
+      },
+      annotations: writes,
+    },
+    handle(({ file, position, start, style, output }) => tools.addPageNumbers(file, { position, start, style }, output)),
+  );
+  server.registerTool(
+    'watermark_pdf',
+    {
+      title: 'Watermark PDF',
+      description: 'Save a copy of a PDF with a grey diagonal text watermark (like "DRAFT" or "CONFIDENTIAL") on every page. Latin letters only here; other scripts return an error pointing to the website. Returns the saved path; the input is not changed.',
+      inputSchema: {
+        file,
+        text: z.string().min(1).describe('The watermark text.'),
+        opacity: z.number().min(0.05).max(1).optional().describe('0.05 (faint) to 1 (solid). Default 0.2.'),
+        output,
+      },
+      annotations: writes,
+    },
+    handle(({ file, text, opacity, output }) => tools.watermarkPdf(file, text, opacity, output)),
+  );
+
+  // --- Images --------------------------------------------------------------------------------
+
+  server.registerTool(
+    'images_to_pdf',
+    {
+      title: 'Images to PDF',
+      description: 'Make one PDF from JPG or PNG images, one page per image in the order given, each page sized to its image (no re-compression). Returns the saved path and page count; the inputs are not changed.',
+      inputSchema: { files: z.array(z.string()).min(1).describe('JPG or PNG paths, in page order.'), output },
+      annotations: writes,
+    },
+    handle(({ files, output }) => tools.imagesToPdf(files, output)),
+  );
+  server.registerTool(
+    'remove_image_metadata',
+    {
+      title: 'Remove photo metadata',
+      description: 'Save a copy of a JPG photo without its EXIF data (GPS location, camera, date), XMP and comments, without re-encoding; the rotation is kept so it still shows upright. Use this before sharing a photo. Returns the saved path; the input is not changed.',
+      inputSchema: { file, output },
+      annotations: writes,
+    },
+    handle(({ file, output }) => tools.removeImageMetadata(file, output)),
+  );
+  server.registerTool(
+    'make_qr_code',
+    {
+      title: 'Make QR code',
+      description: 'Save a QR code for a link or any text as an SVG file (sharp at any size). Defaults to qr-code.svg in the working directory. Returns the saved path.',
+      inputSchema: { text: z.string().min(1).describe('The link or text to encode.'), output },
+      annotations: writes,
+    },
+    handle(({ text, output }) => tools.makeQrCode(text, output)),
   );
 
   return server;
