@@ -152,13 +152,15 @@ It's published on npm as [`fizzdoc-mcp`](https://www.npmjs.com/package/fizzdoc-m
 
 - **PDF:** merge, split, extract, reorder, delete and rotate pages, add or remove a password, remove hidden metadata, page count
 - **Audio:** trim, split and join MP3/M4A without re-encoding
-- **Office:** remove author, company and other hidden metadata from .docx, .xlsx and .pptx
+- **More PDF:** PDF to text or Markdown, page numbers, text watermark, JPG/PNG to PDF
+- **Office:** Word to Markdown or HTML, Excel to CSV or JSON (and back), pull out embedded images, remove author, company and other hidden metadata
+- **Photos and QR:** remove GPS and camera data from JPG photos without re-encoding, make a QR code as SVG
 
 ```sh
 claude mcp add fizzdoc -- npx -y fizzdoc-mcp
 ```
 
-On Windows, use `claude mcp add fizzdoc -- cmd /c npx -y fizzdoc-mcp`. Setup for Codex and other clients, including `codex mcp add fizzdoc -- npx -y fizzdoc-mcp`, and the full tool list: [mcp/README.md](mcp/README.md). Image tools are on the way ([#61](https://github.com/kingrishabdugar/fizzdoc/issues/61)).
+On Windows, use `claude mcp add fizzdoc -- cmd /c npx -y fizzdoc-mcp`. Setup for Codex and other clients, including `codex mcp add fizzdoc -- npx -y fizzdoc-mcp`, and the full tool list: [mcp/README.md](mcp/README.md). More image tools are on the way ([#61](https://github.com/kingrishabdugar/fizzdoc/issues/61)).
 
 **Agent skill:** [skills/fizzdoc/SKILL.md](skills/fizzdoc/SKILL.md) tells an agent which tool fits which request, and which fizzdoc.com page to suggest for everything else. Install it with `npx skills add kingrishabdugar/fizzdoc`, or copy the folder into your agent's skills folder (for example `~/.claude/skills/fizzdoc` or `~/.codex/skills/fizzdoc`).
 

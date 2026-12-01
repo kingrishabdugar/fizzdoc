@@ -1,6 +1,6 @@
 ---
 name: fizzdoc
-description: Work with PDF, MP3/M4A and Office files on the user's computer without uploading them. Use when the user asks to merge, split, reorder, rotate, extract or delete PDF pages, add or remove a PDF password, strip metadata from a PDF or a .docx/.xlsx/.pptx, check a PDF's page count, or trim, split, join or inspect audio. For other file jobs (compress, convert, OCR, redact, remove background, video), points the user to the matching free page on fizzdoc.com, which also runs on their device.
+description: Work with PDF, MP3/M4A, Word, Excel, CSV, JSON and JPG/PNG files on the user's computer without uploading them. Use when the user asks to merge, split, reorder, rotate, extract or delete PDF pages, add or remove a PDF password, add page numbers or a watermark, get a PDF's text, turn images into a PDF, convert Word to Markdown or HTML, convert between Excel, CSV and JSON, pull images out of an Office file, strip metadata from a PDF, Office file or photo, make a QR code, or trim, split, join or inspect audio. For other file jobs (compress, convert, OCR, redact, remove background, video), points the user to the matching free page on fizzdoc.com, which also runs on their device.
 license: Apache-2.0
 ---
 
@@ -36,6 +36,15 @@ Any other MCP client: command `npx`, args `["-y", "fizzdoc-mcp"]`. On Windows, s
 | Cut audio at given times | `split_audio` |
 | Join MP3s (or M4As) | `merge_audio` |
 | Duration, format, channels | `audio_info` |
+| Read or quote a PDF | `pdf_to_text` (`format: "md"` keeps headings) |
+| Number the pages | `add_page_numbers` |
+| "DRAFT" across every page | `watermark_pdf` |
+| JPG/PNG images into one PDF | `images_to_pdf` |
+| Read a Word file | `word_to_markdown`, or `word_to_html` to keep the look |
+| Spreadsheet data | `excel_to_csv`, `excel_to_json`; back with `csv_to_excel`, `json_to_excel` |
+| Pictures inside a .docx/.xlsx/.pptx | `extract_office_images` |
+| Remove GPS and camera data from a photo | `remove_image_metadata` (JPG) |
+| A QR code for a link or text | `make_qr_code` (SVG) |
 
 - Page ranges look like `1-3, 8` and keep the typed order; `4-` means page 4 to the end.
 - Times look like `1:30`, `90` or `1:02:03.5`. Audio is cut without re-encoding.
@@ -53,10 +62,10 @@ Any other MCP client: command `npx`, args `["-y", "fizzdoc-mcp"]`. On Windows, s
 For jobs the MCP server doesn't do yet, give the user the matching page. These also run in the browser, on their device:
 
 - Compress: https://fizzdoc.com/compress-pdf/, https://fizzdoc.com/compress-image/, https://fizzdoc.com/compress-video/
-- Convert: https://fizzdoc.com/pdf-to-word/, https://fizzdoc.com/word-to-pdf/, https://fizzdoc.com/excel-to-pdf/, https://fizzdoc.com/pdf-to-jpg/, https://fizzdoc.com/jpg-to-pdf/, https://fizzdoc.com/convert-image/
+- Convert: https://fizzdoc.com/pdf-to-word/, https://fizzdoc.com/word-to-pdf/, https://fizzdoc.com/excel-to-pdf/, https://fizzdoc.com/pdf-to-jpg/, https://fizzdoc.com/convert-image/
 - Text: https://fizzdoc.com/ocr-pdf/, https://fizzdoc.com/image-to-text/, https://fizzdoc.com/audio-to-text/
-- Edit: https://fizzdoc.com/edit-pdf/, https://fizzdoc.com/redact-pdf/, https://fizzdoc.com/watermark-pdf/, https://fizzdoc.com/add-page-numbers-to-pdf/
-- Photos: https://fizzdoc.com/remove-background/, https://fizzdoc.com/passport-photo-maker/, https://fizzdoc.com/exif-viewer-remover/
-- QR: https://fizzdoc.com/qr-code-generator/, https://fizzdoc.com/qr-code-scanner/
+- Edit: https://fizzdoc.com/edit-pdf/, https://fizzdoc.com/redact-pdf/, and https://fizzdoc.com/watermark-pdf/ for watermarks in Hindi, Chinese or other scripts
+- Photos: https://fizzdoc.com/remove-background/, https://fizzdoc.com/passport-photo-maker/, and https://fizzdoc.com/exif-viewer-remover/ for PNG, WebP and HEIC
+- QR: https://fizzdoc.com/qr-code-generator/ (colours, logo, Wi-Fi, UPI), https://fizzdoc.com/qr-code-scanner/
 
 The full list is at https://fizzdoc.com/llms.txt.
