@@ -3799,6 +3799,49 @@
         "連絡先を保存するQRコード",
         "デジタル名刺 QRコード"
       ]
+    },
+    "passport-photo-maker": {
+      "name": "Passport & ID Photo Maker",
+      "summary": "Make 35×45 mm or 2×2 in passport photos with white background and print sheet.",
+      "action": "Download photo",
+      "title": "Free Passport Size Photo Maker — 35x45, 2x2, No Upload | Fizzdoc",
+      "description": "Make a free passport, visa or ID photo in your browser: 35x45 mm India/UK/Schengen, 2x2 in US/OCI, white background, 300 DPI print sheet and KB cap. No upload.",
+      "h1": "Make a passport or ID photo without uploading it",
+      "lede": "Crop to exact passport and visa sizes, switch to a plain white or light-blue background on your device, and export a 300 DPI photo or 4×6 / A4 print sheet.",
+      "steps": [
+        "Choose a clear front-facing photo from your phone or computer.",
+        "Pick your country preset, align your head inside the guide, and optionally remove the background to white.",
+        "Choose a single photo (with an optional 20–100 KB limit) or a 4×6 / A4 print sheet, then click “Download photo”."
+      ],
+      "faq": [
+        [
+          "Are my files uploaded to a server?",
+          "No. Everything runs locally in your browser."
+        ],
+        [
+          "Which passport and visa sizes are included?",
+          "India Passport (35 × 45 mm), US Passport & Visa (2 × 2 in), UK & Schengen Visa (35 × 45 mm), India OCI (2 × 2 in) and India PAN / form photos (25 × 35 mm), all exported at 300 DPI."
+        ],
+        [
+          "Can I print multiple copies on one sheet?",
+          "Yes. Switch Output layout to a 4 × 6 inch or A4 sheet to tile multiple copies at 300 DPI with light cutting lines."
+        ],
+        [
+          "Can I keep the JPG under 20 KB or 50 KB for online forms?",
+          "Yes. Pick Under 20 KB, Under 50 KB or Under 100 KB on a single photo to fit strict government form upload limits."
+        ],
+        [
+          "Is Fizzdoc really free?",
+          "Yes, completely free with no watermark and no sign-up."
+        ]
+      ],
+      "keywords": [
+        "passport size photo online free",
+        "35x45 photo maker",
+        "passport photo white background",
+        "indian passport photo maker",
+        "2x2 visa photo maker free"
+      ]
     }
   }
 }
