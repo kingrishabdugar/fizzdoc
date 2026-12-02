@@ -1411,6 +1411,7 @@ test('publishes sitemap, robots.txt and llms.txt', async ({ request }) => {
   expect(await (await request.get('/robots.txt')).text()).toContain(`Sitemap: ${SITE.url}/sitemap.xml`);
   const llms = await (await request.get('/llms.txt')).text();
   expect(llms).toContain('## Tools');
+  expect(llms).toContain('## Listed on');
   // The "why" section sits right after the summary, and states the real tool and language counts.
   expect(llms.indexOf('## Why Fizzdoc')).toBeLessThan(llms.indexOf('## Tools'));
   expect(llms).toContain(`${TOOLS.length} tools for PDF, Word, Excel, PowerPoint, images, audio, JSON and Mermaid`);

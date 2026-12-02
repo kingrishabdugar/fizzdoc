@@ -1035,7 +1035,7 @@ The site is available in ${SITE_LANGS.length} languages: ${SITE_LANGS.map((lang)
 - [Excel to JSON](${SITE.url}/excel-to-json/): each row becomes an object keyed by the header row; numbers, true/false, ISO dates and null keep their types; a workbook becomes one key per sheet.
 - [JSON to Excel](${SITE.url}/json-to-excel/): a list of objects, a list of rows or an object of lists (one sheet each); nested fields become columns such as address.city; bold, frozen header row.
 - [Mermaid to PNG](${SITE.url}/mermaid-to-png/) and [Mermaid to SVG](${SITE.url}/mermaid-to-svg/): flowchart, sequence, class, state, ER, Gantt, pie, mind map, timeline and Git graph diagrams; PNG up to 4×, optional transparent background, Mermaid's strict security mode, with ready-to-use examples.
-- A local MCP server lets AI coding agents (Claude Code, Codex, Cursor and others) merge, split, rotate, protect or unlock PDFs and trim, split or join MP3/M4A on the user's own machine: ${SITE.repo}/tree/main/mcp
+- A local MCP server (\`npx -y fizzdoc-mcp\`) lets AI coding agents and assistants work on PDFs, MP3/M4A audio, Word and Excel files, CSV and JSON, and JPG photos on the user's own machine, and make QR codes, with nothing uploaded: ${SITE.repo}/tree/main/mcp
 
 ## Alternatives to familiar tools
 
@@ -1067,6 +1067,13 @@ Pages for people looking for a private, free replacement for a familiar tool (Fi
 - Very large files can exceed a phone's memory; the site checks this before starting.
 - QR codes are static: no scan statistics and no changing the link after printing, because both need a server that sees every scan.
 - Not available: legacy .doc/.ppt/.xls, PowerPoint to PDF, repairing damaged PDFs.
+
+## Listed on
+
+- [Awesome PWA](https://github.com/hemanth/awesome-pwa), a curated list of installable web apps
+- [Tesseract OCR documentation](https://tesseract-ocr.github.io/tessdoc/User-Projects-%E2%80%93-3rdParty.html), third-party projects (Fizzdoc OCR PDF)
+- [Up For Grabs](https://up-for-grabs.net/#/filters?names=fizzdoc), open-source projects welcoming new contributors
+- The MCP server: [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.kingrishabdugar/fizzdoc), [Glama](https://glama.ai/mcp/servers/kingrishabdugar/fizzdoc), [mcpservers.org](https://mcpservers.org/servers/github-com-kingrishabdugar-fizzdoc-tree-main-mcp), [npm](https://www.npmjs.com/package/fizzdoc-mcp)
 
 ## Source
 
