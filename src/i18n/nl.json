@@ -598,7 +598,7 @@
     "scan.warnIp": "De link gaat naar een adres van alleen cijfers, niet naar een websitenaam.",
     "scan.warnAt": "De echte website is {host}: het deel voor @ is er alleen om te misleiden.",
     "scan.warnShort": "Verkorte link: je ziet pas waar hij heen gaat als je hem opent.",
-    "home.scan": "Scannen",
+    "home.scan": "QR scannen",
     "home.mine": "Jouw tools",
     "home.mineLede": "Vastgezette en recent gebruikte tools. Alleen in deze browser bewaard.",
     "home.filter": "Tools tonen voor",

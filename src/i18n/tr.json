@@ -598,7 +598,7 @@
     "scan.warnIp": "Bağlantı bir web sitesi adına değil, yalnızca rakamlardan oluşan bir adrese gidiyor.",
     "scan.warnAt": "Gerçek site {host}: @ işaretinden önceki kısım yalnızca yanıltmak için.",
     "scan.warnShort": "Kısa bağlantı: açılana kadar nereye gittiği görünmez.",
-    "home.scan": "Tara",
+    "home.scan": "QR tara",
     "home.mine": "Araçlarınız",
     "home.mineLede": "Sabitlenen ve son kullanılan araçlar. Yalnızca bu tarayıcıda saklanır.",
     "home.filter": "Şu araçları göster",

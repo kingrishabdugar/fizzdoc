@@ -261,6 +261,8 @@ export function openScanner(root: HTMLElement) {
     still.hidden = true;
     video.hidden = false;
     stage.hidden = false;
+    // Bring the camera box into view, so nobody has to scroll to find it.
+    stage.scrollIntoView({ block: 'center' });
     cameraButton.textContent = t('scan.stop');
     status.textContent = t('scan.looking');
     void setUpTools();

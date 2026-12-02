@@ -32,13 +32,23 @@ test('reads a QR code and a barcode from photos, and offers the right action for
   expect(download.suggestedFilename()).toBe('scanned-codes.csv');
 });
 
-test('on a phone, the home page has a Scan button at the bottom that opens the camera scanner', async ({ browser, baseURL }) => {
+test('on a phone, the home page has a Scan QR button that opens the camera, already in view', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ baseURL, viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
+  // A stand-in camera: a plain canvas stream, so the test needs no real device or permission prompt.
+  await page.addInitScript(() => {
+    navigator.mediaDevices.getUserMedia = async () => {
+      const canvas = Object.assign(document.createElement('canvas'), { width: 640, height: 480 });
+      canvas.getContext('2d')!.fillRect(0, 0, 640, 480);
+      return canvas.captureStream();
+    };
+  });
   await page.goto('/');
-  const scan = page.getByRole('link', { name: 'Scan', exact: true });
+  const scan = page.getByRole('link', { name: 'Scan QR', exact: true });
   await expect(scan).toBeInViewport();
   await expect(scan).toHaveAttribute('href', '/qr-code-scanner/#camera');
+  await scan.click();
+  await expect(page.getByLabel('Camera view')).toBeInViewport();
   await context.close();
 });
 

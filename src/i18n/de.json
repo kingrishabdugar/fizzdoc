@@ -598,7 +598,7 @@
     "scan.warnIp": "Der Link führt zu einer reinen Zahlenadresse, nicht zu einem Websitenamen.",
     "scan.warnAt": "Die echte Website ist {host}: Der Teil vor @ soll nur täuschen.",
     "scan.warnShort": "Kurzlink: Wohin er führt, sieht man erst nach dem Öffnen.",
-    "home.scan": "Scannen",
+    "home.scan": "QR scannen",
     "home.mine": "Ihre Werkzeuge",
     "home.mineLede": "Angeheftete und zuletzt genutzte Werkzeuge. Nur in diesem Browser gespeichert.",
     "home.filter": "Werkzeuge zeigen für",
