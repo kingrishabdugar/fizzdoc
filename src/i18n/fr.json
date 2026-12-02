@@ -598,7 +598,7 @@
     "scan.warnIp": "Le lien mène à une adresse en chiffres, pas au nom d’un site.",
     "scan.warnAt": "Le vrai site est {host} : la partie avant @ ne sert qu’à tromper.",
     "scan.warnShort": "Lien raccourci : impossible de voir où il mène avant de l’ouvrir.",
-    "home.scan": "Scanner",
+    "home.scan": "Scanner QR",
     "home.mine": "Vos outils",
     "home.mineLede": "Outils épinglés et utilisés récemment. Gardés seulement dans ce navigateur.",
     "home.filter": "Afficher les outils pour",

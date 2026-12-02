@@ -598,7 +598,7 @@
     "scan.warnIp": "Tautan menuju alamat berupa angka, bukan nama situs web.",
     "scan.warnAt": "Situs aslinya {host}: bagian sebelum @ hanya untuk menyesatkan.",
     "scan.warnShort": "Tautan pendek: tujuannya tidak terlihat sampai dibuka.",
-    "home.scan": "Pindai",
+    "home.scan": "Pindai QR",
     "home.mine": "Alat Anda",
     "home.mineLede": "Alat yang disematkan dan baru dipakai. Hanya disimpan di peramban ini.",
     "home.filter": "Tampilkan alat untuk",

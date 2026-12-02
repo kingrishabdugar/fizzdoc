@@ -519,7 +519,7 @@ export const UI = {
   'scan.warnIp': "The link goes to a bare number address, not a website name.",
   'scan.warnAt': "The real website is {host}: the part before @ is only there to mislead.",
   'scan.warnShort': "Short link: you can’t see where it goes until it is opened.",
-  'home.scan': "Scan",
+  'home.scan': "Scan QR",
   'qr.saved': 'Saved {name}.',
   'qr.copied': 'Copied. Paste it anywhere.',
   'qr.copyFailed': 'This browser could not copy the image. Use Download instead.',

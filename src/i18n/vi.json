@@ -598,7 +598,7 @@
     "scan.warnIp": "Liên kết dẫn tới địa chỉ chỉ toàn số, không phải tên trang web.",
     "scan.warnAt": "Trang web thật là {host}: phần trước @ chỉ để đánh lừa.",
     "scan.warnShort": "Liên kết rút gọn: không thấy nó dẫn đến đâu cho tới khi mở.",
-    "home.scan": "Quét",
+    "home.scan": "Quét QR",
     "home.mine": "Công cụ của bạn",
     "home.mineLede": "Công cụ đã ghim và dùng gần đây. Chỉ lưu trong trình duyệt này.",
     "home.filter": "Hiện công cụ cho",

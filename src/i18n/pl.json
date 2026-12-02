@@ -598,7 +598,7 @@
     "scan.warnIp": "Link prowadzi do adresu z samych cyfr, a nie do nazwy strony.",
     "scan.warnAt": "Prawdziwa strona to {host}: część przed @ ma tylko wprowadzić w błąd.",
     "scan.warnShort": "Skrócony link: nie widać, dokąd prowadzi, dopóki go nie otworzysz.",
-    "home.scan": "Skanuj",
+    "home.scan": "Skanuj QR",
     "home.mine": "Twoje narzędzia",
     "home.mineLede": "Przypięte i ostatnio używane narzędzia. Zapisane tylko w tej przeglądarce.",
     "home.filter": "Pokaż narzędzia dla",
