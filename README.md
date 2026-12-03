@@ -30,7 +30,7 @@
   <img src="https://img.shields.io/badge/tools-95-e5322d?style=flat-square" alt="95 tools">
   <img src="https://img.shields.io/badge/languages-17-2f6fdb?style=flat-square" alt="17 languages">
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-8b5cf6?style=flat-square" alt="PRs welcome"></a>
-  <a href="https://www.npmjs.com/package/fizzdoc-mcp"><img src="https://img.shields.io/npm/v/fizzdoc-mcp?style=flat-square&label=MCP%20server&color=cb3837" alt="fizzdoc-mcp on npm"></a>
+  <a href="https://www.npmjs.com/package/fizzdoc-mcp"><img src="https://img.shields.io/npm/v/fizzdoc-mcp?style=flat-square&logo=npm&label=fizzdoc-mcp&color=cb3837" alt="fizzdoc-mcp on npm"></a>
 </p>
 
 <p align="center">
