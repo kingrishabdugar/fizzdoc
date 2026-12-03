@@ -1073,7 +1073,7 @@ Pages for people looking for a private, free replacement for a familiar tool (Fi
 - [Awesome PWA](https://github.com/hemanth/awesome-pwa), a curated list of installable web apps
 - [Tesseract OCR documentation](https://tesseract-ocr.github.io/tessdoc/User-Projects-%E2%80%93-3rdParty.html), third-party projects (Fizzdoc OCR PDF)
 - [Up For Grabs](https://up-for-grabs.net/#/filters?names=fizzdoc), open-source projects welcoming new contributors
-- The MCP server: [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.kingrishabdugar/fizzdoc), [Glama](https://glama.ai/mcp/servers/kingrishabdugar/fizzdoc), [mcpservers.org](https://mcpservers.org/servers/github-com-kingrishabdugar-fizzdoc-tree-main-mcp), [npm](https://www.npmjs.com/package/fizzdoc-mcp)
+- The MCP server: [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.kingrishabdugar/fizzdoc), [Glama](https://glama.ai/mcp/servers/kingrishabdugar/fizzdoc), [Serverdex](https://serverdex.io/server/io-github-kingrishabdugar-fizzdoc), [mcpservers.org](https://mcpservers.org/servers/github-com-kingrishabdugar-fizzdoc-tree-main-mcp), [npm](https://www.npmjs.com/package/fizzdoc-mcp)
 
 ## Source
 

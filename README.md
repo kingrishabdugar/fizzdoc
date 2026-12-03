@@ -146,7 +146,7 @@ Most free online file tools ask you to upload your contract, payslip, bank state
 
 Fizzdoc also runs as a local [MCP](https://modelcontextprotocol.io) server, so Claude Code, Codex, Claude Desktop, Cursor and other AI agents can merge, split, rotate, protect or unlock PDFs and trim, split or join MP3/M4A **on your machine**, with nothing uploaded.
 
-[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/github-com-kingrishabdugar-fizzdoc-tree-main-mcp) [![Fizzdoc MCP server on Glama](https://glama.ai/mcp/servers/kingrishabdugar/fizzdoc/badges/score.svg)](https://glama.ai/mcp/servers/kingrishabdugar/fizzdoc)
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/github-com-kingrishabdugar-fizzdoc-tree-main-mcp) [![Fizzdoc MCP server on Glama](https://glama.ai/mcp/servers/kingrishabdugar/fizzdoc/badges/score.svg)](https://glama.ai/mcp/servers/kingrishabdugar/fizzdoc) [![Fizzdoc listed on Serverdex](https://serverdex.io/brand/badge.svg)](https://serverdex.io/server/io-github-kingrishabdugar-fizzdoc?utm_source=badge)
 
 It's published on npm as [`fizzdoc-mcp`](https://www.npmjs.com/package/fizzdoc-mcp). The tools:
 
@@ -310,7 +310,7 @@ If Fizzdoc saved you from uploading something private, **[give it a star](https:
 - [Awesome PWA](https://github.com/hemanth/awesome-pwa): installable web apps
 - [Tesseract OCR documentation](https://tesseract-ocr.github.io/tessdoc/User-Projects-%E2%80%93-3rdParty.html): third-party projects, under PDF to searchable PDF
 - [Up For Grabs](https://up-for-grabs.net/#/filters?names=fizzdoc): open-source projects with issues for new contributors
-- MCP server: the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.kingrishabdugar/fizzdoc), [Glama](https://glama.ai/mcp/servers/kingrishabdugar/fizzdoc), [mcpservers.org](https://mcpservers.org/servers/github-com-kingrishabdugar-fizzdoc-tree-main-mcp) and [npm](https://www.npmjs.com/package/fizzdoc-mcp)
+- MCP server: the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.kingrishabdugar/fizzdoc), [Glama](https://glama.ai/mcp/servers/kingrishabdugar/fizzdoc), [Serverdex](https://serverdex.io/server/io-github-kingrishabdugar-fizzdoc), [mcpservers.org](https://mcpservers.org/servers/github-com-kingrishabdugar-fizzdoc-tree-main-mcp) and [npm](https://www.npmjs.com/package/fizzdoc-mcp)
 
 ## 🙏 Credits
 
