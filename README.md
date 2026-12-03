@@ -30,6 +30,13 @@
   <img src="https://img.shields.io/badge/tools-95-e5322d?style=flat-square" alt="95 tools">
   <img src="https://img.shields.io/badge/languages-17-2f6fdb?style=flat-square" alt="17 languages">
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-8b5cf6?style=flat-square" alt="PRs welcome"></a>
+  <a href="https://www.npmjs.com/package/fizzdoc-mcp"><img src="https://img.shields.io/npm/v/fizzdoc-mcp?style=flat-square&label=MCP%20server&color=cb3837" alt="fizzdoc-mcp on npm"></a>
+</p>
+
+<p align="center">
+  <a href="https://glama.ai/mcp/servers/kingrishabdugar/fizzdoc"><img src="https://glama.ai/mcp/servers/kingrishabdugar/fizzdoc/badges/score.svg" alt="Fizzdoc MCP server on Glama" height="28"></a>
+  <a href="https://serverdex.io/server/io-github-kingrishabdugar-fizzdoc?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="Fizzdoc — listed on Serverdex" height="28"></a>
+  <a href="https://mcpservers.org/servers/github-com-kingrishabdugar-fizzdoc-tree-main-mcp"><img src="https://mcpservers.org/badge.svg" alt="Listed on mcpservers.org" height="28"></a>
 </p>
 
 <p align="center">
@@ -145,8 +152,6 @@ Most free online file tools ask you to upload your contract, payslip, bank state
 ## 🤖 Use it from AI agents (MCP)
 
 Fizzdoc also runs as a local [MCP](https://modelcontextprotocol.io) server, so Claude Code, Codex, Claude Desktop, Cursor and other AI agents can merge, split, rotate, protect or unlock PDFs and trim, split or join MP3/M4A **on your machine**, with nothing uploaded.
-
-[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/github-com-kingrishabdugar-fizzdoc-tree-main-mcp) [![Fizzdoc MCP server on Glama](https://glama.ai/mcp/servers/kingrishabdugar/fizzdoc/badges/score.svg)](https://glama.ai/mcp/servers/kingrishabdugar/fizzdoc) [![Fizzdoc listed on Serverdex](https://serverdex.io/brand/badge.svg)](https://serverdex.io/server/io-github-kingrishabdugar-fizzdoc?utm_source=badge)
 
 It's published on npm as [`fizzdoc-mcp`](https://www.npmjs.com/package/fizzdoc-mcp). The tools:
 
