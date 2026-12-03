@@ -31,6 +31,7 @@
   <img src="https://img.shields.io/badge/languages-17-2f6fdb?style=flat-square" alt="17 languages">
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-8b5cf6?style=flat-square" alt="PRs welcome"></a>
   <a href="https://www.npmjs.com/package/fizzdoc-mcp"><img src="https://img.shields.io/npm/v/fizzdoc-mcp?style=flat-square&logo=npm&label=fizzdoc-mcp&color=cb3837" alt="fizzdoc-mcp on npm"></a>
+  <a href="https://latlas.dev/en/mcp/io.github.kingrishabdugar/fizzdoc"><img src="https://latlas.dev/badge/statut/mcp/io.github.kingrishabdugar/fizzdoc.svg?lang=en" alt="Verified author on L’Atlas"></a>
 </p>
 
 <p align="center">
@@ -315,7 +316,7 @@ If Fizzdoc saved you from uploading something private, **[give it a star](https:
 - [Awesome PWA](https://github.com/hemanth/awesome-pwa): installable web apps
 - [Tesseract OCR documentation](https://tesseract-ocr.github.io/tessdoc/User-Projects-%E2%80%93-3rdParty.html): third-party projects, under PDF to searchable PDF
 - [Up For Grabs](https://up-for-grabs.net/#/filters?names=fizzdoc): open-source projects with issues for new contributors
-- MCP server: the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.kingrishabdugar/fizzdoc), [Glama](https://glama.ai/mcp/servers/kingrishabdugar/fizzdoc), [Serverdex](https://serverdex.io/server/io-github-kingrishabdugar-fizzdoc), [mcpservers.org](https://mcpservers.org/servers/github-com-kingrishabdugar-fizzdoc-tree-main-mcp) and [npm](https://www.npmjs.com/package/fizzdoc-mcp)
+- MCP server: the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.kingrishabdugar/fizzdoc), [Glama](https://glama.ai/mcp/servers/kingrishabdugar/fizzdoc), [Serverdex](https://serverdex.io/server/io-github-kingrishabdugar-fizzdoc), [L’Atlas](https://latlas.dev/en/mcp/io.github.kingrishabdugar/fizzdoc), [mcpservers.org](https://mcpservers.org/servers/github-com-kingrishabdugar-fizzdoc-tree-main-mcp) and [npm](https://www.npmjs.com/package/fizzdoc-mcp)
 
 ## 🙏 Credits
 
