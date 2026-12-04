@@ -605,7 +605,45 @@
     "home.all": "Tous",
     "pin.add": "Épingler {name}",
     "pin.page": "Épingler à l’accueil",
-    "pin.pageOn": "Épinglé à l’accueil"
+    "pin.pageOn": "Épinglé à l’accueil",
+    "np.text": "Votre note (texte brut ou Markdown)",
+    "np.format": "Mise en forme",
+    "np.bold": "Gras (Ctrl+B)",
+    "np.italic": "Italique (Ctrl+I)",
+    "np.strike": "Barré",
+    "np.heading": "Titre",
+    "np.bullets": "Liste à puces",
+    "np.numbers": "Liste numérotée",
+    "np.task": "Liste de tâches",
+    "np.quote": "Citation",
+    "np.code": "Code",
+    "np.link": "Lien (Ctrl+K)",
+    "np.table": "Tableau",
+    "np.column": "Colonne",
+    "np.linkText": "texte du lien",
+    "np.view": "Affichage",
+    "np.write": "Écrire",
+    "np.split": "Côte à côte",
+    "np.preview": "Aperçu",
+    "np.previewTitle": "Aperçu",
+    "np.notes": "Vos notes",
+    "np.new": "Nouvelle note",
+    "np.delete": "Supprimer",
+    "np.deleteConfirm": "Supprimer « {title} » ? Cette action est irréversible.",
+    "np.open": "Ouvrir un fichier",
+    "np.untitled": "Sans titre",
+    "np.downloadMd": "Télécharger en .md",
+    "np.downloadTxt": "Télécharger en .txt",
+    "np.downloadHtml": "Télécharger en .html",
+    "np.pdf": "Enregistrer en PDF",
+    "np.saving": "Enregistrement…",
+    "np.saved": "Enregistré dans ce navigateur",
+    "np.notSaved": "Non enregistré : ce navigateur bloque le stockage ici. Téléchargez une copie pour la conserver.",
+    "np.count": "{words} mots · {chars} caractères",
+    "np.tooBig": "Ce fichier dépasse 5 Mo, trop gros pour le bloc-notes. Ouvrez-le dans un éditeur de texte.",
+    "np.diagramError": "Ce diagramme contient une erreur : {detail}",
+    "np.warn": "Les notes restent uniquement dans ce navigateur, sur cet appareil. Effacer les données du navigateur les supprime, alors téléchargez une copie de ce que vous voulez garder.",
+    "np.welcome": "# Bienvenue dans votre bloc-notes\n\nÉcrivez en texte brut, ou utilisez **Markdown** pour mettre en forme. L’aperçu se met à jour pendant que vous tapez.\n\n- [x] Les notes sont enregistrées dans ce navigateur pendant que vous tapez\n- [ ] Essayez les boutons ci-dessus, ou Ctrl+B, Ctrl+I et Ctrl+K\n\n| Tapez ceci | Pour obtenir |\n| --- | --- |\n| `# Title` | un titre |\n| `**bold**` | **gras** |\n| `- [ ] task` | une case à cocher |\n\n> Un bloc de code marqué mermaid devient un diagramme.\n"
   },
   "home": {
     "title": "Fizzdoc — Outils PDF, éditeur photo et suppression de fond gratuits",
@@ -4059,6 +4097,53 @@
         "record narration over mp4 no upload",
         "chipmunk deep robot voice video free",
         "dub video locally no watermark"
+      ]
+    },
+    "notepad": {
+      "name": "Bloc-notes",
+      "summary": "Écrivez des notes en texte brut ou en Markdown avec aperçu en direct, enregistrées dans votre navigateur.",
+      "action": "Enregistrer en PDF",
+      "title": "Bloc-notes en ligne gratuit avec aperçu Markdown | Fizzdoc",
+      "description": "Bloc-notes en ligne gratuit : écrivez du texte ou du Markdown, voyez l’aperçu et enregistrez en PDF, HTML ou .md. Notes gardées dans votre navigateur.",
+      "h1": "Bloc-notes en ligne avec aperçu Markdown",
+      "lede": "Écrivez une note rapide, une liste de tâches ou un document entier. Utilisez du texte brut, ou du Markdown pour les titres, listes, listes de tâches, tableaux, code et diagrammes Mermaid, et voyez le résultat à côté pendant que vous tapez. Les notes sont enregistrées dans ce navigateur, sur cet appareil, et rien de ce que vous écrivez ne le quitte.",
+      "steps": [
+        "Commencez à taper. Les boutons ci-dessus ajoutent gras, listes, listes de tâches, liens et tableaux pour vous.",
+        "Regardez l’aperçu à côté du texte, ou passez à Écrire ou Aperçu pour n’en voir qu’un à la fois.",
+        "Téléchargez la note en .md, .txt ou .html, ou enregistrez-la en PDF."
+      ],
+      "faq": [
+        [
+          "Mes fichiers sont-ils envoyés quelque part ?",
+          "Non. Fizzdoc effectue tout le travail dans votre onglet de navigateur, grâce à des moteurs open source compilés en WebAssembly et en JavaScript. Votre fichier est lu depuis votre appareil, traité localement, puis le résultat est enregistré directement sur votre appareil. Vous pouvez le vérifier vous-même : ouvrez les outils de développement de votre navigateur, allez dans l'onglet Réseau et lancez une opération — aucune requête ne transporte votre fichier."
+        ],
+        [
+          "Où mes notes sont-elles enregistrées ?",
+          "Dans ce navigateur, sur cet appareil, pendant que vous tapez. Il n’y a ni compte ni copie ailleurs, donc effacer les données du navigateur les supprime, et elles n’apparaissent pas sur vos autres appareils. Téléchargez une copie de ce que vous voulez garder."
+        ],
+        [
+          "Qu’est-ce que Markdown ?",
+          "Une façon simple de mettre en forme du texte : # pour un titre, ** autour des mots pour le gras, - pour un élément de liste, - [ ] pour une case à cocher. Les boutons au-dessus du texte le tapent pour vous et l’aperçu montre le résultat. Du texte brut sans rien de tout cela fonctionne aussi."
+        ],
+        [
+          "Quel Markdown est pris en charge ?",
+          "Le Markdown de type GitHub : titres, gras, italique, barré, listes à puces, numérotées et de tâches, liens, citations, tableaux, blocs de code et lignes horizontales. Un bloc de code marqué mermaid devient un diagramme. Les images du web ne sont pas chargées, car la page ne se connecte jamais nulle part."
+        ],
+        [
+          "Cela ralentira-t-il mon téléphone ?",
+          "Non. C’est une simple zone de texte, et l’aperçu n’est dessiné que lorsque vous cessez de taper. La bibliothèque de diagrammes ne se charge que si une note contient un diagramme."
+        ],
+        [
+          "Est-ce que Fizzdoc est gratuit ?",
+          "Oui, et ça restera gratuit : pas d'inscription, pas de filigrane, pas de limite quotidienne et pas d'offre premium. Fizzdoc est open source sous licence Apache-2.0, donc n'importe qui peut faire tourner sa propre copie."
+        ]
+      ],
+      "keywords": [
+        "bloc-notes en ligne gratuit",
+        "éditeur Markdown avec aperçu",
+        "bloc-notes à sauvegarde automatique",
+        "éditeur de texte en ligne sans inscription",
+        "écrire des notes et enregistrer en PDF"
       ]
     }
   }

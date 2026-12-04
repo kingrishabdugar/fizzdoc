@@ -63,6 +63,7 @@
     "fflate": "^0.8.3",
     "gifenc": "^1.0.3",
     "gifuct-js": "^2.1.2",
+    "marked": "16.4.2",
     "mediabunny": "^1.66.4",
     "mermaid": "12.3.0",
     "pdf-lib": "^1.17.1",

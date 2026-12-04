@@ -605,7 +605,45 @@
     "home.all": "Todas",
     "pin.add": "Fijar {name}",
     "pin.page": "Fijar en inicio",
-    "pin.pageOn": "Fijada en inicio"
+    "pin.pageOn": "Fijada en inicio",
+    "np.text": "Tu nota (texto sin formato o Markdown)",
+    "np.format": "Formato",
+    "np.bold": "Negrita (Ctrl+B)",
+    "np.italic": "Cursiva (Ctrl+I)",
+    "np.strike": "Tachado",
+    "np.heading": "Título",
+    "np.bullets": "Lista con viñetas",
+    "np.numbers": "Lista numerada",
+    "np.task": "Lista de tareas",
+    "np.quote": "Cita",
+    "np.code": "Código",
+    "np.link": "Enlace (Ctrl+K)",
+    "np.table": "Tabla",
+    "np.column": "Columna",
+    "np.linkText": "texto del enlace",
+    "np.view": "Vista",
+    "np.write": "Escribir",
+    "np.split": "En paralelo",
+    "np.preview": "Vista previa",
+    "np.previewTitle": "Vista previa",
+    "np.notes": "Tus notas",
+    "np.new": "Nota nueva",
+    "np.delete": "Eliminar",
+    "np.deleteConfirm": "¿Eliminar “{title}”? No se puede deshacer.",
+    "np.open": "Abrir un archivo",
+    "np.untitled": "Sin título",
+    "np.downloadMd": "Descargar .md",
+    "np.downloadTxt": "Descargar .txt",
+    "np.downloadHtml": "Descargar .html",
+    "np.pdf": "Guardar como PDF",
+    "np.saving": "Guardando…",
+    "np.saved": "Guardado en este navegador",
+    "np.notSaved": "No guardado: este navegador bloquea el almacenamiento aquí. Descarga una copia para conservarla.",
+    "np.count": "{words} palabras · {chars} caracteres",
+    "np.tooBig": "Este archivo supera los 5 MB, demasiado grande para el bloc de notas. Ábrelo en un editor de texto.",
+    "np.diagramError": "Este diagrama tiene un error: {detail}",
+    "np.warn": "Las notas solo se guardan en este navegador y en este dispositivo. Si borras los datos del navegador, se pierden, así que descarga una copia de lo que quieras conservar.",
+    "np.welcome": "# Te damos la bienvenida a tu bloc de notas\n\nEscribe en texto sin formato, o usa **Markdown** para dar formato. La vista previa se actualiza mientras escribes.\n\n- [x] Las notas se guardan en este navegador mientras escribes\n- [ ] Prueba los botones de arriba, o Ctrl+B, Ctrl+I y Ctrl+K\n\n| Escribe esto | Para obtener |\n| --- | --- |\n| `# Title` | un título |\n| `**bold**` | **negrita** |\n| `- [ ] task` | una casilla |\n\n> Un bloque de código marcado como mermaid se convierte en un diagrama.\n"
   },
   "home": {
     "title": "Fizzdoc — Herramientas PDF, editor de fotos y quitar fondo gratis",
@@ -4059,6 +4097,53 @@
         "record narration over mp4 no upload",
         "chipmunk deep robot voice video free",
         "dub video locally no watermark"
+      ]
+    },
+    "notepad": {
+      "name": "Bloc de notas",
+      "summary": "Escribe notas en texto sin formato o Markdown con vista previa en vivo, guardadas en tu navegador.",
+      "action": "Guardar como PDF",
+      "title": "Bloc de notas online gratis con vista previa Markdown | Fizzdoc",
+      "description": "Bloc de notas online gratis: escribe texto o Markdown, mira la vista previa y guarda como PDF, HTML o .md. Las notas se quedan en tu navegador. Sin registro.",
+      "h1": "Bloc de notas online con vista previa de Markdown",
+      "lede": "Escribe una nota rápida, una lista de tareas o un documento entero. Usa texto sin formato, o Markdown para títulos, listas, listas de tareas, tablas, código y diagramas Mermaid, y mira el resultado al lado mientras escribes. Las notas se guardan en este navegador y en este dispositivo, y nada de lo que escribes sale de él.",
+      "steps": [
+        "Empieza a escribir. Los botones de arriba añaden negrita, listas, listas de tareas, enlaces y tablas por ti.",
+        "Mira la vista previa al lado del texto, o cambia a Escribir o Vista previa para ver una sola cada vez.",
+        "Descarga la nota como .md, .txt o .html, o guárdala como PDF."
+      ],
+      "faq": [
+        [
+          "¿Se suben mis archivos a algún sitio?",
+          "No. Fizzdoc hace todo el trabajo dentro de la pestaña de tu navegador, con motores de código abierto compilados a WebAssembly y JavaScript. Tu archivo se lee desde tu dispositivo, se procesa localmente y el resultado se guarda directamente en tu dispositivo. Puedes comprobarlo tú mismo: abre las herramientas de desarrollador de tu navegador, ve a la pestaña Red y ejecuta una tarea — ninguna solicitud lleva tu archivo."
+        ],
+        [
+          "¿Dónde se guardan mis notas?",
+          "En este navegador, en este dispositivo, mientras escribes. No hay cuenta ni copia en ningún otro sitio, así que borrar los datos del navegador las elimina, y no aparecen en tus otros dispositivos. Descarga una copia de lo que quieras conservar."
+        ],
+        [
+          "¿Qué es Markdown?",
+          "Una forma sencilla de dar formato al texto: # para un título, ** alrededor de las palabras para negrita, - para un elemento de lista, - [ ] para una casilla. Los botones sobre el texto lo escriben por ti y la vista previa muestra el resultado. El texto sin nada de esto también funciona."
+        ],
+        [
+          "¿Qué Markdown admite?",
+          "Markdown al estilo GitHub: títulos, negrita, cursiva, tachado, listas con viñetas, numeradas y de tareas, enlaces, citas, tablas, bloques de código y líneas horizontales. Un bloque de código marcado como mermaid se convierte en un diagrama. Las imágenes de la web no se cargan, porque la página nunca se conecta a ningún sitio."
+        ],
+        [
+          "¿Hará más lento mi móvil?",
+          "No. Es un cuadro de texto simple, y la vista previa se dibuja solo cuando dejas de escribir. La biblioteca de diagramas se carga solo si una nota tiene un diagrama."
+        ],
+        [
+          "¿Es gratis Fizzdoc?",
+          "Sí, y seguirá siendo gratis: sin registro, sin marca de agua, sin límite diario y sin plan premium. Fizzdoc es de código abierto bajo la licencia Apache-2.0, así que cualquiera puede ejecutar su propia copia."
+        ]
+      ],
+      "keywords": [
+        "bloc de notas online gratis",
+        "editor Markdown con vista previa",
+        "bloc de notas que se guarda solo",
+        "editor de texto online sin registro",
+        "escribir notas y guardar en PDF"
       ]
     }
   }

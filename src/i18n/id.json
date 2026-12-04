@@ -605,7 +605,45 @@
     "home.all": "Semua",
     "pin.add": "Sematkan {name}",
     "pin.page": "Sematkan di beranda",
-    "pin.pageOn": "Tersemat di beranda"
+    "pin.pageOn": "Tersemat di beranda",
+    "np.text": "Catatan Anda (teks biasa atau Markdown)",
+    "np.format": "Pemformatan",
+    "np.bold": "Tebal (Ctrl+B)",
+    "np.italic": "Miring (Ctrl+I)",
+    "np.strike": "Coret",
+    "np.heading": "Judul",
+    "np.bullets": "Daftar berpoin",
+    "np.numbers": "Daftar bernomor",
+    "np.task": "Daftar centang",
+    "np.quote": "Kutipan",
+    "np.code": "Kode",
+    "np.link": "Tautan (Ctrl+K)",
+    "np.table": "Tabel",
+    "np.column": "Kolom",
+    "np.linkText": "teks tautan",
+    "np.view": "Tampilan",
+    "np.write": "Tulis",
+    "np.split": "Berdampingan",
+    "np.preview": "Pratinjau",
+    "np.previewTitle": "Pratinjau",
+    "np.notes": "Catatan Anda",
+    "np.new": "Catatan baru",
+    "np.delete": "Hapus",
+    "np.deleteConfirm": "Hapus “{title}”? Ini tidak bisa dibatalkan.",
+    "np.open": "Buka file",
+    "np.untitled": "Tanpa judul",
+    "np.downloadMd": "Unduh .md",
+    "np.downloadTxt": "Unduh .txt",
+    "np.downloadHtml": "Unduh .html",
+    "np.pdf": "Simpan sebagai PDF",
+    "np.saving": "Menyimpan…",
+    "np.saved": "Tersimpan di peramban ini",
+    "np.notSaved": "Tidak tersimpan: peramban ini memblokir penyimpanan di sini. Unduh salinan agar tetap aman.",
+    "np.count": "{words} kata · {chars} karakter",
+    "np.tooBig": "File ini lebih dari 5 MB, terlalu besar untuk notepad. Buka di editor teks.",
+    "np.diagramError": "Diagram ini ada kesalahan: {detail}",
+    "np.warn": "Catatan hanya disimpan di peramban ini pada perangkat ini. Menghapus data peramban akan menghapusnya, jadi unduh salinan untuk apa pun yang ingin Anda simpan.",
+    "np.welcome": "# Selamat datang di notepad Anda\n\nTulis dengan teks biasa, atau gunakan **Markdown** untuk memformat. Pratinjau diperbarui saat Anda mengetik.\n\n- [x] Catatan tersimpan di peramban ini saat Anda mengetik\n- [ ] Coba tombol di atas, atau Ctrl+B, Ctrl+I, dan Ctrl+K\n\n| Ketik ini | Hasilnya |\n| --- | --- |\n| `# Title` | judul |\n| `**bold**` | **tebal** |\n| `- [ ] task` | kotak centang |\n\n> Blok kode yang ditandai mermaid menjadi diagram.\n"
   },
   "home": {
     "title": "Fizzdoc — Alat PDF, Editor Foto & Hapus Background Gratis",
@@ -4059,6 +4097,53 @@
         "record narration over mp4 no upload",
         "chipmunk deep robot voice video free",
         "dub video locally no watermark"
+      ]
+    },
+    "notepad": {
+      "name": "Notepad",
+      "summary": "Tulis catatan dalam teks biasa atau Markdown dengan pratinjau langsung, tersimpan di peramban Anda.",
+      "action": "Simpan sebagai PDF",
+      "title": "Notepad Online Gratis dengan Pratinjau Markdown | Fizzdoc",
+      "description": "Notepad online gratis: tulis teks atau Markdown, lihat pratinjau, simpan sebagai PDF, HTML, atau .md. Catatan tetap di peramban Anda. Tanpa daftar akun.",
+      "h1": "Notepad online dengan pratinjau Markdown",
+      "lede": "Tulis catatan cepat, daftar tugas, atau dokumen utuh. Pakai teks biasa, atau Markdown untuk judul, daftar, daftar centang, tabel, kode, dan diagram Mermaid, lalu lihat hasilnya di sebelahnya saat mengetik. Catatan tersimpan di peramban ini pada perangkat ini, dan tidak ada yang Anda tulis keluar darinya.",
+      "steps": [
+        "Mulai mengetik. Tombol di atas menambahkan huruf tebal, daftar, daftar centang, tautan, dan tabel untuk Anda.",
+        "Lihat pratinjau di sebelah teks, atau pindah ke Tulis atau Pratinjau untuk melihat satu per satu.",
+        "Unduh catatan sebagai .md, .txt, atau .html, atau simpan sebagai PDF."
+      ],
+      "faq": [
+        [
+          "Apakah file saya diunggah ke suatu tempat?",
+          "Tidak. Fizzdoc melakukan semua proses di dalam tab browser Anda, menggunakan mesin open source yang dikompilasi ke WebAssembly dan JavaScript. File Anda dibaca dari perangkat Anda, diproses secara lokal, dan hasilnya langsung disimpan kembali ke perangkat Anda. Anda bisa membuktikannya sendiri: buka developer tools browser Anda, lihat tab Network, lalu jalankan sebuah proses — tidak ada request yang membawa file Anda."
+        ],
+        [
+          "Di mana catatan saya disimpan?",
+          "Di peramban ini, pada perangkat ini, saat Anda mengetik. Tidak ada akun dan tidak ada salinan di tempat lain, jadi menghapus data peramban akan menghapus catatan, dan catatan tidak muncul di perangkat lain Anda. Unduh salinan untuk apa pun yang ingin Anda simpan."
+        ],
+        [
+          "Apa itu Markdown?",
+          "Cara sederhana untuk memformat teks: # untuk judul, ** di sekitar kata untuk tebal, - untuk butir daftar, - [ ] untuk kotak centang. Tombol di atas teks mengetikkannya untuk Anda, dan pratinjau menampilkan hasilnya. Teks biasa tanpa semua itu juga bisa."
+        ],
+        [
+          "Markdown apa saja yang didukung?",
+          "Markdown gaya GitHub: judul, tebal, miring, coret, daftar berpoin, bernomor, dan centang, tautan, kutipan, tabel, blok kode, dan garis horizontal. Blok kode yang ditandai mermaid menjadi diagram. Gambar dari web tidak dimuat, karena halaman tidak pernah terhubung ke mana pun."
+        ],
+        [
+          "Apakah ini akan memperlambat ponsel saya?",
+          "Tidak. Ini hanya kotak teks biasa, dan pratinjau baru digambar saat Anda berhenti mengetik. Pustaka diagram hanya dimuat jika catatan berisi diagram."
+        ],
+        [
+          "Apakah Fizzdoc gratis?",
+          "Ya, dan akan tetap gratis: tanpa daftar, tanpa watermark, tanpa batas harian, dan tanpa paket berbayar. Fizzdoc adalah open source di bawah lisensi Apache-2.0, jadi siapa pun bisa menjalankan salinannya sendiri."
+        ]
+      ],
+      "keywords": [
+        "notepad online gratis",
+        "editor Markdown dengan pratinjau",
+        "notepad yang menyimpan otomatis",
+        "editor teks online tanpa daftar",
+        "tulis catatan dan simpan ke PDF"
       ]
     }
   }

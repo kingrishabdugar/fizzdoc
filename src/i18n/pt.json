@@ -605,7 +605,45 @@
     "home.all": "Todas",
     "pin.add": "Fixar {name}",
     "pin.page": "Fixar no início",
-    "pin.pageOn": "Fixada no início"
+    "pin.pageOn": "Fixada no início",
+    "np.text": "Sua nota (texto simples ou Markdown)",
+    "np.format": "Formatação",
+    "np.bold": "Negrito (Ctrl+B)",
+    "np.italic": "Itálico (Ctrl+I)",
+    "np.strike": "Tachado",
+    "np.heading": "Título",
+    "np.bullets": "Lista com marcadores",
+    "np.numbers": "Lista numerada",
+    "np.task": "Lista de tarefas",
+    "np.quote": "Citação",
+    "np.code": "Código",
+    "np.link": "Link (Ctrl+K)",
+    "np.table": "Tabela",
+    "np.column": "Coluna",
+    "np.linkText": "texto do link",
+    "np.view": "Visualização",
+    "np.write": "Escrever",
+    "np.split": "Lado a lado",
+    "np.preview": "Pré-visualização",
+    "np.previewTitle": "Pré-visualização",
+    "np.notes": "Suas notas",
+    "np.new": "Nova nota",
+    "np.delete": "Excluir",
+    "np.deleteConfirm": "Excluir “{title}”? Isso não pode ser desfeito.",
+    "np.open": "Abrir um arquivo",
+    "np.untitled": "Sem título",
+    "np.downloadMd": "Baixar .md",
+    "np.downloadTxt": "Baixar .txt",
+    "np.downloadHtml": "Baixar .html",
+    "np.pdf": "Salvar como PDF",
+    "np.saving": "Salvando…",
+    "np.saved": "Salvo neste navegador",
+    "np.notSaved": "Não salvo: este navegador bloqueia o armazenamento aqui. Baixe uma cópia para guardar.",
+    "np.count": "{words} palavras · {chars} caracteres",
+    "np.tooBig": "Este arquivo tem mais de 5 MB, grande demais para o bloco de notas. Abra-o em um editor de texto.",
+    "np.diagramError": "Este diagrama tem um erro: {detail}",
+    "np.warn": "As notas ficam só neste navegador, neste dispositivo. Limpar os dados do navegador as apaga, então baixe uma cópia do que quiser guardar.",
+    "np.welcome": "# Boas-vindas ao seu bloco de notas\n\nEscreva em texto simples, ou use **Markdown** para formatar. A pré-visualização atualiza enquanto você digita.\n\n- [x] As notas são salvas neste navegador enquanto você digita\n- [ ] Experimente os botões acima, ou Ctrl+B, Ctrl+I e Ctrl+K\n\n| Digite isto | Para obter |\n| --- | --- |\n| `# Title` | um título |\n| `**bold**` | **negrito** |\n| `- [ ] task` | uma caixa de seleção |\n\n> Um bloco de código marcado como mermaid vira um diagrama.\n"
   },
   "home": {
     "title": "Fizzdoc — Ferramentas PDF, editor de fotos e remover fundo grátis",
@@ -4059,6 +4097,53 @@
         "record narration over mp4 no upload",
         "chipmunk deep robot voice video free",
         "dub video locally no watermark"
+      ]
+    },
+    "notepad": {
+      "name": "Bloco de notas",
+      "summary": "Escreva notas em texto simples ou Markdown com pré-visualização ao vivo, salvas no seu navegador.",
+      "action": "Salvar como PDF",
+      "title": "Bloco de notas online grátis com pré-visualização Markdown | Fizzdoc",
+      "description": "Bloco de notas online grátis: escreva texto ou Markdown, veja a prévia e salve como PDF, HTML ou .md. As notas ficam no seu navegador. Sem cadastro.",
+      "h1": "Bloco de notas online com pré-visualização de Markdown",
+      "lede": "Escreva uma nota rápida, uma lista de tarefas ou um documento inteiro. Use texto simples, ou Markdown para títulos, listas, listas de tarefas, tabelas, código e diagramas Mermaid, e veja o resultado ao lado enquanto digita. As notas ficam salvas neste navegador, neste dispositivo, e nada do que você escreve sai dele.",
+      "steps": [
+        "Comece a digitar. Os botões acima adicionam negrito, listas, listas de tarefas, links e tabelas para você.",
+        "Veja a pré-visualização ao lado do texto, ou mude para Escrever ou Pré-visualização para ver só uma de cada vez.",
+        "Baixe a nota como .md, .txt ou .html, ou salve como PDF."
+      ],
+      "faq": [
+        [
+          "Meus arquivos são enviados para algum lugar?",
+          "Não. O Fizzdoc faz todo o trabalho dentro da aba do seu navegador, usando mecanismos de código aberto compilados para WebAssembly e JavaScript. Seu arquivo é lido do seu dispositivo, processado localmente, e o resultado é salvo direto de volta nele. Você pode conferir por conta própria: abra as ferramentas de desenvolvedor do navegador, vá até a aba Rede e rode uma tarefa — nenhuma requisição leva seu arquivo."
+        ],
+        [
+          "Onde minhas notas ficam salvas?",
+          "Neste navegador, neste dispositivo, enquanto você digita. Não há conta nem cópia em outro lugar, então limpar os dados do navegador as apaga, e elas não aparecem nos seus outros dispositivos. Baixe uma cópia do que quiser guardar."
+        ],
+        [
+          "O que é Markdown?",
+          "Um jeito simples de formatar texto: # para um título, ** em volta das palavras para negrito, - para um item de lista, - [ ] para uma caixa de seleção. Os botões acima do texto digitam isso para você e a pré-visualização mostra o resultado. Texto simples sem nada disso também funciona."
+        ],
+        [
+          "Qual Markdown ele aceita?",
+          "Markdown no estilo do GitHub: títulos, negrito, itálico, tachado, listas com marcadores, numeradas e de tarefas, links, citações, tabelas, blocos de código e linhas horizontais. Um bloco de código marcado como mermaid vira um diagrama. Imagens da web não são carregadas, porque a página nunca se conecta a lugar nenhum."
+        ],
+        [
+          "Vai deixar meu celular lento?",
+          "Não. É uma caixa de texto simples, e a pré-visualização só é desenhada quando você para de digitar. A biblioteca de diagramas só carrega se uma nota tiver um diagrama."
+        ],
+        [
+          "O Fizzdoc é gratuito?",
+          "Sim, e vai continuar sendo grátis: sem cadastro, sem marca d'água, sem limite diário e sem plano premium. O Fizzdoc é open source sob a licença Apache-2.0, então qualquer um pode rodar sua própria cópia."
+        ]
+      ],
+      "keywords": [
+        "bloco de notas online grátis",
+        "editor Markdown com pré-visualização",
+        "bloco de notas que salva sozinho",
+        "editor de texto online sem cadastro",
+        "escrever notas e salvar em PDF"
       ]
     }
   }

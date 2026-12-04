@@ -605,7 +605,45 @@
     "home.all": "Wszystkie",
     "pin.add": "Przypnij {name}",
     "pin.page": "Przypnij na stronie głównej",
-    "pin.pageOn": "Przypięte na stronie głównej"
+    "pin.pageOn": "Przypięte na stronie głównej",
+    "np.text": "Twoja notatka (zwykły tekst lub Markdown)",
+    "np.format": "Formatowanie",
+    "np.bold": "Pogrubienie (Ctrl+B)",
+    "np.italic": "Kursywa (Ctrl+I)",
+    "np.strike": "Przekreślenie",
+    "np.heading": "Nagłówek",
+    "np.bullets": "Lista punktowana",
+    "np.numbers": "Lista numerowana",
+    "np.task": "Lista kontrolna",
+    "np.quote": "Cytat",
+    "np.code": "Kod",
+    "np.link": "Link (Ctrl+K)",
+    "np.table": "Tabela",
+    "np.column": "Kolumna",
+    "np.linkText": "tekst linku",
+    "np.view": "Widok",
+    "np.write": "Pisanie",
+    "np.split": "Obok siebie",
+    "np.preview": "Podgląd",
+    "np.previewTitle": "Podgląd",
+    "np.notes": "Twoje notatki",
+    "np.new": "Nowa notatka",
+    "np.delete": "Usuń",
+    "np.deleteConfirm": "Usunąć „{title}”? Tego nie można cofnąć.",
+    "np.open": "Otwórz plik",
+    "np.untitled": "Bez tytułu",
+    "np.downloadMd": "Pobierz .md",
+    "np.downloadTxt": "Pobierz .txt",
+    "np.downloadHtml": "Pobierz .html",
+    "np.pdf": "Zapisz jako PDF",
+    "np.saving": "Zapisywanie…",
+    "np.saved": "Zapisano w tej przeglądarce",
+    "np.notSaved": "Nie zapisano: ta przeglądarka blokuje tu pamięć. Pobierz kopię, aby ją zachować.",
+    "np.count": "{words} słów · {chars} znaków",
+    "np.tooBig": "Ten plik ma ponad 5 MB, za dużo dla notatnika. Otwórz go w edytorze tekstu.",
+    "np.diagramError": "Ten diagram zawiera błąd: {detail}",
+    "np.warn": "Notatki są przechowywane tylko w tej przeglądarce na tym urządzeniu. Wyczyszczenie danych przeglądarki je usuwa, więc pobierz kopię wszystkiego, co chcesz zachować.",
+    "np.welcome": "# Witaj w swoim notatniku\n\nPisz zwykłym tekstem albo użyj **Markdown** do formatowania. Podgląd odświeża się w trakcie pisania.\n\n- [x] Notatki zapisują się w tej przeglądarce w trakcie pisania\n- [ ] Wypróbuj przyciski powyżej albo Ctrl+B, Ctrl+I i Ctrl+K\n\n| Wpisz to | Otrzymasz |\n| --- | --- |\n| `# Title` | nagłówek |\n| `**bold**` | **pogrubienie** |\n| `- [ ] task` | pole wyboru |\n\n> Blok kodu oznaczony mermaid zamienia się w diagram.\n"
   },
   "home": {
     "title": "Fizzdoc — Darmowe narzędzia PDF, edytor zdjęć i usuwanie tła",
@@ -4059,6 +4097,53 @@
         "record narration over mp4 no upload",
         "chipmunk deep robot voice video free",
         "dub video locally no watermark"
+      ]
+    },
+    "notepad": {
+      "name": "Notatnik",
+      "summary": "Pisz notatki zwykłym tekstem lub w Markdown z podglądem na żywo, zapisane w Twojej przeglądarce.",
+      "action": "Zapisz jako PDF",
+      "title": "Darmowy notatnik online z podglądem Markdown | Fizzdoc",
+      "description": "Darmowy notatnik online: pisz tekst lub Markdown, oglądaj podgląd i zapisuj jako PDF, HTML lub .md. Notatki zostają w przeglądarce. Bez rejestracji.",
+      "h1": "Notatnik online z podglądem Markdown",
+      "lede": "Napisz szybką notatkę, listę zadań albo cały dokument. Użyj zwykłego tekstu albo Markdown do nagłówków, list, list kontrolnych, tabel, kodu i diagramów Mermaid, a wynik zobaczysz obok w trakcie pisania. Notatki zapisują się w tej przeglądarce na tym urządzeniu i nic, co napiszesz, jej nie opuszcza.",
+      "steps": [
+        "Zacznij pisać. Przyciski powyżej dodają pogrubienie, listy, listy kontrolne, linki i tabele za Ciebie.",
+        "Patrz na podgląd obok tekstu albo przełącz na Pisanie lub Podgląd, aby widzieć tylko jedno.",
+        "Pobierz notatkę jako .md, .txt lub .html albo zapisz ją jako PDF."
+      ],
+      "faq": [
+        [
+          "Czy moje pliki są gdzieś przesyłane?",
+          "Nie. Fizzdoc wykonuje całą pracę w karcie przeglądarki, korzystając z otwartoźródłowych silników skompilowanych do WebAssembly i JavaScript. Twój plik jest odczytywany z urządzenia, przetwarzany lokalnie, a wynik trafia od razu z powrotem na Twoje urządzenie. Możesz to sam sprawdzić: otwórz narzędzia deweloperskie przeglądarki, przejdź do zakładki Sieć i uruchom zadanie — żadne żądanie nie przenosi Twojego pliku."
+        ],
+        [
+          "Gdzie są zapisywane moje notatki?",
+          "W tej przeglądarce, na tym urządzeniu, w trakcie pisania. Nie ma konta ani kopii gdzie indziej, więc wyczyszczenie danych przeglądarki je usuwa, a na innych urządzeniach się nie pojawią. Pobierz kopię wszystkiego, co chcesz zachować."
+        ],
+        [
+          "Czym jest Markdown?",
+          "Prosty sposób formatowania tekstu: # dla nagłówka, ** wokół słów dla pogrubienia, - dla punktu listy, - [ ] dla pola wyboru. Przyciski nad tekstem wpisują to za Ciebie, a podgląd pokazuje wynik. Zwykły tekst bez tego też działa."
+        ],
+        [
+          "Jaki Markdown jest obsługiwany?",
+          "Markdown w stylu GitHub: nagłówki, pogrubienie, kursywa, przekreślenie, listy punktowane, numerowane i kontrolne, linki, cytaty, tabele, bloki kodu i linie poziome. Blok kodu oznaczony mermaid zamienia się w diagram. Obrazy z internetu nie są ładowane, bo strona nigdy się nigdzie nie łączy."
+        ],
+        [
+          "Czy spowolni mój telefon?",
+          "Nie. To zwykłe pole tekstowe, a podgląd rysuje się dopiero, gdy przestaniesz pisać. Biblioteka diagramów ładuje się tylko wtedy, gdy notatka zawiera diagram."
+        ],
+        [
+          "Czy Fizzdoc jest darmowy?",
+          "Tak, i zawsze będzie za darmo: bez rejestracji, bez znaku wodnego, bez dziennego limitu i bez płatnej wersji. Fizzdoc jest open source na licencji Apache-2.0, więc każdy może uruchomić własną kopię."
+        ]
+      ],
+      "keywords": [
+        "notatnik online za darmo",
+        "edytor Markdown z podglądem",
+        "notatnik z automatycznym zapisem",
+        "edytor tekstu online bez rejestracji",
+        "pisanie notatek i zapis do PDF"
       ]
     }
   }

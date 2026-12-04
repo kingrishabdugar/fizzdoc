@@ -605,7 +605,45 @@
     "home.all": "Alle",
     "pin.add": "{name} vastzetten",
     "pin.page": "Vastzetten op start",
-    "pin.pageOn": "Vastgezet op start"
+    "pin.pageOn": "Vastgezet op start",
+    "np.text": "Je notitie (platte tekst of Markdown)",
+    "np.format": "Opmaak",
+    "np.bold": "Vet (Ctrl+B)",
+    "np.italic": "Cursief (Ctrl+I)",
+    "np.strike": "Doorgestreept",
+    "np.heading": "Kop",
+    "np.bullets": "Lijst met opsommingstekens",
+    "np.numbers": "Genummerde lijst",
+    "np.task": "Checklist",
+    "np.quote": "Citaat",
+    "np.code": "Code",
+    "np.link": "Link (Ctrl+K)",
+    "np.table": "Tabel",
+    "np.column": "Kolom",
+    "np.linkText": "linktekst",
+    "np.view": "Weergave",
+    "np.write": "Schrijven",
+    "np.split": "Naast elkaar",
+    "np.preview": "Voorbeeld",
+    "np.previewTitle": "Voorbeeld",
+    "np.notes": "Je notities",
+    "np.new": "Nieuwe notitie",
+    "np.delete": "Verwijderen",
+    "np.deleteConfirm": "“{title}” verwijderen? Dit kan niet ongedaan worden gemaakt.",
+    "np.open": "Een bestand openen",
+    "np.untitled": "Zonder titel",
+    "np.downloadMd": ".md downloaden",
+    "np.downloadTxt": ".txt downloaden",
+    "np.downloadHtml": ".html downloaden",
+    "np.pdf": "Opslaan als PDF",
+    "np.saving": "Opslaan…",
+    "np.saved": "Opgeslagen in deze browser",
+    "np.notSaved": "Niet opgeslagen: deze browser blokkeert hier opslag. Download een kopie om het te bewaren.",
+    "np.count": "{words} woorden · {chars} tekens",
+    "np.tooBig": "Dit bestand is groter dan 5 MB, te groot voor het notitieblok. Open het in een teksteditor.",
+    "np.diagramError": "Dit diagram bevat een fout: {detail}",
+    "np.warn": "Notities blijven alleen in deze browser op dit apparaat staan. Als je de browsergegevens wist, zijn ze weg, dus download een kopie van alles wat je wilt bewaren.",
+    "np.welcome": "# Welkom bij je notitieblok\n\nSchrijf in platte tekst, of gebruik **Markdown** voor opmaak. Het voorbeeld wordt bijgewerkt terwijl je typt.\n\n- [x] Notities worden in deze browser opgeslagen terwijl je typt\n- [ ] Probeer de knoppen hierboven, of Ctrl+B, Ctrl+I en Ctrl+K\n\n| Typ dit | Resultaat |\n| --- | --- |\n| `# Title` | een kop |\n| `**bold**` | **vet** |\n| `- [ ] task` | een selectievakje |\n\n> Een codeblok met de markering mermaid wordt een diagram.\n"
   },
   "home": {
     "title": "Fizzdoc — Gratis PDF-tools, foto-editor en achtergrond verwijderen",
@@ -4059,6 +4097,53 @@
         "record narration over mp4 no upload",
         "chipmunk deep robot voice video free",
         "dub video locally no watermark"
+      ]
+    },
+    "notepad": {
+      "name": "Notitieblok",
+      "summary": "Schrijf notities in platte tekst of Markdown met live voorbeeld, opgeslagen in je browser.",
+      "action": "Opslaan als PDF",
+      "title": "Gratis online notitieblok met Markdown-voorbeeld | Fizzdoc",
+      "description": "Gratis online notitieblok: schrijf tekst of Markdown, zie het voorbeeld en sla op als PDF, HTML of .md. Notities blijven in je browser. Zonder account.",
+      "h1": "Online notitieblok met Markdown-voorbeeld",
+      "lede": "Schrijf een snelle notitie, een to-dolijst of een heel document. Gebruik platte tekst, of Markdown voor koppen, lijsten, checklists, tabellen, code en Mermaid-diagrammen, en zie het resultaat ernaast terwijl je typt. Notities worden in deze browser op dit apparaat opgeslagen, en niets van wat je schrijft verlaat het.",
+      "steps": [
+        "Begin met typen. De knoppen hierboven voegen vet, lijsten, checklists, links en tabellen voor je toe.",
+        "Bekijk het voorbeeld naast de tekst, of schakel naar Schrijven of Voorbeeld om er één tegelijk te zien.",
+        "Download de notitie als .md, .txt of .html, of sla hem op als PDF."
+      ],
+      "faq": [
+        [
+          "Worden mijn bestanden ergens geüpload?",
+          "Nee. Fizzdoc doet het werk in je browsertab, met opensource-engines die zijn gecompileerd naar WebAssembly en JavaScript. Je bestand wordt van je apparaat gelezen, lokaal verwerkt, en het resultaat wordt direct weer op je apparaat opgeslagen. Je kunt dit zelf controleren: open de ontwikkelaarstools van je browser, ga naar het tabblad Netwerk en voer een taak uit — er wordt geen enkel verzoek met je bestand verstuurd."
+        ],
+        [
+          "Waar worden mijn notities opgeslagen?",
+          "In deze browser, op dit apparaat, terwijl je typt. Er is geen account en geen kopie ergens anders, dus als je de browsergegevens wist, zijn de notities weg, en ze verschijnen niet op je andere apparaten. Download een kopie van alles wat je wilt bewaren."
+        ],
+        [
+          "Wat is Markdown?",
+          "Een eenvoudige manier om tekst op te maken: # voor een kop, ** om woorden voor vet, - voor een lijstitem, - [ ] voor een selectievakje. De knoppen boven de tekst typen het voor je en het voorbeeld toont het resultaat. Platte tekst zonder dit alles werkt ook."
+        ],
+        [
+          "Welke Markdown wordt ondersteund?",
+          "Markdown in GitHub-stijl: koppen, vet, cursief, doorgestreept, lijsten met opsommingstekens, genummerde lijsten en checklists, links, citaten, tabellen, codeblokken en horizontale lijnen. Een codeblok met de markering mermaid wordt een diagram. Afbeeldingen van het web worden niet geladen, omdat de pagina nooit verbinding maakt."
+        ],
+        [
+          "Maakt het mijn telefoon trager?",
+          "Nee. Het is een gewoon tekstvak, en het voorbeeld wordt pas getekend als je even stopt met typen. De diagrambibliotheek wordt alleen geladen als een notitie een diagram bevat."
+        ],
+        [
+          "Is Fizzdoc gratis?",
+          "Ja, en het blijft gratis: geen account, geen watermerk, geen dagelijkse limiet en geen premium-abonnement. Fizzdoc is open source onder de Apache-2.0-licentie, dus iedereen kan zijn eigen versie draaien."
+        ]
+      ],
+      "keywords": [
+        "online notitieblok gratis",
+        "Markdown editor met voorbeeld",
+        "notitieblok dat automatisch opslaat",
+        "online teksteditor zonder account",
+        "notities schrijven en opslaan als PDF"
       ]
     }
   }
