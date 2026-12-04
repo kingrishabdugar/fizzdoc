@@ -168,7 +168,10 @@ export async function openNotepad(root: HTMLElement) {
   panes.append(area, frame);
   root.replaceChildren(top, bar, panes, status, downloads, warning);
 
-  const ready = new Promise<Document>((resolve) => (frame.onload = () => resolve(frame.contentDocument!)));
+  // Ready once our own page is in the frame, not the blank one a new frame starts with.
+  const ready = new Promise<Document>(
+    (resolve) => (frame.onload = () => frame.contentDocument?.head.querySelector('style') && resolve(frame.contentDocument)),
+  );
   frame.srcdoc = htmlDocument(t('np.previewTitle'), '');
   void ready.then((doc) => {
     // Links open in a new tab; nothing inside the preview can navigate the page.
