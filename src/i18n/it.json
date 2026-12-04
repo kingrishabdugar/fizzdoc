@@ -641,7 +641,14 @@
     "np.tooBig": "Questo file supera i 5 MB, troppo grande per il blocco note. Aprilo in un editor di testo.",
     "np.diagramError": "Questo diagramma contiene un errore: {detail}",
     "np.warn": "Le note restano solo in questo browser, su questo dispositivo. Cancellando i dati del browser vanno perse, quindi scarica una copia di ciò che vuoi conservare.",
-    "np.welcome": "# Benvenuto nel tuo blocco note\n\nScrivi in testo semplice, oppure usa **Markdown** per formattare. L’anteprima si aggiorna mentre scrivi.\n\n- [x] Le note si salvano in questo browser mentre scrivi\n- [ ] Prova i pulsanti qui sopra, oppure Ctrl+B, Ctrl+I e Ctrl+K\n\n| Scrivi questo | Per ottenere |\n| --- | --- |\n| `# Title` | un titolo |\n| `**bold**` | **grassetto** |\n| `- [ ] task` | una casella |\n\n> Un blocco di codice contrassegnato mermaid diventa un diagramma.\n"
+    "np.welcome": "# Benvenuto nel tuo blocco note\n\nScrivi in testo semplice, oppure usa **Markdown** per formattare. L’anteprima si aggiorna mentre scrivi.\n\n- [x] Le note si salvano in questo browser mentre scrivi\n- [ ] Prova i pulsanti qui sopra, oppure Ctrl+B, Ctrl+I e Ctrl+K\n\n| Scrivi questo | Per ottenere |\n| --- | --- |\n| `# Title` | un titolo |\n| `**bold**` | **grassetto** |\n| `- [ ] task` | una casella |\n\n> Un blocco di codice contrassegnato mermaid diventa un diagramma.\n",
+    "np.page": "Pagina",
+    "np.markdown": "Markdown",
+    "np.slash": "Digita / per titoli, elenchi, liste di controllo, tabelle e altro",
+    "np.blocks": "Blocchi",
+    "np.diagram": "Diagramma",
+    "np.divider": "Divisore",
+    "np.linkAddress": "Indirizzo del link"
   },
   "home": {
     "title": "Fizzdoc — Strumenti PDF, editor foto e rimozione sfondo gratis",
@@ -4107,7 +4114,7 @@
       "lede": "Scrivi una nota veloce, una lista di cose da fare o un documento intero. Usa testo semplice, oppure Markdown per titoli, elenchi, liste di controllo, tabelle, codice e diagrammi Mermaid, e guarda il risultato accanto mentre scrivi. Le note si salvano in questo browser, su questo dispositivo, e nulla di ciò che scrivi ne esce.",
       "steps": [
         "Inizia a scrivere. I pulsanti qui sopra aggiungono grassetto, elenchi, liste di controllo, link e tabelle al posto tuo.",
-        "Guarda l’anteprima accanto al testo, oppure passa a Scrivi o Anteprima per vederne una alla volta.",
+        "Scrivi sulla pagina: # e uno spazio creano un titolo, [] una casella, e / apre un menu di blocchi. Oppure passa a Markdown, o a Affiancati.",
         "Scarica la nota come .md, .txt o .html, oppure salvala come PDF."
       ],
       "faq": [

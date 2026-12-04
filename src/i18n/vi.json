@@ -641,7 +641,14 @@
     "np.tooBig": "Tệp này lớn hơn 5 MB, quá lớn cho sổ ghi chú. Hãy mở nó bằng trình soạn thảo văn bản.",
     "np.diagramError": "Sơ đồ này có lỗi: {detail}",
     "np.warn": "Ghi chú chỉ được giữ trong trình duyệt này trên thiết bị này. Xóa dữ liệu trình duyệt sẽ làm mất chúng, nên hãy tải một bản sao của những gì bạn muốn giữ.",
-    "np.welcome": "# Chào mừng đến với sổ ghi chú của bạn\n\nViết bằng văn bản thuần, hoặc dùng **Markdown** để định dạng. Phần xem trước cập nhật khi bạn gõ.\n\n- [x] Ghi chú được lưu trong trình duyệt này khi bạn gõ\n- [ ] Thử các nút phía trên, hoặc Ctrl+B, Ctrl+I và Ctrl+K\n\n| Gõ cái này | Để có |\n| --- | --- |\n| `# Title` | một tiêu đề |\n| `**bold**` | **in đậm** |\n| `- [ ] task` | một ô đánh dấu |\n\n> Khối mã đánh dấu mermaid sẽ thành sơ đồ.\n"
+    "np.welcome": "# Chào mừng đến với sổ ghi chú của bạn\n\nViết bằng văn bản thuần, hoặc dùng **Markdown** để định dạng. Phần xem trước cập nhật khi bạn gõ.\n\n- [x] Ghi chú được lưu trong trình duyệt này khi bạn gõ\n- [ ] Thử các nút phía trên, hoặc Ctrl+B, Ctrl+I và Ctrl+K\n\n| Gõ cái này | Để có |\n| --- | --- |\n| `# Title` | một tiêu đề |\n| `**bold**` | **in đậm** |\n| `- [ ] task` | một ô đánh dấu |\n\n> Khối mã đánh dấu mermaid sẽ thành sơ đồ.\n",
+    "np.page": "Trang",
+    "np.markdown": "Markdown",
+    "np.slash": "Gõ / để chèn tiêu đề, danh sách, danh sách việc cần làm, bảng và nhiều hơn nữa",
+    "np.blocks": "Khối",
+    "np.diagram": "Sơ đồ",
+    "np.divider": "Đường phân cách",
+    "np.linkAddress": "Địa chỉ liên kết"
   },
   "home": {
     "title": "Fizzdoc — Công cụ PDF, chỉnh sửa ảnh và xóa phông miễn phí",
@@ -4107,7 +4114,7 @@
       "lede": "Viết một ghi chú nhanh, danh sách việc cần làm hoặc cả một tài liệu. Dùng văn bản thuần, hoặc Markdown cho tiêu đề, danh sách, danh sách việc cần làm, bảng, mã và sơ đồ Mermaid, rồi xem kết quả ngay bên cạnh khi gõ. Ghi chú được lưu trong trình duyệt này trên thiết bị này, và không có gì bạn viết rời khỏi đó.",
       "steps": [
         "Bắt đầu gõ. Các nút phía trên thêm in đậm, danh sách, danh sách việc cần làm, liên kết và bảng giúp bạn.",
-        "Xem phần xem trước bên cạnh văn bản, hoặc chuyển sang Viết hoặc Xem trước để xem từng phần một.",
+        "Viết trên trang: # và dấu cách tạo tiêu đề, [] tạo hộp kiểm, và / mở menu các khối. Hoặc chuyển sang Markdown, hoặc Song song.",
         "Tải ghi chú về dạng .md, .txt hoặc .html, hoặc lưu thành PDF."
       ],
       "faq": [

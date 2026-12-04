@@ -641,7 +641,14 @@
     "np.tooBig": "Este archivo supera los 5 MB, demasiado grande para el bloc de notas. Ábrelo en un editor de texto.",
     "np.diagramError": "Este diagrama tiene un error: {detail}",
     "np.warn": "Las notas solo se guardan en este navegador y en este dispositivo. Si borras los datos del navegador, se pierden, así que descarga una copia de lo que quieras conservar.",
-    "np.welcome": "# Te damos la bienvenida a tu bloc de notas\n\nEscribe en texto sin formato, o usa **Markdown** para dar formato. La vista previa se actualiza mientras escribes.\n\n- [x] Las notas se guardan en este navegador mientras escribes\n- [ ] Prueba los botones de arriba, o Ctrl+B, Ctrl+I y Ctrl+K\n\n| Escribe esto | Para obtener |\n| --- | --- |\n| `# Title` | un título |\n| `**bold**` | **negrita** |\n| `- [ ] task` | una casilla |\n\n> Un bloque de código marcado como mermaid se convierte en un diagrama.\n"
+    "np.welcome": "# Te damos la bienvenida a tu bloc de notas\n\nEscribe en texto sin formato, o usa **Markdown** para dar formato. La vista previa se actualiza mientras escribes.\n\n- [x] Las notas se guardan en este navegador mientras escribes\n- [ ] Prueba los botones de arriba, o Ctrl+B, Ctrl+I y Ctrl+K\n\n| Escribe esto | Para obtener |\n| --- | --- |\n| `# Title` | un título |\n| `**bold**` | **negrita** |\n| `- [ ] task` | una casilla |\n\n> Un bloque de código marcado como mermaid se convierte en un diagrama.\n",
+    "np.page": "Página",
+    "np.markdown": "Markdown",
+    "np.slash": "Escribe / para títulos, listas, listas de tareas, tablas y más",
+    "np.blocks": "Bloques",
+    "np.diagram": "Diagrama",
+    "np.divider": "Divisor",
+    "np.linkAddress": "Dirección del enlace"
   },
   "home": {
     "title": "Fizzdoc — Herramientas PDF, editor de fotos y quitar fondo gratis",
@@ -4107,7 +4114,7 @@
       "lede": "Escribe una nota rápida, una lista de tareas o un documento entero. Usa texto sin formato, o Markdown para títulos, listas, listas de tareas, tablas, código y diagramas Mermaid, y mira el resultado al lado mientras escribes. Las notas se guardan en este navegador y en este dispositivo, y nada de lo que escribes sale de él.",
       "steps": [
         "Empieza a escribir. Los botones de arriba añaden negrita, listas, listas de tareas, enlaces y tablas por ti.",
-        "Mira la vista previa al lado del texto, o cambia a Escribir o Vista previa para ver una sola cada vez.",
+        "Escribe en la página: # y un espacio crea un título, [] una casilla, y / abre un menú de bloques. O cambia a Markdown, o a En paralelo.",
         "Descarga la nota como .md, .txt o .html, o guárdala como PDF."
       ],
       "faq": [

@@ -641,7 +641,14 @@
     "np.tooBig": "Dit bestand is groter dan 5 MB, te groot voor het notitieblok. Open het in een teksteditor.",
     "np.diagramError": "Dit diagram bevat een fout: {detail}",
     "np.warn": "Notities blijven alleen in deze browser op dit apparaat staan. Als je de browsergegevens wist, zijn ze weg, dus download een kopie van alles wat je wilt bewaren.",
-    "np.welcome": "# Welkom bij je notitieblok\n\nSchrijf in platte tekst, of gebruik **Markdown** voor opmaak. Het voorbeeld wordt bijgewerkt terwijl je typt.\n\n- [x] Notities worden in deze browser opgeslagen terwijl je typt\n- [ ] Probeer de knoppen hierboven, of Ctrl+B, Ctrl+I en Ctrl+K\n\n| Typ dit | Resultaat |\n| --- | --- |\n| `# Title` | een kop |\n| `**bold**` | **vet** |\n| `- [ ] task` | een selectievakje |\n\n> Een codeblok met de markering mermaid wordt een diagram.\n"
+    "np.welcome": "# Welkom bij je notitieblok\n\nSchrijf in platte tekst, of gebruik **Markdown** voor opmaak. Het voorbeeld wordt bijgewerkt terwijl je typt.\n\n- [x] Notities worden in deze browser opgeslagen terwijl je typt\n- [ ] Probeer de knoppen hierboven, of Ctrl+B, Ctrl+I en Ctrl+K\n\n| Typ dit | Resultaat |\n| --- | --- |\n| `# Title` | een kop |\n| `**bold**` | **vet** |\n| `- [ ] task` | een selectievakje |\n\n> Een codeblok met de markering mermaid wordt een diagram.\n",
+    "np.page": "Pagina",
+    "np.markdown": "Markdown",
+    "np.slash": "Typ / voor koppen, lijsten, checklists, tabellen en meer",
+    "np.blocks": "Blokken",
+    "np.diagram": "Diagram",
+    "np.divider": "Scheidingslijn",
+    "np.linkAddress": "Linkadres"
   },
   "home": {
     "title": "Fizzdoc — Gratis PDF-tools, foto-editor en achtergrond verwijderen",
@@ -4107,7 +4114,7 @@
       "lede": "Schrijf een snelle notitie, een to-dolijst of een heel document. Gebruik platte tekst, of Markdown voor koppen, lijsten, checklists, tabellen, code en Mermaid-diagrammen, en zie het resultaat ernaast terwijl je typt. Notities worden in deze browser op dit apparaat opgeslagen, en niets van wat je schrijft verlaat het.",
       "steps": [
         "Begin met typen. De knoppen hierboven voegen vet, lijsten, checklists, links en tabellen voor je toe.",
-        "Bekijk het voorbeeld naast de tekst, of schakel naar Schrijven of Voorbeeld om er één tegelijk te zien.",
+        "Schrijf op de pagina: # en een spatie maakt een kop, [] een selectievakje, en / opent een menu met blokken. Of schakel naar Markdown, of naar Naast elkaar.",
         "Download de notitie als .md, .txt of .html, of sla hem op als PDF."
       ],
       "faq": [
