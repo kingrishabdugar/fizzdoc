@@ -648,7 +648,8 @@
     "np.blocks": "Blok",
     "np.diagram": "Diagram",
     "np.divider": "Pembatas",
-    "np.linkAddress": "Alamat tautan"
+    "np.linkAddress": "Alamat tautan",
+    "np.done": "Selesai"
   },
   "home": {
     "title": "Fizzdoc — Alat PDF, Editor Foto & Hapus Background Gratis",

@@ -648,7 +648,8 @@
     "np.blocks": "Bloklar",
     "np.diagram": "Diyagram",
     "np.divider": "Ayırıcı",
-    "np.linkAddress": "Bağlantı adresi"
+    "np.linkAddress": "Bağlantı adresi",
+    "np.done": "Tamamlandı"
   },
   "home": {
     "title": "Fizzdoc — Ücretsiz PDF Araçları, Fotoğraf Düzenleyici, Arka Plan Silme",

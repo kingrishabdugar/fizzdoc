@@ -648,7 +648,8 @@
     "np.blocks": "Blocchi",
     "np.diagram": "Diagramma",
     "np.divider": "Divisore",
-    "np.linkAddress": "Indirizzo del link"
+    "np.linkAddress": "Indirizzo del link",
+    "np.done": "Fatto"
   },
   "home": {
     "title": "Fizzdoc — Strumenti PDF, editor foto e rimozione sfondo gratis",

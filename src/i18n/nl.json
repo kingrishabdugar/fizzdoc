@@ -648,7 +648,8 @@
     "np.blocks": "Blokken",
     "np.diagram": "Diagram",
     "np.divider": "Scheidingslijn",
-    "np.linkAddress": "Linkadres"
+    "np.linkAddress": "Linkadres",
+    "np.done": "Klaar"
   },
   "home": {
     "title": "Fizzdoc — Gratis PDF-tools, foto-editor en achtergrond verwijderen",

@@ -14,16 +14,19 @@ export function clean(root: Element) {
 
 // ---- page → Markdown ----
 
-const escapeText = (text: string) =>
+/** Text as Markdown shows it: marks that would format it get a backslash. In a table cell, so does "|". */
+const escapeText = (text: string, cell = false) =>
   text
-    .replace(/([\\`*[\]~])/g, '\\$1')
+    .replace(cell ? /([\\`*[\]~|])/g : /([\\`*[\]~])/g, '\\$1')
+    // "<b>" or "&amp;" typed as text stays text, instead of turning into a tag or a character.
+    .replace(/<(?=[A-Za-z/!?])|&(?=#?\w+;)/g, '\\$&')
     // Underscores inside words (file_name) are not emphasis in Markdown, so only the others need a backslash.
     .replace(/(?<!\w)_|_(?!\w)/g, '\\_');
 
-function inline(node: Node): string {
-  if (node.nodeType === Node.TEXT_NODE) return escapeText((node.textContent ?? '').replace(/\u00a0/g, ' '));
+function inline(node: Node, cell = false): string {
+  if (node.nodeType === Node.TEXT_NODE) return escapeText((node.textContent ?? '').replace(/\u00a0/g, ' '), cell);
   if (!(node instanceof Element) || node.hasAttribute('data-preview')) return '';
-  const inner = () => [...node.childNodes].map(inline).join('');
+  const inner = () => [...node.childNodes].map((child) => inline(child, cell)).join('');
   switch (node.tagName) {
     case 'BR':
       return '\n';
@@ -38,7 +41,8 @@ function inline(node: Node): string {
     case 'STRIKE':
       return wrapped('~~', inner());
     case 'CODE': {
-      const code = node.textContent ?? '';
+      // In a table, "|" in code is escaped too (GitHub Markdown shows it as "|").
+      const code = (node.textContent ?? '').replace(/\|/g, cell ? '\\|' : '|');
       const ticks = code.includes('`') ? '``' : '`';
       return code ? `${ticks}${code}${ticks}` : '';
     }
@@ -70,7 +74,7 @@ function blocks(parent: Element): string[] {
   const out: string[] = [];
   let run: Node[] = []; // loose text and inline tags between blocks make one paragraph
   const flush = () => {
-    const text = plainLine(run.map(inline).join('').trim());
+    const text = plainLine(run.map((node) => inline(node)).join('').trim());
     if (text) out.push(text);
     run = [];
   };
@@ -123,7 +127,7 @@ function list(element: Element): string {
 }
 
 function table(element: Element): string {
-  const rows = [...element.querySelectorAll('tr')].map((row) => [...row.cells].map((cell) => inline(cell).replace(/\n/g, ' ').replace(/\|/g, '\\|').trim()));
+  const rows = [...element.querySelectorAll('tr')].map((row) => [...row.cells].map((cell) => inline(cell, true).replace(/\n/g, ' ').trim()));
   if (!rows.length) return '';
   const width = Math.max(...rows.map((r) => r.length));
   const line = (cells: string[]) => `| ${Array.from({ length: width }, (_, i) => cells[i] ?? '').join(' | ')} |`;
@@ -139,7 +143,10 @@ export function toNodes(html: string): Node[] {
   const doc = new DOMParser().parseFromString(html, 'text/html');
   clean(doc.body);
   // Checkboxes can be ticked on the page.
-  doc.body.querySelectorAll('input[type=checkbox]').forEach((box) => box.removeAttribute('disabled'));
+  doc.body.querySelectorAll('input[type=checkbox]').forEach((box) => {
+    box.removeAttribute('disabled');
+    box.setAttribute('aria-label', t('np.done'));
+  });
   return [...doc.body.childNodes];
 }
 
@@ -169,6 +176,8 @@ export class Page {
   constructor(
     readonly element: HTMLElement,
     private readonly changed: () => void,
+    /** Markdown to HTML, with the renderer the rest of the notepad uses. */
+    private readonly render: (markdown: string) => Promise<string>,
   ) {
     element.contentEditable = 'true';
     element.setAttribute('role', 'textbox');
@@ -268,7 +277,9 @@ export class Page {
     if (item?.tagName !== 'LI' || item.querySelector(':scope > input')) return;
     const caretAtStart = getSelection()?.anchorNode === item;
     const space = document.createTextNode(' ');
-    item.prepend(Object.assign(document.createElement('input'), { type: 'checkbox' }), space);
+    const box = Object.assign(document.createElement('input'), { type: 'checkbox' });
+    box.setAttribute('aria-label', t('np.done'));
+    item.prepend(box, space);
     if (caretAtStart) getSelection()!.collapse(space, 1); // keep typing after the box, not before it
   }
 
@@ -373,17 +384,23 @@ export class Page {
     this.edited();
   }
 
-  private paste(event: ClipboardEvent) {
+  private async paste(event: ClipboardEvent) {
     const html = event.clipboardData?.getData('text/html');
     const text = event.clipboardData?.getData('text/plain') ?? '';
     event.preventDefault();
     if (!html || this.block()?.tagName === 'PRE') return void command('insertText', text);
-    // Copied web pages come in as their headings, lists, links and tables only: no styles, no scripts.
-    const doc = new DOMParser().parseFromString(html, 'text/html');
-    clean(doc.body);
-    for (const node of doc.body.querySelectorAll('*'))
-      for (const { name } of [...node.attributes]) if (!/^(href|src|alt|type|checked|class)$/.test(name)) node.removeAttribute(name);
-    command('insertHTML', doc.body.innerHTML);
+    // A copied web page goes through Markdown first, so only what a note can hold comes in: headings,
+    // lists, links, tables, bold and the text. Styles, scripts and every other tag or attribute are dropped.
+    const copied = new DOMParser().parseFromString(html, 'text/html').body;
+    clean(copied); // scripts and styles go entirely, text and all
+    // Pictures from the web could never load here (the page fetches nothing), so only pasted-in ones stay.
+    copied.querySelectorAll('img:not([src^="data:image/"])').forEach((image) => image.remove());
+    const markdown = toMarkdown(copied);
+    const holder = document.createElement('div');
+    holder.append(...toNodes(await this.render(markdown)));
+    // One paragraph pastes into the line, not as a block of its own.
+    const only = holder.children.length === 1 && holder.firstElementChild!.tagName === 'P' ? holder.firstElementChild! : holder;
+    command('insertHTML', only.innerHTML);
   }
 
   private visible() {

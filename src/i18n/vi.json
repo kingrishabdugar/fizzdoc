@@ -648,7 +648,8 @@
     "np.blocks": "Khối",
     "np.diagram": "Sơ đồ",
     "np.divider": "Đường phân cách",
-    "np.linkAddress": "Địa chỉ liên kết"
+    "np.linkAddress": "Địa chỉ liên kết",
+    "np.done": "Xong"
   },
   "home": {
     "title": "Fizzdoc — Công cụ PDF, chỉnh sửa ảnh và xóa phông miễn phí",

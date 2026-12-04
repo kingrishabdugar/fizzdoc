@@ -648,7 +648,8 @@
     "np.blocks": "Blöcke",
     "np.diagram": "Diagramm",
     "np.divider": "Trennlinie",
-    "np.linkAddress": "Link-Adresse"
+    "np.linkAddress": "Link-Adresse",
+    "np.done": "Erledigt"
   },
   "home": {
     "title": "Fizzdoc — Kostenlose PDF-Tools, Fotoeditor & Hintergrund entfernen",

@@ -648,7 +648,8 @@
     "np.blocks": "தொகுதிகள்",
     "np.diagram": "வரைபடம்",
     "np.divider": "பிரிப்புக் கோடு",
-    "np.linkAddress": "இணைப்பு முகவரி"
+    "np.linkAddress": "இணைப்பு முகவரி",
+    "np.done": "முடிந்தது"
   },
   "home": {
     "title": "Fizzdoc — இலவச PDF கருவிகள், போட்டோ எடிட்டர், பின்னணி நீக்கி",

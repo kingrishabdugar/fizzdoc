@@ -820,6 +820,7 @@ export const UI = {
   'np.diagram': 'Diagram',
   'np.divider': 'Divider',
   'np.linkAddress': 'Link address',
+  'np.done': 'Done',
   'np.previewTitle': "Preview",
   'np.notes': "Your notes",
   'np.new': "New note",

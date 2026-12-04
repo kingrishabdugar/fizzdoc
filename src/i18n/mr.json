@@ -648,7 +648,8 @@
     "np.blocks": "ब्लॉक",
     "np.diagram": "आकृती",
     "np.divider": "विभाजक रेषा",
-    "np.linkAddress": "लिंकचा पत्ता"
+    "np.linkAddress": "लिंकचा पत्ता",
+    "np.done": "पूर्ण"
   },
   "home": {
     "title": "Fizzdoc — फ्री PDF टूल्स, फोटो एडिटर, बॅकग्राउंड रिमूव्हर, अपलोड नाही",

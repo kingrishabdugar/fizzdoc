@@ -163,7 +163,7 @@ export async function openNotepad(root: HTMLElement) {
     // The page becomes Markdown again after a pause in typing; that is what is saved.
     clearTimeout(pageTimer);
     pageTimer = window.setTimeout(fromPage, Math.min(1000, 200 + area.value.length / 2000));
-  });
+  }, toHtml);
   const status = element('p', 'np-status');
   const warning = element('p', 'hint', t('np.warn'));
 
@@ -343,9 +343,14 @@ export async function openNotepad(root: HTMLElement) {
     return Object.assign(doc.createElement('img'), { src: `data:image/svg+xml;charset=utf-8,${encodeURIComponent(done.svg!)}`, alt: t('np.diagram') });
   }
 
-  async function showPage() {
+  /** Markdown to HTML, as GitHub writes it. */
+  async function toHtml(markdown: string) {
     const { marked: md } = await (marked ??= import('marked'));
-    page.show(toNodes(await md.parse(area.value, { gfm: true, breaks: true })));
+    return md.parse(markdown, { gfm: true, breaks: true });
+  }
+
+  async function showPage() {
+    page.show(toNodes(await toHtml(area.value)));
     await pageDiagrams();
   }
 

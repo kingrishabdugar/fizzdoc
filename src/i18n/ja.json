@@ -648,7 +648,8 @@
     "np.blocks": "ブロック",
     "np.diagram": "図",
     "np.divider": "区切り線",
-    "np.linkAddress": "リンクのアドレス"
+    "np.linkAddress": "リンクのアドレス",
+    "np.done": "完了"
   },
   "home": {
     "title": "Fizzdoc：無料のPDFツール・写真編集・背景削除。アップロード不要",

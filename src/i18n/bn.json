@@ -648,7 +648,8 @@
     "np.blocks": "ব্লক",
     "np.diagram": "ডায়াগ্রাম",
     "np.divider": "বিভাজক রেখা",
-    "np.linkAddress": "লিঙ্কের ঠিকানা"
+    "np.linkAddress": "লিঙ্কের ঠিকানা",
+    "np.done": "সম্পন্ন"
   },
   "home": {
     "title": "Fizzdoc — ফ্রি PDF টুল, ফটো এডিটর ও ব্যাকগ্রাউন্ড রিমুভার, আপলোড ছাড়া",

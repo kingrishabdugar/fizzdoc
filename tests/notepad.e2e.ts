@@ -80,11 +80,11 @@ test('the Page view turns typed Markdown into headings, checklists and tables, a
   await sheet.locator('td').first().click();
   await page.evaluate(() => {
     const data = new DataTransfer();
-    data.setData('text/html', '<b style="color:red" onclick="document.title=1">Hi</b><script>document.title=2</script>');
+    data.setData('text/html', '<b style="color:red" onclick="document.title=1">Hi</b><script>document.title=2</script><img src=x onerror="document.title=3">');
     data.setData('text/plain', 'Hi');
     document.querySelector('.np-page td')!.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }));
   });
-  await expect(sheet.locator('td b')).toHaveText('Hi');
+  await expect(sheet.locator('td strong')).toHaveText('Hi');
   await expect(sheet.locator('[style], [onclick], script')).toHaveCount(0);
 
   await page.getByRole('button', { name: 'Markdown' }).click();

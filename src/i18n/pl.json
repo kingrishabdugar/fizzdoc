@@ -648,7 +648,8 @@
     "np.blocks": "Bloki",
     "np.diagram": "Diagram",
     "np.divider": "Separator",
-    "np.linkAddress": "Adres linku"
+    "np.linkAddress": "Adres linku",
+    "np.done": "Zrobione"
   },
   "home": {
     "title": "Fizzdoc — Darmowe narzędzia PDF, edytor zdjęć i usuwanie tła",
