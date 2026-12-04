@@ -278,6 +278,7 @@ Fizzdoc is built to be easy to contribute to — **you don't need to know anythi
 - 🎃 **Good first issues** — issues labelled [`good first issue`](https://github.com/kingrishabdugar/fizzdoc/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) are scoped and ready to pick up, all year round. [Guidelines →](CONTRIBUTING.md#-hacktoberfest-and-good-first-issues)
 - 🐛 **Fix a bug** — every issue labelled [`good first issue`](https://github.com/kingrishabdugar/fizzdoc/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) is scoped for a first PR.
 - 💡 **Ideas** — open a [feature request](https://github.com/kingrishabdugar/fizzdoc/issues/new/choose) for the tool you wish existed.
+- 💬 **Questions** — ask in [Discussions Q&A](https://github.com/kingrishabdugar/fizzdoc/discussions/categories/q-a), or share how you use Fizzdoc in [Show and tell](https://github.com/kingrishabdugar/fizzdoc/discussions/categories/show-and-tell).
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) to get started. First-time contributors are very welcome.
 
