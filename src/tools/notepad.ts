@@ -1,9 +1,11 @@
-// Notepad: write plain text or Markdown, see it rendered beside it, keep notes in this browser.
-// Light on memory on purpose: a plain <textarea> (no editor library), the Markdown renderer loads with
-// the first preview, Mermaid only when a note has a diagram, and only the open note's text is kept.
+// Notepad: write on a flowing page, or in Markdown with the preview beside it; notes stay in this browser.
+// Light on memory on purpose: no editor library (the page is the browser's own editing, notepad-page.ts),
+// the Markdown renderer loads when first needed, Mermaid only when a note has a diagram, and only the open
+// note's text is kept.
 import { htmlDocument } from '../engine/convert';
 import type { LocalError } from '../engine/local';
 import { t, type UiKey } from '../i18n';
+import { Page, clean, toMarkdown, toNodes } from './notepad-page';
 import './notepad.css';
 
 interface Note {
@@ -11,8 +13,10 @@ interface Note {
   text: string;
   updated: number;
 }
-type View = 'write' | 'split' | 'preview';
+type View = 'page' | 'write' | 'split';
 
+/** Where the open note waits if the page closes before the database has written it. */
+const PENDING = 'fizzdoc-notepad-pending';
 /** A bigger file would make the page slow and heavy; it is still fine in a text editor. */
 const MAX_FILE = 5_000_000;
 
@@ -47,27 +51,19 @@ async function run<T>(mode: IDBTransactionMode, action: (notes: IDBObjectStore) 
 const titleOf = (text: string) => /^\s*(?:#+\s+)?(.+)/.exec(text)?.[1].trim().slice(0, 60) || t('np.untitled');
 const fileName = (text: string, ext: string) => `${titleOf(text).replace(/[\\/:*?"<>|#]+/g, '').trim() || 'note'}.${ext}`;
 
-/** Takes out anything that could run or load, so an exported page is as harmless as the preview. */
-function clean(root: HTMLElement) {
-  root.querySelectorAll('script, iframe, frame, object, embed, form, base, meta, link').forEach((node) => node.remove());
-  for (const node of root.querySelectorAll('*'))
-    for (const { name, value } of [...node.attributes])
-      if (/^on/i.test(name) || (/^(href|src|xlink:href|action|formaction)$/i.test(name) && /^\s*(javascript|vbscript):/i.test(value))) node.removeAttribute(name);
-}
-
-/** Formatting buttons: the label, a letter or an icon path, and what it does to the text. */
-const FORMAT: [UiKey, string, (pad: Pad) => void][] = [
-  ['np.bold', 'B', (p) => p.wrap('**')],
-  ['np.italic', 'I', (p) => p.wrap('*')],
-  ['np.strike', 'S', (p) => p.wrap('~~')],
-  ['np.heading', 'H', (p) => p.lines('## ')],
-  ['np.bullets', 'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01', (p) => p.lines('- ')],
-  ['np.numbers', 'M10 6h11M10 12h11M10 18h11M4 6h1v4M4 10h2M6 18H4c0-1 2-2 2-3s-1-1.5-2-1', (p) => p.lines('1. ')],
-  ['np.task', 'm3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8', (p) => p.lines('- [ ] ')],
-  ['np.quote', 'M6 17h3l2-4V7H5v6h3M14 17h3l2-4V7h-6v6h3', (p) => p.lines('> ')],
-  ['np.code', 'm16 18 6-6-6-6M8 6l-6 6 6 6', (p) => (p.selected().includes('\n') ? p.wrap('```\n', '\n```') : p.wrap('`'))],
-  ['np.link', 'M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71', (p) => p.link()],
-  ['np.table', 'M3 3h18v18H3zM3 9h18M3 15h18M12 3v18', (p) => p.insert(`\n| ${t('np.column')} | ${t('np.column')} |\n| --- | --- |\n|  |  |\n`)],
+/** Formatting buttons: the label, a letter or an icon path, what it does in Markdown, and on the page. */
+const FORMAT: [UiKey, string, (pad: Pad) => void, (page: Page) => void][] = [
+  ['np.bold', 'B', (p) => p.wrap('**'), (g) => g.bold()],
+  ['np.italic', 'I', (p) => p.wrap('*'), (g) => g.italic()],
+  ['np.strike', 'S', (p) => p.wrap('~~'), (g) => g.strike()],
+  ['np.heading', 'H', (p) => p.lines('## '), (g) => g.apply('h2')],
+  ['np.bullets', 'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01', (p) => p.lines('- '), (g) => g.apply('ul')],
+  ['np.numbers', 'M10 6h11M10 12h11M10 18h11M4 6h1v4M4 10h2M6 18H4c0-1 2-2 2-3s-1-1.5-2-1', (p) => p.lines('1. '), (g) => g.apply('ol')],
+  ['np.task', 'm3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8', (p) => p.lines('- [ ] '), (g) => g.apply('task')],
+  ['np.quote', 'M6 17h3l2-4V7H5v6h3M14 17h3l2-4V7h-6v6h3', (p) => p.lines('> '), (g) => g.apply('quote')],
+  ['np.code', 'm16 18 6-6-6-6M8 6l-6 6 6 6', (p) => (p.selected().includes('\n') ? p.wrap('```\n', '\n```') : p.wrap('`')), (g) => g.inlineCode()],
+  ['np.link', 'M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71', (p) => p.link(), (g) => g.link()],
+  ['np.table', 'M3 3h18v18H3zM3 9h18M3 15h18M12 3v18', (p) => p.insert(`\n| ${t('np.column')} | ${t('np.column')} |\n| --- | --- |\n|  |  |\n`), (g) => g.apply('table')],
 ];
 
 class Pad {
@@ -118,22 +114,24 @@ export async function openNotepad(root: HTMLElement) {
   const toolbar = element('div', 'np-format');
   toolbar.setAttribute('role', 'toolbar');
   toolbar.setAttribute('aria-label', t('np.format'));
-  for (const [key, glyph, act] of FORMAT) {
+  for (const [key, glyph, act, onPage] of FORMAT) {
     // A letter, or an icon's outline.
     const b = button(glyph.length > 2 ? '' : glyph, 'np-tool');
     if (glyph.length > 2)
       b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${glyph}"/></svg>`;
     b.setAttribute('aria-label', t(key));
     b.title = t(key);
-    b.onclick = () => act(pad);
+    // mousedown keeps the page's caret where it was.
+    b.onmousedown = (event) => root.dataset.view === 'page' && event.preventDefault();
+    b.onclick = () => (root.dataset.view === 'page' ? onPage(page) : act(pad));
     toolbar.append(b);
   }
 
   const views = element('div', 'np-views');
   views.setAttribute('role', 'group');
   views.setAttribute('aria-label', t('np.view'));
-  const viewButtons = (['write', 'split', 'preview'] as View[]).map((name) => {
-    const b = button(t(`np.${name}`), 'np-view');
+  const viewButtons = (['page', 'write', 'split'] as View[]).map((name) => {
+    const b = button(t(name === 'write' ? 'np.markdown' : `np.${name}`), 'np-view');
     b.onclick = () => show(name);
     b.dataset.view = name;
     return b;
@@ -157,6 +155,15 @@ export async function openNotepad(root: HTMLElement) {
   const frame = element('iframe', 'np-preview');
   frame.setAttribute('sandbox', 'allow-same-origin');
   frame.title = t('np.previewTitle');
+  const sheet = element('div', 'np-page');
+  sheet.setAttribute('aria-label', t('np.text'));
+  sheet.spellcheck = true;
+  let pageTimer = 0;
+  const page = new Page(sheet, () => {
+    // The page becomes Markdown again after a pause in typing; that is what is saved.
+    clearTimeout(pageTimer);
+    pageTimer = window.setTimeout(fromPage, Math.min(1000, 200 + area.value.length / 2000));
+  });
   const status = element('p', 'np-status');
   const warning = element('p', 'hint', t('np.warn'));
 
@@ -165,7 +172,7 @@ export async function openNotepad(root: HTMLElement) {
   const bar = element('div', 'np-bar');
   bar.append(toolbar, views);
   const panes = element('div', 'np-panes');
-  panes.append(area, frame);
+  panes.append(sheet, area, frame, page.menu);
   root.replaceChildren(top, bar, panes, status, downloads, warning);
 
   // Ready once our own page is in the frame, not the blank one a new frame starts with.
@@ -193,6 +200,12 @@ export async function openNotepad(root: HTMLElement) {
   let storage = true;
   try {
     // ponytail: every note's text is read once here to list titles; a title-only store if people keep hundreds of long notes.
+    // Text typed just before the last visit closed waits in localStorage (it writes at once); put it with the rest.
+    const pending = localStorage.getItem(PENDING);
+    if (pending) {
+      await run('readwrite', (s) => s.put(JSON.parse(pending) as Note));
+      localStorage.removeItem(PENDING);
+    }
     const all = await run('readonly', (s) => s.getAll() as IDBRequest<Note[]>);
     list = all.map(({ id, text, updated }) => ({ id, title: titleOf(text), updated })).sort((a, b) => b.updated - a.updated);
     const latest = all.find((n) => n.id === list[0]?.id);
@@ -221,10 +234,22 @@ export async function openNotepad(root: HTMLElement) {
     if (!list.some((n) => n.id === note.id)) list.unshift({ id: note.id, title: titleOf(note.text), updated: note.updated });
     area.value = note.text;
     listNotes();
+    if (root.dataset.view === 'page') void showPage();
     changed(false);
   }
 
+  /** Brings the page's latest edits into the Markdown. */
+  function fromPage() {
+    if (!pageTimer) return;
+    clearTimeout(pageTimer);
+    pageTimer = 0;
+    area.value = toMarkdown(sheet);
+    changed();
+    void pageDiagrams();
+  }
+
   async function save() {
+    fromPage();
     clearTimeout(saving);
     if (!dirty) return;
     dirty = false;
@@ -238,6 +263,7 @@ export async function openNotepad(root: HTMLElement) {
     if (!storage) return say();
     try {
       await run('readwrite', (s) => s.put({ ...note }));
+      localStorage.removeItem(PENDING);
       if (!stored) void navigator.storage?.persist?.(); // ask once that the browser keeps the notes
       stored = true;
     } catch {
@@ -272,7 +298,7 @@ export async function openNotepad(root: HTMLElement) {
     clearTimeout(previewTimer);
     const pause = Math.min(1500, 150 + area.value.length / 1000);
     counted = window.setTimeout(() => say(), pause);
-    if (root.dataset.view !== 'write') previewTimer = window.setTimeout(render, pause);
+    if (root.dataset.view === 'split') previewTimer = window.setTimeout(render, pause);
   }
 
   /** Draws the note as a page and returns that page's HTML. */
@@ -285,20 +311,8 @@ export async function openNotepad(root: HTMLElement) {
     clean(doc.body);
     const blocks = [...doc.querySelectorAll('code.language-mermaid')];
     if (blocks.length) {
-      const { renderSvg } = await import('../engine/mermaid');
       for (const block of blocks) {
-        const code = block.textContent ?? '';
-        let svg = diagrams.get(code);
-        if (svg === undefined) {
-          try {
-            svg = (await renderSvg(code, 'default', false)).svg;
-          } catch (error) {
-            const message = element('p', 'np-diagram-error', t('np.diagramError', { detail: String((error as LocalError).vars?.detail ?? '') }));
-            svg = message.outerHTML;
-          }
-          if (diagrams.size > 20) diagrams.clear(); // ponytail: drop old drafts of diagrams rather than keep every version typed
-          diagrams.set(code, svg);
-        }
+        const svg = await diagram(block.textContent ?? '');
         if (turn !== renders) return doc.body.innerHTML;
         const figure = doc.createElement('figure');
         figure.style.overflowX = 'auto'; // a wide diagram scrolls instead of spilling off the page
@@ -309,10 +323,56 @@ export async function openNotepad(root: HTMLElement) {
     return doc.body.innerHTML;
   }
 
+  /** A Mermaid diagram as SVG, or a note saying what is wrong with it. */
+  async function diagram(code: string) {
+    let svg = diagrams.get(code);
+    if (svg === undefined) {
+      const { renderSvg } = await import('../engine/mermaid');
+      try {
+        svg = (await renderSvg(code, 'default', false)).svg;
+      } catch (error) {
+        svg = element('p', 'np-diagram-error', t('np.diagramError', { detail: String((error as LocalError).vars?.detail ?? '') })).outerHTML;
+      }
+      if (diagrams.size > 20) diagrams.clear(); // ponytail: drop old drafts of diagrams rather than keep every version typed
+      diagrams.set(code, svg);
+    }
+    return svg;
+  }
+
+  async function showPage() {
+    const { marked: md } = await (marked ??= import('marked'));
+    page.show(toNodes(await md.parse(area.value, { gfm: true, breaks: true })));
+    await pageDiagrams();
+  }
+
+  /** On the page, each diagram's code stays editable, with the drawing under it. */
+  async function pageDiagrams() {
+    for (const code of sheet.querySelectorAll('pre > code.language-mermaid')) {
+      const pre = code.parentElement!;
+      let figure = pre.nextElementSibling as HTMLElement | null;
+      if (!figure?.hasAttribute('data-preview')) {
+        figure = element('figure', 'np-figure');
+        figure.dataset.preview = '';
+        figure.contentEditable = 'false';
+        pre.after(figure);
+      }
+      const source = code.textContent ?? '';
+      if (figure.dataset.code === source) continue;
+      figure.dataset.code = source;
+      figure.innerHTML = await diagram(source);
+    }
+    // A drawing whose code was deleted goes too.
+    for (const figure of sheet.querySelectorAll('[data-preview]'))
+      if (!figure.previousElementSibling?.matches('pre:has(> code.language-mermaid)')) figure.remove();
+  }
+
   function show(view: View) {
+    fromPage();
+    page.close();
     root.dataset.view = view;
     for (const b of viewButtons) b.setAttribute('aria-pressed', String(b.dataset.view === view));
-    if (view !== 'write') void render();
+    if (view === 'page') void showPage();
+    if (view === 'split') void render();
   }
 
   // ---- files ----
@@ -321,7 +381,8 @@ export async function openNotepad(root: HTMLElement) {
     Object.assign(element('a'), { href: url, download: name }).click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
-  async function page() {
+  async function exported() {
+    fromPage();
     return htmlDocument(titleOf(area.value), await render());
   }
   async function openText(file: File) {
@@ -339,7 +400,6 @@ export async function openNotepad(root: HTMLElement) {
     const key = event.key.toLowerCase();
     const act = { b: 'np.bold', i: 'np.italic', k: 'np.link' }[key];
     if (act) FORMAT.find(([k]) => k === act)![2](pad);
-    else if (key === 's') void save();
     else return;
     event.preventDefault();
   });
@@ -365,7 +425,7 @@ export async function openNotepad(root: HTMLElement) {
   newNote.onclick = async () => {
     await save();
     load(fresh(), false);
-    area.focus();
+    (root.dataset.view === 'page' ? sheet : area).focus();
   };
   remove.onclick = async () => {
     if (!confirm(t('np.deleteConfirm', { title: titleOf(area.value) }))) return;
@@ -390,9 +450,9 @@ export async function openNotepad(root: HTMLElement) {
     event.preventDefault();
     void openText(file);
   });
-  md.onclick = () => download(fileName(area.value, 'md'), 'text/markdown', area.value);
-  txt.onclick = () => download(fileName(area.value, 'txt'), 'text/plain', area.value);
-  html.onclick = async () => download(fileName(area.value, 'html'), 'text/html', await page());
+  md.onclick = () => fromPage() ?? download(fileName(area.value, 'md'), 'text/markdown', area.value);
+  txt.onclick = () => fromPage() ?? download(fileName(area.value, 'txt'), 'text/plain', area.value);
+  html.onclick = async () => download(fileName(area.value, 'html'), 'text/html', await exported());
   let printFrame: HTMLIFrameElement | undefined;
   pdf.onclick = async () => {
     printFrame?.remove();
@@ -401,17 +461,34 @@ export async function openNotepad(root: HTMLElement) {
     printFrame.title = t('np.pdf');
     const target = printFrame;
     target.onload = () => target.contentWindow?.print();
-    target.srcdoc = await page();
+    target.srcdoc = await exported();
     document.body.append(target);
   };
   // Leaving the page or switching tabs saves at once instead of waiting for the pause.
-  addEventListener('pagehide', () => void save());
-  document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' && void save());
+  const leaving = () => {
+    fromPage();
+    // The database may not finish writing as the page closes, so keep a copy that is written at once.
+    if (dirty && storage)
+      try {
+        localStorage.setItem(PENDING, JSON.stringify({ ...note, text: area.value, updated: Date.now() }));
+      } catch {
+        // full or blocked: the save below may still make it
+      }
+    void save();
+  };
+  addEventListener('pagehide', leaving);
+  document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' && leaving());
 
   // ponytail: two tabs on the same note save over each other (last one wins); compare `updated` before saving if that bites.
   listNotes();
   area.value = note.text;
-  show(matchMedia('(min-width: 900px)').matches ? 'split' : 'write');
+  root.addEventListener('keydown', (event) => {
+    if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === 's') {
+      event.preventDefault();
+      void save();
+    }
+  });
+  show('page');
   changed(false);
   say();
 }

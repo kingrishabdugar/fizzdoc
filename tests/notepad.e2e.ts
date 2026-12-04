@@ -8,10 +8,11 @@ test('writes Markdown with a live preview, keeps the note after a reload, and ex
   });
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/notepad/');
-  const text = page.getByLabel('Your note (plain text or Markdown)');
+  const text = page.locator('textarea');
   const preview = page.frameLocator('.np-preview');
-  // The sample note shows until something is typed.
-  await expect(preview.locator('h1')).toHaveText('Welcome to your notepad');
+  // The sample note shows on the page until something is typed.
+  await expect(page.locator('.np-page h1')).toHaveText('Welcome to your notepad');
+  await page.getByRole('button', { name: 'Side by side' }).click();
 
   await text.fill('# Shopping\n\n- [ ] milk\n\n<img src=x onerror="parent.document.title=\'hacked\'">\n\nbuy bread');
   await text.evaluate((area: HTMLTextAreaElement) => area.setSelectionRange(area.value.length - 5, area.value.length));
@@ -48,4 +49,47 @@ test('writes Markdown with a live preview, keeps the note after a reload, and ex
   await page.getByRole('button', { name: 'Delete' }).click();
   await expect(text).toHaveValue(/^# Shopping/);
   expect(outside).toEqual([]);
+});
+
+test('the Page view turns typed Markdown into headings, checklists and tables, and saves it as Markdown', async ({ page }) => {
+  await page.goto('/notepad/');
+  const sheet = page.locator('.np-page');
+  await expect(sheet.locator('h1')).toHaveText('Welcome to your notepad');
+  await page.getByRole('button', { name: 'New note' }).click();
+  await sheet.click();
+  await page.keyboard.type('# Plan');
+  await page.keyboard.press('Enter');
+  await page.keyboard.type('[] milk');
+  await page.keyboard.press('Enter');
+  await page.keyboard.type('bread');
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Enter'); // an empty checklist line ends the list
+  await page.keyboard.type('Some text');
+  await page.keyboard.press('Shift+Home');
+  await page.keyboard.press('Control+B');
+  await page.keyboard.press('End');
+  await page.keyboard.press('Enter');
+  await page.keyboard.type('/tab');
+  await expect(page.getByRole('listbox', { name: 'Blocks' })).toBeVisible();
+  await page.keyboard.press('Enter');
+  await expect(sheet.locator('h1')).toHaveText('Plan');
+  await expect(sheet.locator('li input[type=checkbox]')).toHaveCount(2);
+  await expect(sheet.locator('table')).toHaveCount(1);
+
+  // Pasted web content keeps its structure, never its styles or scripts.
+  await sheet.locator('td').first().click();
+  await page.evaluate(() => {
+    const data = new DataTransfer();
+    data.setData('text/html', '<b style="color:red" onclick="document.title=1">Hi</b><script>document.title=2</script>');
+    data.setData('text/plain', 'Hi');
+    document.querySelector('.np-page td')!.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }));
+  });
+  await expect(sheet.locator('td b')).toHaveText('Hi');
+  await expect(sheet.locator('[style], [onclick], script')).toHaveCount(0);
+
+  await page.getByRole('button', { name: 'Markdown' }).click();
+  const text = page.locator('textarea');
+  await expect(text).toHaveValue(/^# Plan\n\n- \[ \] milk\n- \[ \] bread\n\n\*\*Some text\*\*\n\n\| Column \| Column \|\n\| --- \| --- \|\n\| \*\*Hi\*\* \|/);
+  await page.reload();
+  await expect(page.locator('.np-page h1')).toHaveText('Plan');
 });
