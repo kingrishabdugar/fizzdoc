@@ -277,7 +277,7 @@ export async function openNotepad(root: HTMLElement) {
   let previewTimer = 0;
   let renders = 0;
   let marked: Promise<typeof import('marked')> | undefined;
-  const diagrams = new Map<string, string>();
+  const diagrams = new Map<string, { svg?: string; error?: string }>();
 
   // A note never typed in (the sample, a new one) isn't saved yet, so it doesn't say "Saved".
   function say(state: UiKey | '' = !storage ? 'np.notSaved' : dirty ? 'np.saving' : stored ? 'np.saved' : '') {
@@ -312,31 +312,35 @@ export async function openNotepad(root: HTMLElement) {
     const blocks = [...doc.querySelectorAll('code.language-mermaid')];
     if (blocks.length) {
       for (const block of blocks) {
-        const svg = await diagram(block.textContent ?? '');
+        const drawn = await drawing(block.textContent ?? '', doc);
         if (turn !== renders) return doc.body.innerHTML;
         const figure = doc.createElement('figure');
         figure.style.overflowX = 'auto'; // a wide diagram scrolls instead of spilling off the page
-        figure.innerHTML = svg;
+        figure.append(drawn);
         block.parentElement!.replaceWith(figure);
       }
     }
     return doc.body.innerHTML;
   }
 
-  /** A Mermaid diagram as SVG, or a note saying what is wrong with it. */
-  async function diagram(code: string) {
-    let svg = diagrams.get(code);
-    if (svg === undefined) {
+  /**
+   * A Mermaid diagram as a picture, or a line saying what is wrong with it. The SVG goes in an <img>, where
+   * it can't run anything or restyle the page, however the diagram's code was written.
+   */
+  async function drawing(code: string, doc: Document) {
+    let done = diagrams.get(code);
+    if (!done) {
       const { renderSvg } = await import('../engine/mermaid');
       try {
-        svg = (await renderSvg(code, 'default', false)).svg;
+        done = { svg: (await renderSvg(code, 'default', false)).svg };
       } catch (error) {
-        svg = element('p', 'np-diagram-error', t('np.diagramError', { detail: String((error as LocalError).vars?.detail ?? '') })).outerHTML;
+        done = { error: t('np.diagramError', { detail: String((error as LocalError).vars?.detail ?? '') }) };
       }
       if (diagrams.size > 20) diagrams.clear(); // ponytail: drop old drafts of diagrams rather than keep every version typed
-      diagrams.set(code, svg);
+      diagrams.set(code, done);
     }
-    return svg;
+    if (done.error !== undefined) return Object.assign(doc.createElement('p'), { textContent: done.error });
+    return Object.assign(doc.createElement('img'), { src: `data:image/svg+xml;charset=utf-8,${encodeURIComponent(done.svg!)}`, alt: t('np.diagram') });
   }
 
   async function showPage() {
@@ -359,7 +363,7 @@ export async function openNotepad(root: HTMLElement) {
       const source = code.textContent ?? '';
       if (figure.dataset.code === source) continue;
       figure.dataset.code = source;
-      figure.innerHTML = await diagram(source);
+      figure.replaceChildren(await drawing(source, document));
     }
     // A drawing whose code was deleted goes too.
     for (const figure of sheet.querySelectorAll('[data-preview]'))

@@ -28,7 +28,7 @@ test('writes Markdown with a live preview, keeps the note after a reload, and ex
   // A Mermaid code block becomes a diagram.
   await text.press('End');
   await text.pressSequentially('\n\n```mermaid\nflowchart LR\n  A --> B\n```\n');
-  await expect(preview.locator('figure svg')).toBeVisible({ timeout: 20_000 });
+  await expect(preview.locator('figure img[src^="data:image/svg+xml"]')).toBeVisible({ timeout: 20_000 });
 
   await page.reload();
   await expect(text).toHaveValue(/^# Shopping/);
