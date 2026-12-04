@@ -605,7 +605,45 @@
     "home.all": "Tất cả",
     "pin.add": "Ghim {name}",
     "pin.page": "Ghim vào trang chủ",
-    "pin.pageOn": "Đã ghim vào trang chủ"
+    "pin.pageOn": "Đã ghim vào trang chủ",
+    "np.text": "Ghi chú của bạn (văn bản thuần hoặc Markdown)",
+    "np.format": "Định dạng",
+    "np.bold": "In đậm (Ctrl+B)",
+    "np.italic": "In nghiêng (Ctrl+I)",
+    "np.strike": "Gạch ngang",
+    "np.heading": "Tiêu đề",
+    "np.bullets": "Danh sách dấu đầu dòng",
+    "np.numbers": "Danh sách đánh số",
+    "np.task": "Danh sách việc cần làm",
+    "np.quote": "Trích dẫn",
+    "np.code": "Mã",
+    "np.link": "Liên kết (Ctrl+K)",
+    "np.table": "Bảng",
+    "np.column": "Cột",
+    "np.linkText": "văn bản liên kết",
+    "np.view": "Chế độ xem",
+    "np.write": "Viết",
+    "np.split": "Song song",
+    "np.preview": "Xem trước",
+    "np.previewTitle": "Xem trước",
+    "np.notes": "Ghi chú của bạn",
+    "np.new": "Ghi chú mới",
+    "np.delete": "Xóa",
+    "np.deleteConfirm": "Xóa “{title}”? Không thể hoàn tác.",
+    "np.open": "Mở tệp",
+    "np.untitled": "Chưa đặt tên",
+    "np.downloadMd": "Tải .md",
+    "np.downloadTxt": "Tải .txt",
+    "np.downloadHtml": "Tải .html",
+    "np.pdf": "Lưu thành PDF",
+    "np.saving": "Đang lưu…",
+    "np.saved": "Đã lưu trong trình duyệt này",
+    "np.notSaved": "Chưa lưu: trình duyệt này chặn lưu trữ ở đây. Hãy tải một bản sao về để giữ lại.",
+    "np.count": "{words} từ · {chars} ký tự",
+    "np.tooBig": "Tệp này lớn hơn 5 MB, quá lớn cho sổ ghi chú. Hãy mở nó bằng trình soạn thảo văn bản.",
+    "np.diagramError": "Sơ đồ này có lỗi: {detail}",
+    "np.warn": "Ghi chú chỉ được giữ trong trình duyệt này trên thiết bị này. Xóa dữ liệu trình duyệt sẽ làm mất chúng, nên hãy tải một bản sao của những gì bạn muốn giữ.",
+    "np.welcome": "# Chào mừng đến với sổ ghi chú của bạn\n\nViết bằng văn bản thuần, hoặc dùng **Markdown** để định dạng. Phần xem trước cập nhật khi bạn gõ.\n\n- [x] Ghi chú được lưu trong trình duyệt này khi bạn gõ\n- [ ] Thử các nút phía trên, hoặc Ctrl+B, Ctrl+I và Ctrl+K\n\n| Gõ cái này | Để có |\n| --- | --- |\n| `# Title` | một tiêu đề |\n| `**bold**` | **in đậm** |\n| `- [ ] task` | một ô đánh dấu |\n\n> Khối mã đánh dấu mermaid sẽ thành sơ đồ.\n"
   },
   "home": {
     "title": "Fizzdoc — Công cụ PDF, chỉnh sửa ảnh và xóa phông miễn phí",
@@ -4059,6 +4097,53 @@
         "record narration over mp4 no upload",
         "chipmunk deep robot voice video free",
         "dub video locally no watermark"
+      ]
+    },
+    "notepad": {
+      "name": "Sổ ghi chú",
+      "summary": "Viết ghi chú bằng văn bản thuần hoặc Markdown với xem trước trực tiếp, lưu trong trình duyệt của bạn.",
+      "action": "Lưu thành PDF",
+      "title": "Sổ ghi chú online miễn phí, xem trước Markdown | Fizzdoc",
+      "description": "Sổ ghi chú online miễn phí: viết văn bản hoặc Markdown, xem trước, lưu thành PDF, HTML hoặc .md. Ghi chú nằm trong trình duyệt. Không cần đăng ký.",
+      "h1": "Sổ ghi chú online có xem trước Markdown",
+      "lede": "Viết một ghi chú nhanh, danh sách việc cần làm hoặc cả một tài liệu. Dùng văn bản thuần, hoặc Markdown cho tiêu đề, danh sách, danh sách việc cần làm, bảng, mã và sơ đồ Mermaid, rồi xem kết quả ngay bên cạnh khi gõ. Ghi chú được lưu trong trình duyệt này trên thiết bị này, và không có gì bạn viết rời khỏi đó.",
+      "steps": [
+        "Bắt đầu gõ. Các nút phía trên thêm in đậm, danh sách, danh sách việc cần làm, liên kết và bảng giúp bạn.",
+        "Xem phần xem trước bên cạnh văn bản, hoặc chuyển sang Viết hoặc Xem trước để xem từng phần một.",
+        "Tải ghi chú về dạng .md, .txt hoặc .html, hoặc lưu thành PDF."
+      ],
+      "faq": [
+        [
+          "Tệp của tôi có được tải lên đâu không?",
+          "Không. Fizzdoc xử lý mọi thứ ngay trong tab trình duyệt của bạn, sử dụng các engine mã nguồn mở được biên dịch sang WebAssembly và JavaScript. Tệp của bạn được đọc từ thiết bị, xử lý cục bộ, rồi kết quả được lưu thẳng trở lại thiết bị. Bạn có thể tự kiểm chứng: mở công cụ dành cho nhà phát triển của trình duyệt, vào tab Network và thực hiện một thao tác — sẽ không có yêu cầu nào mang theo tệp của bạn."
+        ],
+        [
+          "Ghi chú của tôi được lưu ở đâu?",
+          "Trong trình duyệt này, trên thiết bị này, khi bạn gõ. Không có tài khoản và không có bản sao ở nơi nào khác, nên xóa dữ liệu trình duyệt sẽ làm mất ghi chú, và chúng không xuất hiện trên các thiết bị khác của bạn. Hãy tải một bản sao của những gì bạn muốn giữ."
+        ],
+        [
+          "Markdown là gì?",
+          "Một cách đơn giản để định dạng văn bản: # cho tiêu đề, ** quanh các từ để in đậm, - cho một mục danh sách, - [ ] cho một ô đánh dấu. Các nút phía trên văn bản gõ giúp bạn, và phần xem trước hiển thị kết quả. Văn bản thuần không dùng gì trong số đó cũng được."
+        ],
+        [
+          "Hỗ trợ loại Markdown nào?",
+          "Markdown kiểu GitHub: tiêu đề, in đậm, in nghiêng, gạch ngang, danh sách dấu đầu dòng, đánh số và việc cần làm, liên kết, trích dẫn, bảng, khối mã và đường kẻ ngang. Khối mã đánh dấu mermaid sẽ thành sơ đồ. Ảnh từ web không được tải, vì trang không bao giờ kết nối đi đâu."
+        ],
+        [
+          "Nó có làm điện thoại của tôi chậm đi không?",
+          "Không. Đây chỉ là một ô văn bản đơn giản, và phần xem trước chỉ được vẽ khi bạn ngừng gõ. Thư viện sơ đồ chỉ tải khi ghi chú có sơ đồ."
+        ],
+        [
+          "Fizzdoc có miễn phí không?",
+          "Có, và sẽ luôn miễn phí: không cần đăng ký, không watermark, không giới hạn hằng ngày và không có gói trả phí. Fizzdoc là mã nguồn mở theo giấy phép Apache-2.0, nên ai cũng có thể tự chạy một bản sao của riêng mình."
+        ]
+      ],
+      "keywords": [
+        "sổ ghi chú online miễn phí",
+        "trình soạn thảo Markdown xem trước",
+        "sổ ghi chú tự động lưu",
+        "soạn thảo văn bản online không cần đăng ký",
+        "viết ghi chú và lưu thành PDF"
       ]
     }
   }

@@ -605,7 +605,45 @@
     "home.all": "Tümü",
     "pin.add": "{name} sabitle",
     "pin.page": "Ana sayfaya sabitle",
-    "pin.pageOn": "Ana sayfaya sabitlendi"
+    "pin.pageOn": "Ana sayfaya sabitlendi",
+    "np.text": "Notunuz (düz metin veya Markdown)",
+    "np.format": "Biçimlendirme",
+    "np.bold": "Kalın (Ctrl+B)",
+    "np.italic": "İtalik (Ctrl+I)",
+    "np.strike": "Üstü çizili",
+    "np.heading": "Başlık",
+    "np.bullets": "Madde işaretli liste",
+    "np.numbers": "Numaralı liste",
+    "np.task": "Yapılacaklar listesi",
+    "np.quote": "Alıntı",
+    "np.code": "Kod",
+    "np.link": "Bağlantı (Ctrl+K)",
+    "np.table": "Tablo",
+    "np.column": "Sütun",
+    "np.linkText": "bağlantı metni",
+    "np.view": "Görünüm",
+    "np.write": "Yaz",
+    "np.split": "Yan yana",
+    "np.preview": "Önizleme",
+    "np.previewTitle": "Önizleme",
+    "np.notes": "Notlarınız",
+    "np.new": "Yeni not",
+    "np.delete": "Sil",
+    "np.deleteConfirm": "“{title}” silinsin mi? Bu işlem geri alınamaz.",
+    "np.open": "Dosya aç",
+    "np.untitled": "Başlıksız",
+    "np.downloadMd": ".md indir",
+    "np.downloadTxt": ".txt indir",
+    "np.downloadHtml": ".html indir",
+    "np.pdf": "PDF olarak kaydet",
+    "np.saving": "Kaydediliyor…",
+    "np.saved": "Bu tarayıcıda kaydedildi",
+    "np.notSaved": "Kaydedilmedi: bu tarayıcı burada depolamayı engelliyor. Saklamak için bir kopya indirin.",
+    "np.count": "{words} kelime · {chars} karakter",
+    "np.tooBig": "Bu dosya 5 MB’tan büyük, not defteri için çok büyük. Bir metin düzenleyicide açın.",
+    "np.diagramError": "Bu diyagramda bir hata var: {detail}",
+    "np.warn": "Notlar yalnızca bu cihazdaki bu tarayıcıda tutulur. Tarayıcı verilerini temizlemek onları siler, bu yüzden saklamak istediklerinizin bir kopyasını indirin.",
+    "np.welcome": "# Not defterinize hoş geldiniz\n\nDüz metinle yazın ya da biçimlendirmek için **Markdown** kullanın. Önizleme siz yazdıkça güncellenir.\n\n- [x] Notlar siz yazdıkça bu tarayıcıda kaydedilir\n- [ ] Yukarıdaki düğmeleri deneyin, ya da Ctrl+B, Ctrl+I ve Ctrl+K\n\n| Bunu yazın | Sonuç |\n| --- | --- |\n| `# Title` | bir başlık |\n| `**bold**` | **kalın** |\n| `- [ ] task` | bir onay kutusu |\n\n> mermaid olarak işaretlenmiş bir kod bloğu diyagrama dönüşür.\n"
   },
   "home": {
     "title": "Fizzdoc — Ücretsiz PDF Araçları, Fotoğraf Düzenleyici, Arka Plan Silme",
@@ -4059,6 +4097,53 @@
         "record narration over mp4 no upload",
         "chipmunk deep robot voice video free",
         "dub video locally no watermark"
+      ]
+    },
+    "notepad": {
+      "name": "Not defteri",
+      "summary": "Notlarınızı düz metin veya Markdown ile canlı önizlemeyle yazın, tarayıcınıza kaydedilir.",
+      "action": "PDF olarak kaydet",
+      "title": "Ücretsiz Online Not Defteri, Markdown Önizlemeli | Fizzdoc",
+      "description": "Ücretsiz online not defteri: düz metin veya Markdown yazın, önizlemeyi görün, PDF, HTML veya .md kaydedin. Notlar tarayıcıda kalır. Üyelik gerekmez.",
+      "h1": "Markdown önizlemeli online not defteri",
+      "lede": "Hızlı bir not, yapılacaklar listesi ya da koca bir belge yazın. Düz metin kullanın ya da başlıklar, listeler, yapılacaklar listeleri, tablolar, kod ve Mermaid diyagramları için Markdown kullanın, yazarken sonucu yanında görün. Notlar bu cihazdaki bu tarayıcıda kaydedilir ve yazdığınız hiçbir şey buradan dışarı çıkmaz.",
+      "steps": [
+        "Yazmaya başlayın. Yukarıdaki düğmeler sizin için kalın, liste, yapılacaklar listesi, bağlantı ve tablo ekler.",
+        "Önizlemeyi metnin yanında izleyin ya da birini tek başına görmek için Yaz veya Önizleme’ye geçin.",
+        "Notu .md, .txt veya .html olarak indirin ya da PDF olarak kaydedin."
+      ],
+      "faq": [
+        [
+          "Dosyalarım herhangi bir yere yükleniyor mu?",
+          "Hayır. Fizzdoc, WebAssembly ve JavaScript'e derlenmiş açık kaynaklı motorları kullanarak işlemi tarayıcı sekmenizin içinde yapar. Dosyanız cihazınızdan okunur, yerel olarak işlenir ve sonuç doğrudan cihazınıza kaydedilir. Bunu kendiniz de kontrol edebilirsiniz: tarayıcınızın geliştirici araçlarını açın, Ağ (Network) sekmesine gidin ve bir işlem çalıştırın — hiçbir istek dosyanızı taşımaz."
+        ],
+        [
+          "Notlarım nereye kaydediliyor?",
+          "Siz yazdıkça bu cihazdaki bu tarayıcıya. Hesap yok ve başka yerde kopya yok, bu yüzden tarayıcı verilerini temizlemek notları siler ve diğer cihazlarınızda görünmezler. Saklamak istediğiniz her şeyin bir kopyasını indirin."
+        ],
+        [
+          "Markdown nedir?",
+          "Metni biçimlendirmenin basit bir yolu: başlık için #, kalın için kelimelerin etrafında **, liste öğesi için -, onay kutusu için - [ ]. Metnin üstündeki düğmeler bunu sizin yerinize yazar, önizleme de sonucu gösterir. Bunların hiçbiri olmayan düz metin de çalışır."
+        ],
+        [
+          "Hangi Markdown destekleniyor?",
+          "GitHub tarzı Markdown: başlıklar, kalın, italik, üstü çizili, madde işaretli, numaralı ve yapılacaklar listeleri, bağlantılar, alıntılar, tablolar, kod blokları ve yatay çizgiler. mermaid olarak işaretlenmiş bir kod bloğu diyagrama dönüşür. Web’deki resimler yüklenmez, çünkü sayfa hiçbir yere bağlanmaz."
+        ],
+        [
+          "Telefonumu yavaşlatır mı?",
+          "Hayır. Basit bir metin kutusudur ve önizleme yalnızca yazmayı bıraktığınızda çizilir. Diyagram kütüphanesi yalnızca bir notta diyagram varsa yüklenir."
+        ],
+        [
+          "Fizzdoc ücretsiz mi?",
+          "Evet, ve ücretsiz kalacak: kayıt yok, filigran yok, günlük limit yok, ücretli katman yok. Fizzdoc, Apache-2.0 lisansıyla açık kaynaktır, bu yüzden herkes kendi kopyasını çalıştırabilir."
+        ]
+      ],
+      "keywords": [
+        "online not defteri ücretsiz",
+        "Markdown editörü canlı önizleme",
+        "otomatik kaydeden not defteri",
+        "üyeliksiz online metin editörü",
+        "not yazıp PDF olarak kaydet"
       ]
     }
   }

@@ -605,7 +605,45 @@
     "home.all": "Alle",
     "pin.add": "{name} anheften",
     "pin.page": "An Startseite anheften",
-    "pin.pageOn": "An Startseite angeheftet"
+    "pin.pageOn": "An Startseite angeheftet",
+    "np.text": "Ihre Notiz (reiner Text oder Markdown)",
+    "np.format": "Formatierung",
+    "np.bold": "Fett (Ctrl+B)",
+    "np.italic": "Kursiv (Ctrl+I)",
+    "np.strike": "Durchgestrichen",
+    "np.heading": "Überschrift",
+    "np.bullets": "Aufzählung",
+    "np.numbers": "Nummerierte Liste",
+    "np.task": "Checkliste",
+    "np.quote": "Zitat",
+    "np.code": "Code",
+    "np.link": "Link (Ctrl+K)",
+    "np.table": "Tabelle",
+    "np.column": "Spalte",
+    "np.linkText": "Linktext",
+    "np.view": "Ansicht",
+    "np.write": "Schreiben",
+    "np.split": "Nebeneinander",
+    "np.preview": "Vorschau",
+    "np.previewTitle": "Vorschau",
+    "np.notes": "Ihre Notizen",
+    "np.new": "Neue Notiz",
+    "np.delete": "Löschen",
+    "np.deleteConfirm": "„{title}“ löschen? Das lässt sich nicht rückgängig machen.",
+    "np.open": "Datei öffnen",
+    "np.untitled": "Ohne Titel",
+    "np.downloadMd": ".md herunterladen",
+    "np.downloadTxt": ".txt herunterladen",
+    "np.downloadHtml": ".html herunterladen",
+    "np.pdf": "Als PDF speichern",
+    "np.saving": "Speichern …",
+    "np.saved": "In diesem Browser gespeichert",
+    "np.notSaved": "Nicht gespeichert: Dieser Browser blockiert hier den Speicher. Laden Sie eine Kopie herunter, um sie zu behalten.",
+    "np.count": "{words} Wörter · {chars} Zeichen",
+    "np.tooBig": "Diese Datei ist größer als 5 MB und damit zu groß für den Notizblock. Öffnen Sie sie stattdessen in einem Texteditor.",
+    "np.diagramError": "Dieses Diagramm enthält einen Fehler: {detail}",
+    "np.warn": "Notizen bleiben nur in diesem Browser auf diesem Gerät. Wenn Sie die Browserdaten löschen, sind sie weg. Laden Sie deshalb eine Kopie von allem herunter, was Sie behalten möchten.",
+    "np.welcome": "# Willkommen in Ihrem Notizblock\n\nSchreiben Sie in reinem Text, oder formatieren Sie mit **Markdown**. Die Vorschau aktualisiert sich beim Tippen.\n\n- [x] Notizen werden beim Tippen in diesem Browser gespeichert\n- [ ] Probieren Sie die Schaltflächen oben aus, oder Ctrl+B, Ctrl+I und Ctrl+K\n\n| Das tippen | Ergebnis |\n| --- | --- |\n| `# Title` | eine Überschrift |\n| `**bold**` | **fett** |\n| `- [ ] task` | ein Kontrollkästchen |\n\n> Ein Codeblock mit der Kennzeichnung mermaid wird zu einem Diagramm.\n"
   },
   "home": {
     "title": "Fizzdoc — Kostenlose PDF-Tools, Fotoeditor & Hintergrund entfernen",
@@ -4059,6 +4097,53 @@
         "record narration over mp4 no upload",
         "chipmunk deep robot voice video free",
         "dub video locally no watermark"
+      ]
+    },
+    "notepad": {
+      "name": "Notizblock",
+      "summary": "Notizen in reinem Text oder Markdown schreiben, mit Live-Vorschau, gespeichert in Ihrem Browser.",
+      "action": "Als PDF speichern",
+      "title": "Kostenloser Online-Notizblock mit Markdown-Vorschau | Fizzdoc",
+      "description": "Kostenloser Online-Notizblock: Text oder Markdown schreiben, Vorschau sehen, als PDF, HTML oder .md speichern. Notizen bleiben im Browser. Ohne Konto.",
+      "h1": "Online-Notizblock mit Markdown-Vorschau",
+      "lede": "Schreiben Sie eine kurze Notiz, eine To-do-Liste oder ein ganzes Dokument. Nutzen Sie reinen Text, oder Markdown für Überschriften, Listen, Checklisten, Tabellen, Code und Mermaid-Diagramme, und sehen Sie das Ergebnis beim Tippen daneben. Notizen werden in diesem Browser auf diesem Gerät gespeichert, und nichts, was Sie schreiben, verlässt ihn.",
+      "steps": [
+        "Fangen Sie an zu tippen. Die Schaltflächen oben fügen Fett, Listen, Checklisten, Links und Tabellen für Sie ein.",
+        "Sehen Sie die Vorschau neben dem Text, oder wechseln Sie zu Schreiben oder Vorschau, um jeweils nur eines zu sehen.",
+        "Laden Sie die Notiz als .md, .txt oder .html herunter, oder speichern Sie sie als PDF."
+      ],
+      "faq": [
+        [
+          "Werden meine Dateien irgendwohin hochgeladen?",
+          "Nein. Fizzdoc erledigt die Arbeit direkt in Ihrem Browser-Tab, mit Open-Source-Engines, die zu WebAssembly und JavaScript kompiliert sind. Ihre Datei wird von Ihrem Gerät gelesen, lokal verarbeitet, und das Ergebnis wird direkt wieder auf Ihrem Gerät gespeichert. Sie können das selbst überprüfen: Öffnen Sie die Entwicklertools Ihres Browsers, wechseln Sie zum Netzwerk-Tab und führen Sie einen Vorgang aus — keine Anfrage enthält Ihre Datei."
+        ],
+        [
+          "Wo werden meine Notizen gespeichert?",
+          "In diesem Browser auf diesem Gerät, während Sie tippen. Es gibt kein Konto und keine Kopie anderswo. Wenn Sie die Browserdaten löschen, sind die Notizen weg, und auf Ihren anderen Geräten erscheinen sie nicht. Laden Sie eine Kopie von allem herunter, was Sie behalten möchten."
+        ],
+        [
+          "Was ist Markdown?",
+          "Eine einfache Art, Text zu formatieren: # für eine Überschrift, ** um Wörter für Fett, - für einen Listenpunkt, - [ ] für ein Kontrollkästchen. Die Schaltflächen über dem Text tippen es für Sie, und die Vorschau zeigt das Ergebnis. Reiner Text ohne all das funktioniert auch."
+        ],
+        [
+          "Welches Markdown wird unterstützt?",
+          "Markdown im GitHub-Stil: Überschriften, Fett, Kursiv, Durchgestrichen, Aufzählungen, nummerierte Listen und Checklisten, Links, Zitate, Tabellen, Codeblöcke und waagerechte Linien. Ein Codeblock mit der Kennzeichnung mermaid wird zu einem Diagramm. Bilder aus dem Web werden nicht geladen, weil die Seite nie eine Verbindung aufbaut."
+        ],
+        [
+          "Macht es mein Handy langsamer?",
+          "Nein. Es ist ein einfaches Textfeld, und die Vorschau wird erst gezeichnet, wenn Sie kurz aufhören zu tippen. Die Diagrammbibliothek wird nur geladen, wenn eine Notiz ein Diagramm enthält."
+        ],
+        [
+          "Ist Fizzdoc kostenlos?",
+          "Ja, und das bleibt so: keine Anmeldung, kein Wasserzeichen, kein Tageslimit und keine Premium-Stufe. Fizzdoc ist Open Source unter der Apache-2.0-Lizenz, sodass jeder seine eigene Kopie betreiben kann."
+        ]
+      ],
+      "keywords": [
+        "Online-Notizblock kostenlos",
+        "Markdown-Editor mit Vorschau",
+        "Notizblock mit automatischem Speichern",
+        "Texteditor online ohne Anmeldung",
+        "Notizen schreiben und als PDF speichern"
       ]
     }
   }
