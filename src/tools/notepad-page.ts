@@ -41,8 +41,9 @@ function inline(node: Node, cell = false): string {
     case 'STRIKE':
       return wrapped('~~', inner());
     case 'CODE': {
-      // In a table, "|" in code is escaped too (GitHub Markdown shows it as "|").
-      const code = (node.textContent ?? '').replace(/\|/g, cell ? '\\|' : '|');
+      // In a table, "|" in code is written "\|", GitHub Markdown's one exception for code in tables.
+      // Nothing else in code needs a backslash: inside code, a backslash is just a backslash.
+      const code = cell ? (node.textContent ?? '').split('|').join('\\|') : (node.textContent ?? '');
       const ticks = code.includes('`') ? '``' : '`';
       return code ? `${ticks}${code}${ticks}` : '';
     }
@@ -166,6 +167,8 @@ const MENU: [Block, UiKey | '', string][] = [
   ['diagram', 'np.diagram', ''],
   ['hr', 'np.divider', ''],
 ];
+/** Everything Markdown can turn into: the only tags a paste may bring onto the page. */
+const PASTE_TAGS = ['p', 'br', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'strong', 'em', 'del', 'code', 'pre', 'a', 'img', 'ul', 'ol', 'li', 'input', 'blockquote', 'table', 'thead', 'tbody', 'tr', 'th', 'td', 'hr'];
 const command = (name: string, value?: string) => document.execCommand(name, false, value);
 const escape = (text: string) => text.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 
@@ -400,7 +403,9 @@ export class Page {
     holder.append(...toNodes(await this.render(markdown)));
     // One paragraph pastes into the line, not as a block of its own.
     const only = holder.children.length === 1 && holder.firstElementChild!.tagName === 'P' ? holder.firstElementChild! : holder;
-    command('insertHTML', only.innerHTML);
+    // And a last pass through DOMPurify, the standard HTML cleaner, keeping only what a note can show.
+    const { default: purify } = await import('dompurify');
+    command('insertHTML', purify.sanitize(only.innerHTML, { ALLOWED_TAGS: PASTE_TAGS, ALLOWED_ATTR: ['href', 'src', 'alt', 'type', 'checked', 'aria-label', 'class'] }));
   }
 
   private visible() {
