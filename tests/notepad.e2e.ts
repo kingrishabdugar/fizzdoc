@@ -17,6 +17,8 @@ test('writes Markdown with a live preview, keeps the note after a reload, and ex
   await text.evaluate((area: HTMLTextAreaElement) => area.setSelectionRange(area.value.length - 5, area.value.length));
   await page.getByRole('button', { name: 'Bold (Ctrl+B)' }).click();
   await expect(text).toHaveValue(/buy \*\*bread\*\*$/);
+  // Wait for the preview to show this note (the sample has bold words of its own).
+  await expect(preview.locator('h1')).toHaveText('Shopping');
   await expect(preview.locator('strong')).toHaveText('bread');
   await expect(preview.locator('input[type=checkbox]')).toHaveCount(1);
   await expect(page.locator('.np-status')).toContainText('Saved in this browser');
