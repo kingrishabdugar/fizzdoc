@@ -932,7 +932,7 @@ TOOLS.push(
     lede: 'Write a quick note, a to-do list or a whole document. Use plain text, or Markdown for headings, lists, checklists, tables, code and Mermaid diagrams, and see the result beside it as you type. Notes save in this browser on this device, and nothing you write leaves it.',
     steps: [
       'Start typing. The buttons above add bold, lists, checklists, links and tables for you.',
-      'Watch the preview beside the text, or switch to Write or Preview to see one at a time.',
+      'Write on the page: # and a space makes a heading, [] a checkbox, and / opens a menu of blocks. Or switch to Markdown, or Side by side.',
       'Download the note as .md, .txt or .html, or save it as a PDF.',
     ],
     faq: [

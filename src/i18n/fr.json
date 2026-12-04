@@ -622,9 +622,7 @@
     "np.column": "Colonne",
     "np.linkText": "texte du lien",
     "np.view": "Affichage",
-    "np.write": "Écrire",
     "np.split": "Côte à côte",
-    "np.preview": "Aperçu",
     "np.previewTitle": "Aperçu",
     "np.notes": "Vos notes",
     "np.new": "Nouvelle note",
@@ -643,7 +641,15 @@
     "np.tooBig": "Ce fichier dépasse 5 Mo, trop gros pour le bloc-notes. Ouvrez-le dans un éditeur de texte.",
     "np.diagramError": "Ce diagramme contient une erreur : {detail}",
     "np.warn": "Les notes restent uniquement dans ce navigateur, sur cet appareil. Effacer les données du navigateur les supprime, alors téléchargez une copie de ce que vous voulez garder.",
-    "np.welcome": "# Bienvenue dans votre bloc-notes\n\nÉcrivez en texte brut, ou utilisez **Markdown** pour mettre en forme. L’aperçu se met à jour pendant que vous tapez.\n\n- [x] Les notes sont enregistrées dans ce navigateur pendant que vous tapez\n- [ ] Essayez les boutons ci-dessus, ou Ctrl+B, Ctrl+I et Ctrl+K\n\n| Tapez ceci | Pour obtenir |\n| --- | --- |\n| `# Title` | un titre |\n| `**bold**` | **gras** |\n| `- [ ] task` | une case à cocher |\n\n> Un bloc de code marqué mermaid devient un diagramme.\n"
+    "np.welcome": "# Bienvenue dans votre bloc-notes\n\nÉcrivez en texte brut, ou utilisez **Markdown** pour mettre en forme. L’aperçu se met à jour pendant que vous tapez.\n\n- [x] Les notes sont enregistrées dans ce navigateur pendant que vous tapez\n- [ ] Essayez les boutons ci-dessus, ou Ctrl+B, Ctrl+I et Ctrl+K\n\n| Tapez ceci | Pour obtenir |\n| --- | --- |\n| `# Title` | un titre |\n| `**bold**` | **gras** |\n| `- [ ] task` | une case à cocher |\n\n> Un bloc de code marqué mermaid devient un diagramme.\n",
+    "np.page": "Page",
+    "np.markdown": "Markdown",
+    "np.slash": "Tapez / pour les titres, listes, listes de tâches, tableaux et plus",
+    "np.blocks": "Blocs",
+    "np.diagram": "Diagramme",
+    "np.divider": "Séparateur",
+    "np.linkAddress": "Adresse du lien",
+    "np.done": "Fait"
   },
   "home": {
     "title": "Fizzdoc — Outils PDF, éditeur photo et suppression de fond gratuits",
@@ -4109,7 +4115,7 @@
       "lede": "Écrivez une note rapide, une liste de tâches ou un document entier. Utilisez du texte brut, ou du Markdown pour les titres, listes, listes de tâches, tableaux, code et diagrammes Mermaid, et voyez le résultat à côté pendant que vous tapez. Les notes sont enregistrées dans ce navigateur, sur cet appareil, et rien de ce que vous écrivez ne le quitte.",
       "steps": [
         "Commencez à taper. Les boutons ci-dessus ajoutent gras, listes, listes de tâches, liens et tableaux pour vous.",
-        "Regardez l’aperçu à côté du texte, ou passez à Écrire ou Aperçu pour n’en voir qu’un à la fois.",
+        "Écrivez sur la page : # et un espace créent un titre, [] une case à cocher, et / ouvre un menu de blocs. Ou passez à Markdown, ou à Côte à côte.",
         "Téléchargez la note en .md, .txt ou .html, ou enregistrez-la en PDF."
       ],
       "faq": [

@@ -622,9 +622,7 @@
     "np.column": "Kolumna",
     "np.linkText": "tekst linku",
     "np.view": "Widok",
-    "np.write": "Pisanie",
     "np.split": "Obok siebie",
-    "np.preview": "Podgląd",
     "np.previewTitle": "Podgląd",
     "np.notes": "Twoje notatki",
     "np.new": "Nowa notatka",
@@ -643,7 +641,15 @@
     "np.tooBig": "Ten plik ma ponad 5 MB, za dużo dla notatnika. Otwórz go w edytorze tekstu.",
     "np.diagramError": "Ten diagram zawiera błąd: {detail}",
     "np.warn": "Notatki są przechowywane tylko w tej przeglądarce na tym urządzeniu. Wyczyszczenie danych przeglądarki je usuwa, więc pobierz kopię wszystkiego, co chcesz zachować.",
-    "np.welcome": "# Witaj w swoim notatniku\n\nPisz zwykłym tekstem albo użyj **Markdown** do formatowania. Podgląd odświeża się w trakcie pisania.\n\n- [x] Notatki zapisują się w tej przeglądarce w trakcie pisania\n- [ ] Wypróbuj przyciski powyżej albo Ctrl+B, Ctrl+I i Ctrl+K\n\n| Wpisz to | Otrzymasz |\n| --- | --- |\n| `# Title` | nagłówek |\n| `**bold**` | **pogrubienie** |\n| `- [ ] task` | pole wyboru |\n\n> Blok kodu oznaczony mermaid zamienia się w diagram.\n"
+    "np.welcome": "# Witaj w swoim notatniku\n\nPisz zwykłym tekstem albo użyj **Markdown** do formatowania. Podgląd odświeża się w trakcie pisania.\n\n- [x] Notatki zapisują się w tej przeglądarce w trakcie pisania\n- [ ] Wypróbuj przyciski powyżej albo Ctrl+B, Ctrl+I i Ctrl+K\n\n| Wpisz to | Otrzymasz |\n| --- | --- |\n| `# Title` | nagłówek |\n| `**bold**` | **pogrubienie** |\n| `- [ ] task` | pole wyboru |\n\n> Blok kodu oznaczony mermaid zamienia się w diagram.\n",
+    "np.page": "Strona",
+    "np.markdown": "Markdown",
+    "np.slash": "Wpisz /, aby dodać nagłówki, listy, listy kontrolne, tabele i więcej",
+    "np.blocks": "Bloki",
+    "np.diagram": "Diagram",
+    "np.divider": "Separator",
+    "np.linkAddress": "Adres linku",
+    "np.done": "Zrobione"
   },
   "home": {
     "title": "Fizzdoc — Darmowe narzędzia PDF, edytor zdjęć i usuwanie tła",
@@ -4109,7 +4115,7 @@
       "lede": "Napisz szybką notatkę, listę zadań albo cały dokument. Użyj zwykłego tekstu albo Markdown do nagłówków, list, list kontrolnych, tabel, kodu i diagramów Mermaid, a wynik zobaczysz obok w trakcie pisania. Notatki zapisują się w tej przeglądarce na tym urządzeniu i nic, co napiszesz, jej nie opuszcza.",
       "steps": [
         "Zacznij pisać. Przyciski powyżej dodają pogrubienie, listy, listy kontrolne, linki i tabele za Ciebie.",
-        "Patrz na podgląd obok tekstu albo przełącz na Pisanie lub Podgląd, aby widzieć tylko jedno.",
+        "Pisz na stronie: # i spacja tworzą nagłówek, [] pole wyboru, a / otwiera menu bloków. Albo przełącz na Markdown lub na Obok siebie.",
         "Pobierz notatkę jako .md, .txt lub .html albo zapisz ją jako PDF."
       ],
       "faq": [
