@@ -1,6 +1,8 @@
 /* Notepad: the note list, a formatting bar, then the text and its preview (side by side on wide screens). */
 .np {
   display: grid;
+  /* minmax(0, …): a wide table or diagram scrolls in its box instead of widening the page */
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
 }
 .np-top,
@@ -71,6 +73,7 @@
 .np-panes {
   position: relative; /* the block menu is placed inside it */
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
   height: max(360px, 70vh);
 }
@@ -79,7 +82,7 @@
   min-height: max(360px, 70vh);
 }
 .np[data-view='split'] .np-panes {
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 }
 .np:not([data-view='page']) .np-page,
 .np[data-view='page'] .np-text,
@@ -120,7 +123,7 @@
 }
 @media (max-width: 899px) {
   .np[data-view='split'] .np-panes {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: 1fr 1fr;
   }
 }
@@ -205,6 +208,9 @@
   background: none;
 }
 .np-page table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
   border-collapse: collapse;
 }
 .np-page th,
