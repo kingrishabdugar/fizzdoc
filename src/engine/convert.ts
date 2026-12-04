@@ -195,6 +195,7 @@ h1, h2, h3, h4 { line-height: 1.25; margin: 1.2em 0 0.4em; }
 p { margin: 0.6em 0; }
 ul, ol { margin: 0.4em 0; padding-left: 1.6em; }
 li { margin: 0.2em 0; }
+li:has(> input[type='checkbox']) { list-style: none; margin-left: -1.3em; }
 blockquote { margin: 0.6em 0; padding: 0.2em 1em; border-left: 3px solid #ccc; color: #444; }
 code { font-family: ui-monospace, Consolas, Menlo, monospace; background: #f2f2f2; padding: 0.1em 0.3em; border-radius: 3px; }
 pre { background: #f2f2f2; padding: 0.8em 1em; border-radius: 6px; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word; }
@@ -209,7 +210,7 @@ a { color: #1a56db; }
 }
 `;
 
-function htmlDocument(title: string, bodyHtml: string): string {
+export function htmlDocument(title: string, bodyHtml: string): string {
   return `<!doctype html>
 <html lang="en">
 <head>

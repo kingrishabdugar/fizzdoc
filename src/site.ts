@@ -34,6 +34,7 @@ export type ToolOp =
   | 'excel-to-json'
   | 'json-to-excel'
   | 'mermaid-image'
+  | 'notepad'
   | 'image-convert'
   | 'image-ocr'
   | 'page-numbers'
@@ -916,6 +917,44 @@ TOOLS.push(
       PRIVACY_FAQ[1],
     ],
     input: { accept: '.pdf,.docx,.xlsx,.csv,.tsv,.txt,.md,.json,image/*' },
+  },
+  {
+    op: 'notepad',
+    format: 'word',
+    slug: 'notepad',
+    name: 'Notepad',
+    summary: 'Write notes in plain text or Markdown with a live preview, saved in your browser.',
+    action: 'Save as PDF',
+    title: 'Free Online Notepad with Markdown Preview, No Sign-up | Fizzdoc',
+    description:
+      'A free online notepad: write plain text or Markdown, see the preview as you type, and save as PDF, HTML or .md. Notes stay in your browser. No sign-up.',
+    h1: 'Online notepad with Markdown preview',
+    lede: 'Write a quick note, a to-do list or a whole document. Use plain text, or Markdown for headings, lists, checklists, tables, code and Mermaid diagrams, and see the result beside it as you type. Notes save in this browser on this device, and nothing you write leaves it.',
+    steps: [
+      'Start typing. The buttons above add bold, lists, checklists, links and tables for you.',
+      'Watch the preview beside the text, or switch to Write or Preview to see one at a time.',
+      'Download the note as .md, .txt or .html, or save it as a PDF.',
+    ],
+    faq: [
+      PRIVACY_FAQ[0],
+      [
+        'Where are my notes saved?',
+        'In this browser, on this device, as you type. There is no account and no copy anywhere else, so clearing the browser’s data deletes them, and they don’t appear on your other devices. Download a copy of anything you need to keep.',
+      ],
+      [
+        'What is Markdown?',
+        'A simple way to format plain text: # for a heading, ** around words for bold, - for a list item, - [ ] for a checkbox. The buttons above the text type it for you, and the preview shows the result. Plain text without any of it works too.',
+      ],
+      [
+        'Which Markdown does it support?',
+        'GitHub-style Markdown: headings, bold, italic, strikethrough, bulleted, numbered and check lists, links, quotes, tables, code blocks and horizontal lines. A code block marked mermaid becomes a diagram. Pictures from the web are not loaded, because the page never connects anywhere.',
+      ],
+      [
+        'Will it slow down my phone?',
+        'No. It is a plain text box, and the preview is drawn only when you pause typing. The diagram library loads only if a note has a diagram.',
+      ],
+      PRIVACY_FAQ[1],
+    ],
   },
   {
     op: 'word-to-pdf',
@@ -2594,6 +2633,7 @@ const KEYWORDS: Record<string, string[]> = {
   ],
   'excel-to-json': ['convert Excel to JSON', 'XLSX to JSON array of objects', 'Google Sheets to JSON', 'spreadsheet to JSON for an API', 'Excel to JSON with headers'],
   'json-to-excel': ['convert JSON to Excel', 'JSON to XLSX online free', 'open a JSON file in Excel', 'API response to spreadsheet', 'nested JSON to Excel'],
+  notepad: ['online notepad free', 'Markdown editor with live preview', 'notepad that saves automatically', 'online text editor no sign up', 'write notes and save as PDF'],
   'mermaid-to-image': ['Mermaid to PNG', 'Mermaid to SVG online free', 'export Mermaid diagram as image', 'Mermaid flowchart to picture', 'Mermaid live editor alternative'],
   'mermaid-to-png': ['Mermaid to PNG converter', 'export Mermaid diagram as PNG', 'Mermaid PNG high resolution', 'Mermaid diagram with transparent background', 'Mermaid flowchart to PNG'],
   'mermaid-to-svg': ['Mermaid to SVG converter', 'export Mermaid diagram as SVG', 'Mermaid SVG download', 'Mermaid diagram for Figma', 'Mermaid chart to vector image'],

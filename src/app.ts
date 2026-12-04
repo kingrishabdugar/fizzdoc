@@ -726,13 +726,15 @@ setUpEffects();
 setUpSearch();
 setUpMine();
 const op = document.body.dataset.tool as ToolOp | '';
-// The QR tools start from typing or the camera, not a file, so they build their own page.
+// The QR tools and Notepad start from typing or the camera, not a file, so they build their own page.
 const qr = document.getElementById('qr');
 const scanner = document.getElementById('qr-scan');
 const docScanner = document.getElementById('doc-scanner');
+const notepad = document.getElementById('notepad');
 if (qr) void import('./tools/qr').then(({ openQr }) => openQr(qr, { kind: qr.dataset.kind ?? '' }));
 else if (scanner) void import('./tools/qr-scan').then(({ openScanner }) => openScanner(scanner));
 else if (docScanner) void import('./tools/doc-scanner').then(({ openDocScanner }) => openDocScanner(docScanner));
+else if (notepad) void import('./tools/notepad').then(({ openNotepad }) => openNotepad(notepad));
 else if (op) setUp(op);
 // Offline use: keeps every opened page and the tools' code on the device (src/sw.js).
 if (import.meta.env.PROD && 'serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));

@@ -114,6 +114,7 @@ const ICON_PATHS: Record<ToolOp, string> = {
   'photo-edit': '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
   qr: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/>',
   'qr-scan': '<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/>',
+  notepad: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/>',
   view: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',
   'id-photo': '<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7.5 18c.8-2.3 2.5-3.5 4.5-3.5s3.7 1.2 4.5 3.5"/>',
   exif: '<circle cx="12" cy="12" r="9"/><path d="M12 8v4m0 4h.01"/>',
@@ -204,6 +205,7 @@ const ENGINE = {
   'Transformers.js': 'https://huggingface.co/docs/transformers.js',
   'tesseract.js': 'https://tesseract.projectnaptha.com/',
   Mermaid: 'https://mermaid.js.org/',
+  marked: 'https://marked.js.org/',
   uqr: 'https://github.com/unjs/uqr',
   ZXing: 'https://github.com/Sec-ant/zxing-wasm',
   fflate: 'https://github.com/101arrowz/fflate',
@@ -221,6 +223,7 @@ const OP_ENGINES: Partial<Record<ToolOp, Engine[]>> = {
   'image-ocr': ['tesseract.js'],
   'ocr-pdf': ['tesseract.js', 'pdf.js', 'pdf-lib'],
   'mermaid-image': ['Mermaid'],
+  notepad: ['marked', 'Mermaid'],
   qr: ['uqr', 'ZXing', 'pdf-lib'],
   'qr-scan': ['ZXing'],
   'doc-scanner': ['Canvas', 'pdf-lib'],
@@ -421,8 +424,8 @@ function workspaceHtml(c: Copy, tool: Tool) {
             : tool.op === 'rotate'
               ? { label: c.t('ws.pagesRotate'), placeholder: c.t('ws.pagesAll') }
               : null;
-  // The QR generator starts from typing, not a file: tools/qr.ts builds its own form here.
-  if (tool.op === 'qr' || tool.op === 'qr-scan' || tool.op === 'doc-scanner')
+  // The QR generator and Notepad start from typing, not a file: their tools/*.ts build their own page here.
+  if (tool.op === 'qr' || tool.op === 'qr-scan' || tool.op === 'doc-scanner' || tool.op === 'notepad')
     return `<section class="workspace wide" id="workspace" aria-label="${esc(tool.name)}"><div id="${tool.op}"${tool.preset?.kind ? ` data-kind="${esc(tool.preset.kind)}"` : ''}></div></section>`;
   const { accept, choose, multiple } = input(c, tool);
   return `
