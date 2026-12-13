@@ -16,4 +16,6 @@ sha256sums_aarch64=('@SHA_LINUX_ARM64@')
 
 package() {
   install -Dm755 fizzdoc "$pkgdir/usr/bin/fizzdoc"
+  printf '#!/bin/sh\nexec /usr/bin/fizzdoc mcp "$@"\n' > fizzdoc-mcp
+  install -Dm755 fizzdoc-mcp "$pkgdir/usr/bin/fizzdoc-mcp"
 }

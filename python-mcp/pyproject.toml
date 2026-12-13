@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fizzdoc-mcp"
+version = "1.0.0"
+description = "Fizzdoc's PDF, audio, Office and image tools for AI agents, as a local MCP server. Files never leave your machine."
+readme = "README.md"
+license = "Apache-2.0"
+authors = [{ name = "Rishab Dugar" }]
+requires-python = ">=3.9"
+dependencies = ["fizzdoc==1.0.0"]
+keywords = ["mcp", "model-context-protocol", "pdf", "mp3", "docx", "privacy"]
+
+[project.urls]
+Homepage = "https://fizzdoc.com"
+Source = "https://github.com/kingrishabdugar/fizzdoc/tree/main/mcp"
+
+[project.scripts]
+fizzdoc-mcp = "fizzdoc:mcp"
+
+[tool.setuptools]
+packages = []

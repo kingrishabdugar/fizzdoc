@@ -12,3 +12,7 @@ contents:
     dst: /usr/bin/fizzdoc
     file_info:
       mode: 0755
+  - src: ./fizzdoc-mcp
+    dst: /usr/bin/fizzdoc-mcp
+    file_info:
+      mode: 0755

@@ -9,7 +9,7 @@
       "hash": "@SHA_WINDOWS_X64@"
     }
   },
-  "bin": "fizzdoc.exe",
+  "bin": ["fizzdoc.exe", ["fizzdoc.exe", "fizzdoc-mcp", "mcp"]],
   "checkver": "github",
   "autoupdate": {
     "architecture": {

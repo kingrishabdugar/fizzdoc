@@ -45,3 +45,8 @@ def __getattr__(name):
 
 def main():
     sys.exit(subprocess.call([_BIN, *sys.argv[1:]]))
+
+
+def mcp():
+    """Runs the MCP server (stdio) for AI agents: the fizzdoc-mcp command."""
+    sys.exit(subprocess.call([_BIN, "mcp", *sys.argv[1:]]))

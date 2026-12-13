@@ -21,6 +21,9 @@ apps:
   fizzdoc:
     command: fizzdoc
     plugs: [home, removable-media]
+  mcp:
+    command: fizzdoc mcp
+    plugs: [home, removable-media]
 
 parts:
   fizzdoc:

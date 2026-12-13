@@ -76,6 +76,7 @@ jobs:
           echo 'deb [trusted=yes] https://repo.goreleaser.com/apt/ /' | sudo tee /etc/apt/sources.list.d/goreleaser.list
           sudo apt-get update -qq && sudo apt-get install -qq nfpm
           sed -e "s/@VERSION@/$VERSION/" -e "s/@ARCH@/${{ matrix.deb }}/" packaging/linux/nfpm.yaml > cli/out/nfpm.yaml
+          cp packaging/linux/fizzdoc-mcp cli/out/
           cd cli/out && nfpm pkg -f nfpm.yaml -p deb -t ../../dist/ && nfpm pkg -f nfpm.yaml -p rpm -t ../../dist/
       - uses: actions/upload-artifact@v5
         with:
@@ -150,6 +151,16 @@ jobs:
           pattern: wheel-*
           path: wheels
           merge-multiple: true
+      # fizzdoc-mcp: a small package that installs the fizzdoc-mcp command (uvx fizzdoc-mcp)
+      - uses: actions/checkout@v7
+        if: env.TOKEN != ''
+        with:
+          path: src
+      - if: env.TOKEN != ''
+        run: |
+          cd src/python-mcp
+          sed -i "s/^version = .*/version = \"$VERSION\"/; s/fizzdoc==[0-9.]*/fizzdoc==$VERSION/" pyproject.toml
+          python3 -m pip install -q build && python3 -m build --wheel -o ../../wheels
       - uses: pypa/gh-action-pypi-publish@release/v1
         if: env.TOKEN != ''
         with:
