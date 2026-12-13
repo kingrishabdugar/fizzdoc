@@ -67,6 +67,13 @@ describe('QR scanning', () => {
     expect(wifiFields(code)).toEqual({ T: 'WPA', S: 'Home;Net', P: 'a:b"c' });
   });
 
+  it('reads a hostile Wi-Fi code in linear time', () => {
+    // Many "\\:" with no closing ";" used to make the pattern backtrack exponentially.
+    const start = performance.now();
+    expect(wifiFields(`WIFI:S:${'\\:'.repeat(5000)}`)).toEqual({});
+    expect(performance.now() - start).toBeLessThan(200);
+  });
+
   it('warns about links that may not go where they seem to', () => {
     expect(linkWarnings('https://fizzdoc.com/')).toEqual([]);
     expect(linkWarnings('http://xn--fizzdc-8va.com/')).toHaveLength(2); // not encrypted, look-alike letters

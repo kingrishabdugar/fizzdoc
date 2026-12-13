@@ -211,7 +211,9 @@ export async function runJob(
   askPassword: AskPassword,
   { progress = false } = {},
 ): Promise<Result> {
-  if (!EXPECTED_FILES[job.op](inputs.length)) throw new PdfError('WRONG_FILE_COUNT');
+  // job.op comes from the page: look it up only among the engine's own operations.
+  const expected = Object.hasOwn(EXPECTED_FILES, job.op) ? EXPECTED_FILES[job.op] : undefined;
+  if (!expected?.(inputs.length)) throw new PdfError('WRONG_FILE_COUNT');
 
   const passwords: string[] = [];
   const infos: Info[] = [];
