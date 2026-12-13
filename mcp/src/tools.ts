@@ -30,7 +30,9 @@ export interface Result {
 /** A problem the user can fix: a wrong password, a bad page range, a missing file. */
 export class ToolError extends Error {}
 
-const wasm = createRequire(import.meta.url).resolve('@neslinesli93/qpdf-wasm/dist/qpdf.wasm');
+// A single-file build (bun --compile) embeds the wasm and sets its path here before loading this module.
+const wasm: string =
+  (globalThis as { FIZZDOC_QPDF_WASM?: string }).FIZZDOC_QPDF_WASM ?? createRequire(import.meta.url).resolve('@neslinesli93/qpdf-wasm/dist/qpdf.wasm');
 
 // The package's types omit Emscripten's print hooks and FS.writeFile, which it does support.
 type Engine = Qpdf & { FS: Qpdf['FS'] & { writeFile(path: string, data: Uint8Array): void } };

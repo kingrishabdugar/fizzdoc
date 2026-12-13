@@ -1,0 +1,21 @@
+# Maintainer: Rishab Dugar <rishabdugar.jain@gmail.com>
+pkgname=fizzdoc-bin
+pkgver=@VERSION@
+pkgrel=1
+pkgdesc="PDF, audio, Office and image tools that run on your own computer. Nothing is uploaded."
+arch=('x86_64' 'aarch64')
+url="https://fizzdoc.com"
+license=('Apache-2.0')
+provides=('fizzdoc')
+conflicts=('fizzdoc')
+options=('!strip') # stripping breaks the program's embedded files
+source_x86_64=("https://github.com/kingrishabdugar/fizzdoc/releases/download/v$pkgver/fizzdoc-$pkgver-linux-x64.tar.gz")
+source_aarch64=("https://github.com/kingrishabdugar/fizzdoc/releases/download/v$pkgver/fizzdoc-$pkgver-linux-arm64.tar.gz")
+sha256sums_x86_64=('@SHA_LINUX_X64@')
+sha256sums_aarch64=('@SHA_LINUX_ARM64@')
+
+package() {
+  install -Dm755 fizzdoc "$pkgdir/usr/bin/fizzdoc"
+  printf '#!/bin/sh\nexec /usr/bin/fizzdoc mcp "$@"\n' > fizzdoc-mcp
+  install -Dm755 fizzdoc-mcp "$pkgdir/usr/bin/fizzdoc-mcp"
+}

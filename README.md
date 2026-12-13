@@ -153,6 +153,19 @@ Most free online file tools ask you to upload your contract, payslip, bank state
 
 **Languages:** English · हिन्दी · বাংলা · मराठी · தமிழ் · తెలుగు · Español · Português · Français · Deutsch · Italiano · Nederlands · Polski · Türkçe · Bahasa Indonesia · Tiếng Việt · 日本語 · [add yours](CONTRIBUTING.md#-translate-fizzdoc-no-coding-needed).
 
+## Command line and library
+
+The PDF, audio, Office and metadata tools also come as a `fizzdoc` command and library that run on your own computer, offline.
+
+```sh
+npm install -g fizzdoc        # or: pip install fizzdoc, choco install fizzdoc, winget install RishabDugar.Fizzdoc
+fizzdoc merge a.pdf b.pdf -o both.pdf
+fizzdoc unlock locked.pdf --password secret
+fizzdoc mcp                   # the same tools as an MCP server for AI agents
+```
+
+Also on Scoop, Snap, apt and dnf, and as a single file for Windows, macOS and Linux. See [cli/README.md](cli/README.md).
+
 ## Use it from AI agents (MCP)
 
 Fizzdoc also runs as a local [MCP](https://modelcontextprotocol.io) server, so Claude Code, Codex, Claude Desktop, Cursor and other AI agents can merge, split, rotate, protect or unlock PDFs and trim, split or join MP3/M4A **on your machine**, with nothing uploaded.

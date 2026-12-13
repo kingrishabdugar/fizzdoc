@@ -1,0 +1,275 @@
+name: Release
+
+# One click: Actions → Release → Run workflow → type the version (e.g. 1.1.0).
+# Builds the fizzdoc program for Windows, macOS and Linux, makes the GitHub release, then publishes
+# to every package manager whose secret is set (a missing secret just skips that one):
+#   npm (fizzdoc + fizzdoc-mcp) NPM_TOKEN · PyPI PYPI_API_TOKEN · Chocolatey CHOCO_API_KEY
+#   winget WINGET_GITHUB_TOKEN · apt + dnf repo CLOUDSMITH_API_KEY · Snap SNAPCRAFT_STORE_CREDENTIALS
+#   AUR AUR_SSH_PRIVATE_KEY
+# The release also carries the Scoop manifest (fizzdoc.json), .deb, .rpm and SHA256SUMS; Docker (GHCR)
+# is started by the same run.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to release, without the v (e.g. 1.1.0)
+        required: true
+
+permissions:
+  contents: read
+
+env:
+  VERSION: ${{ inputs.version }}
+
+jobs:
+  binaries:
+    strategy:
+      matrix:
+        include:
+          - { name: linux-x64, os: ubuntu-latest, bun: bun-linux-x64-baseline, wheel: manylinux_2_28_x86_64, deb: amd64, test: true }
+          - { name: linux-arm64, os: ubuntu-latest, bun: bun-linux-arm64, wheel: manylinux_2_28_aarch64, deb: arm64 }
+          - { name: windows-x64, os: ubuntu-latest, bun: bun-windows-x64-baseline, wheel: win_amd64, exe: .exe }
+          - { name: macos-arm64, os: macos-latest, bun: bun-darwin-arm64, wheel: macosx_13_0_arm64, test: true }
+          - { name: macos-x64, os: macos-latest, bun: bun-darwin-x64, wheel: macosx_13_0_x86_64 }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || { echo "Version must look like 1.1.0"; exit 1; }
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: npm version "$VERSION" --no-git-tag-version -w cli
+      - run: npm run build -w cli
+      - name: Single-file program
+        working-directory: cli
+        run: |
+          bun build src/bin.ts --compile --minify --target=${{ matrix.bun }} --outfile out/fizzdoc${{ matrix.exe }}
+          if [ "$RUNNER_OS" = macOS ]; then codesign --force --sign - out/fizzdoc; fi
+      - name: Smoke test
+        if: matrix.test
+        run: |
+          test "$(cli/out/fizzdoc --version)" = "$VERSION"
+          cli/out/fizzdoc merge tests/fixtures/links.pdf tests/fixtures/mixed.pdf -o /tmp/m.pdf
+          cli/out/fizzdoc info /tmp/m.pdf --json | grep -q '"pages": 6'
+      - name: Archive
+        run: |
+          mkdir dist && cp LICENSE cli/README.md cli/out/
+          cd cli/out && name=fizzdoc-$VERSION-${{ matrix.name }}
+          if [ -n "${{ matrix.exe }}" ]; then zip -q ../../dist/$name.zip fizzdoc.exe LICENSE README.md
+          else tar -czf ../../dist/$name.tar.gz fizzdoc LICENSE README.md; fi
+      - name: Python wheel
+        run: |
+          mkdir -p python/fizzdoc/bin && cp cli/out/fizzdoc${{ matrix.exe }} python/fizzdoc/bin/
+          sed -i.bak "s/^version = .*/version = \"$VERSION\"/" python/pyproject.toml
+          python3 -m pip install -q build wheel
+          python3 -m build --wheel python -o wheels
+          python3 -m wheel tags --remove --platform-tag ${{ matrix.wheel }} wheels/*.whl
+      - name: .deb and .rpm
+        if: matrix.deb
+        run: |
+          echo 'deb [trusted=yes] https://repo.goreleaser.com/apt/ /' | sudo tee /etc/apt/sources.list.d/goreleaser.list
+          sudo apt-get update -qq && sudo apt-get install -qq nfpm
+          sed -e "s/@VERSION@/$VERSION/" -e "s/@ARCH@/${{ matrix.deb }}/" packaging/linux/nfpm.yaml > cli/out/nfpm.yaml
+          cp packaging/linux/fizzdoc-mcp cli/out/
+          cd cli/out && nfpm pkg -f nfpm.yaml -p deb -t ../../dist/ && nfpm pkg -f nfpm.yaml -p rpm -t ../../dist/
+      - uses: actions/upload-artifact@v5
+        with:
+          name: release-${{ matrix.name }}
+          path: dist/*
+      - uses: actions/upload-artifact@v5
+        with:
+          name: wheel-${{ matrix.name }}
+          path: wheels/*.whl
+
+  release:
+    needs: binaries
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v5
+        with:
+          pattern: release-*
+          path: dist
+          merge-multiple: true
+      - run: cd dist && sha256sum * > SHA256SUMS && cat SHA256SUMS
+      # Scoop installs straight from the release: scoop install <release>/fizzdoc.json
+      - run: bash packaging/fill.sh "$VERSION" dist/SHA256SUMS /tmp/pkg && cp /tmp/pkg/scoop/fizzdoc.json dist/
+      - name: GitHub release
+        run: |
+          if gh release view "v$VERSION" >/dev/null 2>&1; then echo "v$VERSION already exists"; exit 1; fi
+          gh release create "v$VERSION" dist/* --target "$GITHUB_SHA" --title "Fizzdoc $VERSION" --generate-notes
+      - name: Docker image (GHCR)
+        run: gh workflow run docker.yml --ref "v$VERSION" || echo "No docker.yml on this ref; skipped."
+
+  npm:
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      # First release: an NPM_TOKEN secret. After that, npm "trusted publishing" (no token) once the
+      # repository variable NPM_TRUSTED_PUBLISHING is set to true.
+      NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      ON: ${{ secrets.NPM_TOKEN != '' || vars.NPM_TRUSTED_PUBLISHING == 'true' }}
+    steps:
+      - uses: actions/checkout@v7
+        if: env.ON == 'true'
+      - uses: actions/setup-node@v7
+        if: env.ON == 'true'
+        with:
+          node-version: 22
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      - if: env.ON == 'true'
+        run: |
+          npm install -g npm@latest
+          npm ci
+          npm version "$VERSION" --no-git-tag-version -w cli -w mcp
+          npm publish -w cli -w mcp --provenance --access public
+
+  pypi:
+    needs: release
+    runs-on: ubuntu-latest
+    env:
+      TOKEN: ${{ secrets.PYPI_API_TOKEN }}
+    steps:
+      - uses: actions/download-artifact@v5
+        if: env.TOKEN != ''
+        with:
+          pattern: wheel-*
+          path: wheels
+          merge-multiple: true
+      # fizzdoc-mcp: a small package that installs the fizzdoc-mcp command (uvx fizzdoc-mcp)
+      - uses: actions/checkout@v7
+        if: env.TOKEN != ''
+        with:
+          path: src
+      - if: env.TOKEN != ''
+        run: |
+          cd src/python-mcp
+          sed -i "s/^version = .*/version = \"$VERSION\"/; s/fizzdoc==[0-9.]*/fizzdoc==$VERSION/" pyproject.toml
+          python3 -m pip install -q build && python3 -m build --wheel -o ../../wheels
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        if: env.TOKEN != ''
+        with:
+          password: ${{ secrets.PYPI_API_TOKEN }}
+          packages-dir: wheels
+
+  chocolatey:
+    needs: release
+    runs-on: windows-latest
+    env:
+      TOKEN: ${{ secrets.CHOCO_API_KEY }}
+      GH_TOKEN: ${{ github.token }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+        if: env.TOKEN != ''
+      - if: env.TOKEN != ''
+        run: |
+          gh release download "v$VERSION" -p SHA256SUMS
+          bash packaging/fill.sh "$VERSION" SHA256SUMS pkg
+          choco pack pkg/chocolatey/fizzdoc.nuspec --outputdirectory .
+          choco push "fizzdoc.$VERSION.nupkg" --source https://push.chocolatey.org/ --api-key "$TOKEN"
+
+  winget:
+    needs: release
+    runs-on: windows-latest
+    env:
+      TOKEN: ${{ secrets.WINGET_GITHUB_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+        if: env.TOKEN != ''
+      # Opens the pull request to microsoft/winget-pkgs from the token owner's fork (new package or update).
+      - if: env.TOKEN != ''
+        run: |
+          gh release download "v$VERSION" -p SHA256SUMS
+          bash packaging/fill.sh "$VERSION" SHA256SUMS pkg
+          curl -sSL -o wingetcreate.exe https://aka.ms/wingetcreate/latest
+          ./wingetcreate.exe submit --token "$TOKEN" pkg/winget
+
+  aur:
+    needs: release
+    runs-on: ubuntu-latest
+    env:
+      TOKEN: ${{ secrets.AUR_SSH_PRIVATE_KEY }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        if: env.TOKEN != ''
+      - if: env.TOKEN != ''
+        run: |
+          gh release download "v$VERSION" -p SHA256SUMS
+          bash packaging/fill.sh "$VERSION" SHA256SUMS pkg
+      - uses: KSXGitHub/github-actions-deploy-aur@v4
+        if: env.TOKEN != ''
+        with:
+          pkgname: fizzdoc-bin
+          pkgbuild: pkg/aur/PKGBUILD
+          commit_username: Rishab Dugar
+          commit_email: rishabdugar.jain@gmail.com
+          ssh_private_key: ${{ secrets.AUR_SSH_PRIVATE_KEY }}
+          commit_message: fizzdoc ${{ inputs.version }}
+
+  apt-dnf:
+    needs: release
+    runs-on: ubuntu-latest
+    env:
+      CLOUDSMITH_API_KEY: ${{ secrets.CLOUDSMITH_API_KEY }}
+      REPO: ${{ vars.CLOUDSMITH_REPO || 'fizzdoc/fizzdoc' }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      # A hosted, signed apt and dnf repository: apt install fizzdoc / dnf install fizzdoc.
+      - if: env.CLOUDSMITH_API_KEY != ''
+        run: |
+          gh release download "v$VERSION" -R "$GITHUB_REPOSITORY" -p '*.deb' -p '*.rpm'
+          pip install -q cloudsmith-cli
+          for f in *.deb; do cloudsmith push deb "$REPO/any-distro/any-version" "$f"; done
+          for f in *.rpm; do cloudsmith push rpm "$REPO/any-distro/any-version" "$f"; done
+
+  snap:
+    needs: release
+    strategy:
+      matrix:
+        runner: [ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    env:
+      TOKEN: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        if: env.TOKEN != ''
+      - if: env.TOKEN != ''
+        run: |
+          gh release download "v$VERSION" -p SHA256SUMS
+          bash packaging/fill.sh "$VERSION" SHA256SUMS pkg
+      - uses: snapcore/action-build@v1
+        if: env.TOKEN != ''
+        id: build
+        with:
+          path: pkg/snap
+      - uses: snapcore/action-publish@v1
+        if: env.TOKEN != ''
+        env:
+          SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}
+        with:
+          snap: ${{ steps.build.outputs.snap }}
+          release: stable

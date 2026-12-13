@@ -1,0 +1,21 @@
+{
+  "version": "@VERSION@",
+  "description": "PDF, audio, Office and image tools that run on your own computer. Nothing is uploaded.",
+  "homepage": "https://fizzdoc.com",
+  "license": "Apache-2.0",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/kingrishabdugar/fizzdoc/releases/download/v@VERSION@/fizzdoc-@VERSION@-windows-x64.zip",
+      "hash": "@SHA_WINDOWS_X64@"
+    }
+  },
+  "bin": ["fizzdoc.exe", ["fizzdoc.exe", "fizzdoc-mcp", "mcp"]],
+  "checkver": "github",
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/kingrishabdugar/fizzdoc/releases/download/v$version/fizzdoc-$version-windows-x64.zip"
+      }
+    }
+  }
+}
