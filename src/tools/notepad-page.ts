@@ -394,7 +394,11 @@ export class Page {
     if (!html || this.block()?.tagName === 'PRE') return void command('insertText', text);
     // A copied web page goes through Markdown first, so only what a note can hold comes in: headings,
     // lists, links, tables, bold and the text. Styles, scripts and every other tag or attribute are dropped.
-    const copied = new DOMParser().parseFromString(html, 'text/html').body;
+    // DOMPurify, the standard HTML cleaner, reads the copied page first and hands back clean nodes;
+    // nothing else ever parses the raw HTML.
+    const { default: purify } = await import('dompurify');
+    const copied = purify.sanitize(html, { RETURN_DOM: true });
+    if (!copied) return void command('insertText', text); // the cleaner can't run here: plain text is always safe
     clean(copied); // scripts and styles go entirely, text and all
     // Pictures from the web could never load here (the page fetches nothing), so only pasted-in ones stay.
     copied.querySelectorAll('img:not([src^="data:image/"])').forEach((image) => image.remove());
@@ -403,8 +407,7 @@ export class Page {
     holder.append(...toNodes(await this.render(markdown)));
     // One paragraph pastes into the line, not as a block of its own.
     const only = holder.children.length === 1 && holder.firstElementChild!.tagName === 'P' ? holder.firstElementChild! : holder;
-    // And a last pass through DOMPurify, the standard HTML cleaner, keeping only what a note can show.
-    const { default: purify } = await import('dompurify');
+    // And a last pass through DOMPurify, keeping only what a note can show.
     command('insertHTML', purify.sanitize(only.innerHTML, { ALLOWED_TAGS: PASTE_TAGS, ALLOWED_ATTR: ['href', 'src', 'alt', 'type', 'checked', 'aria-label', 'class'] }));
   }
 
