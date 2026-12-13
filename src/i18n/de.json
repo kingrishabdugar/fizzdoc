@@ -622,9 +622,7 @@
     "np.column": "Spalte",
     "np.linkText": "Linktext",
     "np.view": "Ansicht",
-    "np.write": "Schreiben",
     "np.split": "Nebeneinander",
-    "np.preview": "Vorschau",
     "np.previewTitle": "Vorschau",
     "np.notes": "Ihre Notizen",
     "np.new": "Neue Notiz",
@@ -643,7 +641,15 @@
     "np.tooBig": "Diese Datei ist größer als 5 MB und damit zu groß für den Notizblock. Öffnen Sie sie stattdessen in einem Texteditor.",
     "np.diagramError": "Dieses Diagramm enthält einen Fehler: {detail}",
     "np.warn": "Notizen bleiben nur in diesem Browser auf diesem Gerät. Wenn Sie die Browserdaten löschen, sind sie weg. Laden Sie deshalb eine Kopie von allem herunter, was Sie behalten möchten.",
-    "np.welcome": "# Willkommen in Ihrem Notizblock\n\nSchreiben Sie in reinem Text, oder formatieren Sie mit **Markdown**. Die Vorschau aktualisiert sich beim Tippen.\n\n- [x] Notizen werden beim Tippen in diesem Browser gespeichert\n- [ ] Probieren Sie die Schaltflächen oben aus, oder Ctrl+B, Ctrl+I und Ctrl+K\n\n| Das tippen | Ergebnis |\n| --- | --- |\n| `# Title` | eine Überschrift |\n| `**bold**` | **fett** |\n| `- [ ] task` | ein Kontrollkästchen |\n\n> Ein Codeblock mit der Kennzeichnung mermaid wird zu einem Diagramm.\n"
+    "np.welcome": "# Willkommen in Ihrem Notizblock\n\nSchreiben Sie in reinem Text, oder formatieren Sie mit **Markdown**. Die Vorschau aktualisiert sich beim Tippen.\n\n- [x] Notizen werden beim Tippen in diesem Browser gespeichert\n- [ ] Probieren Sie die Schaltflächen oben aus, oder Ctrl+B, Ctrl+I und Ctrl+K\n\n| Das tippen | Ergebnis |\n| --- | --- |\n| `# Title` | eine Überschrift |\n| `**bold**` | **fett** |\n| `- [ ] task` | ein Kontrollkästchen |\n\n> Ein Codeblock mit der Kennzeichnung mermaid wird zu einem Diagramm.\n",
+    "np.page": "Seite",
+    "np.markdown": "Markdown",
+    "np.slash": "Tippe / für Überschriften, Listen, Checklisten, Tabellen und mehr",
+    "np.blocks": "Blöcke",
+    "np.diagram": "Diagramm",
+    "np.divider": "Trennlinie",
+    "np.linkAddress": "Link-Adresse",
+    "np.done": "Erledigt"
   },
   "home": {
     "title": "Fizzdoc — Kostenlose PDF-Tools, Fotoeditor & Hintergrund entfernen",
@@ -4109,7 +4115,7 @@
       "lede": "Schreiben Sie eine kurze Notiz, eine To-do-Liste oder ein ganzes Dokument. Nutzen Sie reinen Text, oder Markdown für Überschriften, Listen, Checklisten, Tabellen, Code und Mermaid-Diagramme, und sehen Sie das Ergebnis beim Tippen daneben. Notizen werden in diesem Browser auf diesem Gerät gespeichert, und nichts, was Sie schreiben, verlässt ihn.",
       "steps": [
         "Fangen Sie an zu tippen. Die Schaltflächen oben fügen Fett, Listen, Checklisten, Links und Tabellen für Sie ein.",
-        "Sehen Sie die Vorschau neben dem Text, oder wechseln Sie zu Schreiben oder Vorschau, um jeweils nur eines zu sehen.",
+        "Schreiben Sie auf der Seite: # und ein Leerzeichen ergibt eine Überschrift, [] ein Kästchen, und / öffnet ein Menü mit Blöcken. Oder wechseln Sie zu Markdown oder zu Nebeneinander.",
         "Laden Sie die Notiz als .md, .txt oder .html herunter, oder speichern Sie sie als PDF."
       ],
       "faq": [

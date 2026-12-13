@@ -12,6 +12,7 @@ The deployed site ships these third-party components in `assets/`:
 | pdf-lib (JPG → PDF, compression, OCR text layer, editing) with pako, @pdf-lib/standard-fonts, @pdf-lib/upng, tslib | MIT (tslib: 0BSD) | https://github.com/Hopding/pdf-lib |
 | fflate (Office files, ZIP output) | MIT | https://github.com/101arrowz/fflate |
 | marked 16.4.2 (Notepad preview) | MIT | https://github.com/markedjs/marked |
+| DOMPurify 3.4.17 (Notepad, cleaning pasted web content) | Apache-2.0 (dual MPL-2.0 OR Apache-2.0) | https://github.com/cure53/DOMPurify |
 | Tesseract OCR engine (tesseract.js, tesseract.js-core) | Apache-2.0 | https://github.com/naptha/tesseract.js |
 | English language data (@tesseract.js-data/eng, tessdata 4.0.0 best_int) | Apache-2.0 data, MIT package | https://github.com/tesseract-ocr/tessdata |
 | Mermaid 12.0.0 (Mermaid to Image pages, and Notepad when a note has a diagram), bundling d3, dagre-d3-es, cytoscape, chevrotain, DOMPurify, KaTeX, marked, roughjs, dayjs, lodash-es, stylis, khroma, elkjs and others | MIT, ISC, BSD-3-Clause, Apache-2.0, Unlicense; DOMPurify used under Apache-2.0 (dual MPL-2.0 OR Apache-2.0); elkjs EPL-2.0, source at https://github.com/kieler/elkjs | https://github.com/mermaid-js/mermaid |

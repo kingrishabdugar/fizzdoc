@@ -622,9 +622,7 @@
     "np.column": "Sütun",
     "np.linkText": "bağlantı metni",
     "np.view": "Görünüm",
-    "np.write": "Yaz",
     "np.split": "Yan yana",
-    "np.preview": "Önizleme",
     "np.previewTitle": "Önizleme",
     "np.notes": "Notlarınız",
     "np.new": "Yeni not",
@@ -643,7 +641,15 @@
     "np.tooBig": "Bu dosya 5 MB’tan büyük, not defteri için çok büyük. Bir metin düzenleyicide açın.",
     "np.diagramError": "Bu diyagramda bir hata var: {detail}",
     "np.warn": "Notlar yalnızca bu cihazdaki bu tarayıcıda tutulur. Tarayıcı verilerini temizlemek onları siler, bu yüzden saklamak istediklerinizin bir kopyasını indirin.",
-    "np.welcome": "# Not defterinize hoş geldiniz\n\nDüz metinle yazın ya da biçimlendirmek için **Markdown** kullanın. Önizleme siz yazdıkça güncellenir.\n\n- [x] Notlar siz yazdıkça bu tarayıcıda kaydedilir\n- [ ] Yukarıdaki düğmeleri deneyin, ya da Ctrl+B, Ctrl+I ve Ctrl+K\n\n| Bunu yazın | Sonuç |\n| --- | --- |\n| `# Title` | bir başlık |\n| `**bold**` | **kalın** |\n| `- [ ] task` | bir onay kutusu |\n\n> mermaid olarak işaretlenmiş bir kod bloğu diyagrama dönüşür.\n"
+    "np.welcome": "# Not defterinize hoş geldiniz\n\nDüz metinle yazın ya da biçimlendirmek için **Markdown** kullanın. Önizleme siz yazdıkça güncellenir.\n\n- [x] Notlar siz yazdıkça bu tarayıcıda kaydedilir\n- [ ] Yukarıdaki düğmeleri deneyin, ya da Ctrl+B, Ctrl+I ve Ctrl+K\n\n| Bunu yazın | Sonuç |\n| --- | --- |\n| `# Title` | bir başlık |\n| `**bold**` | **kalın** |\n| `- [ ] task` | bir onay kutusu |\n\n> mermaid olarak işaretlenmiş bir kod bloğu diyagrama dönüşür.\n",
+    "np.page": "Sayfa",
+    "np.markdown": "Markdown",
+    "np.slash": "Başlık, liste, yapılacaklar listesi, tablo ve daha fazlası için / yazın",
+    "np.blocks": "Bloklar",
+    "np.diagram": "Diyagram",
+    "np.divider": "Ayırıcı",
+    "np.linkAddress": "Bağlantı adresi",
+    "np.done": "Tamamlandı"
   },
   "home": {
     "title": "Fizzdoc — Ücretsiz PDF Araçları, Fotoğraf Düzenleyici, Arka Plan Silme",
@@ -4109,7 +4115,7 @@
       "lede": "Hızlı bir not, yapılacaklar listesi ya da koca bir belge yazın. Düz metin kullanın ya da başlıklar, listeler, yapılacaklar listeleri, tablolar, kod ve Mermaid diyagramları için Markdown kullanın, yazarken sonucu yanında görün. Notlar bu cihazdaki bu tarayıcıda kaydedilir ve yazdığınız hiçbir şey buradan dışarı çıkmaz.",
       "steps": [
         "Yazmaya başlayın. Yukarıdaki düğmeler sizin için kalın, liste, yapılacaklar listesi, bağlantı ve tablo ekler.",
-        "Önizlemeyi metnin yanında izleyin ya da birini tek başına görmek için Yaz veya Önizleme’ye geçin.",
+        "Sayfaya yazın: # ve bir boşluk başlık, [] onay kutusu oluşturur, / ise blok menüsünü açar. Ya da Markdown’a veya Yan yana görünümüne geçin.",
         "Notu .md, .txt veya .html olarak indirin ya da PDF olarak kaydedin."
       ],
       "faq": [

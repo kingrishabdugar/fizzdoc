@@ -622,9 +622,7 @@
     "np.column": "Coluna",
     "np.linkText": "texto do link",
     "np.view": "Visualização",
-    "np.write": "Escrever",
     "np.split": "Lado a lado",
-    "np.preview": "Pré-visualização",
     "np.previewTitle": "Pré-visualização",
     "np.notes": "Suas notas",
     "np.new": "Nova nota",
@@ -643,7 +641,15 @@
     "np.tooBig": "Este arquivo tem mais de 5 MB, grande demais para o bloco de notas. Abra-o em um editor de texto.",
     "np.diagramError": "Este diagrama tem um erro: {detail}",
     "np.warn": "As notas ficam só neste navegador, neste dispositivo. Limpar os dados do navegador as apaga, então baixe uma cópia do que quiser guardar.",
-    "np.welcome": "# Boas-vindas ao seu bloco de notas\n\nEscreva em texto simples, ou use **Markdown** para formatar. A pré-visualização atualiza enquanto você digita.\n\n- [x] As notas são salvas neste navegador enquanto você digita\n- [ ] Experimente os botões acima, ou Ctrl+B, Ctrl+I e Ctrl+K\n\n| Digite isto | Para obter |\n| --- | --- |\n| `# Title` | um título |\n| `**bold**` | **negrito** |\n| `- [ ] task` | uma caixa de seleção |\n\n> Um bloco de código marcado como mermaid vira um diagrama.\n"
+    "np.welcome": "# Boas-vindas ao seu bloco de notas\n\nEscreva em texto simples, ou use **Markdown** para formatar. A pré-visualização atualiza enquanto você digita.\n\n- [x] As notas são salvas neste navegador enquanto você digita\n- [ ] Experimente os botões acima, ou Ctrl+B, Ctrl+I e Ctrl+K\n\n| Digite isto | Para obter |\n| --- | --- |\n| `# Title` | um título |\n| `**bold**` | **negrito** |\n| `- [ ] task` | uma caixa de seleção |\n\n> Um bloco de código marcado como mermaid vira um diagrama.\n",
+    "np.page": "Página",
+    "np.markdown": "Markdown",
+    "np.slash": "Digite / para títulos, listas, listas de tarefas, tabelas e mais",
+    "np.blocks": "Blocos",
+    "np.diagram": "Diagrama",
+    "np.divider": "Divisor",
+    "np.linkAddress": "Endereço do link",
+    "np.done": "Concluído"
   },
   "home": {
     "title": "Fizzdoc — Ferramentas PDF, editor de fotos e remover fundo grátis",
@@ -4109,7 +4115,7 @@
       "lede": "Escreva uma nota rápida, uma lista de tarefas ou um documento inteiro. Use texto simples, ou Markdown para títulos, listas, listas de tarefas, tabelas, código e diagramas Mermaid, e veja o resultado ao lado enquanto digita. As notas ficam salvas neste navegador, neste dispositivo, e nada do que você escreve sai dele.",
       "steps": [
         "Comece a digitar. Os botões acima adicionam negrito, listas, listas de tarefas, links e tabelas para você.",
-        "Veja a pré-visualização ao lado do texto, ou mude para Escrever ou Pré-visualização para ver só uma de cada vez.",
+        "Escreva na página: # e um espaço cria um título, [] uma caixa de seleção, e / abre um menu de blocos. Ou mude para Markdown, ou para Lado a lado.",
         "Baixe a nota como .md, .txt ou .html, ou salve como PDF."
       ],
       "faq": [
