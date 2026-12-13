@@ -248,6 +248,20 @@ It works in any modern browser on phones, tablets and desktops. Open a tool once
 OCR is English-only for now, speech to text works best on clear English, audio tools handle MP3 and M4A only, and PowerPoint → PDF and legacy .doc/.xls/.ppt aren't supported. Edit PDF can only use letters the PDF's font already contains; other lines are covered and redrawn in a standard font, so to hide text for good use [Redact PDF](https://fizzdoc.com/redact-pdf/). See the roadmap below.
 </details>
 
+## 🐳 Self-host in 30 seconds
+
+Fizzdoc is a static site with no backend, so the image is just nginx serving the built files. Every tool, AI model and engine is inside the image: nothing is fetched from a CDN, so it also works on an offline or air-gapped network.
+
+```sh
+docker run -d -p 8080:8080 --name fizzdoc ghcr.io/kingrishabdugar/fizzdoc
+```
+
+Or with Compose ([docker-compose.yml](docker-compose.yml)):
+
+```sh
+docker compose up -d   # http://localhost:8080
+```
+
 ## 🚀 Run it locally
 
 <a href="https://codespaces.new/kingrishabdugar/fizzdoc"><img src="https://github.com/codespaces/badge.svg" alt="Open in GitHub Codespaces" height="32"></a>
