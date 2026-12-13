@@ -1,0 +1,3 @@
+#!/bin/sh
+# The MCP server for AI agents: the same program in "mcp" mode.
+exec /usr/bin/fizzdoc mcp "$@"

@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fizzdoc"
+version = "1.0.0"  # set by the release workflow
+description = "Merge, split, protect and unlock PDFs, cut and join MP3/M4A, convert Word and Excel, strip metadata and make QR codes, on your own computer. Files never leave your machine."
+readme = "README.md"
+license = "Apache-2.0"
+authors = [{ name = "Rishab Dugar" }]
+requires-python = ">=3.9"
+keywords = ["pdf", "merge-pdf", "split-pdf", "mp3", "docx", "xlsx", "exif", "qr-code", "privacy", "offline"]
+classifiers = [
+  "Environment :: Console",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: MacOS",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Topic :: Office/Business",
+  "Topic :: Multimedia :: Sound/Audio",
+]
+
+[project.urls]
+Homepage = "https://fizzdoc.com"
+Source = "https://github.com/kingrishabdugar/fizzdoc"
+
+[project.scripts]
+fizzdoc = "fizzdoc:main"
+
+[tool.setuptools.package-data]
+fizzdoc = ["bin/*"]

@@ -14,5 +14,5 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true
   },
-  "include": ["src", "tests", "vite-plugins", "vite.config.ts", "playwright.config.ts", "mcp/src", "mcp/vite.config.ts"]
+  "include": ["src", "tests", "vite-plugins", "vite.config.ts", "playwright.config.ts", "mcp/src", "mcp/vite.config.ts", "cli/src", "cli/vite.config.ts"]
 }

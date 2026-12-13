@@ -3,6 +3,9 @@ contact_links:
   - name: 🔒 Report a security vulnerability
     url: https://github.com/kingrishabdugar/fizzdoc/security/advisories/new
     about: Please report security issues privately, not as a public issue.
-  - name: 💬 Questions and ideas
-    url: https://github.com/kingrishabdugar/fizzdoc/discussions
-    about: Ask questions, share how you use Fizzdoc, or discuss bigger ideas.
+  - name: ❓ Ask a question
+    url: https://github.com/kingrishabdugar/fizzdoc/discussions/categories/q-a
+    about: How do I…? Why does…? Ask in Q&A; answers help the next person too.
+  - name: 💡 Share an idea
+    url: https://github.com/kingrishabdugar/fizzdoc/discussions/categories/ideas
+    about: Bigger ideas and "what if Fizzdoc could…" go to Ideas.

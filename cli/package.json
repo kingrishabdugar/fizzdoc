@@ -1,0 +1,57 @@
+{
+  "name": "fizzdoc",
+  "version": "1.0.0",
+  "description": "Merge, split, rotate, protect and unlock PDFs, cut and join MP3/M4A, convert Word and Excel, strip metadata and make QR codes, on your own computer. A library and a CLI; files never leave your machine.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/types/cli/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/cli/src/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "fizzdoc": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "pdf",
+    "merge-pdf",
+    "split-pdf",
+    "pdf-password",
+    "mp3",
+    "audio",
+    "docx",
+    "xlsx",
+    "exif",
+    "qr-code",
+    "cli",
+    "privacy",
+    "offline"
+  ],
+  "homepage": "https://github.com/kingrishabdugar/fizzdoc/tree/main/cli#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kingrishabdugar/fizzdoc.git",
+    "directory": "cli"
+  },
+  "author": "Rishab Dugar",
+  "license": "Apache-2.0",
+  "scripts": {
+    "build": "vite build -c vite.config.ts && tsc -p tsconfig.dts.json",
+    "binary": "bun build src/bin.ts --compile --minify",
+    "prepack": "npm run build && cp ../LICENSE ../NOTICE ."
+  },
+  "dependencies": {
+    "@neslinesli93/qpdf-wasm": "0.3.1"
+  }
+}
