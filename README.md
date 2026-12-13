@@ -30,43 +30,25 @@
 <h3 align="center">Free, private PDF, photo, audio and Office tools that never see your files.</h3>
 
 <p align="center">
-  96 tools — write notes, compress, convert, edit, redact, remove backgrounds, edit photos, make collages, make and scan QR codes, merge, split, cut, OCR, transcribe — running <strong>100% in your browser</strong>.<br>
-  <strong>No uploads. No sign-up. No watermark. No limits. Free forever. 17 languages.</strong>
+  96 tools to compress, convert, edit, redact, merge, split, OCR and transcribe PDFs, photos, Office files, audio and video. They run entirely in your browser, so your files never leave your device.<br>
+  <strong>No upload, no sign-up, no watermark, no limits. 17 languages.</strong>
 </p>
 
 <p align="center"><sub>Open source. Edits PDF text in the file’s own font, transcribes audio with Whisper on your device, and never hands your files to anyone.</sub></p>
 
 <p align="center">
   <a href="https://fizzdoc.com"><strong>Open Fizzdoc →</strong></a> &nbsp;·&nbsp;
-  <a href="#-all-95-tools"><strong>All tools</strong></a> &nbsp;·&nbsp;
-  <a href="#-how-it-works"><strong>How it works</strong></a> &nbsp;·&nbsp;
+  <a href="#all-96-tools"><strong>All tools</strong></a> &nbsp;·&nbsp;
+  <a href="#how-it-works"><strong>How it works</strong></a> &nbsp;·&nbsp;
   <a href="CONTRIBUTING.md"><strong>Contribute</strong></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/kingrishabdugar/fizzdoc/stargazers"><img src="https://img.shields.io/github/stars/kingrishabdugar/fizzdoc?style=flat-square&logo=github&label=stars&color=e3b341" alt="GitHub stars"></a>
+  <a href="https://github.com/kingrishabdugar/fizzdoc/stargazers"><img src="https://img.shields.io/github/stars/kingrishabdugar/fizzdoc?style=flat-square&logo=github&label=stars&color=111827" alt="GitHub stars"></a>
   <a href="https://github.com/kingrishabdugar/fizzdoc/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/kingrishabdugar/fizzdoc/ci.yml?branch=main&style=flat-square&label=tests" alt="Tests"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-22c55e?style=flat-square" alt="Apache-2.0 license"></a>
-  <img src="https://img.shields.io/badge/bytes%20uploaded-0-16a34a?style=flat-square" alt="0 bytes uploaded">
-  <img src="https://img.shields.io/badge/price-free%20forever-16a34a?style=flat-square" alt="Free forever">
-  <img src="https://img.shields.io/badge/tools-96-e5322d?style=flat-square" alt="96 tools">
-  <img src="https://img.shields.io/badge/languages-17-2f6fdb?style=flat-square" alt="17 languages">
-  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-8b5cf6?style=flat-square" alt="PRs welcome"></a>
-  <a href="https://www.npmjs.com/package/fizzdoc-mcp"><img src="https://img.shields.io/npm/v/fizzdoc-mcp?style=flat-square&logo=npm&label=fizzdoc-mcp&color=cb3837" alt="fizzdoc-mcp on npm"></a>
-</p>
-
-<p align="center">
-  <a href="https://glama.ai/mcp/servers/kingrishabdugar/fizzdoc"><img src="https://glama.ai/mcp/servers/kingrishabdugar/fizzdoc/badges/score.svg" alt="Fizzdoc MCP server on Glama" height="28"></a>
-  <a href="https://serverdex.io/server/io-github-kingrishabdugar-fizzdoc?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="Fizzdoc — listed on Serverdex" height="28"></a>
-  <a href="https://mcpservers.org/servers/github-com-kingrishabdugar-fizzdoc-tree-main-mcp"><img src="https://mcpservers.org/badge.svg" alt="Listed on mcpservers.org" height="28"></a>
-</p>
-
-<p align="center">
-  <a href="https://fizzdoc.com"><img src="https://img.shields.io/website?url=https%3A%2F%2Ffizzdoc.com&style=flat-square&label=fizzdoc.com&up_message=live" alt="Website status"></a>
-  <a href="https://github.com/kingrishabdugar/fizzdoc/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22"><img src="https://img.shields.io/github/issues/kingrishabdugar/fizzdoc/good%20first%20issue?style=flat-square&label=good%20first%20issues&color=7057ff" alt="Good first issues"></a>
-  <a href="https://github.com/kingrishabdugar/fizzdoc/issues?q=is%3Aissue+is%3Aopen+label%3A%22new+tool%22"><img src="https://img.shields.io/github/issues/kingrishabdugar/fizzdoc/new%20tool?style=flat-square&label=tools%20wanted&color=0ea5e9" alt="Tools wanted"></a>
-  <a href="https://github.com/kingrishabdugar/fizzdoc/commits/main"><img src="https://img.shields.io/github/last-commit/kingrishabdugar/fizzdoc?style=flat-square" alt="Last commit"></a>
-  <a href="https://github.com/kingrishabdugar/fizzdoc/issues?q=is%3Aissue+is%3Aopen+label%3Ahacktoberfest"><img src="https://img.shields.io/github/issues/kingrishabdugar/fizzdoc/hacktoberfest?style=flat-square&label=hacktoberfest&color=ff8ae2" alt="Hacktoberfest issues"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-111827?style=flat-square" alt="Apache-2.0 license"></a>
+  <a href="https://www.npmjs.com/package/fizzdoc-mcp"><img src="https://img.shields.io/npm/v/fizzdoc-mcp?style=flat-square&logo=npm&label=fizzdoc-mcp&color=111827" alt="fizzdoc-mcp on npm"></a>
+  <a href="#self-host-in-30-seconds"><img src="https://img.shields.io/badge/docker-ghcr.io-111827?style=flat-square&logo=docker&logoColor=white" alt="Docker image"></a>
 </p>
 
 <p align="center">
@@ -75,57 +57,57 @@
 
 ---
 
-## ✨ Why Fizzdoc
+## Why Fizzdoc
 
-Most free online file tools ask you to upload your contract, payslip, bank statement, passport photo or voice recording to someone else's server. **Fizzdoc doesn't have a server to upload to.** Everything runs inside your browser tab with WebAssembly and JavaScript, and the page's Content Security Policy blocks it from connecting to any other site — you can check it yourself in the Network tab.
+Most free online file tools ask you to upload your contract, payslip, bank statement, passport photo or voice recording to someone else's server. **Fizzdoc doesn't have a server to upload to.** Everything runs inside your browser tab with WebAssembly and JavaScript, and the page's Content Security Policy blocks it from connecting to any other site. You can check it yourself in the Network tab.
 
 | What you get | |
 |---|---|
-| 🔒 **Your file stays on your device** | No upload endpoint exists, and the CSP blocks connections to any other site |
-| 🧰 **96 tools in one place** | PDF, Word, Excel, PowerPoint, images, audio, video, JSON and Mermaid |
-| ✏️ **Edit PDF text in its own font** | Changed lines are rewritten inside the PDF with its embedded font, size and colour |
-| 🎙️ **Speech to text on the device** | Whisper runs in the browser: TXT, SRT or VTT, offline after a one-time download |
-| 🆓 **Free forever** | No account, no daily limits, no watermark, no premium tier |
-| 🌍 **17 languages** | Including Hindi, Bengali, Marathi, Tamil and Telugu |
-| 📱 **Nothing to install** | Any modern browser, on phones too |
-| 📌 **Your tools first** | Pin the tools you use; pinned and recently used tools open from the top of the home page (kept in your browser only) |
-| ✈️ **Works with the internet off** | Open a tool once, then turn off Wi-Fi or mobile data: it keeps working, an easy way to check that nothing is uploaded |
-| 📖 **Open source** | Apache-2.0, every line on GitHub |
+| **Your file stays on your device** | No upload endpoint exists, and the CSP blocks connections to any other site |
+| **96 tools in one place** | PDF, Word, Excel, PowerPoint, images, audio, video, JSON and Mermaid |
+| **Edit PDF text in its own font** | Changed lines are rewritten inside the PDF with its embedded font, size and colour |
+| **Speech to text on the device** | Whisper runs in the browser: TXT, SRT or VTT, offline after a one-time download |
+| **Free forever** | No account, no daily limits, no watermark, no premium tier |
+| **17 languages** | Including Hindi, Bengali, Marathi, Tamil and Telugu |
+| **Nothing to install** | Any modern browser, on phones too |
+| **Your tools first** | Pin the tools you use; pinned and recently used tools open from the top of the home page (kept in your browser only) |
+| **Works with the internet off** | Open a tool once, then turn off Wi-Fi or mobile data: it keeps working, an easy way to check that nothing is uploaded |
+| **Open source** | Apache-2.0, every line on GitHub |
 
 <p align="center">
   <img src="docs/assets/demo.gif" width="860" alt="Fizzdoc demo: compress, edit PDF text, select text in a photo with OCR, Hindi interface, dark mode">
 </p>
 
-## 🎬 See it in action
+## See it in action
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <strong>✏️ Edit PDF text in place</strong><br>
+      <strong>Edit PDF text in place</strong><br>
       <sub>Click any text and type. The line is rewritten in the PDF’s own font when it has those letters, and nothing is uploaded.</sub><br><br>
       <a href="https://fizzdoc.com/edit-pdf/"><img src="docs/assets/edit.gif" alt="Editing PDF text directly on the page" width="100%"></a>
     </td>
     <td width="50%" valign="top">
-      <strong>🔍 Copy text from any photo</strong><br>
+      <strong>Copy text from any photo</strong><br>
       <sub>On-device OCR with Live Text-style selection, right on the image.</sub><br><br>
       <a href="https://fizzdoc.com/image-to-text/"><img src="docs/assets/ocr.gif" alt="Selecting recognized text on an image" width="100%"></a>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <strong>🧩 Merge, reorder, done</strong><br>
+      <strong>Merge, reorder, done</strong><br>
       <sub>Drag to reorder. Forms and links survive; anything that can't is reported.</sub><br><br>
       <a href="https://fizzdoc.com/merge-pdf/"><img src="docs/assets/merge.gif" alt="Merging and reordering PDFs" width="100%"></a>
     </td>
     <td width="50%" valign="top">
-      <strong>🌍 17 languages</strong><br>
+      <strong>17 languages</strong><br>
       <sub>Every page, tool and error message, from Hindi and Tamil to German, Vietnamese and Japanese.</sub><br><br>
       <a href="https://fizzdoc.com/hi/"><img src="docs/assets/lang.gif" alt="Fizzdoc in Hindi, Spanish, Tamil, German, Bengali and Vietnamese" width="100%"></a>
     </td>
   </tr>
 </table>
 
-## 🔎 Popular tasks
+## Popular tasks
 
 | I want to… | Use |
 |---|---|
@@ -154,7 +136,7 @@ Most free online file tools ask you to upload your contract, payslip, bank state
 | Export a **Mermaid diagram as PNG or SVG** for slides, docs or a README | [Mermaid to PNG](https://fizzdoc.com/mermaid-to-png/) · [Mermaid to SVG](https://fizzdoc.com/mermaid-to-svg/) |
 | **Remove hidden author and company names** before sharing an Office file or PDF | [Word](https://fizzdoc.com/remove-word-metadata/) · [Excel](https://fizzdoc.com/remove-excel-metadata/) · [PowerPoint](https://fizzdoc.com/remove-powerpoint-metadata/) · [PDF](https://fizzdoc.com/remove-pdf-metadata/) |
 
-## 🧰 All 96 tools
+## All 96 tools
 
 | Format | Tools |
 |---|---|
@@ -164,14 +146,14 @@ Most free online file tools ask you to upload your contract, payslip, bank state
 | **Excel** | [Excel → PDF](https://fizzdoc.com/excel-to-pdf/) · [Excel → CSV](https://fizzdoc.com/excel-to-csv/) · [CSV → Excel](https://fizzdoc.com/csv-to-excel/) · [Excel → JSON](https://fizzdoc.com/excel-to-json/) · [JSON → Excel](https://fizzdoc.com/json-to-excel/) · [Compress](https://fizzdoc.com/compress-excel/) · [Remove metadata](https://fizzdoc.com/remove-excel-metadata/) · [Extract images](https://fizzdoc.com/extract-images-from-excel/) |
 | **PowerPoint** | [Compress](https://fizzdoc.com/compress-powerpoint/) · [Remove metadata](https://fizzdoc.com/remove-powerpoint-metadata/) · [Extract images](https://fizzdoc.com/extract-images-from-powerpoint/) |
 | **Images** | [QR Code Generator](https://fizzdoc.com/qr-code-generator/) (logo, colours, frames; for [UPI](https://fizzdoc.com/upi-qr-code-generator/), [Wi-Fi](https://fizzdoc.com/wifi-qr-code-generator/), [WhatsApp](https://fizzdoc.com/whatsapp-qr-code-generator/), [contact cards](https://fizzdoc.com/vcard-qr-code-generator/); never expires) · [QR & Barcode Scanner](https://fizzdoc.com/qr-code-scanner/) (camera, photo or screenshot, offline) · [Remove background](https://fizzdoc.com/remove-background/) (AI on your device, full resolution) · [White background](https://fizzdoc.com/make-background-white/) · [Blur background](https://fizzdoc.com/blur-background/) · [Remove GIF background](https://fizzdoc.com/remove-gif-background/) · [Remove video background](https://fizzdoc.com/remove-video-background/) (no green screen, sound kept) · [WhatsApp sticker maker](https://fizzdoc.com/whatsapp-sticker-maker/) (text in fun fonts and emoji you drag into place) · [Photo editor](https://fizzdoc.com/photo-editor/) (crop to square or story size, turn, light and colour, looks, text and emoji) · [Collage maker](https://fizzdoc.com/collage-maker/) (2 to 9 photos, square, story or A4) · [Passport & ID photo maker](https://fizzdoc.com/passport-photo-maker/) (35×45 mm, 2×2 in, white background, 300 DPI 4×6/A4 sheet, KB limit) · [Compress](https://fizzdoc.com/compress-image/) (to [20 KB](https://fizzdoc.com/compress-image-to-20kb/), [50 KB](https://fizzdoc.com/compress-image-to-50kb/), [100 KB](https://fizzdoc.com/compress-image-to-100kb/) for forms) · [Resize](https://fizzdoc.com/resize-image/) (larger or smaller) · [Convert](https://fizzdoc.com/convert-image/) · [PNG → JPG](https://fizzdoc.com/png-to-jpg/) · [JPG → PNG](https://fizzdoc.com/jpg-to-png/) · [WebP → JPG](https://fizzdoc.com/webp-to-jpg/) · [JPG → WebP](https://fizzdoc.com/jpg-to-webp/) · [Image → Text](https://fizzdoc.com/image-to-text/) (select text right on the photo, like Live Text) · [Mermaid → PNG](https://fizzdoc.com/mermaid-to-png/) · [Mermaid → SVG](https://fizzdoc.com/mermaid-to-svg/) (diagrams from code, with a preview and ready-to-use examples) · [Passport & ID Photo Maker](https://fizzdoc.com/passport-photo-maker/) (35 × 45 mm, 2 × 2 in, print sheets) · [EXIF Viewer & Remover](https://fizzdoc.com/exif-viewer-remover/) (GPS, camera, date) · [Redact Image](https://fizzdoc.com/redact-image/) (black box or blur) |
-| **Audio** | [Cut & Split Audio](https://fizzdoc.com/split-audio/) (trim or split an MP3/M4A on a waveform, preview every part) · [Merge Audio](https://fizzdoc.com/merge-audio/) (listen before you download) — no re-encoding, so no quality loss · [Audio to Text](https://fizzdoc.com/audio-to-text/) · [MP3 to Text](https://fizzdoc.com/mp3-to-text/) · [Video to Text](https://fizzdoc.com/video-to-text/) · [Subtitle Generator](https://fizzdoc.com/subtitle-generator/) (SRT/VTT) — speech to text with OpenAI's Whisper running on your device; the model downloads once, then works offline |
+| **Audio** | [Cut & Split Audio](https://fizzdoc.com/split-audio/) (trim or split an MP3/M4A on a waveform, preview every part) · [Merge Audio](https://fizzdoc.com/merge-audio/) (listen before you download). No re-encoding, so no quality loss · [Audio to Text](https://fizzdoc.com/audio-to-text/) · [MP3 to Text](https://fizzdoc.com/mp3-to-text/) · [Video to Text](https://fizzdoc.com/video-to-text/) · [Subtitle Generator](https://fizzdoc.com/subtitle-generator/) (SRT/VTT): speech to text with OpenAI's Whisper running on your device; the model downloads once, then works offline |
 | **Video** | [Video Editor](https://fizzdoc.com/video-editor/) (cut, mute, louder, rotate) · [Compress Video](https://fizzdoc.com/compress-video/) (16 MB for WhatsApp) · [Extract Audio](https://fizzdoc.com/extract-audio-from-video/) · [Merge Videos](https://fizzdoc.com/merge-videos/) (speed, reverse) · [Video for Reels](https://fizzdoc.com/video-for-reels/) (9:16, 1:1, 4:5) · [Add Text](https://fizzdoc.com/add-text-to-video/) · [Add Music](https://fizzdoc.com/add-music-to-video/) · [Filters & Effects](https://fizzdoc.com/video-filters-effects/) (stickers, picture in picture) · [Voice-over](https://fizzdoc.com/video-voiceover/) (voice changer) |
 
 **Google Docs, Sheets and Slides** work too: download as .docx / .xlsx / .pptx and use the matching tool. Nothing is sent to Google.
 
-**Languages:** English · हिन्दी · বাংলা · मराठी · தமிழ் · తెలుగు · Español · Português · Français · Deutsch · Italiano · Nederlands · Polski · Türkçe · Bahasa Indonesia · Tiếng Việt · 日本語 — [add yours](CONTRIBUTING.md#-translate-fizzdoc-no-coding-needed).
+**Languages:** English · हिन्दी · বাংলা · मराठी · தமிழ் · తెలుగు · Español · Português · Français · Deutsch · Italiano · Nederlands · Polski · Türkçe · Bahasa Indonesia · Tiếng Việt · 日本語 · [add yours](CONTRIBUTING.md#-translate-fizzdoc-no-coding-needed).
 
-## 🤖 Use it from AI agents (MCP)
+## Use it from AI agents (MCP)
 
 Fizzdoc also runs as a local [MCP](https://modelcontextprotocol.io) server, so Claude Code, Codex, Claude Desktop, Cursor and other AI agents can merge, split, rotate, protect or unlock PDFs and trim, split or join MP3/M4A **on your machine**, with nothing uploaded.
 
@@ -191,7 +173,7 @@ On Windows, use `claude mcp add fizzdoc -- cmd /c npx -y fizzdoc-mcp`. Setup for
 
 **Agent skill:** [skills/fizzdoc/SKILL.md](skills/fizzdoc/SKILL.md) tells an agent which tool fits which request, and which fizzdoc.com page to suggest for everything else. Install it with `npx skills add kingrishabdugar/fizzdoc`, or copy the folder into your agent's skills folder (for example `~/.claude/skills/fizzdoc` or `~/.codex/skills/fizzdoc`).
 
-## 🔒 Private by design — verify it yourself
+## Private by design: verify it yourself
 
 Safe for bank statements, ID cards, payslips, medical records and client files, because:
 
@@ -221,7 +203,7 @@ Most browser PDF tools copy pages with a library that silently drops bookmarks, 
 
 When something genuinely can't be carried over (a digital signature, accessibility tags), Fizzdoc **tells you** instead of dropping it silently.
 
-## ⚙️ How it works
+## How it works
 
 <p align="center">
   <a href="https://fizzdoc.com/architecture.html">
@@ -238,7 +220,7 @@ When something genuinely can't be carried over (a digital signature, accessibili
 
 Explore the interactive [architecture map](https://fizzdoc.com/architecture.html) or read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-## ❓ FAQ
+## FAQ
 
 <details>
 <summary><strong>Is it really private? How can I check?</strong></summary>
@@ -249,7 +231,7 @@ Yes. There is no server that receives files: the site is static, and every page 
 <details>
 <summary><strong>Is it really free forever? What's the catch?</strong></summary>
 
-There isn't one. Your browser does the work, so Fizzdoc is just static files that cost almost nothing to host — there are no servers to pay for. No account, no daily limit, no watermark, no ads, no premium tier. And it's open source under Apache-2.0, so anyone can run their own copy.
+There isn't one. Your browser does the work, so Fizzdoc is just static files that cost almost nothing to host. There are no servers to pay for. No account, no daily limit, no watermark, no ads, no premium tier. And it's open source under Apache-2.0, so anyone can run their own copy.
 </details>
 
 <details>
@@ -270,7 +252,7 @@ It works in any modern browser on phones, tablets and desktops. Open a tool once
 OCR is English-only for now, speech to text works best on clear English, audio tools handle MP3 and M4A only, and PowerPoint → PDF and legacy .doc/.xls/.ppt aren't supported. Edit PDF can only use letters the PDF's font already contains; other lines are covered and redrawn in a standard font, so to hide text for good use [Redact PDF](https://fizzdoc.com/redact-pdf/). See the roadmap below.
 </details>
 
-## 🐳 Self-host in 30 seconds
+## Self-host in 30 seconds
 
 Fizzdoc is a static site with no backend, so the image is just nginx serving the built files. Every tool, AI model and engine is inside the image: nothing is fetched from a CDN, so it also works on an offline or air-gapped network.
 
@@ -284,7 +266,7 @@ Or with Compose ([docker-compose.yml](docker-compose.yml)):
 docker compose up -d   # http://localhost:8080
 ```
 
-## 🚀 Run it locally
+## Run it locally
 
 <a href="https://codespaces.new/kingrishabdugar/fizzdoc"><img src="https://github.com/codespaces/badge.svg" alt="Open in GitHub Codespaces" height="32"></a>
 
@@ -300,25 +282,25 @@ npm run dev          # http://localhost:5173
 ```sh
 npm run check        # typecheck + unit tests
 npm run test:e2e     # production build + real-browser tests
-npm run build        # static site in dist/ — deploy anywhere
+npm run build        # static site in dist/, deploy anywhere
 ```
 
 Requires Node 22+. Deploys as plain static files to Cloudflare Pages, Netlify, GitHub Pages or any web server.
 
-## 🤝 Contributing
+## Contributing
 
-Fizzdoc is built to be easy to contribute to — **you don't need to know anything about PDFs to help**.
+Fizzdoc is built to be easy to contribute to: **you don't need to know anything about PDFs to help**.
 
-- 🌍 **Translate** — add or improve a language by editing one JSON file. [How →](CONTRIBUTING.md#-translate-fizzdoc-no-coding-needed)
-- 🧰 **Add a tool** — a new tool is one registry entry, one engine function and a test. [How →](CONTRIBUTING.md#-add-a-new-tool)
-- 🎃 **Good first issues** — issues labelled [`good first issue`](https://github.com/kingrishabdugar/fizzdoc/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) are scoped and ready to pick up, all year round. [Guidelines →](CONTRIBUTING.md#-hacktoberfest-and-good-first-issues)
-- 🐛 **Fix a bug** — every issue labelled [`good first issue`](https://github.com/kingrishabdugar/fizzdoc/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) is scoped for a first PR.
-- 💡 **Ideas** — open a [feature request](https://github.com/kingrishabdugar/fizzdoc/issues/new/choose) for the tool you wish existed.
-- 💬 **Questions** — ask in [Discussions Q&A](https://github.com/kingrishabdugar/fizzdoc/discussions/categories/q-a), or share how you use Fizzdoc in [Show and tell](https://github.com/kingrishabdugar/fizzdoc/discussions/categories/show-and-tell).
+- **Translate**: add or improve a language by editing one JSON file. [How →](CONTRIBUTING.md#-translate-fizzdoc-no-coding-needed)
+- **Add a tool**: a new tool is one registry entry, one engine function and a test. [How →](CONTRIBUTING.md#-add-a-new-tool)
+- **Good first issues**: issues labelled [`good first issue`](https://github.com/kingrishabdugar/fizzdoc/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) are scoped and ready to pick up, all year round. [Guidelines →](CONTRIBUTING.md#-hacktoberfest-and-good-first-issues)
+- **Fix a bug**: every issue labelled [`good first issue`](https://github.com/kingrishabdugar/fizzdoc/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) is scoped for a first PR.
+- **Ideas**: open a [feature request](https://github.com/kingrishabdugar/fizzdoc/issues/new/choose) for the tool you wish existed.
+- **Questions**: ask in [Discussions Q&A](https://github.com/kingrishabdugar/fizzdoc/discussions/categories/q-a), or share how you use Fizzdoc in [Show and tell](https://github.com/kingrishabdugar/fizzdoc/discussions/categories/show-and-tell).
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) to get started. First-time contributors are very welcome.
 
-## 🗺️ Roadmap
+## Roadmap
 
 - [ ] Sign PDF (draw or type a signature)
 - [ ] Page thumbnails with drag-and-drop reordering
@@ -330,9 +312,9 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) to get started. First-time contributors 
 
 Vote with a 👍 on the [issues](https://github.com/kingrishabdugar/fizzdoc/issues) you want most.
 
-## ⭐ Support the project
+## Support the project
 
-If Fizzdoc saved you from uploading something private, **[give it a star](https://github.com/kingrishabdugar/fizzdoc)** — it's the single best way to help more people find a private alternative.
+If Fizzdoc saved you from uploading something private, **[give it a star](https://github.com/kingrishabdugar/fizzdoc)**. It's the single best way to help more people find a private alternative.
 
 <a href="https://star-history.com/#kingrishabdugar/fizzdoc&Date">
   <picture>
@@ -347,14 +329,14 @@ If Fizzdoc saved you from uploading something private, **[give it a star](https:
   <img src="https://contrib.rocks/image?repo=kingrishabdugar/fizzdoc" alt="Contributors">
 </a>
 
-## 📣 Where Fizzdoc is listed
+## Where Fizzdoc is listed
 
 - [Awesome PWA](https://github.com/hemanth/awesome-pwa): installable web apps
 - [Tesseract OCR documentation](https://tesseract-ocr.github.io/tessdoc/User-Projects-%E2%80%93-3rdParty.html): third-party projects, under PDF to searchable PDF
 - [Up For Grabs](https://up-for-grabs.net/#/filters?names=fizzdoc): open-source projects with issues for new contributors
 - MCP server: the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.kingrishabdugar/fizzdoc), [Glama](https://glama.ai/mcp/servers/kingrishabdugar/fizzdoc), [Serverdex](https://serverdex.io/server/io-github-kingrishabdugar-fizzdoc), [mcpservers.org](https://mcpservers.org/servers/github-com-kingrishabdugar-fizzdoc-tree-main-mcp) and [npm](https://www.npmjs.com/package/fizzdoc-mcp)
 
-## 🙏 Credits
+## Credits
 
 Fizzdoc would not exist without these open-source projects and the people who maintain them:
 
@@ -378,17 +360,17 @@ Fizzdoc would not exist without these open-source projects and the people who ma
 
 Built and tested with [Vite](https://github.com/vitejs/vite), [TypeScript](https://github.com/microsoft/TypeScript), [Vitest](https://github.com/vitest-dev/vitest) and [Playwright](https://github.com/microsoft/playwright). Full license details are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-## 👋 About the author
+## About the author
 
 Fizzdoc is designed and built by **[Rishab Dugar](https://rishabdugarjain.in)**, a Senior Data Scientist in Bengaluru working on AI systems and production data platforms.
-It started from a simple frustration: why should a payslip or a passport scan travel to someone else's server just to be merged or compressed? (How it was built: [Independent work](#-independent-work).)
+It started from a simple frustration: why should a payslip or a passport scan travel to someone else's server just to be merged or compressed? (How it was built: [Independent work](#independent-work).)
 
 <p>
   <a href="https://rishabdugarjain.in"><img src="https://img.shields.io/badge/Website-rishabdugarjain.in-111111?style=for-the-badge" alt="rishabdugarjain.in"></a>
   <a href="https://github.com/kingrishabdugar"><img src="https://img.shields.io/badge/GitHub-kingrishabdugar-181717?style=for-the-badge&logo=github" alt="GitHub @kingrishabdugar"></a>
 </p>
 
-## 🧭 Independent work
+## Independent work
 
 Fizzdoc was designed and built independently by Rishab Dugar, from scratch, after researching how document processing can run entirely in a browser without a server. It is not affiliated with, endorsed by, or derived from any other PDF or document service.
 
@@ -406,8 +388,8 @@ Any resemblance to other products is coincidental. Tools in this category solve 
 
 Familiar interface patterns, such as a grid of tools per format, drag-and-drop upload and one page per task, are common conventions in document tools rather than borrowed designs. The code in this repository was written for Fizzdoc; the libraries above are used under their own licenses, listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-## 📄 License
+## License
 
-[Apache-2.0](LICENSE) © [Rishab Dugar](https://rishabdugarjain.in). You're free to use, modify and share Fizzdoc, including commercially, as long as you keep the copyright and the [NOTICE](NOTICE) file crediting the original project in every copy or derivative. Fizzdoc stands on the shoulders of the projects listed in [Credits](#-credits) — see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Product names mentioned in this README are trademarks of their owners and are used only for comparison.
+[Apache-2.0](LICENSE) © [Rishab Dugar](https://rishabdugarjain.in). You're free to use, modify and share Fizzdoc, including commercially, as long as you keep the copyright and the [NOTICE](NOTICE) file crediting the original project in every copy or derivative. Fizzdoc stands on the shoulders of the projects listed in [Credits](#credits). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Product names mentioned in this README are trademarks of their owners and are used only for comparison.
 
 <p align="center"><sub>Keywords: free PDF editor online, merge PDF without uploading, compress PDF free, PDF to Word, redact PDF, OCR, compress image without losing quality, reduce photo size to 50 KB, image resizer, JPG to PNG, WebP to JPG, cut MP3 online free, merge MP3, audio trimmer, Word to PDF, Word to HTML, Word to Markdown, Excel to PDF, Excel to CSV, Excel to JSON, JSON to Excel, Mermaid to PNG, Mermaid to SVG, Mermaid diagram examples, remove metadata, speech to text, edit PDF same font, private file converter, no upload, free forever, open-source, WebAssembly, client-side.</sub></p>

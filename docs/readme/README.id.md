@@ -55,15 +55,15 @@
 
 <p align="center">
   <a href="https://fizzdoc.com/id/"><strong>Buka Fizzdoc →</strong></a> &nbsp;·&nbsp;
-  <a href="../../README.md#-all-96-tools"><strong>Semua alat (English)</strong></a> &nbsp;·&nbsp;
-  <a href="#-hosting-sendiri-dengan-docker">Hosting sendiri</a>
+  <a href="../../README.md#all-96-tools"><strong>Semua alat (English)</strong></a> &nbsp;·&nbsp;
+  <a href="#hosting-sendiri-dengan-docker">Hosting sendiri</a>
 </p>
 
 <p align="center">
   <a href="https://fizzdoc.com/id/"><img src="../assets/hero.png" width="960" alt="Fizzdoc dalam mode terang dan gelap"></a>
 </p>
 
-## ✨ Kenapa Fizzdoc
+## Kenapa Fizzdoc
 
 Kebanyakan alat file online gratis meminta Anda mengunggah kontrak, slip gaji, rekening koran, atau foto paspor ke server orang lain. **Fizzdoc tidak punya server untuk menerima unggahan.** Semuanya berjalan di dalam tab browser Anda.
 
@@ -76,7 +76,7 @@ Kebanyakan alat file online gratis meminta Anda mengunggah kontrak, slip gaji, r
 - 🌍 **17 bahasa** di situs web.
 - 📖 **Open source** di bawah Apache-2.0.
 
-## 🧰 Yang bisa Anda lakukan
+## Yang bisa Anda lakukan
 
 - **PDF:** gabung, pisah, kompres, edit teks, sensor, OCR, buka kunci (termasuk Aadhaar, e-PAN, dan rekening koran), proteksi, putar, urutkan ulang halaman, nomor halaman, watermark, PDF ke Word, PowerPoint, teks, dan gambar, gambar ke PDF
 - **Gambar:** hapus atau ganti latar belakang, editor foto, pembuat kolase, foto paspor, kompres ke ukuran tepat (20 KB, 50 KB…), ubah ukuran, konversi, hapus metadata, pembuat stiker WhatsApp, pemindai dokumen
@@ -84,9 +84,9 @@ Kebanyakan alat file online gratis meminta Anda mengunggah kontrak, slip gaji, r
 - **Audio dan video:** potong dan gabung MP3/M4A tanpa kehilangan kualitas, suara ke teks dan subtitle, editor video, kompres dan gabung video, tambah musik atau teks ke video
 - **Lainnya:** pembuat kode QR (UPI, Wi-Fi, WhatsApp, vCard) dan pemindai, notepad Markdown dengan diagram
 
-Lihat semua alat di [README bahasa Inggris](../../README.md#-all-96-tools) atau di [fizzdoc.com](https://fizzdoc.com/id/).
+Lihat semua alat di [README bahasa Inggris](../../README.md#all-96-tools) atau di [fizzdoc.com](https://fizzdoc.com/id/).
 
-## 🐳 Hosting sendiri dengan Docker
+## Hosting sendiri dengan Docker
 
 Fizzdoc adalah situs statis tanpa backend. Image-nya nginx dengan semua alat dan model di dalamnya, jadi bisa dipakai offline juga:
 
@@ -96,7 +96,7 @@ docker run -d -p 8080:8080 --name fizzdoc ghcr.io/kingrishabdugar/fizzdoc
 
 Lalu buka http://localhost:8080.
 
-## 🤖 Untuk agen AI
+## Untuk agen AI
 
 `fizzdoc-mcp` adalah server MCP lokal, sehingga agen AI bisa menggabung, memisah, memutar, memproteksi, atau membuka kunci PDF, dan memotong atau menggabung audio di komputer Anda, tanpa mengunggah apa pun:
 
@@ -104,10 +104,10 @@ Lalu buka http://localhost:8080.
 npx -y fizzdoc-mcp
 ```
 
-## ⭐ Dukungan
+## Dukungan
 
 Kalau Fizzdoc menghemat waktu Anda, **beri bintang pada repo ini**. Itu membantu orang lain menemukannya. Bug dan ide dipersilakan di [Issues](https://github.com/kingrishabdugar/fizzdoc/issues).
 
-## 📄 Lisensi
+## Lisensi
 
 Apache-2.0. Dibuat oleh [Rishab Dugar](https://rishabdugarjain.in).

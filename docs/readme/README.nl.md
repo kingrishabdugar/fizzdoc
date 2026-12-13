@@ -55,15 +55,15 @@
 
 <p align="center">
   <a href="https://fizzdoc.com/nl/"><strong>Fizzdoc openen →</strong></a> &nbsp;·&nbsp;
-  <a href="../../README.md#-all-96-tools"><strong>Alle tools (English)</strong></a> &nbsp;·&nbsp;
-  <a href="#-zelf-hosten-met-docker">Zelf hosten</a>
+  <a href="../../README.md#all-96-tools"><strong>Alle tools (English)</strong></a> &nbsp;·&nbsp;
+  <a href="#zelf-hosten-met-docker">Zelf hosten</a>
 </p>
 
 <p align="center">
   <a href="https://fizzdoc.com/nl/"><img src="../assets/hero.png" width="960" alt="Fizzdoc in lichte en donkere modus"></a>
 </p>
 
-## ✨ Waarom Fizzdoc
+## Waarom Fizzdoc
 
 De meeste gratis online bestandstools laten je je contract, loonstrook, bankafschrift of paspoortfoto uploaden naar de server van iemand anders. **Fizzdoc heeft geen server om naartoe te uploaden.** Alles draait binnen het tabblad van je browser.
 
@@ -76,7 +76,7 @@ De meeste gratis online bestandstools laten je je contract, loonstrook, bankafsc
 - 🌍 **17 talen** op de website.
 - 📖 **Open source** onder Apache-2.0.
 
-## 🧰 Wat je kunt doen
+## Wat je kunt doen
 
 - **PDF:** samenvoegen, splitsen, comprimeren, tekst bewerken, zwart lakken, OCR, ontgrendelen (ook Aadhaar, e-PAN en bankafschriften), beveiligen, roteren, pagina's herschikken, paginanummers, watermerk, PDF naar Word, PowerPoint, tekst en afbeeldingen, afbeeldingen naar PDF
 - **Afbeeldingen:** achtergrond verwijderen of wijzigen, foto-editor, collagemaker, paspoortfoto, comprimeren tot een exacte grootte (20 KB, 50 KB…), formaat wijzigen, converteren, metadata verwijderen, WhatsApp-stickermaker, documentscanner
@@ -84,9 +84,9 @@ De meeste gratis online bestandstools laten je je contract, loonstrook, bankafsc
 - **Audio en video:** MP3/M4A knippen en samenvoegen zonder kwaliteitsverlies, spraak naar tekst en ondertitels, video-editor, video's comprimeren en samenvoegen, muziek of tekst aan een video toevoegen
 - **Meer:** QR-codegenerator (UPI, Wi-Fi, WhatsApp, vCard) en scanner, Markdown-notitieblok met diagrammen
 
-Bekijk alle tools in de [Engelse README](../../README.md#-all-96-tools) of op [fizzdoc.com](https://fizzdoc.com/nl/).
+Bekijk alle tools in de [Engelse README](../../README.md#all-96-tools) of op [fizzdoc.com](https://fizzdoc.com/nl/).
 
-## 🐳 Zelf hosten met Docker
+## Zelf hosten met Docker
 
 Fizzdoc is een statische site zonder backend. De image is nginx met alle tools en modellen erin, dus het werkt ook offline:
 
@@ -96,7 +96,7 @@ docker run -d -p 8080:8080 --name fizzdoc ghcr.io/kingrishabdugar/fizzdoc
 
 Open daarna http://localhost:8080.
 
-## 🤖 Voor AI-agents
+## Voor AI-agents
 
 `fizzdoc-mcp` is een lokale MCP-server, zodat AI-agents op je eigen machine PDF's kunnen samenvoegen, splitsen, roteren, beveiligen of ontgrendelen en audio kunnen knippen of samenvoegen, zonder iets te uploaden:
 
@@ -104,10 +104,10 @@ Open daarna http://localhost:8080.
 npx -y fizzdoc-mcp
 ```
 
-## ⭐ Steun
+## Steun
 
 Bespaart Fizzdoc je tijd? **Geef de repo een ster.** Dat helpt anderen om het te vinden. Bugs en ideeën zijn welkom in [Issues](https://github.com/kingrishabdugar/fizzdoc/issues).
 
-## 📄 Licentie
+## Licentie
 
 Apache-2.0. Gemaakt door [Rishab Dugar](https://rishabdugarjain.in).

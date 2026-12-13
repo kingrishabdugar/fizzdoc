@@ -55,15 +55,15 @@
 
 <p align="center">
   <a href="https://fizzdoc.com/vi/"><strong>Mở Fizzdoc →</strong></a> &nbsp;·&nbsp;
-  <a href="../../README.md#-all-96-tools"><strong>Tất cả công cụ (English)</strong></a> &nbsp;·&nbsp;
-  <a href="#-tự-lưu-trữ-bằng-docker">Tự lưu trữ</a>
+  <a href="../../README.md#all-96-tools"><strong>Tất cả công cụ (English)</strong></a> &nbsp;·&nbsp;
+  <a href="#tự-lưu-trữ-bằng-docker">Tự lưu trữ</a>
 </p>
 
 <p align="center">
   <a href="https://fizzdoc.com/vi/"><img src="../assets/hero.png" width="960" alt="Fizzdoc ở chế độ sáng và tối"></a>
 </p>
 
-## ✨ Vì sao chọn Fizzdoc
+## Vì sao chọn Fizzdoc
 
 Hầu hết công cụ tệp trực tuyến miễn phí bắt bạn tải hợp đồng, phiếu lương, sao kê ngân hàng hay ảnh hộ chiếu lên máy chủ của người khác. **Fizzdoc không có máy chủ nào để tải lên.** Mọi thứ chạy ngay trong tab trình duyệt của bạn.
 
@@ -76,7 +76,7 @@ Hầu hết công cụ tệp trực tuyến miễn phí bắt bạn tải hợp 
 - 🌍 **17 ngôn ngữ** trên trang web.
 - 📖 **Mã nguồn mở** theo giấy phép Apache-2.0.
 
-## 🧰 Bạn có thể làm gì
+## Bạn có thể làm gì
 
 - **PDF:** ghép, tách, nén, sửa chữ, che đen, OCR, mở khóa (gồm Aadhaar, e-PAN và sao kê ngân hàng), đặt mật khẩu, xoay, sắp xếp lại trang, đánh số trang, watermark, PDF sang Word, PowerPoint, văn bản và ảnh, ảnh sang PDF
 - **Ảnh:** xóa hoặc đổi nền, chỉnh sửa ảnh, ghép ảnh, ảnh hộ chiếu, nén đến dung lượng chính xác (20 KB, 50 KB…), đổi kích thước, chuyển đổi, xóa metadata, tạo nhãn dán WhatsApp, quét tài liệu
@@ -84,9 +84,9 @@ Hầu hết công cụ tệp trực tuyến miễn phí bắt bạn tải hợp 
 - **Âm thanh và video:** cắt và ghép MP3/M4A không mất chất lượng, âm thanh sang văn bản và phụ đề, chỉnh sửa video, nén và ghép video, thêm nhạc hoặc chữ vào video
 - **Thêm nữa:** tạo mã QR (UPI, Wi-Fi, WhatsApp, vCard) và quét mã, sổ ghi chú Markdown có sơ đồ
 
-Xem tất cả công cụ trong [README tiếng Anh](../../README.md#-all-96-tools) hoặc trên [fizzdoc.com](https://fizzdoc.com/vi/).
+Xem tất cả công cụ trong [README tiếng Anh](../../README.md#all-96-tools) hoặc trên [fizzdoc.com](https://fizzdoc.com/vi/).
 
-## 🐳 Tự lưu trữ bằng Docker
+## Tự lưu trữ bằng Docker
 
 Fizzdoc là trang tĩnh, không có backend. Image là nginx chứa sẵn mọi công cụ và mô hình, nên cũng chạy được ngoại tuyến:
 
@@ -96,7 +96,7 @@ docker run -d -p 8080:8080 --name fizzdoc ghcr.io/kingrishabdugar/fizzdoc
 
 Sau đó mở http://localhost:8080.
 
-## 🤖 Dành cho tác nhân AI
+## Dành cho tác nhân AI
 
 `fizzdoc-mcp` là máy chủ MCP cục bộ, để các tác nhân AI có thể ghép, tách, xoay, đặt mật khẩu hoặc mở khóa PDF và cắt hoặc ghép âm thanh ngay trên máy của bạn, không tải gì lên:
 
@@ -104,10 +104,10 @@ Sau đó mở http://localhost:8080.
 npx -y fizzdoc-mcp
 ```
 
-## ⭐ Ủng hộ
+## Ủng hộ
 
 Nếu Fizzdoc giúp bạn tiết kiệm thời gian, hãy **gắn sao cho repo**. Việc đó giúp người khác tìm thấy nó. Lỗi và ý tưởng cứ gửi vào [Issues](https://github.com/kingrishabdugar/fizzdoc/issues).
 
-## 📄 Giấy phép
+## Giấy phép
 
 Apache-2.0. Tạo bởi [Rishab Dugar](https://rishabdugarjain.in).

@@ -55,15 +55,15 @@
 
 <p align="center">
   <a href="https://fizzdoc.com/bn/"><strong>Fizzdoc খুলুন →</strong></a> &nbsp;·&nbsp;
-  <a href="../../README.md#-all-96-tools"><strong>সব টুল (English)</strong></a> &nbsp;·&nbsp;
-  <a href="#-docker-দিয়ে-সেলফ-হোস্ট">সেলফ-হোস্ট</a>
+  <a href="../../README.md#all-96-tools"><strong>সব টুল (English)</strong></a> &nbsp;·&nbsp;
+  <a href="#docker-দিয়ে-সেলফ-হোস্ট">সেলফ-হোস্ট</a>
 </p>
 
 <p align="center">
   <a href="https://fizzdoc.com/bn/"><img src="../assets/hero.png" width="960" alt="লাইট ও ডার্ক মোডে Fizzdoc"></a>
 </p>
 
-## ✨ কেন Fizzdoc
+## কেন Fizzdoc
 
 বেশিরভাগ ফ্রি অনলাইন ফাইল টুল আপনাকে চুক্তিপত্র, বেতনের স্লিপ, ব্যাংক স্টেটমেন্ট বা পাসপোর্ট ছবি অন্যের সার্ভারে আপলোড করতে বলে। **Fizzdoc-এ আপলোড করার মতো কোনো সার্ভারই নেই।** সবকিছু আপনার ব্রাউজার ট্যাবের ভেতরেই চলে।
 
@@ -76,7 +76,7 @@
 - 🌍 ওয়েবসাইটে **17টি ভাষা**।
 - 📖 Apache-2.0 লাইসেন্সে **ওপেন সোর্স**।
 
-## 🧰 আপনি কী করতে পারেন
+## আপনি কী করতে পারেন
 
 - **PDF:** মার্জ, স্প্লিট, কমপ্রেস, লেখা এডিট, রিডাক্ট, OCR, আনলক (আধার, e-PAN ও ব্যাংক স্টেটমেন্টসহ), সুরক্ষিত করা, ঘোরানো, পাতার ক্রম বদলানো, পাতা নম্বর, ওয়াটারমার্ক, PDF থেকে Word, PowerPoint, টেক্সট ও ছবি, ছবি থেকে PDF
 - **ছবি:** ব্যাকগ্রাউন্ড সরানো বা বদলানো, ফটো এডিটর, কোলাজ মেকার, পাসপোর্ট ছবি, নির্দিষ্ট সাইজে কমপ্রেস (20 KB, 50 KB…), সাইজ বদলানো, কনভার্ট, মেটাডেটা সরানো, WhatsApp স্টিকার মেকার, ডকুমেন্ট স্ক্যানার
@@ -84,9 +84,9 @@
 - **অডিও ও ভিডিও:** মান না কমিয়ে MP3/M4A কাটা ও জোড়া, অডিও থেকে টেক্সট ও সাবটাইটেল, ভিডিও এডিটর, ভিডিও কমপ্রেস ও মার্জ, ভিডিওতে গান বা লেখা যোগ করা
 - **আরও:** QR কোড জেনারেটর (UPI, Wi-Fi, WhatsApp, vCard) ও স্ক্যানার, ডায়াগ্রামসহ Markdown নোটপ্যাড
 
-সব টুল দেখুন [English README](../../README.md#-all-96-tools)-এ অথবা [fizzdoc.com](https://fizzdoc.com/bn/)-এ।
+সব টুল দেখুন [English README](../../README.md#all-96-tools)-এ অথবা [fizzdoc.com](https://fizzdoc.com/bn/)-এ।
 
-## 🐳 Docker দিয়ে সেলফ-হোস্ট
+## Docker দিয়ে সেলফ-হোস্ট
 
 Fizzdoc একটি স্ট্যাটিক সাইট, এর কোনো ব্যাকএন্ড নেই। ইমেজটি nginx-এর, প্রতিটি টুল ও মডেল তার ভেতরেই আছে, তাই এটি অফলাইনেও চলে:
 
@@ -96,7 +96,7 @@ docker run -d -p 8080:8080 --name fizzdoc ghcr.io/kingrishabdugar/fizzdoc
 
 তারপর http://localhost:8080 খুলুন।
 
-## 🤖 AI এজেন্টদের জন্য
+## AI এজেন্টদের জন্য
 
 `fizzdoc-mcp` একটি লোকাল MCP সার্ভার, যাতে AI এজেন্টরা আপনার মেশিনেই PDF মার্জ, স্প্লিট, ঘোরানো, সুরক্ষিত বা আনলক করতে এবং অডিও কাটতে বা জোড়া লাগাতে পারে, কিছুই আপলোড না করে:
 
@@ -104,10 +104,10 @@ docker run -d -p 8080:8080 --name fizzdoc ghcr.io/kingrishabdugar/fizzdoc
 npx -y fizzdoc-mcp
 ```
 
-## ⭐ সমর্থন
+## সমর্থন
 
 Fizzdoc আপনার সময় বাঁচালে **রিপোতে স্টার দিন**। এতে অন্যরা এটি খুঁজে পেতে সুবিধা পায়। বাগ আর আইডিয়া [Issues](https://github.com/kingrishabdugar/fizzdoc/issues)-এ জানাতে পারেন।
 
-## 📄 লাইসেন্স
+## লাইসেন্স
 
 Apache-2.0। তৈরি করেছেন [Rishab Dugar](https://rishabdugarjain.in)।
