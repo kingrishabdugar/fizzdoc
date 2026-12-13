@@ -1,0 +1,13 @@
+PackageIdentifier: RishabDugar.Fizzdoc
+PackageVersion: "@VERSION@"
+InstallerType: zip
+NestedInstallerType: portable
+NestedInstallerFiles:
+  - RelativeFilePath: fizzdoc.exe
+    PortableCommandAlias: fizzdoc
+Installers:
+  - Architecture: x64
+    InstallerUrl: https://github.com/kingrishabdugar/fizzdoc/releases/download/v@VERSION@/fizzdoc-@VERSION@-windows-x64.zip
+    InstallerSha256: "@SHA_WINDOWS_X64@"
+ManifestType: installer
+ManifestVersion: 1.6.0

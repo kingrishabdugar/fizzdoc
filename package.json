@@ -29,7 +29,8 @@
     "url": "https://github.com/kingrishabdugar/fizzdoc.git"
   },
   "workspaces": [
-    "mcp"
+    "mcp",
+    "cli"
   ],
   "bugs": {
     "url": "https://github.com/kingrishabdugar/fizzdoc/issues"
@@ -46,7 +47,8 @@
     "check": "tsc --noEmit && vitest run",
     "build:mcp": "npm run build -w mcp",
     "og": "node scripts/og-images.mjs",
-    "indexnow": "node scripts/indexnow.mjs"
+    "indexnow": "node scripts/indexnow.mjs",
+    "build:cli": "npm run build -w cli"
   },
   "engines": {
     "node": ">=22"

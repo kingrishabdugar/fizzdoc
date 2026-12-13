@@ -19,5 +19,6 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run build:mcp
+      - run: npm run build:cli && node cli/dist/cli.js merge tests/fixtures/links.pdf tests/fixtures/mixed.pdf -o /tmp/m.pdf
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e

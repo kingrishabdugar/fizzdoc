@@ -1,0 +1,14 @@
+# .deb and .rpm for the release page (apt install ./fizzdoc_*.deb, dnf install ./fizzdoc-*.rpm)
+name: fizzdoc
+arch: "@ARCH@"
+platform: linux
+version: "@VERSION@"
+maintainer: Rishab Dugar <rishabdugar.jain@gmail.com>
+description: PDF, audio, Office and image tools that run on your own computer. Nothing is uploaded.
+homepage: https://fizzdoc.com
+license: Apache-2.0
+contents:
+  - src: ./fizzdoc
+    dst: /usr/bin/fizzdoc
+    file_info:
+      mode: 0755
