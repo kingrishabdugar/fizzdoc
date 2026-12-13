@@ -19,6 +19,8 @@ const LANGS = [
   "id",
   "vi",
   "ja",
+  "ko",
+  "zh",
 ];
 type Entry = { title: string; description: string; keywords?: string[] };
 const catalog = (lang: string) =>

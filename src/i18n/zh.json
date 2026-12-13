@@ -1,0 +1,4302 @@
+{
+  "ui": {
+    "nav.label": "主导航",
+    "nav.home": "Fizzdoc 首页",
+    "nav.theme": "切换配色主题",
+    "nav.star": "Star",
+    "nav.starAria": "在 GitHub 上为 Fizzdoc 点 Star",
+    "lang.label": "语言",
+    "lang.tip": "想用其他语言？可以在这里选择。",
+    "lang.tipClose": "关闭",
+    "footer.about": "注重隐私的文档工具。文件只在你的设备上处理，不会被上传。",
+    "footer.license": "开源（Apache-2.0）",
+    "footer.licenses": "第三方许可",
+    "footer.builtOn": "基于 qpdf、pdf.js、pdf-lib、ONNX Runtime 和 Whisper 构建",
+    "star.title": "永久免费，开源。",
+    "star.text": "没有广告，不用注册账号，也没有服务器查看你的文件。如果 Fizzdoc 帮你省了时间，请在 GitHub 上点个 Star，让更多人发现它。",
+    "star.button": "在 GitHub 上为 Fizzdoc 点 Star",
+    "star.hero": "在 GitHub 上点 Star",
+    "share.button": "分享 Fizzdoc",
+    "share.title": "有朋友需要吗？把 Fizzdoc 分享给他们。",
+    "share.nudge": "有帮助吗？分享给需要的朋友吧。",
+    "share.message": "{name}：免费，直接在浏览器里使用，文件不会被上传。",
+    "share.on": "分享到{network}",
+    "share.email": "通过邮件分享",
+    "share.copy": "复制链接",
+    "share.copied": "链接已复制",
+    "star.nudge": "Fizzdoc 帮到你了吗？{link}。免费，还能让更多人找到它。",
+    "star.nudgeLink": "★ 在 GitHub 上点 Star",
+    "format.pdf": "PDF",
+    "format.word": "Word",
+    "format.excel": "Excel",
+    "format.powerpoint": "PowerPoint",
+    "format.image": "图片",
+    "group.title": "{format}工具",
+    "home.eyebrow": "0 字节上传 · 开源 · 永久免费",
+    "home.cta": "合并 PDF",
+    "home.browse": "浏览全部 {n} 个工具",
+    "home.formats": "支持的格式",
+    "home.google": "+ Google 文档、表格和幻灯片",
+    "search.label": "搜索工具",
+    "search.placeholder": "在 {n} 个工具中搜索，例如：压缩 PDF",
+    "search.count": "找到 {n} 个相关工具",
+    "search.none": "没有找到匹配的工具。试试“PDF”“图片”或“音频”。",
+    "home.chip": "在本设备上处理",
+    "home.createTitle": "编辑与创作",
+    "home.createLede": "修照片、做拼图、抠图或做成贴纸，全部在你的设备上完成。",
+    "home.toolsTitle": "每个工具默认都保护隐私",
+    "home.toolsLede": "选一个工具。文件在本设备上处理，不会经过任何服务器。",
+    "home.whatTitle": "{name}是什么？",
+    "tool.eyebrow": "永久免费 · 在设备上运行 · 0 字节上传",
+    "tool.uses": "还可以用来",
+    "tool.how": "{tool}的使用方法",
+    "tool.more": "更多注重隐私的工具",
+    "crumbs.label": "面包屑导航",
+    "faq.title": "常见问题",
+    "proof.title": "设计上就保护隐私，而且你可以自己验证",
+    "proof.lede": "你的文件不会被上传，因为根本没有可以上传的地方。",
+    "proof.noUpload": "没有上传这一步",
+    "proof.noUploadText": "文件在这个浏览器标签页内读取和写入，没有任何服务器能接收它们。",
+    "proof.csp": "由浏览器强制执行",
+    "proof.cspText": "本页的内容安全策略只允许连接回本站，而本站只提供应用本身。",
+    "proof.check": "亲自验证",
+    "proof.checkText": "打开开发者工具，查看“网络”标签，再运行一个任务：没有任何请求会带上你的文档。",
+    "proof.open": "开源",
+    "proof.openText": "每一行代码都在 {github} 上，基于 {engines} 构建。",
+    "ws.choosePdf": "选择 PDF 文件",
+    "ws.choosePdfs": "选择 PDF 文件",
+    "ws.chooseImage": "选择图片",
+    "ws.before": "处理前",
+    "ws.after": "处理后",
+    "ws.chooseImages": "选择图片",
+    "ws.chooseFile": "选择 {ext} 文件",
+    "ws.chooseFiles": "选择 {ext} 文件",
+    "ws.dropOne": "或拖到这里 · 文件不会离开本设备",
+    "ws.dropMany": "或拖到这里 · 文件不会离开本设备",
+    "ws.files": "已选文件",
+    "ws.reorder": "拖动文件调整顺序，也可以用箭头按钮。",
+    "ws.rotation": "旋转",
+    "ws.rot90": "顺时针 90°",
+    "ws.rot180": "180°",
+    "ws.rot270": "逆时针 90°",
+    "ws.pagesKeep": "要保留的页面",
+    "ws.pagesDelete": "要删除的页面",
+    "ws.pagesRotate": "要旋转的页面（可选）",
+    "ws.pagesAll": "所有页面",
+    "ws.pagesExtract": "要提取的页面",
+    "ws.pagesOrder": "新的页面顺序",
+    "ws.example": "例如 {example}",
+    "ws.password": "密码",
+    "ws.repeat": "再次输入密码",
+    "ws.unlockNote": "只解锁你有权修改的文件。",
+    "ws.protectNote": "忘记的密码无法找回，请妥善保管。",
+    "ws.cancel": "取消",
+    "ws.download": "下载",
+    "ws.compression": "压缩程度",
+    "ws.balanced": "均衡，画质最佳",
+    "ws.strong": "强力，文件最小",
+    "ws.levelLow": "轻度，画质最佳",
+    "ws.levelMedium": "均衡，推荐",
+    "ws.levelHigh": "强力，文件更小",
+    "ws.levelExtreme": "极限，文件最小",
+    "ws.saveAs": "另存为",
+    "ws.fmtOriginal": "与每个文件的格式相同",
+    "ws.fmtJpeg": "JPG，适合照片，到处都能打开",
+    "ws.fmtWebp": "WebP，体积最小",
+    "ws.fmtPng": "PNG，无损",
+    "ws.fmtAuto": "自动选择：背景透明时用 PNG，否则用 JPG",
+    "ws.quality": "质量",
+    "ws.width": "宽度（px）",
+    "ws.height": "高度（px）",
+    "ws.scale": "或按比例缩放（%）",
+    "ws.auto": "自动",
+    "ws.mermaidCode": "Mermaid 代码",
+    "ws.fmtSvg": "SVG，任意大小都清晰",
+    "ws.pngSize": "PNG 尺寸",
+    "ws.theme": "主题",
+    "ws.themeDefault": "默认",
+    "ws.themeNeutral": "中性",
+    "ws.themeDark": "深色",
+    "ws.themeForest": "森林",
+    "ws.transparent": "透明背景",
+    "mermaid.svgOnly": "这种图表类型已保存为 SVG：浏览器无法把它的文字标签转成 PNG。SVG 可以在任何浏览器和大多数设计、办公软件中打开。",
+    "examples.mermaid": "可以直接套用的 Mermaid 示例",
+    "examples.try": "试试这个示例",
+    "examples.json": "转换后的样子",
+    "ws.keepAspect": "保持宽高比",
+    "ws.header": "第一行是列名",
+    "ws.position": "位置",
+    "ws.bottomCenter": "底部居中",
+    "ws.bottomRight": "右下角",
+    "ws.topRight": "右上角",
+    "ws.style": "样式",
+    "ws.pageOf": "第 1 页，共 10 页",
+    "ws.startAt": "起始编号",
+    "ws.targetKb": "最大文件大小（KB）",
+    "ws.targetAny": "不限制",
+    "ws.dpiStandard": "标准（文件较小）",
+    "ws.dpiHigh": "高（小字更清晰）",
+    "ws.look": "效果",
+    "ws.lookColor": "彩色",
+    "ws.lookGray": "黑白",
+    "ws.lookScanned": "扫描件效果（灰色，略微倾斜）",
+    "ws.keepText": "其余文字仍可搜索",
+    "ws.wmText": "水印文字",
+    "ws.wmDefault": "CONFIDENTIAL",
+    "ws.opacity": "不透明度",
+    "pw.title": "这个 PDF 有密码保护",
+    "pw.titleFile": "“{file}”有密码保护",
+    "pw.hint": "输入密码。密码只保存在本设备上。",
+    "pw.retry": "密码不对，请再试一次（第 {n} 次，共 3 次）。",
+    "pw.unlock": "解锁",
+    "app.working": "处理中…… 文件不会离开本设备。",
+    "app.workingPct": "处理中…… {pct}%，文件不会离开本设备。",
+    "app.deviceSpeed": "速度取决于你的设备，手机处理大文件会更慢。",
+    "app.report": "太慢或用不了？到 GitHub 反馈",
+    "app.done": "完成：{summary}，{size}。已在本设备上生成。",
+    "app.ready": "已就绪：在打印窗口中选择“另存为 PDF”，然后保存。已在本设备上生成。",
+    "app.saveAsPdf": "另存为 PDF",
+    "app.downloadExt": "下载 {ext}",
+    "app.canceled": "已取消，没有做任何更改。",
+    "app.wrongType": "这个工具无法使用该类型的文件。",
+    "app.oneFile": "这个工具一次只能处理一个文件，所以只添加了第一个文件。",
+    "app.tooBig": "这些文件共 {size}，超过了本设备能安全处理的上限（{max}）。",
+    "app.moveUp": "上移",
+    "app.moveDown": "下移",
+    "app.remove": "移除",
+    "error.INVALID_PDF": "无法把这个文件当作 PDF 读取。它可能已损坏，或者不是 PDF。",
+    "error.BAD_PASSWORD": "密码试了三次都不对，没有做任何更改。",
+    "error.PASSWORD_REQUIRED": "需要输入这个 PDF 的密码才能继续，没有做任何更改。",
+    "error.BAD_RANGE": "请检查页码。请使用数字和范围，例如“1-3, 8”，并且不要超过文档的总页数。",
+    "error.onePage": "这个 PDF 只有 1 页，所以只能选第 1 页。",
+    "error.pageCount": "这个 PDF 共 {count} 页。请使用 1 到 {count} 的页码，例如“1-3, 8”。",
+    "error.NOT_ENCRYPTED": "这个 PDF 没有密码保护，不需要解锁。",
+    "error.UNSUPPORTED_XFA": "这个 PDF 使用动态 XFA 表单，无法安全编辑。你的文件没有被更改。",
+    "error.NO_PAGES_LEFT": "这样会删掉所有页面，请至少保留一页。",
+    "error.WRONG_FILE_COUNT": "请添加这个工具所需数量的文件。",
+    "error.PROCESSING_FAILED": "处理时出了问题。你的原文件没有被更改。",
+    "offline.needed": "你现在是离线状态，而这个工具还不在本设备上。需要联网一次：请连接网络后重试。",
+    "offline.ready": "已就绪：现在即使关闭 Wi-Fi 和移动数据，这个工具也能在本设备上使用。",
+    "offline.badge": "可离线使用",
+    "offline.install": "安装 Fizzdoc",
+    "offline.iosSteps": "要在 iPhone 或 iPad 上安装 Fizzdoc，请点“分享”按钮，再选“添加到主屏幕”。",
+    "error.NO_PASSWORD": "请输入要设置的密码。",
+    "error.PASSWORDS_DIFFER": "两次输入的密码不一致。",
+    "error.NOT_OFFICE": "这个文件不是有效的 Word、Excel 或 PowerPoint 文档。",
+    "error.NO_IMAGES": "这个文档里没有嵌入的图片。",
+    "error.BAD_IMAGE": "有一张图片无法读取。请试试 JPG 或 PNG。",
+    "error.PDF_PASSWORD": "这个 PDF 有密码保护。请先用“解除 PDF 密码”去掉密码。",
+    "error.BAD_SIZE": "宽度和高度都必须在 1 到 16,384 像素之间。",
+    "error.BAD_SCALE": "缩放比例必须在 1% 到 1000% 之间。",
+    "error.BAD_TARGET": "大小限制至少为 5 KB。",
+    "error.TARGET_TOO_SMALL": "这张图片压到这个大小会模糊得看不清。请设大一点；大多数表单接受 50 到 200 KB。",
+    "error.TOO_LARGE": "这个尺寸太大，浏览器无法生成（超过 1 亿像素）。请选小一点的尺寸。",
+    "error.NO_TEXT": "这个 PDF 里没有可提取的文字，可能是扫描图片。请先运行“PDF 文字识别 (OCR)”，再试一次。",
+    "error.NO_WATERMARK": "请输入水印文字（字母、数字和常见符号）。",
+    "error.BAD_JSON": "这个文件不是有效的 JSON。请检查是否缺少逗号、引号或括号。",
+    "error.BAD_JSON_AT": "这个文件不是有效的 JSON：第 {line} 行第 {column} 列附近有问题。请检查是否缺少逗号、引号或括号。",
+    "error.SHEET_TOO_BIG": "数据超过了一个 Excel 工作表的容量（1,048,576 行、16,384 列）。请把数据拆成更小的文件。",
+    "error.BG_SETUP_FAILED": "抠图模型加载失败。请检查网络连接以完成一次性下载，然后重试。",
+    "error.BACKGROUND_FAILED": "去除背景意外中断，通常是因为设备内存不足。请换一张小一点的图片，或关闭其他标签页后重试。",
+    "error.IMAGE_TOO_LARGE": "这张图片太大，浏览器无法按这个尺寸保存。请在“尺寸”中选小一点的尺寸。",
+    "error.NO_DIAGRAM": "请粘贴你的 Mermaid 代码，或选择 .mmd 或 .md 文件。",
+    "error.BAD_DIAGRAM": "图表代码有错误：{detail}",
+    "error.ENGINE_FAILED": "PDF 引擎意外停止，可能是文件对本设备来说太大了。",
+    "warning.BOOKMARKS_DROPPED": "第二个及之后文件的书签没有保留，只保留了第一个文件的书签。",
+    "warning.BOOKMARKS_BROKEN": "有些书签指向已被删除的页面，因此无法再跳转。",
+    "warning.TAGS_NOT_UPDATED": "这个 PDF 带有无障碍标签，但没有针对新页面重建，所以读屏软件使用的结构可能不完整。",
+    "warning.SIGNATURES_INVALIDATED": "这个 PDF 中的数字签名将不再有效，因为文档已被修改。",
+    "warning.PASSWORD_REMOVED": "新文件没有密码。",
+    "warning.PERMISSIONS_REMOVED": "原文件的编辑和打印限制不会应用到新文件。",
+    "sum.page": "页",
+    "sum.pages": "页",
+    "sum.image": "张图片",
+    "sum.images": "张图片",
+    "sum.word": "个词",
+    "sum.words": "个词",
+    "sum.slide": "张幻灯片",
+    "sum.slides": "张幻灯片",
+    "sum.row": "行",
+    "sum.rows": "行",
+    "sum.sheet": "个工作表",
+    "sum.sheets": "个工作表",
+    "sum.edit": "处修改",
+    "sum.edits": "处修改",
+    "sum.recognized": "已识别",
+    "sum.numbered": "已加页码",
+    "sum.watermarked": "已加水印",
+    "sum.smaller": "更小",
+    "sum.Already optimized": "已是最优",
+    "sum.Metadata removed": "已删除元数据",
+    "ed.tools": "编辑工具",
+    "ed.editText": "编辑文字",
+    "ed.addText": "添加文字",
+    "ed.whiteout": "涂白",
+    "ed.undo": "撤销",
+    "ed.undoLabel": "撤销上一步修改",
+    "ed.zoomOut": "缩小",
+    "ed.zoomIn": "放大",
+    "ed.page": "第 {n} / {total} 页",
+    "ed.editRun": "编辑文字：{text}",
+    "ed.move": "拖动以移动",
+    "ed.removeBox": "删除文本框",
+    "ed.replaced": "有些字符不被标准 PDF 字体支持，已被替换。",
+    "ed.hint": "如果 PDF 自带的字体包含你输入的每个字，修改后的行会沿用原字体；否则会先盖住再重绘。涂白只是把文字遮住，涉及敏感信息请使用“涂黑 PDF”。",
+    "bg.previewLabel": "换了新背景的图片",
+    "bg.preparing": "正在准备抠图模型：{loaded} / {total} MB。只需下载这一次。",
+    "bg.working": "正在去除背景…… {pct}%",
+    "bg.lite": "为了运行流畅，本设备使用了更轻量的模型。想让头发和毛发的边缘更干净，请用笔记本或台式电脑。",
+    "bg.compare": "按住查看原图",
+    "bg.background": "背景",
+    "bg.none": "无",
+    "bg.white": "白色",
+    "bg.black": "黑色",
+    "bg.blue": "蓝色",
+    "bg.red": "红色",
+    "bg.green": "绿色",
+    "bg.gray": "灰色",
+    "bg.custom": "任意颜色",
+    "bg.photo": "你的照片",
+    "bg.blur": "模糊",
+    "bg.size": "尺寸",
+    "bg.original": "原始尺寸（{w} × {h} px）",
+    "bg.widthOption": "{w} × {h} px",
+    "bg.customSize": "自定义宽度……",
+    "bg.widthLabel": "宽度（像素）",
+    "bg.touch": "修补（如有需要）",
+    "bg.touchHint": "有漏掉的地方？选“擦除”或“恢复”，然后在图片上涂抹。",
+    "bg.erase": "擦除",
+    "bg.restore": "恢复",
+    "bg.brush": "画笔大小",
+    "bg.soft": "柔和边缘",
+    "bg.redo": "重做",
+    "bg.sharp": "更锐利的边缘（头发、毛发）",
+    "bg.sharpNote": "会在显卡上进行更精细的处理。第一次需要下载约 {mb} MB。",
+    "bg.sharpFailed": "本设备上无法使用更锐利的边缘，已保留第一次的结果。",
+    "bg.shareSticker": "保存到相册",
+    "pe.preview": "编辑后的照片预览",
+    "pe.crop": "裁剪与旋转",
+    "pe.shape": "形状",
+    "pe.original": "原始",
+    "pe.square": "正方形",
+    "pe.portrait": "竖版 4:5",
+    "pe.wide": "宽屏 16:9",
+    "pe.story": "竖屏 9:16",
+    "pe.zoom": "缩放",
+    "pe.dragHint": "拖动照片，选择留在画面里的部分。",
+    "pe.turn": "旋转与翻转",
+    "pe.left": "向左转",
+    "pe.right": "向右转",
+    "pe.flipH": "水平翻转",
+    "pe.flipV": "上下翻转",
+    "pe.light": "光线与颜色",
+    "pe.brightness": "亮度",
+    "pe.contrast": "对比度",
+    "pe.saturation": "饱和度",
+    "pe.warmth": "色温",
+    "pe.reset": "重置",
+    "pe.swipeHint": "在照片上左右拖动即可调整。",
+    "pe.looks": "滤镜",
+    "pe.bw": "黑白",
+    "pe.vivid": "鲜艳",
+    "pe.warm": "暖色",
+    "pe.cool": "冷色",
+    "pe.fade": "褪色",
+    "pe.sepia": "怀旧",
+    "pe.noir": "黑色电影",
+    "co.preview": "拼图预览",
+    "co.layout": "布局",
+    "co.photo": "照片",
+    "co.space": "间距",
+    "co.gap": "间隙",
+    "co.corners": "圆角",
+    "co.a4": "A4 打印",
+    "co.max": "只使用前 9 张照片。",
+    "co.order": "要交换照片，请在上方列表中调整顺序。",
+    "co.tapHint": "点一张照片选中它，然后拖动，在格子里调整位置。",
+    "st.text": "文字",
+    "st.hint": "在图片上拖动文字。用两根手指捏合，或用滑块来缩放和旋转。",
+    "st.add": "添加文字",
+    "st.addEmoji": "添加表情",
+    "st.sample": "你好！",
+    "st.textLabel": "你的文字",
+    "st.style": "字体样式",
+    "st.funny": "搞笑",
+    "st.cute": "可爱",
+    "st.cozy": "温馨",
+    "st.big": "大字",
+    "st.serious": "正式",
+    "st.color": "颜色",
+    "st.white": "白色",
+    "st.black": "黑色",
+    "st.green": "绿色",
+    "st.yellow": "黄色",
+    "st.red": "红色",
+    "st.blue": "蓝色",
+    "st.size": "大小",
+    "st.turn": "旋转",
+    "st.delete": "删除文字",
+    "bg.stickerNote": "贴纸已生成：512 × 512，背景透明，白色描边。",
+    "wa.title": "添加到 WhatsApp",
+    "wa.why": "没有网站能把贴纸直接放进 WhatsApp：分享过去的文件会变成一张普通照片。最后一步要用 WhatsApp 自带的贴纸制作功能完成，之后贴纸会保存在你的贴纸托盘里。",
+    "wa.android": "Android：下载贴纸。在 WhatsApp 里打开任意聊天（和自己的聊天也行），点表情按钮，再点“贴纸 › 创建”，从相册中选这张贴纸，然后点“发送”。",
+    "wa.iphone": "iPhone（iOS 17 或更高版本）：点“保存到相册”保存图片。在 WhatsApp 里打开任意聊天，点“贴纸 › 创建贴纸 › 使用照片”，选这张图片，然后点“发送”。",
+    "wa.computer": "在电脑上：下载贴纸，发到你的手机上，再在手机上按上面的步骤操作。",
+    "bg.magicErase": "点按移除",
+    "bg.magicRestore": "点按保留",
+    "bg.magicHint": "更快的办法：选“点按移除”或“点按保留”，再点一下残留的色块或缺失的部分，同一颜色的整片区域会一次修好。",
+    "bg.style": "样式",
+    "bg.shadow": "阴影",
+    "bg.outline": "描边",
+    "bg.crop": "裁剪",
+    "bg.cropPhoto": "整张照片",
+    "bg.cropSubject": "贴合主体",
+    "bg.cropSquare": "正方形（网店用）",
+    "ocr.unsure": "这段文字里可能有错误。文字识别只能读取正向的英文：侧着的照片请先旋转，其他文字可能会出现乱码。",
+    "ocr.copyAll": "复制全部文字",
+    "ocr.copied": "已复制",
+    "ocr.text": "识别出的文字",
+    "rd.find": "查找要隐藏的文字或数字",
+    "rd.markAll": "全部标记",
+    "rd.clear": "全部清除",
+    "rd.count": "已标记区域：{n}",
+    "rd.found": "已标记的匹配项：{n}",
+    "rd.none": "没有找到“{text}”",
+    "rd.personal": "查找个人信息",
+    "rd.personalHint": "会标记邮箱、电话号码、UPI ID，以及证件号、银行卡号和银行账号。姓名和地址仍需搜索或手动框选。",
+    "rd.personalFound": "已标记的个人信息：{n}。保存前请逐项检查。",
+    "rd.personalNone": "没有找到邮箱、电话、证件号或银行卡号。请在上面搜索姓名和地址。",
+    "rd.remove": "删除这个标记",
+    "rd.draw": "画框",
+    "rd.touchHint": "在触屏上，滑动可滚动页面。点“画框”后可用手指标记，再点一次可恢复滚动。",
+    "rd.hint": "在页面上拖动，可以盖住任何内容：文字、签名、照片。保存时每一页都会变成图片，被盖住的内容就彻底消失了。没盖住的文字仍然可以搜索。",
+    "footer.madeBy": "设计与开发：",
+    "footer.feedback": "反馈问题或建议新工具",
+    "footer.compare": "常用工具的替代方案",
+    "footer.privacy": "隐私",
+    "format.audio": "音频",
+    "ws.chooseAudio": "选择 MP3 或 M4A 文件",
+    "ws.chooseAudios": "选择 MP3 或 M4A 文件",
+    "error.AUDIO_UNSUPPORTED": "无法把这个文件当作 MP3 或 M4A 音频读取。WAV、OPUS、WebM 等其他格式计划支持。",
+    "error.AUDIO_MIXED": "一次只能合并同一种类型的文件：全部是 MP3，或全部是 M4A。",
+    "error.AUDIO_MISMATCH": "这些文件的音频参数不同（例如 44.1 kHz 和 48 kHz），目前不重新编码就无法拼接。",
+    "error.AUDIO_EMPTY": "请至少保留一段有声音的部分。",
+    "sum.file": "个文件",
+    "sum.files": "个文件",
+    "au.trim": "裁剪",
+    "au.split": "分割成多段",
+    "au.play": "播放",
+    "au.pause": "暂停",
+    "au.playSelection": "播放所选部分",
+    "au.start": "开始",
+    "au.end": "结束",
+    "au.startHandle": "保留部分的起点",
+    "au.endHandle": "保留部分的终点",
+    "au.setStart": "从这里开始",
+    "au.setEnd": "到这里结束",
+    "au.addSplit": "在这里分割",
+    "au.every": "每",
+    "au.minutes": "分钟",
+    "au.equal": "等分",
+    "au.apply": "应用",
+    "au.clear": "清除分割点",
+    "au.keep": "保留",
+    "au.part": "第 {n} 段",
+    "au.preview": "预览",
+    "au.marker": "分割点 {n}",
+    "au.hint": "点击波形可跳到该位置，再按“播放”。可以拖动两端的滑块，也可以输入精确时间，例如 1:30.5。“从这里开始”“到这里结束”和“在这里分割”会以播放位置为准。",
+    "au.badTime": "请输入时间，例如 1:30 或 1:30.5。",
+    "au.results": "你的文件",
+    "au.download": "下载",
+    "ws.spokenLanguage": "说话的语言",
+    "ws.langAuto": "自动检测",
+    "ws.fmtTxt": "文本 (.txt)",
+    "ws.fmtSrt": "字幕 (.srt)",
+    "ws.fmtVtt": "网页字幕 (.vtt)",
+    "ws.speechModel": "第一次使用时，浏览器会下载一次语音模型（{mb} MB）并保存。之后几秒就能启动，离线也可以。",
+    "ws.speechEnglish": "对清晰的英语效果最好。其他语言和混合语音（例如印地语夹杂英语）常常识别有误，使用前请检查文字。",
+    "ws.chooseMedia": "选择音频或视频文件",
+    "app.setup": "准备中…… 仅需一次的初始设置：{done} / {total} MB。下次会立即启动。",
+    "error.NO_AUDIO_TRACK": "这个浏览器无法读取此文件中的声音。请试试 MP3、M4A、WAV 或 MP4 文件。",
+    "error.NO_SPEECH": "这个文件里没有检测到语音。",
+    "error.SETUP_FAILED": "语音模型加载失败。请检查网络连接以完成一次性下载，然后重试。",
+    "error.TRANSCRIBE_FAILED": "转写意外中断。请试试更短的文件，较长的录音建议用笔记本电脑处理。",
+    "ws.chooseVideo": "选择视频",
+    "error.BAD_VIDEO": "这个浏览器无法读取这个视频。请试试 MP4 或 WebM 文件，或使用最新版 Chrome 或 Edge。",
+    "error.NO_VIDEO_ENCODER": "这个浏览器无法保存视频。请使用最新版 Chrome、Edge 或 Safari。",
+    "bg.frame": "正在去除背景：第 {n} 帧，共 {total} 帧……",
+    "bg.gifNote": "动图 GIF：每一帧都会处理，并保存为 GIF。GIF 不支持柔和边缘，所以选“无”时轮廓会稍微锐利一些。",
+    "bg.videoNote": "这是第一帧。先选好背景再保存：每一帧都会在本设备上处理，大约需要 {min} 分钟，请保持此标签页打开。",
+    "bg.greenScreen": "绿幕",
+    "ws.dpiLow": "低（文件最小，适合网页）",
+    "ws.chooseAny": "选择要打开的文件",
+    "vw.page": "第 {n} 页，共 {total} 页",
+    "vw.firstRows": "显示前 {n} 行。",
+    "vw.showAll": "显示全部 {n} 行",
+    "vw.cut": "这是个大文件，只显示了前面一部分。",
+    "vw.unknown": "暂时无法显示这类文件。支持 PDF、Word (.docx)、Excel (.xlsx)、CSV、图片、文本和 Markdown 文件。",
+    "rd.pageKeys": "第 {n} 页。按 Enter 添加方框，用方向键移动，按 Shift 加方向键调整大小，按 Delete 删除。",
+    "bg.keys": "键盘操作：选好工具后，用方向键在图片上移动画笔，按空格键涂抹。",
+    "st.keys": "键盘操作：方向键移动选中的文字或表情，Page Up 和 Page Down 切换选择，Delete 删除。",
+    "qr.content": "二维码内容",
+    "qr.kind": "二维码类型",
+    "qr.k.url": "链接",
+    "qr.k.text": "文字",
+    "qr.k.email": "邮件",
+    "qr.k.phone": "电话",
+    "qr.k.sms": "短信",
+    "qr.k.whatsapp": "WhatsApp",
+    "qr.k.upi": "UPI 付款",
+    "qr.k.wifi": "Wi-Fi",
+    "qr.k.vcard": "名片",
+    "qr.k.event": "日程",
+    "qr.k.location": "位置",
+    "qr.k.crypto": "加密货币",
+    "qr.f.url": "网址",
+    "qr.f.text": "文字",
+    "qr.f.to": "邮箱地址",
+    "qr.f.subject": "主题",
+    "qr.f.body": "内容",
+    "qr.f.phone": "电话号码",
+    "qr.f.message": "消息",
+    "qr.f.pa": "UPI ID（如 name@okhdfcbank）",
+    "qr.f.pn": "向付款人显示的名称",
+    "qr.f.am": "金额，单位 ₹（可选）",
+    "qr.f.tn": "备注（可选）",
+    "qr.f.ssid": "网络名称",
+    "qr.f.password": "密码",
+    "qr.f.security": "加密方式",
+    "qr.f.hidden": "隐藏网络",
+    "qr.f.first": "名",
+    "qr.f.last": "姓",
+    "qr.f.email": "邮箱",
+    "qr.f.org": "公司",
+    "qr.f.title": "职位",
+    "qr.f.website": "网站",
+    "qr.f.address": "地址",
+    "qr.f.summary": "活动名称",
+    "qr.f.start": "开始时间",
+    "qr.f.end": "结束时间",
+    "qr.f.location": "地点",
+    "qr.f.lat": "纬度",
+    "qr.f.lng": "经度",
+    "qr.f.coin": "币种",
+    "qr.f.wallet": "钱包地址",
+    "qr.f.amount": "金额（可选）",
+    "qr.o.WPA": "WPA / WPA2 / WPA3",
+    "qr.o.WEP": "WEP",
+    "qr.o.nopass": "无密码",
+    "qr.o.bitcoin": "比特币",
+    "qr.o.ethereum": "以太坊",
+    "qr.o.litecoin": "莱特币",
+    "qr.templates": "模板",
+    "qr.t.classic": "经典",
+    "qr.t.rounded": "圆角",
+    "qr.t.dots": "圆点",
+    "qr.t.ocean": "海洋渐变",
+    "qr.t.sunset": "日落渐变",
+    "qr.t.forest": "森林",
+    "qr.t.scan": "“扫我”标签",
+    "qr.t.upi": "UPI 付款边框",
+    "qr.t.wifi": "Wi-Fi 标签",
+    "qr.t.night": "深底浅点",
+    "qr.t.radial": "径向渐变",
+    "qr.t.clear": "透明背景",
+    "qr.shapes": "形状",
+    "qr.dots": "点",
+    "qr.eyeFrame": "角框",
+    "qr.eyeBall": "角心",
+    "qr.s.square": "方形",
+    "qr.s.rounded": "圆角",
+    "qr.s.extra": "大圆角",
+    "qr.s.classy": "雅致",
+    "qr.s.dots": "圆点",
+    "qr.s.circle": "圆形",
+    "qr.s.none": "无",
+    "qr.s.linear": "线性",
+    "qr.s.radial": "径向",
+    "qr.s.label": "下方标签",
+    "qr.s.box": "带标签的方框",
+    "qr.s.L": "低（7%）",
+    "qr.s.M": "中（15%）",
+    "qr.s.Q": "高（25%）",
+    "qr.s.H": "最高（30%）",
+    "qr.colors": "颜色",
+    "qr.color": "点",
+    "qr.gradient": "渐变",
+    "qr.color2": "渐变终点",
+    "qr.eyeColor": "角",
+    "qr.background": "背景",
+    "qr.clear": "透明背景",
+    "qr.logoTitle": "Logo",
+    "qr.logo": "添加你的 Logo",
+    "qr.logoRemove": "移除 Logo",
+    "qr.logoSize": "Logo 大小",
+    "qr.logoBad": "无法打开这张图片。请试试 PNG 或 JPG。",
+    "qr.logoHint": "你的 Logo 只留在本设备上。添加 Logo 后会使用最高的纠错级别，保证二维码仍能扫出来。",
+    "qr.frameTitle": "边框",
+    "qr.frame": "边框",
+    "qr.frameText": "边框文字",
+    "qr.frameColor": "边框颜色",
+    "qr.more": "更多",
+    "qr.margin": "边距",
+    "qr.ecc": "纠错级别",
+    "qr.format": "格式",
+    "qr.size": "尺寸",
+    "qr.name": "文件名",
+    "qr.download": "下载二维码",
+    "qr.copy": "复制图片",
+    "qr.share": "分享",
+    "qr.empty": "填好信息，二维码就会显示在这里。",
+    "qr.tooLong": "文字太多，一个二维码放不下。请缩短一些。",
+    "qr.previewOf": "二维码内容：{text}",
+    "qr.lowContrast": "对比度偏低：有些手机可能扫不出来。请用更深的点或更浅的背景。",
+    "qr.inverted": "深色背景上的浅色点：很多手机相机识别不了。打印前请先测试。",
+    "qr.saved": "已保存 {name}。",
+    "qr.copied": "已复制，可以粘贴到任何地方。",
+    "qr.copyFailed": "这个浏览器无法复制图片。请改用“下载”。",
+    "qr.scanOk": "已检测：这个二维码可以扫出来。",
+    "qr.scanBad": "检测时这个二维码没有扫出来。请试试更深的点、更小的 Logo，或“经典”模板。",
+    "qr.icons": "现成图标",
+    "qr.i.wifi": "Wi-Fi 图标",
+    "qr.i.upi": "卢比图标",
+    "qr.i.chat": "聊天图标",
+    "qr.i.phone": "电话图标",
+    "qr.i.email": "邮件图标",
+    "qr.i.location": "位置图标",
+    "qr.i.link": "链接图标",
+    "qr.imageTitle": "背景图片",
+    "qr.image": "添加背景图片",
+    "qr.imageRemove": "移除背景图片",
+    "qr.imageHint": "图片会淡淡地显示在二维码后面。请保持点是深色的；预览旁边的检测结果会告诉你是否还能扫出来。",
+    "scan.camera": "使用摄像头",
+    "scan.stop": "关闭摄像头",
+    "scan.photo": "选择照片",
+    "scan.hint": "也可以粘贴截图（Ctrl+V），或把图片拖到这里。",
+    "scan.cameraView": "摄像头画面",
+    "scan.results": "识别到的二维码",
+    "scan.reading": "正在读取图片……",
+    "scan.looking": "请把摄像头对准二维码。",
+    "scan.found": "找到 {n} 个。",
+    "scan.none": "没有找到二维码。请换一张更清晰或离得更近的照片。",
+    "scan.noCamera": "摄像头没有启动。请允许访问摄像头，或改为选择照片。",
+    "scan.open": "打开",
+    "scan.copy": "复制文字",
+    "scan.copied": "已复制",
+    "scan.copyPassword": "复制密码",
+    "scan.wifi": "Wi-Fi 网络：{name}",
+    "scan.upi": "向 {name}（{id}）付款 {amount}",
+    "scan.pay": "用 UPI 应用付款",
+    "scan.contact": "保存联系人",
+    "scan.event": "添加到日历",
+    "scan.csv": "下载列表（CSV）",
+    "scan.torch": "手电筒",
+    "scan.flip": "切换摄像头",
+    "scan.zoom": "缩放",
+    "scan.warnHttp": "未加密（http）：同一网络里的任何人都可能看到或篡改这个页面。",
+    "scan.warnLookalike": "这个地址用了外形相似的字符。打开前请仔细核对。",
+    "scan.warnIp": "这个链接指向的是纯数字地址，而不是网站域名。",
+    "scan.warnAt": "真正的网站是 {host}：@ 前面的部分只是用来误导的。",
+    "scan.warnShort": "短链接：打开之前看不出它会跳到哪里。",
+    "home.scan": "扫描二维码",
+    "home.mine": "我的工具",
+    "home.mineLede": "固定的和最近使用的工具，只保存在这个浏览器里。",
+    "home.filter": "显示这类工具",
+    "home.all": "全部",
+    "pin.add": "固定 {name}",
+    "pin.page": "固定到首页",
+    "pin.pageOn": "已固定到首页",
+    "np.text": "你的笔记（纯文本或 Markdown）",
+    "np.format": "格式",
+    "np.bold": "加粗（Ctrl+B）",
+    "np.italic": "斜体（Ctrl+I）",
+    "np.strike": "删除线",
+    "np.heading": "标题",
+    "np.bullets": "项目符号列表",
+    "np.numbers": "编号列表",
+    "np.task": "待办清单",
+    "np.quote": "引用",
+    "np.code": "代码",
+    "np.link": "链接（Ctrl+K）",
+    "np.table": "表格",
+    "np.column": "列",
+    "np.linkText": "链接文字",
+    "np.view": "视图",
+    "np.write": "编写",
+    "np.split": "左右分栏",
+    "np.preview": "预览",
+    "np.previewTitle": "预览",
+    "np.notes": "你的笔记",
+    "np.new": "新建笔记",
+    "np.delete": "删除",
+    "np.deleteConfirm": "要删除“{title}”吗？删除后无法恢复。",
+    "np.open": "打开文件",
+    "np.untitled": "未命名",
+    "np.downloadMd": "下载 .md",
+    "np.downloadTxt": "下载 .txt",
+    "np.downloadHtml": "下载 .html",
+    "np.pdf": "另存为 PDF",
+    "np.saving": "保存中……",
+    "np.saved": "已保存在这个浏览器里",
+    "np.notSaved": "未保存：这个浏览器在此处禁止存储。请下载一份副本来保存。",
+    "np.count": "{words} 个词 · {chars} 个字符",
+    "np.tooBig": "这个文件超过 5 MB，记事本打不开。请改用文本编辑器打开。",
+    "np.diagramError": "这个图表有错误：{detail}",
+    "np.warn": "笔记只保存在这台设备的这个浏览器里。清除浏览器数据会把它们删掉，所以需要保留的内容请下载一份副本。",
+    "np.welcome": "# 欢迎使用你的记事本\n\n可以直接写纯文本，也可以用 **Markdown** 来排版。预览会随着你输入实时更新。\n\n- [x] 笔记会在你输入时自动保存在这个浏览器里\n- [ ] 试试上面的按钮，或者 Ctrl+B、Ctrl+I 和 Ctrl+K\n\n| 输入这个 | 得到 |\n| --- | --- |\n| `# 标题` | 一个标题 |\n| `**粗体**` | **粗体** |\n| `- [ ] 任务` | 一个复选框 |\n\n> 标记为 mermaid 的代码块会变成图表。\n",
+    "error.VIDEO_TOO_LONG": "倒放超过 20 秒的视频可能会超出浏览器内存。请先裁剪出一段较短的片段。",
+    "id.preview": "护照照片预览。拖动照片，或用方向键，把头部放进参考框里。",
+    "id.size": "尺寸和国家",
+    "id.india-passport": "印度护照（35 × 45 mm）",
+    "id.us-passport": "美国护照和签证（2 × 2 英寸）",
+    "id.uk-schengen": "英国和申根签证（35 × 45 mm）",
+    "id.oci": "印度 OCI 卡（2 × 2 英寸）",
+    "id.pan-form": "印度 PAN 和表格（25 × 35 mm）",
+    "id.background": "背景",
+    "id.blue": "浅蓝色",
+    "id.grey": "浅灰色",
+    "id.removing": "正在你的设备上去除背景……",
+    "id.removeFailed": "本设备无法去除背景。请换一张小一点的照片，或保持“原始”。",
+    "id.guide": "头部参考框",
+    "id.layout": "版面",
+    "id.single": "单张照片",
+    "id.sheet4x6": "4 × 6 英寸版面",
+    "id.sheetA4": "A4 版面",
+    "id.limit": "文件大小（单张照片）",
+    "id.best": "最佳画质",
+    "id.under": "小于 {kb} KB",
+    "id.copies": "{sheet} 版面共 {n} 张 · {dpi} DPI",
+    "ex.optExif": "删除 EXIF 和 GPS（相机、日期、位置）",
+    "ex.optXmp": "删除 XMP（编辑记录）",
+    "ex.optOther": "删除 IPTC 和注释",
+    "ex.gps": "这张照片显示了拍摄地点：{lat}，{lon}。删除元数据即可去掉位置信息。",
+    "ex.make": "相机品牌",
+    "ex.model": "相机型号",
+    "ex.date": "拍摄日期",
+    "ex.software": "软件",
+    "ex.otherOnly": "没有相机或位置信息，但可以删除其他元数据（XMP、IPTC 或注释）。",
+    "ex.none": "在这张图片中没有找到相机或位置信息。",
+    "ri.hint": "在图片上拖动来遮住一个区域，或点“添加方框”并用方向键移动。",
+    "ri.canvas": "带有涂黑方框的图片。方向键移动所选方框，+ 和 − 调整大小，Delete 删除。",
+    "ri.style": "样式",
+    "ri.black": "黑框",
+    "ri.add": "添加方框",
+    "ri.remove": "删除所选",
+    "ri.clear": "全部清除",
+    "ri.count": "方框：{n}。可在图片上拖动或使用键盘。",
+    "ds.camera": "打开摄像头",
+    "ds.capture": "拍下这一页",
+    "ds.closeCamera": "关闭摄像头",
+    "ds.choose": "选择照片",
+    "ds.canvas": "页面边角。拖动边角，或按 1 到 4 选择一个角，再用方向键移动。",
+    "ds.filter": "滤镜",
+    "ds.magic": "魔法色彩",
+    "ds.bw": "黑白",
+    "ds.gray": "灰度",
+    "ds.auto": "自动找边角",
+    "ds.full": "整张照片",
+    "ds.add": "添加页面",
+    "ds.download": "下载 PDF",
+    "ds.adjust": "如有需要，把 4 个角移到页面边缘，选一个滤镜，然后点“添加页面”。",
+    "ds.pages": "已扫描页面：{n}",
+    "ds.page": "第 {n} 页",
+    "ds.up": "把第 {n} 页上移",
+    "ds.down": "把第 {n} 页下移",
+    "ds.point": "把摄像头对准页面，然后点“拍下这一页”。",
+    "ds.noCamera": "摄像头不可用，或权限被拒绝。请改为选择照片。",
+    "ds.queued": "请检查边角，然后点“添加页面”。等待处理的照片：{n}。",
+    "ds.working": "正在校正页面……",
+    "ds.added": "已添加第 {n} 页。可以继续扫描下一页，或点“下载 PDF”。",
+    "ds.bad": "这个形状无法校正。请移动 4 个角，让它们围住页面。",
+    "ds.building": "正在生成 PDF……",
+    "ds.saved": "已保存：一个 PDF，共 {n} 页。",
+    "vq.noAudio": "无声音",
+    "vq.memBig": "这个视频超过 250 MB，手机浏览器可能处理不了。请剪出较短的一段，或选择 720p。",
+    "vq.memLong": "超过 90 秒的 1080p 视频，手机浏览器可能处理不了。请剪出较短的一段，或选择 720p。",
+    "vq.memHeavy": "较长的高分辨率视频需要很多内存。剪出较短的一段或选择 720p 会有帮助。",
+    "vq.action": "要做什么",
+    "vq.modeTrim": "剪切和快速编辑",
+    "vq.modeCompress": "压小以便发 WhatsApp（16 MB）",
+    "vq.modeAudio": "只保存声音（M4A、MP3 或 WAV）",
+    "vq.start": "开始（秒）",
+    "vq.end": "结束（秒）",
+    "vq.rotate": "旋转",
+    "vq.rotNone": "不旋转",
+    "vq.rotRight": "向右 90°",
+    "vq.rotLeft": "向左 90°",
+    "vq.mute": "去掉声音",
+    "vq.volume": "音量：{n}%",
+    "vq.target": "大小限制（MB）",
+    "vq.cap": "分辨率",
+    "vq.cap720": "720p（手机上更省力）",
+    "vq.cap480": "480p（最小）",
+    "vq.audioFormat": "音频格式",
+    "vq.wav": "WAV（未压缩）",
+    "vm.memReverse": "倒放需要把每一帧都保存在内存里，所以最多支持 20 秒。在手机上，请选择 720p 或 480p。",
+    "vm.memBig": "这些视频加起来超过 250 MB，手机浏览器可能处理不了。请减少片段数量，或选择 720p。",
+    "vm.memLong": "合并超过 90 秒的 1080p 片段，手机浏览器可能处理不了。请选择 720p 或 480p。",
+    "vm.aspect": "画面比例",
+    "vm.original": "与第一个片段相同",
+    "vm.reels": "Reels 和 Shorts（9:16）",
+    "vm.square": "正方形（1:1）",
+    "vm.portrait": "竖版（4:5）",
+    "vm.wide": "宽屏（16:9）",
+    "vm.fit": "适配方式",
+    "vm.crop": "填满画面（裁掉边缘）",
+    "vm.pad": "完整显示（加黑边）",
+    "vm.padColor": "边条颜色",
+    "vm.speed": "速度",
+    "vm.normal": "1×（正常）",
+    "vm.reverse": "倒放",
+    "vt.text": "文字 {n}",
+    "vt.placeholder": "输入字幕或标题",
+    "vt.position": "位置",
+    "vt.top": "顶部",
+    "vt.middle": "中间",
+    "vt.bottom": "底部",
+    "vt.color": "颜色",
+    "vt.addText": "添加文字",
+    "vt.music": "背景音乐（可选）",
+    "vt.videoVolume": "视频声音：{n}%",
+    "vt.musicVolume": "音乐：{n}%",
+    "vt.loop": "音乐比视频短时重复播放",
+    "vt.fadeIn": "淡入（秒）",
+    "vt.fadeOut": "淡出（秒）",
+    "vf.memPip": "给较长的 1080p 视频加特效或画中画，手机浏览器可能处理不了。请选择 720p。",
+    "vf.filter": "颜色滤镜",
+    "vf.bw": "黑白",
+    "vf.vintage": "复古",
+    "vf.vivid": "鲜艳",
+    "vf.warm": "暖色",
+    "vf.cool": "冷色",
+    "vf.cinematic": "电影感",
+    "vf.transition": "开头和结尾效果",
+    "vf.fade": "淡入淡出",
+    "vf.wipe": "擦除",
+    "vf.transitionLength": "效果时长（秒）",
+    "vf.sticker": "贴纸（表情或短文字）",
+    "vf.stickerImage": "贴纸图片（可选）",
+    "vf.pip": "画中画（视频或照片）",
+    "vf.pipCorner": "角落",
+    "vf.bottomRight": "右下角",
+    "vf.bottomLeft": "左下角",
+    "vf.topRight": "右上角",
+    "vf.topLeft": "左上角",
+    "vf.record": "录制配音",
+    "vf.stop": "停止录制",
+    "vf.recorded": "配音已录制。",
+    "vf.recording": "正在录制……完成后请点“停止录制”。",
+    "vf.noMic": "麦克风不可用，或权限被拒绝。你也可以改为选择音频文件。",
+    "vf.voiceFile": "或选择配音文件",
+    "vf.voice": "变声",
+    "vf.natural": "无（原声）",
+    "vf.high": "高音",
+    "vf.deep": "低沉",
+    "vf.robot": "机器人",
+    "vf.echo": "回声",
+    "vf.muteOriginal": "去掉视频自带的声音",
+    "vm.meta": "片段：{n} 个 · 共 {s} 秒 · {mb} MB"
+  },
+  "home": {
+    "title": "Fizzdoc：免费PDF工具、照片编辑、抠图，无需上传",
+    "description": "在浏览器里使用的免费工具：编辑和转换 PDF、编辑照片、用 AI 去除背景、制作拼图、把语音转成文字。无需上传文件，无需注册账号。",
+    "h1": "文件不会被看到的免费 PDF、照片和音频工具",
+    "lede": "编辑照片、去除背景、制作拼图。编辑、压缩、转换 PDF 并做文字识别。把语音转成文字、剪切音频，转换 Word、Excel 和 PowerPoint。一切都在你的浏览器里运行，文件不会离开你的设备。",
+    "what": "Fizzdoc 是一套免费开源的文件工具，可处理 PDF、照片、音频、Word、Excel 和 PowerPoint，完全在你的网页浏览器里运行。PDF 由 qpdf、pdf.js 和 pdf-lib 引擎处理，文字识别使用 Tesseract，语音转文字使用 Whisper，去除背景使用 BiRefNet AI 模型，全部在你自己的设备上完成，所以不会有任何内容被上传到服务器。",
+    "faq": [
+      [
+        "文件会被上传到什么地方吗？",
+        "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+      ],
+      [
+        "用来处理银行对账单、身份证件或病历安全吗？",
+        "安全。文件在你的浏览器标签页里打开和处理，不会被发送到任何地方，所以服务器上不会留有可能泄露、被出售或被黑客窃取的副本。这一点由浏览器保证，你可以在“网络”标签里确认，关闭标签页后一切都会被清除。"
+      ],
+      [
+        "Fizzdoc 和其他在线 PDF 工具有什么不同？",
+        "很多在线 PDF 工具会在它们自己的服务器上处理你的文档。Fizzdoc 改为在你的浏览器标签页里完成，所以不用上传，不用存储，事后也不用删除。它还是开源的，而且遇到书签这类内容无法保留时，会提醒你，而不是悄悄丢掉。"
+      ],
+      [
+        "能用于 Google 文档、表格和幻灯片吗？",
+        "能。从 Google 把文件下载为 Word、Excel 或 PowerPoint 文件（文件 → 下载），再使用对应的 Fizzdoc 工具。不会向 Google 或 Fizzdoc 发送任何内容。"
+      ],
+      [
+        "手机上能用吗？",
+        "能。Fizzdoc 可以在桌面和移动设备上的最新版 Chrome、Safari、Firefox 和 Edge 中运行。特别大的文件可能会超过手机的内存；Fizzdoc 会在开始前检查。"
+      ],
+      [
+        "Fizzdoc 免费吗？",
+        "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+      ]
+    ]
+  },
+  "tools": {
+    "merge-pdf": {
+      "name": "合并 PDF",
+      "summary": "把多个 PDF 按你选的顺序合并成一个。",
+      "action": "合并 PDF",
+      "title": "免费合并PDF：在线合并多个PDF文件，无需上传 | Fizzdoc",
+      "description": "在浏览器里合并 PDF 文件，文件不会上传，表单字段和链接都会保留。免费使用，无需注册，开源透明，手机和电脑都能用。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "h1": "合并 PDF 文件，无需上传",
+      "lede": "直接在浏览器里把多个 PDF 合并成一个文档。内容不会发送到任何服务器，表单字段和内部链接在合并后依然有效。",
+      "steps": [
+        "添加两个或更多 PDF 文件，可以拖进来，也可以点击选择。",
+        "用 ↑ 和 ↓ 按钮调整顺序。",
+        "点击“合并 PDF”，然后下载合并后的文件。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "书签、表单字段和链接会保留吗？",
+          "每个文件里的表单字段和内部链接都会保留。第一个文件的书签会保留；其他文件的书签目前还无法合并，Fizzdoc 会在发生这种情况时提示你，而不是悄悄丢掉。"
+        ],
+        [
+          "可以合并有密码的 PDF 吗？",
+          "可以。密码在你的设备上输入，合并后的文件不带密码。"
+        ],
+        [
+          "有大小限制吗？",
+          "页数没有限制。大小限制取决于你设备的内存，通常总共几百 MB。如果任务对你的设备来说太大，Fizzdoc 会在开始前告诉你。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "合并PDF",
+        "PDF合并",
+        "多个PDF合成一个",
+        "PDF拼接在线免费",
+        "手机合并PDF"
+      ]
+    },
+    "split-pdf": {
+      "name": "拆分 PDF",
+      "summary": "把需要的页面提取成新的 PDF。",
+      "action": "提取页面",
+      "title": "免费拆分PDF：在线提取PDF页面，无需上传 | Fizzdoc",
+      "description": "在浏览器里从 PDF 中提取页面，可以输入 1-3, 8 这样的范围。文件不会离开你的设备。免费使用，无需注册，开源透明。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "h1": "拆分 PDF 并提取页面，保护隐私",
+      "lede": "把需要的页面提取成新的 PDF。输入“1-3, 8”这样的范围，你输入的顺序就是页面的顺序。",
+      "steps": [
+        "添加一个 PDF 文件。",
+        "输入要保留的页面，例如“1-3, 8”，或者“5-”表示从第 5 页到最后一页。",
+        "点击“提取页面”，然后下载新的 PDF。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "提取时可以调整页面顺序吗？",
+          "可以。页面会按你输入的顺序输出，所以“3, 1-2”会把第 3 页放在最前面。"
+        ],
+        [
+          "书签和表单字段会怎么处理？",
+          "书签会保留。如果某个书签指向你没有保留的页面，Fizzdoc 会提醒你。被删除页面上的表单字段会被干净地移除。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "拆分PDF",
+        "PDF分页提取",
+        "PDF提取指定页",
+        "PDF分割成多个文件",
+        "把PDF按页拆开"
+      ]
+    },
+    "rotate-pdf": {
+      "name": "旋转 PDF",
+      "summary": "把横着的页面转正，并永久保存。",
+      "action": "旋转页面",
+      "title": "免费旋转PDF：永久旋转PDF页面，无需上传 | Fizzdoc",
+      "description": "把 PDF 的全部或部分页面旋转 90°、180° 或 270° 并保存结果。在浏览器里运行，文件不会上传。免费使用，无需注册。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "h1": "旋转 PDF 页面并按新方向保存",
+      "lede": "彻底解决扫描件方向不对的问题。可以旋转所有页面，也可以只转你选的几页，不会重新渲染，画质不受影响。",
+      "steps": [
+        "添加一个 PDF 文件。",
+        "选择旋转角度，也可以指定要旋转的页面。",
+        "点击“旋转页面”，然后下载修正后的 PDF。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "旋转会降低画质吗？",
+          "不会。Fizzdoc 只修改每一页的旋转设置，页面内容不会被重新渲染或重新压缩。"
+        ],
+        [
+          "可以只旋转部分页面吗？",
+          "可以。输入页码，例如“2, 5-7”；留空则旋转所有页面。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "旋转PDF",
+        "PDF页面旋转保存",
+        "扫描件PDF方向不对",
+        "PDF单页旋转",
+        "PDF旋转90度"
+      ]
+    },
+    "delete-pdf-pages": {
+      "name": "删除 PDF 页面",
+      "summary": "去掉不想分享的页面。",
+      "action": "删除页面",
+      "title": "免费删除PDF页面：在线去掉PDF中的页面，无需上传 | Fizzdoc",
+      "description": "在浏览器里删除 PDF 中不需要的页面，输入要删除的页码即可。文件不会离开你的设备。免费使用，开源透明，无需注册。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "h1": "删除 PDF 页面，保护隐私",
+      "lede": "分享文档之前，先去掉空白页、重复页或涉密页面，不用把文件交给任何人。",
+      "steps": [
+        "添加一个 PDF 文件。",
+        "输入要删除的页码，例如“2, 7-9”。",
+        "点击“删除页面”，然后下载变短后的 PDF。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "删除的页面真的没了吗？",
+          "是的。被删除的页面不会写入新文件。你设备上的原文件不会被改动。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "删除PDF页面",
+        "PDF删除指定页",
+        "PDF删除空白页",
+        "去掉PDF最后一页",
+        "PDF页面删除免费"
+      ]
+    },
+    "unlock-pdf": {
+      "name": "解除 PDF 密码",
+      "summary": "把你知道密码的 PDF 另存为无密码的副本。",
+      "action": "移除密码",
+      "title": "免费解除PDF密码：去除PDF密码保护，无需上传 | Fizzdoc",
+      "description": "为你有权打开的 PDF 去掉密码。解密在你的设备上完成，不会上传任何内容。免费使用，无需注册，开源透明。手机和电脑上都能直接使用。没有广告，也没有水印。操作简单，几秒就能完成。",
+      "h1": "在本机去掉 PDF 密码",
+      "lede": "为你已经能打开的加密 PDF 保存一份无密码的副本。密码和文档都只留在你的设备上。",
+      "steps": [
+        "添加有密码保护的 PDF。",
+        "点击“移除密码”，按提示输入密码。",
+        "下载解锁后的副本。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "Fizzdoc 能破解我不知道的密码吗？",
+          "不能。只有在你知道密码，或者 PDF 无需密码就能打开、只是限制了编辑或打印时，Fizzdoc 才能去掉保护。请只解锁你有权修改的文件。"
+        ],
+        [
+          "我的密码会被发到别处吗？",
+          "不会。密码只输入在这个页面里，只由在你浏览器标签页中运行的引擎使用，不会被保存或记录。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "PDF去除密码",
+        "解除PDF密码",
+        "PDF解密免费",
+        "去掉PDF打开密码",
+        "PDF限制编辑打印解除"
+      ]
+    },
+    "protect-pdf": {
+      "name": "加密 PDF",
+      "summary": "用密码和 AES-256 加密锁定 PDF。",
+      "action": "加密 PDF",
+      "title": "免费PDF加密：给PDF设置密码，AES-256，无需上传 | Fizzdoc",
+      "description": "直接在浏览器里用 AES-256 加密给 PDF 设置密码。文件和密码都不会离开你的设备。免费使用，无需注册，开源透明。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "h1": "给 PDF 设置密码，全程在本机完成",
+      "lede": "用 AES-256 加密 PDF，只有输入密码才能打开。加密在这个标签页里完成，文件和密码都不会发送到任何地方。",
+      "steps": [
+        "添加一个 PDF 文件。",
+        "输入两次密码。",
+        "点击“加密 PDF”，然后下载加密后的副本。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "保护有多强？",
+          "Fizzdoc 通过 qpdf 引擎使用 AES-256，这是 PDF 标准中最强的加密方式。Adobe Acrobat、Chrome、Edge、Firefox 和 Preview 等所有主流 PDF 阅读器都能打开。"
+        ],
+        [
+          "忘记密码怎么办？",
+          "无法找回，Fizzdoc 不行，任何人都不行。请把密码保存在安全的地方，例如密码管理器。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "PDF加密",
+        "给PDF设置密码",
+        "PDF加密码免费",
+        "PDF AES-256加密",
+        "发邮件前给PDF加密"
+      ]
+    },
+    "remove-pdf-metadata": {
+      "name": "删除 PDF 元数据",
+      "summary": "清除作者、标题、软件和 XMP 信息。",
+      "action": "删除元数据",
+      "title": "免费删除PDF元数据：清除作者、标题和XMP，无需上传 | Fizzdoc",
+      "description": "分享文件前，删除 PDF 里隐藏的作者、标题、创建软件和 XMP 等元数据。在浏览器里运行，不会上传任何内容。免费使用。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "h1": "删除 PDF 中隐藏的元数据",
+      "lede": "PDF 会悄悄记录是谁用什么软件、在什么时候写的。分享之前，先清除作者、标题、主题、关键词、生成程序和 XMP 元数据。",
+      "steps": [
+        "添加一个 PDF 文件。",
+        "点击“删除元数据”。",
+        "下载清理后的副本。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "具体会删除什么？",
+          "文档信息字典（作者、标题、主题、关键词、创建程序和生成程序）以及 XMP 元数据流。只保留修改日期，因为文件确实刚被修改过。页面内容不受影响。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "PDF删除元数据",
+        "去除PDF作者信息",
+        "PDF隐私信息清除",
+        "PDF属性信息删除",
+        "PDF匿名化"
+      ]
+    },
+    "jpg-to-pdf": {
+      "name": "JPG 转 PDF",
+      "summary": "把照片和扫描件合成一个 PDF。",
+      "action": "生成 PDF",
+      "title": "免费JPG转PDF：图片转PDF在线转换，无需上传 | Fizzdoc",
+      "description": "在浏览器里把 JPG、PNG、WebP 等图片合成一个 PDF，照片不会离开你的设备。免费使用，没有水印，无需注册。手机和电脑上都能直接使用。开源透明，随时可以查看代码。",
+      "h1": "把 JPG 和 PNG 图片转成 PDF，保护隐私",
+      "lede": "把照片、截图和扫描件合成一个 PDF，每张图一页，保持原始分辨率。图片只留在你的设备上。",
+      "steps": [
+        "添加一张或多张图片，支持 JPG、PNG、WebP、GIF 等。",
+        "用 ↑ 和 ↓ 按钮调整顺序。",
+        "点击“生成 PDF”并下载。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "图片画质会下降吗？",
+          "不会。JPG 和 PNG 图片会原样放进 PDF，不会重新压缩。其他格式只会以高画质转换一次。"
+        ],
+        [
+          "可以转换 iPhone 拍的照片吗？",
+          "可以，前提是你的浏览器能显示它们。Safari 可以直接打开 HEIC 照片；其他浏览器请先把照片分享成 JPG。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "图片转PDF",
+        "JPG转PDF",
+        "多张图片合成PDF",
+        "照片转PDF免费",
+        "手机图片转PDF"
+      ]
+    },
+    "pdf-to-jpg": {
+      "name": "PDF 转 JPG",
+      "summary": "把每一页保存成清晰的 JPG 图片。",
+      "action": "转换为 JPG",
+      "title": "免费PDF转JPG：PDF转高清图片，无需上传 | Fizzdoc",
+      "description": "在浏览器里把 PDF 的每一页转成高清 JPG 图片，不会上传任何内容。多页文件会打包成一个 ZIP 下载。免费使用。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "h1": "把 PDF 页面转成 JPG 图片，保护隐私",
+      "lede": "用 Mozilla 的 pdf.js 在浏览器里把每一页渲染成清晰的 150 DPI JPG。多页 PDF 会打包成一个 ZIP 下载。",
+      "steps": [
+        "添加一个 PDF 文件。",
+        "点击“转换为 JPG”。",
+        "下载图片，或者下载每页一张图的 ZIP。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "图片的分辨率是多少？",
+          "150 DPI，在屏幕上很清晰，按原尺寸打印也够用。一页 A4 会变成 1240 × 1754 像素的图片。"
+        ],
+        [
+          "有密码的 PDF 也能转吗？",
+          "请先用“解除 PDF 密码”去掉密码，再进行转换。两步都在你的设备上完成。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "PDF转JPG",
+        "PDF转图片",
+        "PDF转图片高清",
+        "PDF单页保存为图片",
+        "手机PDF转JPG"
+      ]
+    },
+    "compress-pdf": {
+      "name": "压缩 PDF",
+      "summary": "通过优化图片来缩小 PDF，文字依然清晰。",
+      "action": "压缩 PDF",
+      "title": "免费PDF压缩：在线缩小PDF文件大小，无需上传 | Fizzdoc",
+      "description": "在浏览器里重新压缩过大的图片来缩小 PDF 体积，文字仍可选中且保持清晰。不会上传任何内容，免费开源，无需注册。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "h1": "压缩 PDF，不用上传文件",
+      "lede": "把 PDF 压小到可以发邮件或上传到网站。Fizzdoc 会重新压缩过大的照片和扫描图，文字和矢量图形保持不变。",
+      "steps": [
+        "添加一个 PDF 文件。",
+        "选择压缩程度：轻度、均衡、强力或极限。",
+        "点击“压缩 PDF”，然后下载变小后的文件。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "我的 PDF 能缩小多少？",
+          "由扫描件和照片生成的 PDF 通常能缩小 40% 到 80%。纯文字 PDF 本身通常已经很小；如果 Fizzdoc 无法让文件变小，会告诉你并保留原文件。"
+        ],
+        [
+          "文字会变模糊吗？",
+          "不会。只有内嵌的图片会被重新压缩。文字、字体和矢量图形会原样复制，所以文字依然清晰，也可以选中。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "PDF压缩",
+        "压缩PDF大小",
+        "PDF文件太大怎么压缩",
+        "PDF压缩不失真",
+        "扫描件PDF压缩"
+      ]
+    },
+    "edit-pdf": {
+      "name": "编辑 PDF",
+      "summary": "直接在页面上修改文字、添加文字和涂白。",
+      "action": "保存 PDF",
+      "title": "免费编辑PDF：用原字体修改PDF文字，无需上传 | Fizzdoc",
+      "description": "用 PDF 自带的字体编辑文字：点击任意一行即可修改，也可以添加文字或涂白，全部在浏览器里完成，不上传文件。免费使用。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "h1": "直接在页面上编辑 PDF 文字",
+      "lede": "没有原文件也能改错字、更新日期或修改金额。点击文字直接输入：只要 PDF 的字体包含这些字，就会沿用原字体，而且全程在你的设备上完成。",
+      "steps": [
+        "添加一个 PDF 文件。",
+        "点击任意文字进行修改，或用工具栏里的“添加文字”和“涂白”。",
+        "点击“保存 PDF”，然后下载编辑后的文件。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "怎样在不改变字体的情况下编辑 PDF 文字？",
+          "点击那一行直接输入。在大多数 PDF 里，只要原字体已经包含你输入的每个字，Fizzdoc 就会用原来的字体、字号和颜色在 PDF 内部重写这一行。如果缺了某个字，这一行会用最接近的标准字体（无衬线、衬线或等宽），字号和位置保持不变。"
+        ],
+        [
+          "原来的文字会被删除吗？",
+          "如果这一行用 PDF 原字体重写，会：旧文字在文件里被替换。使用标准字体和“涂白”时，原文只是被盖住。涉及敏感信息请使用“涂黑 PDF”。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "编辑PDF",
+        "PDF修改文字",
+        "PDF在线编辑免费",
+        "PDF添加文字",
+        "不用注册的PDF编辑器"
+      ]
+    },
+    "redact-pdf": {
+      "name": "涂黑 PDF",
+      "summary": "把文字、签名或照片涂黑，彻底消失。",
+      "action": "保存涂黑后的 PDF",
+      "title": "免费PDF涂黑：永久遮盖PDF敏感信息，无需上传 | Fizzdoc",
+      "description": "把 PDF 里的姓名、号码、签名或照片涂黑，保存后内容真正消失。在浏览器里运行，不会上传任何内容。免费使用，开源。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "h1": "涂黑 PDF：永久遮盖任何内容",
+      "lede": "拖动框选要消失的内容，或搜索姓名、号码并标记所有匹配项。保存时每一页都会变成图片，被遮盖的文字无法复制或恢复，其余文字仍可搜索。",
+      "steps": [
+        "添加一个 PDF 文件。",
+        "在页面上拖动来遮盖区域，或输入一个词再点“全部标记”。",
+        "选择质量和外观，点击“保存涂黑后的 PDF”并下载。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "涂黑的文字真的消失了吗？",
+          "是的。Fizzdoc 会把每一页重新绘制成图片，并把你的黑色标记烧进去，再用这些图片生成新的 PDF。原始字体和文档元数据不会被复制，被标记遮住的文字也不会被加回去，所以无法被选中、搜索或恢复。"
+        ],
+        [
+          "其余的文字还能搜索或复制吗？",
+          "可以。你没有遮盖的文字会作为不可见的图层加回每一页图片上，所以可以搜索、选择和复制。被标记遮住的文字不会加回，页面上本来就看不到的文字（例如已经藏在黑框下面的字）也不会。如果是纯图片文件，可以取消勾选“其余文字仍可搜索”。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "PDF涂黑",
+        "PDF遮盖敏感信息",
+        "PDF隐藏个人信息",
+        "PDF打码",
+        "PDF删除敏感内容"
+      ]
+    },
+    "pdf-to-scanned-pdf": {
+      "name": "PDF 转扫描件",
+      "summary": "把每一页变成图片，就像扫描出来的文档。",
+      "action": "生成扫描件 PDF",
+      "title": "免费PDF转扫描件：让PDF看起来像扫描件，无需上传 | Fizzdoc",
+      "description": "把 PDF 变成纯图片的扫描件 PDF，可选彩色、黑白或真实的扫描效果。在浏览器里运行，不会上传任何内容。免费使用，开源。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "h1": "把 PDF 转换成扫描件 PDF",
+      "lede": "每一页都会变成图片，文字无法被选中或编辑。可以保留颜色、转成黑白，或加上轻微的倾斜和纸张颗粒，让它看起来像扫描出来的。",
+      "steps": [
+        "添加一个 PDF 文件。",
+        "选择质量和效果：彩色、黑白或扫描件。",
+        "点击“生成扫描件 PDF”并下载。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "为什么需要扫描件 PDF？",
+          "有些单位和网站要求提交扫描件，而纯图片的 PDF 也能防止别人随手复制或编辑文字。它还会把表单字段和批注“压平”成页面上看到的样子。"
+        ],
+        [
+          "文件会变大吗？",
+          "通常会，因为页面是以图片形式保存的。标准质量（150 DPI）能让文件保持较小；高质量（300 DPI）能让小字更清晰。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "PDF转扫描件",
+        "PDF变成扫描件效果",
+        "PDF转图片版PDF",
+        "PDF黑白扫描效果",
+        "防止PDF被复制文字"
+      ]
+    },
+    "ocr-pdf": {
+      "name": "PDF 文字识别 (OCR)",
+      "summary": "让扫描版 PDF 可以搜索和复制文字。",
+      "action": "识别文字",
+      "title": "免费PDF OCR：扫描版PDF文字识别，可搜索，无需上传 | Fizzdoc",
+      "description": "用在浏览器里运行的英文 OCR，把扫描版 PDF 变成可搜索、可复制的文档。免费使用，页面画质不变，不会上传任何内容。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "h1": "用 OCR 让扫描版 PDF 可以搜索",
+      "lede": "识别扫描页面里的英文文字，并作为不可见的图层加进去，这样你就能搜索、选择和复制。页面本身不会被改动。",
+      "steps": [
+        "添加一个扫描版 PDF。",
+        "点击“识别文字”，等待每一页被读取完成。",
+        "下载可搜索的 PDF。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "支持哪些语言？",
+          "英语。识别引擎（Tesseract）及其英语语言数据会在你第一次使用 OCR 工具时下载到浏览器里，只需一次，大小约几 MB。"
+        ],
+        [
+          "OCR 会改变页面的外观吗？",
+          "不会。扫描的页面保持原样，识别出的文字作为不可见的图层叠加在上面。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "PDF OCR",
+        "扫描PDF文字识别",
+        "扫描件PDF变可搜索",
+        "PDF识别文字免费",
+        "提取扫描版PDF文字"
+      ]
+    },
+    "pdf-to-word": {
+      "name": "PDF 转 Word",
+      "summary": "把 PDF 里的文字变成可编辑的 .docx。",
+      "action": "转换为 Word",
+      "title": "免费PDF转Word：转成可编辑的DOCX，无需上传 | Fizzdoc",
+      "description": "在浏览器里把 PDF 转成可编辑的 Word 文档，标题、段落和分页都会保留。不会上传任何内容。免费使用，无需注册。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "h1": "把 PDF 转换成可编辑的 Word 文档",
+      "lede": "把 PDF 里的文字放进 Word，并重建标题和段落，方便你编辑。转换在你的设备上完成。",
+      "steps": [
+        "添加一个 PDF 文件。",
+        "点击“转换为 Word”。",
+        "下载 .docx，用 Word、Google 文档或 LibreOffice 打开。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "版式会和 PDF 完全一样吗？",
+          "Fizzdoc 会重建文字的排版流程，包括标题、段落、粗体、斜体和分页，让文档便于编辑。带分栏、表格和图片的复杂版式会被简化。"
+        ],
+        [
+          "扫描版 PDF 怎么办？",
+          "扫描页面是图片，不是文字。请先运行“PDF 文字识别 (OCR)”，再把结果转成 Word。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "PDF转Word",
+        "PDF转DOCX",
+        "PDF转Word可编辑",
+        "PDF转Word保留格式",
+        "手机PDF转Word"
+      ]
+    },
+    "pdf-to-powerpoint": {
+      "name": "PDF 转 PowerPoint",
+      "summary": "把每一页 PDF 变成一张幻灯片。",
+      "action": "转换为 PowerPoint",
+      "title": "免费PDF转PPT：PDF转PowerPoint演示文稿，无需上传 | Fizzdoc",
+      "description": "直接在浏览器里把 PDF 转成 PowerPoint 演示文稿，每页生成一张清晰的幻灯片。不会上传任何内容。免费使用，开源透明。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "h1": "把 PDF 转换成 PowerPoint 演示文稿",
+      "lede": "把 PDF 当作幻灯片来演示。每一页都会变成一张满屏的高分辨率幻灯片，保存在 .pptx 里，可用 PowerPoint、Keynote 或 Google 幻灯片打开。",
+      "steps": [
+        "添加一个 PDF 文件。",
+        "点击“转换为 PowerPoint”。",
+        "下载 .pptx。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "可以编辑幻灯片上的文字吗？",
+          "每张幻灯片都是页面的图片，所以和 PDF 看起来完全一样。要修改文字，请改用“PDF 转 Word”，或者在 PowerPoint 里在上面添加文本框。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "PDF转PPT",
+        "PDF转PowerPoint",
+        "PDF转幻灯片",
+        "PDF转演示文稿",
+        "PDF转PPTX免费"
+      ]
+    },
+    "pdf-to-text": {
+      "name": "PDF 转文本",
+      "summary": "把 PDF 中的所有文字提取成 .txt 文件。",
+      "action": "提取文字",
+      "title": "免费PDF转文本：提取PDF中的文字，无需上传 | Fizzdoc",
+      "description": "在浏览器里按正确的阅读顺序把 PDF 中的文字提取成纯文本 .txt 文件。不会上传任何内容。免费使用，无需注册，开源。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "h1": "提取 PDF 中的文字",
+      "lede": "把 PDF 里的每个字提取成纯文本，行和段落按阅读顺序排列。适合复制、搜索，或交给其他工具处理。",
+      "steps": [
+        "添加一个 PDF 文件。",
+        "点击“提取文字”。",
+        "下载 .txt 文件。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "为什么我的文本文件是空的？",
+          "扫描版 PDF 里是文字的图片，不是文字。请先运行“PDF 文字识别 (OCR)”，再提取文字。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "PDF提取文字",
+        "PDF转TXT",
+        "PDF转文本免费",
+        "复制PDF全部文字",
+        "PDF文字导出"
+      ]
+    },
+    "pdf-to-markdown": {
+      "name": "PDF 转 Markdown",
+      "summary": "把 PDF 转成带标题和列表的整洁 Markdown。",
+      "action": "转换为 Markdown",
+      "title": "免费PDF转Markdown：适合文档、笔记和AI，无需上传 | Fizzdoc",
+      "description": "把 PDF 转成 Markdown，自动识别标题和列表，方便用于文档、笔记或 AI 工具。在浏览器里运行，不会上传任何内容。免费使用。手机和电脑上都能直接使用。",
+      "h1": "把 PDF 转换成 Markdown",
+      "lede": "把 PDF 转成整洁的 Markdown，包含标题、段落和列表，可用于 Notion、Obsidian、GitHub 或任何支持 Markdown 的工具。",
+      "steps": [
+        "添加一个 PDF 文件。",
+        "点击“转换为 Markdown”。",
+        "下载 .md 文件。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "标题是怎么识别的？",
+          "根据文字的大小：明显比正文大的行会变成标题，带项目符号或编号的行会变成列表。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "PDF转Markdown",
+        "PDF转MD",
+        "PDF转Markdown给AI用",
+        "PDF转Notion笔记",
+        "PDF标题和列表提取"
+      ]
+    },
+    "text-to-pdf": {
+      "name": "文本转 PDF",
+      "summary": "把 .txt 文件变成整洁的 PDF。",
+      "action": "生成 PDF",
+      "title": "免费TXT转PDF：支持中文等所有语言，无需上传 | Fizzdoc",
+      "description": "在浏览器里把纯文本文件转成整洁易读的 PDF，支持包括中文、印地语在内的所有语言和文字。免费使用，不会上传任何内容。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "h1": "把文本文件转换成 PDF",
+      "lede": "把笔记、日志或任何 .txt 文件变成排版整齐的 A4 PDF。支持所有语言和文字。",
+      "steps": [
+        "添加一个 .txt 文件。",
+        "点击“生成 PDF”。",
+        "在弹出的窗口里选择“另存为 PDF”，然后点击“保存”。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "为什么会弹出打印窗口？",
+          "浏览器自带的 PDF 生成功能可以完美处理各种语言和字体。Fizzdoc 先准备好文档，再交给它：在目标位置选择“另存为 PDF”，然后点击“保存”。不会打印任何东西，也不会把内容发送到任何地方。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "TXT转PDF",
+        "文本转PDF",
+        "笔记保存为PDF",
+        "中文文本转PDF",
+        "纯文本转PDF免费"
+      ]
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown 转 PDF",
+      "summary": "把 .md 文件渲染成排好版的 PDF。",
+      "action": "生成 PDF",
+      "title": "免费Markdown转PDF：MD转PDF在线转换，无需上传 | Fizzdoc",
+      "description": "直接在浏览器里把 Markdown 转成排好版的 PDF，支持标题、列表、表格和代码块。不会上传任何内容。免费使用，开源透明。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "h1": "把 Markdown 转换成 PDF",
+      "lede": "把用 Markdown 写的 README、笔记或文档渲染成整洁、可打印的 PDF，包含标题、列表、表格和代码块。",
+      "steps": [
+        "添加一个 .md 文件。",
+        "点击“生成 PDF”。",
+        "在弹出的窗口里选择“另存为 PDF”，然后点击“保存”。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "支持哪些 Markdown 功能？",
+          "标题、粗体、斜体、行内代码和代码块、有序和无序列表、引用、链接、分隔线和表格。为了安全，原始 HTML 会按文本显示。"
+        ],
+        [
+          "为什么会弹出打印窗口？",
+          "浏览器自带的 PDF 生成功能可以完美处理各种语言和字体。Fizzdoc 先准备好文档，再交给它：在目标位置选择“另存为 PDF”，然后点击“保存”。不会打印任何东西，也不会把内容发送到任何地方。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "Markdown转PDF",
+        "MD转PDF",
+        "README转PDF",
+        "Markdown表格转PDF",
+        "Markdown笔记导出PDF"
+      ]
+    },
+    "view": {
+      "name": "打开任意文件",
+      "summary": "直接在浏览器里查看 PDF、Word、Excel、图片或文本文件。",
+      "action": "打开",
+      "title": "免费文件查看器：在线打开PDF、Word、Excel，无需上传 | Fizzdoc",
+      "description": "免费在浏览器里打开并阅读 PDF、Word 文档、Excel 表格、CSV、图片、文本和 Markdown 文件。无需上传，无需注册，也不用安装应用。手机和电脑上都能直接使用。",
+      "h1": "在浏览器里打开任意文件",
+      "lede": "选一个文件，它就会在页面上打开：PDF、Word、Excel、CSV、图片、文本和 Markdown 都可以。不用安装任何东西，也不用先选类型，文件不会离开你的设备。",
+      "keywords": [
+        "在线文件查看器",
+        "在线打开PDF",
+        "DOCX在线查看",
+        "在线打开Excel文件",
+        "不上传查看文件"
+      ]
+    },
+    "word-to-pdf": {
+      "name": "Word 转 PDF",
+      "summary": "把 .docx 转成 PDF，支持所有语言。",
+      "action": "转换为 PDF",
+      "title": "免费Word转PDF：DOCX转PDF在线转换，无需上传 | Fizzdoc",
+      "description": "在浏览器里把 Word 文档转成 PDF，保留标题、列表、表格和图片。也适用于从 Google 文档下载的文件。免费使用，不会上传任何内容。手机和电脑上都能直接使用。",
+      "h1": "把 Word 文档转换成 PDF",
+      "lede": "用浏览器自带的 PDF 生成功能，把 .docx 转成 PDF，保留标题、列表、表格和图片。文档不会离开你的设备。",
+      "steps": [
+        "添加一个 .docx 文件（来自 Word 或 Google 文档）。",
+        "点击“转换为 PDF”。",
+        "在弹出的窗口里选择“另存为 PDF”，然后点击“保存”。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "效果会和 Word 里完全一样吗？",
+          "文字、标题、列表、表格、链接和图片都会保留。页眉、页脚，以及文本框和多栏分区等高级版式会被简化。"
+        ],
+        [
+          "为什么会弹出打印窗口？",
+          "浏览器自带的 PDF 生成功能可以完美处理各种语言和字体。Fizzdoc 先准备好文档，再交给它：在目标位置选择“另存为 PDF”，然后点击“保存”。不会打印任何东西，也不会把内容发送到任何地方。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "Word转PDF",
+        "DOCX转PDF",
+        "Word文档转PDF免费",
+        "简历转PDF",
+        "手机Word转PDF"
+      ]
+    },
+    "word-to-html": {
+      "name": "Word 转 HTML",
+      "summary": "把 .docx 转成独立的 HTML 文件。",
+      "action": "转换为 HTML",
+      "title": "免费Word转HTML：DOCX转HTML，无需上传 | Fizzdoc",
+      "description": "在浏览器里把 Word 文档转成独立的 HTML 文件，保留样式、表格、链接和图片。不会上传任何内容。免费使用，开源透明。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "h1": "把 Word 文档转换成 HTML",
+      "lede": "把 .docx 转成独立的 .html，样式、表格、链接和图片都嵌在文件里。你的文档不会离开你的设备。",
+      "steps": [
+        "添加一个 .docx 文件。",
+        "点击“转换为 HTML”。",
+        "下载 .html 文件。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "HTML 里包含图片吗？",
+          "包含。支持的图片会直接内嵌在 HTML 文件里，所以不依赖单独的图片文件。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "Word转HTML",
+        "DOCX转HTML",
+        "Word文档转网页",
+        "Word导出HTML",
+        "DOCX转HTML在线"
+      ]
+    },
+    "word-to-markdown": {
+      "name": "Word 转 Markdown",
+      "summary": "把 .docx 转成带标题、列表和表格的 Markdown。",
+      "action": "转换为 Markdown",
+      "title": "免费Word转Markdown：DOCX转MD，无需上传 | Fizzdoc",
+      "description": "在浏览器里把 Word 文档转成 Markdown，保留标题、列表、表格、链接和图片说明。不会上传任何内容。免费使用，开源透明。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "h1": "把 Word 文档转换成 Markdown",
+      "lede": "把 .docx 转成 Markdown 文件，保留标题、列表、表格、链接和图片说明，可直接用于笔记、文档或 GitHub。",
+      "steps": [
+        "添加一个 .docx 文件。",
+        "点击“转换为 Markdown”。",
+        "下载 .md 文件。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "会保留哪些内容？",
+          "标题、粗体和斜体文字、链接、列表和表格单元格都会转成 Markdown。图片会用它的替代文字来表示。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "Word转Markdown",
+        "DOCX转MD",
+        "Word文档转Markdown",
+        "Word导出Markdown",
+        "Word转MD在线"
+      ]
+    },
+    "excel-to-pdf": {
+      "title": "免费Excel转PDF：XLSX转PDF，无需上传 | Fizzdoc",
+      "description": "在浏览器里把 Excel 工作簿的每个工作表转成可打印的 PDF，每个工作表单独一页。不会上传任何内容，免费使用，也支持 Google 表格。手机和电脑上都能直接使用。",
+      "keywords": [
+        "Excel转PDF",
+        "XLSX转PDF",
+        "Excel表格转PDF",
+        "Excel工作簿打印成PDF",
+        "Google表格转PDF"
+      ]
+    },
+    "excel-to-csv": {
+      "name": "Excel 转 CSV",
+      "summary": "把 .xlsx 的每个工作表导出为 CSV。",
+      "action": "转换为 CSV",
+      "title": "免费Excel转CSV：XLSX转CSV在线转换，无需上传 | Fizzdoc",
+      "description": "免费在浏览器里把 Excel 表格转成 CSV。每个工作表都会导出，日期统一为 ISO 格式，不会上传任何内容，也支持 Google 表格。手机和电脑上都能直接使用。",
+      "h1": "把 Excel 转换成 CSV",
+      "lede": "把 .xlsx 工作簿的每个工作表导出为 UTF-8 的 CSV 文件，在各处都能正确打开。日期、数字和文字都保持原样。",
+      "steps": [
+        "添加一个 .xlsx 文件（来自 Excel 或 Google 表格）。",
+        "点击“转换为 CSV”。",
+        "下载 CSV，或者下载每个工作表一个 CSV 的 ZIP。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "公式会怎么处理？",
+          "CSV 只保存数值，所以会导出每个单元格最后一次计算的结果，Excel 自己导出时也是这样。"
+        ],
+        [
+          "中文等非英文字符会保留吗？",
+          "会。CSV 采用带字节顺序标记的 UTF-8，所以 Excel、Google 表格和其他应用都能正确读取重音符号和非拉丁文字。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "Excel转CSV",
+        "XLSX转CSV",
+        "Excel导出CSV",
+        "Google表格转CSV",
+        "Excel所有工作表转CSV"
+      ]
+    },
+    "csv-to-excel": {
+      "name": "CSV 转 Excel",
+      "summary": "把 .csv 变成规范的 .xlsx 工作簿。",
+      "action": "转换为 Excel",
+      "title": "免费CSV转Excel：CSV转XLSX在线转换，无需上传 | Fizzdoc",
+      "description": "在浏览器里把 CSV 文件转成 Excel .xlsx 工作簿。数字保持为数字，开头的 0 不会丢失，不会上传任何内容。免费使用。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "h1": "把 CSV 转换成 Excel",
+      "lede": "把 CSV 变成真正的 Excel 工作簿。数字会变成数值，像 007 这样的编码会保留开头的 0，分隔符也会自动识别。",
+      "steps": [
+        "添加一个 .csv 文件。",
+        "点击“转换为 Excel”。",
+        "下载 .xlsx。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "支持分号和制表符吗？",
+          "支持。逗号、分号、制表符和竖线都会自动识别，带引号且内部含换行的字段也一样。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "CSV转Excel",
+        "CSV转XLSX",
+        "CSV乱码转Excel",
+        "CSV保留开头的0",
+        "CSV转表格"
+      ]
+    },
+    "excel-to-json": {
+      "name": "Excel 转 JSON",
+      "summary": "把表格的每一行转成整洁的 JSON 对象。",
+      "action": "转换为 JSON",
+      "title": "免费Excel转JSON：XLSX转JSON在线转换，无需上传 | Fizzdoc",
+      "description": "免费在浏览器里把 Excel 或 Google 表格转成结构化的 JSON。每一行变成以表头为键的对象，不会上传任何内容。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "h1": "把 Excel 转换成 JSON",
+      "lede": "把表格转成结构化的 JSON，可用于 API、数据库初始数据或你的代码。每一行变成以列名为键的对象，数字和 true/false 保持原有类型，每个工作表都会包含在内。",
+      "steps": [
+        "添加一个 .xlsx 文件（来自 Excel 或 Google 表格）。",
+        "勾选“第一行是列名”会得到对象，取消勾选则得到普通的行。",
+        "点击“转换为 JSON”并下载 .json 文件。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "JSON 是什么样的？",
+          "每一行会变成类似 {\"Name\": \"Asha\", \"Age\": 31} 的对象。有多个工作表的工作簿会变成一个对象，每个工作表对应一个键。空单元格是 null，日期会变成 2024-05-01 这样的文字，TRUE/FALSE 会变成 true/false。"
+        ],
+        [
+          "公式会怎么处理？",
+          "会导出每个单元格最后一次计算的结果，也就是 Excel 里显示的值。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "Excel转JSON",
+        "XLSX转JSON",
+        "Google表格转JSON",
+        "表格转JSON给API用",
+        "Excel转JSON带表头"
+      ]
+    },
+    "json-to-excel": {
+      "name": "JSON 转 Excel",
+      "summary": "把 JSON 变成带表头的电子表格。",
+      "action": "转换为 Excel",
+      "title": "免费JSON转Excel：JSON转XLSX在线转换，无需上传 | Fizzdoc",
+      "description": "免费在浏览器里把 JSON 转成 Excel .xlsx 文件。对象变成行，键变成列标题，嵌套字段会被展开。无需上传。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "h1": "把 JSON 转换成 Excel",
+      "lede": "把 API 返回结果、导出文件和数据文件变成真正的电子表格打开。每个对象变成一行，每个键变成加粗的列标题；嵌套字段会变成 address.city 这样的列，包含多个列表的对象会变成每个列表一个工作表。",
+      "steps": [
+        "添加一个 .json 文件。",
+        "点击“转换为 Excel”。",
+        "下载 .xlsx，用 Excel、Google 表格或 Numbers 打开。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "支持哪些 JSON 结构？",
+          "对象列表（最常见）、列表的列表、单个对象，或者值为列表的对象，后者会变成每个列表一个工作表，例如 {\"Customers\": [...], \"Orders\": [...]}。"
+        ],
+        [
+          "嵌套的数据怎么处理？",
+          "嵌套的对象会变成用点连接的列，例如 address.city。记录里的列表会以 JSON 文本的形式保存在一个单元格里，不会丢失任何内容。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "JSON转Excel",
+        "JSON转XLSX",
+        "JSON文件用Excel打开",
+        "API返回数据转表格",
+        "嵌套JSON转Excel"
+      ]
+    },
+    "mermaid-to-image": {
+      "name": "Mermaid 转图片",
+      "summary": "把 Mermaid 图表代码转成 PNG 或 SVG。",
+      "action": "生成图片",
+      "title": "免费Mermaid转图片：导出PNG和SVG，无需上传 | Fizzdoc",
+      "description": "直接在浏览器里把 Mermaid 代码转成清晰的 PNG 或 SVG，支持流程图、时序图、类图和甘特图。免费使用，不会上传任何内容。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "h1": "把 Mermaid 转换成 PNG 或 SVG",
+      "lede": "粘贴 Mermaid 代码，就能得到可用于幻灯片、文档、README 或聊天的图片。流程图、时序图、类图、状态图、ER 图和甘特图都在你的设备上绘制，下载之前就能看到图片。",
+      "steps": [
+        "粘贴你的 Mermaid 代码，或选择 .mmd 或 .md 文件。",
+        "选择 PNG 或 SVG、尺寸和主题。",
+        "点击“生成图片”，检查预览后下载。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "支持哪些图表？",
+          "Mermaid 能画的都支持，包括流程图、时序图、类图、状态图、实体关系图、甘特图、饼图、思维导图、时间线和 Git 图。如果代码有错误，Mermaid 自己的提示会告诉你要改哪里。"
+        ],
+        [
+          "选 PNG 还是 SVG？",
+          "SVG 在任何尺寸下都清晰，最适合网站和设计工具。PNG 到处都能用，包括 Word、PowerPoint 和聊天应用；想要清晰的幻灯片和打印效果，选 2× 或 4×。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "Mermaid转PNG",
+        "Mermaid转SVG",
+        "Mermaid导出图片",
+        "Mermaid流程图转图片",
+        "Mermaid在线编辑器"
+      ]
+    },
+    "mermaid-to-png": {
+      "name": "Mermaid 转 PNG",
+      "summary": "把 Mermaid 图表保存成清晰的 PNG 图片。",
+      "action": "生成 PNG",
+      "title": "免费Mermaid转PNG：高清导出图表图片，无需上传 | Fizzdoc",
+      "description": "免费在浏览器里把 Mermaid 代码转成清晰的 PNG，最高 4 倍，适合幻灯片和打印，还可选透明背景。无需上传。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "h1": "把 Mermaid 转换成 PNG",
+      "lede": "粘贴 Mermaid 代码，下载一张清晰的 PNG，可以直接放进 Word、PowerPoint、Google 文档、Notion 或聊天。想要高分辨率的幻灯片和打印效果，选 2× 或 4×；所有内容都在你的设备上绘制。",
+      "steps": [
+        "粘贴你的 Mermaid 代码，或选择 .mmd 或 .md 文件。",
+        "选择尺寸（2× 在大多数屏幕上已经很清晰）和主题。",
+        "点击“生成 PNG”，检查预览后下载。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "怎样得到高分辨率的 PNG？",
+          "在“PNG 尺寸”里选 4×。图表会按正常大小的四倍绘制，在大屏幕、幻灯片和打印时都保持清晰。"
+        ],
+        [
+          "PNG 可以是透明背景吗？",
+          "可以。勾选“透明背景”，就能把图表放在彩色幻灯片或深色页面上。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "Mermaid转PNG",
+        "Mermaid导出PNG",
+        "Mermaid高清PNG",
+        "Mermaid透明背景",
+        "Mermaid流程图转PNG"
+      ]
+    },
+    "mermaid-to-svg": {
+      "name": "Mermaid 转 SVG",
+      "summary": "把 Mermaid 图表保存成可缩放的 SVG。",
+      "action": "生成 SVG",
+      "title": "免费Mermaid转SVG：导出可缩放矢量图，无需上传 | Fizzdoc",
+      "description": "免费在浏览器里把 Mermaid 代码转成干净的 SVG。任何尺寸都清晰，可用于网站、Figma 和文档。不会上传任何内容。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "h1": "把 Mermaid 转换成 SVG",
+      "lede": "把 Mermaid 代码转成带真实宽高的独立 SVG。任意缩放都清晰，可以在 Figma、Illustrator 和 Inkscape 中打开，也能干净地嵌入网站和 README。",
+      "steps": [
+        "粘贴你的 Mermaid 代码，或选择 .mmd 或 .md 文件。",
+        "选择主题，也可以选透明背景。",
+        "点击“生成 SVG”，检查预览后下载。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "之后还能编辑 SVG 吗？",
+          "可以。文字仍是真正的文字，图形是矢量路径，所以 Figma、Illustrator、Inkscape 和大多数设计工具都能打开并编辑。"
+        ],
+        [
+          "这个 SVG 放到网站上安全吗？",
+          "Mermaid 以严格模式运行，会移除标签里的脚本和点击处理程序，所以 SVG 里只有图形和样式。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "Mermaid转SVG",
+        "Mermaid导出SVG",
+        "Mermaid矢量图",
+        "Mermaid导入Figma",
+        "Mermaid图表转矢量图"
+      ]
+    },
+    "compress-image": {
+      "name": "压缩图片",
+      "summary": "让 JPG、PNG 和 WebP 图片变得更小。",
+      "action": "压缩图片",
+      "title": "免费图片压缩：在线缩小图片体积，画质不变，无需上传 | Fizzdoc",
+      "description": "在浏览器里缩小图片文件大小，支持 JPG、PNG、WebP 等，可批量处理。可选择质量或保持无损。免费使用，照片不会被上传。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "h1": "压缩图片，不用上传",
+      "lede": "缩小照片和截图，方便发邮件、放网站和填表单。选一个质量等级，或者保持无损，全部在你的设备上批量完成。",
+      "steps": [
+        "添加一张或多张图片。",
+        "选择输出格式和质量。",
+        "点击“压缩图片”并下载结果。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "可以在不损失画质的情况下压缩吗？",
+          "可以。选 PNG 可得到逐像素一致的无损输出。照片用 80% 质量的 JPG 或 WebP，通常看起来没有区别，体积却小得多。"
+        ],
+        [
+          "位置信息会被删除吗？",
+          "会。重新编码会丢掉隐藏的 EXIF 元数据，例如 GPS 位置和相机信息。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "图片压缩",
+        "在线压缩图片",
+        "压缩图片不失真",
+        "批量压缩JPG和PNG",
+        "图片压缩到指定KB"
+      ]
+    },
+    "compress-image-to-20kb": {
+      "name": "压缩图片到 20 KB",
+      "summary": "让照片或签名图片小于 20 KB，方便填写在线表单。",
+      "action": "压缩图片",
+      "title": "免费图片压缩到20KB：适合表单上传，无需上传服务器 | Fizzdoc",
+      "description": "把 JPG、PNG 或 WebP 照片压缩到 20 KB 以内，适合考试、求职和政府表单，同时尽量保持清晰。免费使用，不会上传任何内容。手机和电脑上都能直接使用。",
+      "h1": "把图片压缩到 20 KB 以内",
+      "lede": "表单常常要求照片或签名小于 20 KB。Fizzdoc 会让图片尽量保持大尺寸和清晰度，只在需要时降低 JPG 质量，而且绝不上传你的照片。",
+      "steps": [
+        "添加一张或多张图片（JPG、PNG、WebP 或手机照片）。",
+        "检查大小限制（已填入 20 KB；如果表单要求其他大小，请修改）。",
+        "点击“压缩图片”并下载结果。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "怎样让照片保持清晰？",
+          "和聊天软件类似，它先把照片的长边保持在约 1600 像素，再一步步降低 JPG 质量；照片在 1000 像素或更大时，质量不会低于 50%。只有这样仍然太大，才会把图片缩小。"
+        ],
+        [
+          "如果表单还要求精确的像素尺寸怎么办？",
+          "先用“调整图片大小”设置表单要求的宽度和高度，再在这里压缩结果。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "图片压缩到20KB",
+        "照片压缩到20KB以内",
+        "签名图片20KB以下",
+        "考试报名照片压缩",
+        "JPG压缩到20KB"
+      ]
+    },
+    "compress-image-to-50kb": {
+      "name": "压缩图片到 50 KB",
+      "summary": "让照片或签名图片小于 50 KB，方便填写在线表单。",
+      "action": "压缩图片",
+      "title": "免费图片压缩到50KB：适合表单上传，无需上传服务器 | Fizzdoc",
+      "description": "把 JPG、PNG 或 WebP 照片压缩到 50 KB 以内，适合考试、求职和政府表单，同时尽量保持清晰。免费使用，不会上传任何内容。手机和电脑上都能直接使用。",
+      "h1": "把图片压缩到 50 KB 以内",
+      "lede": "表单常常要求照片或签名小于 50 KB。Fizzdoc 会让图片尽量保持大尺寸和清晰度，只在需要时降低 JPG 质量，而且绝不上传你的照片。",
+      "steps": [
+        "添加一张或多张图片（JPG、PNG、WebP 或手机照片）。",
+        "检查大小限制（已填入 50 KB；如果表单要求其他大小，请修改）。",
+        "点击“压缩图片”并下载结果。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "怎样让照片保持清晰？",
+          "和聊天软件类似，它先把照片的长边保持在约 1600 像素，再一步步降低 JPG 质量；照片在 1000 像素或更大时，质量不会低于 50%。只有这样仍然太大，才会把图片缩小。"
+        ],
+        [
+          "如果表单还要求精确的像素尺寸怎么办？",
+          "先用“调整图片大小”设置表单要求的宽度和高度，再在这里压缩结果。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "图片压缩到50KB",
+        "证件照压缩到50KB以内",
+        "政府表单图片压缩",
+        "在线压缩图片到50KB",
+        "JPG压缩到50KB"
+      ]
+    },
+    "compress-image-to-100kb": {
+      "name": "压缩图片到 100 KB",
+      "summary": "让照片或签名图片小于 100 KB，方便填写在线表单。",
+      "action": "压缩图片",
+      "title": "免费图片压缩到100KB：适合表单上传，无需上传服务器 | Fizzdoc",
+      "description": "把 JPG、PNG 或 WebP 照片压缩到 100 KB 以内，适合考试、求职和政府表单，同时尽量保持清晰。免费使用，不会上传任何内容。手机和电脑上都能直接使用。",
+      "h1": "把图片压缩到 100 KB 以内",
+      "lede": "表单常常要求照片或签名小于 100 KB。Fizzdoc 会让图片尽量保持大尺寸和清晰度，只在需要时降低 JPG 质量，而且绝不上传你的照片。",
+      "steps": [
+        "添加一张或多张图片（JPG、PNG、WebP 或手机照片）。",
+        "检查大小限制（已填入 100 KB；如果表单要求其他大小，请修改）。",
+        "点击“压缩图片”并下载结果。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "怎样让照片保持清晰？",
+          "和聊天软件类似，它先把照片的长边保持在约 1600 像素，再一步步降低 JPG 质量；照片在 1000 像素或更大时，质量不会低于 50%。只有这样仍然太大，才会把图片缩小。"
+        ],
+        [
+          "如果表单还要求精确的像素尺寸怎么办？",
+          "先用“调整图片大小”设置表单要求的宽度和高度，再在这里压缩结果。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "图片压缩到100KB",
+        "照片压缩到100KB以内",
+        "求职表单照片压缩",
+        "在线压缩图片到100KB",
+        "JPG压缩到100KB"
+      ]
+    },
+    "resize-image": {
+      "name": "调整图片大小",
+      "summary": "按像素或百分比放大或缩小图片。",
+      "action": "调整图片大小",
+      "title": "免费调整图片大小：按像素修改照片尺寸，无需上传 | Fizzdoc",
+      "description": "在浏览器里按精确像素或百分比批量放大或缩小图片，可以保持或不保持宽高比。免费使用，文件不会被上传。手机和电脑上都能直接使用。没有广告，也没有水印。开源透明，随时可以查看代码。",
+      "h1": "调整图片大小，放大或缩小都行",
+      "lede": "设置精确的宽度和高度，或者按百分比缩放，一张或多张图片都可以。除非你另外设置，否则会保持宽高比。",
+      "steps": [
+        "添加一张或多张图片。",
+        "输入新的尺寸或百分比。",
+        "点击“调整图片大小”并下载结果。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "放大图片会增加细节吗？",
+          "放大会用平滑的高质量缩放让图片变大，但无法凭空生成拍摄时没有的细节。它很适合满足最小尺寸的要求。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "图片尺寸修改",
+        "按像素调整图片大小",
+        "修改照片尺寸",
+        "批量调整图片大小",
+        "图片放大缩小"
+      ]
+    },
+    "convert-image": {
+      "name": "转换图片格式",
+      "summary": "在 JPG、PNG 和 WebP 之间转换。",
+      "action": "转换图片",
+      "title": "免费图片格式转换：JPG、PNG、WebP互转，无需上传 | Fizzdoc",
+      "description": "免费在浏览器里把图片在 JPG、PNG 和 WebP 之间转换，也支持浏览器能打开的 GIF、BMP、AVIF 和 iPhone 照片。不会上传任何内容。手机和电脑上都能直接使用。",
+      "h1": "把图片转换成 JPG、PNG 或 WebP",
+      "lede": "修改一张图片或一批图片的格式，例如 WebP 转 JPG、PNG 转 WebP，不用把它们发到任何地方。",
+      "steps": [
+        "添加一张或多张图片。",
+        "选择需要的格式。",
+        "点击“转换图片”并下载结果。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "应该选哪种格式？",
+          "要到处都能打开的照片选 JPG；需要清晰边缘或透明背景的截图和图形选 PNG；想让网页上的文件最小就选 WebP。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "图片格式转换",
+        "AVIF转JPG",
+        "GIF转PNG",
+        "批量图片格式转换",
+        "图片转WebP"
+      ]
+    },
+    "image-to-text": {
+      "name": "图片转文字 (OCR)",
+      "summary": "选中并复制任何照片或截图里的文字。",
+      "action": "识别文字",
+      "title": "免费图片转文字：照片文字识别OCR，无需上传 | Fizzdoc",
+      "description": "免费在浏览器里用英文 OCR 提取照片和截图中的文字，还能像“实况文本”一样直接在图片上选中并复制。不会上传任何内容。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "h1": "复制任何图片里的文字",
+      "lede": "识别照片、扫描件或截图里的英文文字，然后直接在图片上选中，就像 iPhone 的“实况文本”。内容不会离开你的设备。",
+      "steps": [
+        "添加一张图片。",
+        "点击“识别文字”。",
+        "直接在图片上选中文字，也可以全部复制，或下载成 .txt 文件。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "支持哪些语言？",
+          "英语。识别引擎及其英语数据会在你第一次使用 OCR 时下载到浏览器里，只需一次。"
+        ],
+        [
+          "怎样才能得到最好的效果？",
+          "请使用清晰、光线充足、正对拍摄的照片。印刷体效果最好；手写字的识别可靠性较低。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "图片转文字",
+        "照片文字识别",
+        "截图提取文字",
+        "图片OCR在线免费",
+        "提取图片中的文字"
+      ]
+    },
+    "remove-background": {
+      "name": "去除背景",
+      "summary": "抠出人物、产品或宠物，再放到任何背景前。",
+      "action": "下载图片",
+      "title": "免费抠图：去除图片背景，原尺寸无水印，无需上传 | Fizzdoc",
+      "description": "在你的设备上免费去除照片背景：透明 PNG、白底、任意颜色或模糊，保持原始分辨率且没有水印。照片不会被上传。手机和电脑上都能直接使用。开源透明，随时可以查看代码。",
+      "h1": "去除任何照片的背景",
+      "lede": "选一张照片，背景会自动消失。可以保持透明，也可以换成白色、任意颜色、柔和的模糊或另一张照片。AI 在你自己的设备上运行，所以图片不会离开设备。",
+      "steps": [
+        "选择一张照片，背景会立刻被去除。",
+        "选择放在后面的内容：无、颜色、模糊或你自己的照片。如有需要，可以修补某些地方。",
+        "选择尺寸，然后点击“下载图片”。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "图片会损失画质吗？",
+          "不会。抠出的图像保持照片的原始分辨率，Fizzdoc 不设尺寸上限。头发和毛发的边缘会按原尺寸处理，所以放在任何新背景上都显得自然。你也可以另存一份较小的副本。"
+        ],
+        [
+          "不上传是怎么做到的？",
+          "一个开源 AI 模型（BiRefNet）在你的浏览器里运行，设备有显卡时会用显卡。它只需下载一次，约 110 MB，之后离线也能用。内存较小的手机会使用更小的模型（U²-Net）。"
+        ],
+        [
+          "有水印或次数限制吗？",
+          "没有水印，没有积分，不用注册，也没有每日限制。结果按照片的原始分辨率保存；只有你设备的内存会限制照片的大小。"
+        ],
+        [
+          "手机上能用吗？",
+          "可以，任何现代手机浏览器都行。手机会使用更小的模型（4.6 MB），避免标签页内存不足，所以头发边缘会比笔记本电脑上略柔和一些。"
+        ],
+        [
+          "怎样把背景变成白色？",
+          "去除背景后，在“背景”下选“白色”，然后另存为 JPG 或 PNG。你也可以选任意颜色、原背景的模糊效果，或者你的另一张照片。"
+        ],
+        [
+          "可以去除 GIF 或视频的背景吗？",
+          "可以。“去除 GIF 背景”会保留每一帧和它的时间，“去除视频背景”会保留声音。两者也都在你的设备上运行。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "在线抠图",
+        "去除背景",
+        "图片去背景免费",
+        "证件照换白底",
+        "不上传的在线抠图"
+      ]
+    },
+    "png-to-jpg": {
+      "name": "PNG 转 JPG",
+      "summary": "批量把 PNG 图片转成 JPG。",
+      "action": "转换为 JPG",
+      "title": "免费PNG转JPG：在线批量转换图片，无需上传 | Fizzdoc",
+      "description": "在浏览器里把 PNG 图片转成 JPG，一张或多张一起转。快速免费，没有水印，图片不会被上传。手机和电脑上都能直接使用。开源透明，随时可以查看代码。无需注册账号。",
+      "h1": "把 PNG 转成 JPG，保护隐私",
+      "lede": "照片用 JPG 体积小得多，而且到处都能打开，包括旧软件和不接受 PNG 的上传表单。Fizzdoc 直接在你的设备上转换 PNG 文件。",
+      "steps": [
+        "添加一张或多张 PNG 图片。",
+        "选择质量，或者保持默认。",
+        "点击“转换为 JPG”并下载。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "为什么要把 PNG 转成 JPG？",
+          "照片用 JPG 体积小得多，而且到处都能打开，包括旧软件和不接受 PNG 的上传表单。"
+        ],
+        [
+          "可以一次转换很多图片吗？",
+          "可以。想添加多少都行；多张图片会一起打包成一个 ZIP 文件下载。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "PNG转JPG",
+        "PNG转JPEG",
+        "PNG变小",
+        "截图转JPG",
+        "批量PNG转JPG"
+      ]
+    },
+    "jpg-to-png": {
+      "name": "JPG 转 PNG",
+      "summary": "批量把 JPG 图片转成 PNG。",
+      "action": "转换为 PNG",
+      "title": "免费JPG转PNG：在线批量转换图片，无需上传 | Fizzdoc",
+      "description": "在浏览器里把 JPG 图片转成 PNG，一张或多张一起转。快速免费，没有水印，图片不会被上传。手机和电脑上都能直接使用。开源透明，随时可以查看代码。无需注册账号。",
+      "h1": "把 JPG 转成 PNG，保护隐私",
+      "lede": "PNG 是无损的，所以再次编辑和保存时图片不会再损失画质。Fizzdoc 直接在你的设备上转换 JPG 文件。",
+      "steps": [
+        "添加一张或多张 JPG 图片。",
+        "无需设置：PNG 是无损的。",
+        "点击“转换为 PNG”并下载。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "为什么要把 JPG 转成 PNG？",
+          "PNG 是无损的，所以再次编辑和保存时图片不会再损失画质。"
+        ],
+        [
+          "可以一次转换很多图片吗？",
+          "可以。想添加多少都行；多张图片会一起打包成一个 ZIP 文件下载。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "JPG转PNG",
+        "JPEG转PNG",
+        "照片保存为PNG",
+        "无损图片副本",
+        "批量JPG转PNG"
+      ]
+    },
+    "webp-to-jpg": {
+      "name": "WebP 转 JPG",
+      "summary": "批量把 WebP 图片转成 JPG。",
+      "action": "转换为 JPG",
+      "title": "免费WebP转JPG：在线批量转换图片，无需上传 | Fizzdoc",
+      "description": "在浏览器里把 WebP 图片转成 JPG，一张或多张一起转。快速免费，没有水印，图片不会被上传。手机和电脑上都能直接使用。开源透明，随时可以查看代码。无需注册账号。",
+      "h1": "把 WebP 转成 JPG，保护隐私",
+      "lede": "从网站保存下来的 WebP 图片，很多应用、打印机和上传表单仍然打不开。JPG 到处都能用。Fizzdoc 直接在你的设备上转换 WebP 文件。",
+      "steps": [
+        "添加一张或多张 WebP 图片。",
+        "选择质量，或者保持默认。",
+        "点击“转换为 JPG”并下载。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "为什么要把 WebP 转成 JPG？",
+          "从网站保存下来的 WebP 图片，很多应用、打印机和上传表单仍然打不开。JPG 到处都能用。"
+        ],
+        [
+          "可以一次转换很多图片吗？",
+          "可以。想添加多少都行；多张图片会一起打包成一个 ZIP 文件下载。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "WebP转JPG",
+        "打开WebP图片",
+        "WebP转JPEG",
+        "WebP另存为JPG",
+        "批量WebP转JPG"
+      ]
+    },
+    "jpg-to-webp": {
+      "name": "JPG 转 WebP",
+      "summary": "批量把 JPG 图片转成 WebP。",
+      "action": "转换为 WebP",
+      "title": "免费JPG转WebP：在线批量转换图片，无需上传 | Fizzdoc",
+      "description": "在浏览器里把 JPG 图片转成 WebP，一张或多张一起转。快速免费，没有水印，图片不会被上传。手机和电脑上都能直接使用。开源透明，随时可以查看代码。无需注册账号。",
+      "h1": "把 JPG 转成 WebP，保护隐私",
+      "lede": "在视觉质量相同的情况下，WebP 图片通常比 JPG 小 25% 到 35%，网站加载更快。Fizzdoc 直接在你的设备上转换 JPG 文件。",
+      "steps": [
+        "添加一张或多张 JPG 图片。",
+        "选择质量，或者保持默认。",
+        "点击“转换为 WebP”并下载。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "为什么要把 JPG 转成 WebP？",
+          "在视觉质量相同的情况下，WebP 图片通常比 JPG 小 25% 到 35%，网站加载更快。"
+        ],
+        [
+          "可以一次转换很多图片吗？",
+          "可以。想添加多少都行；多张图片会一起打包成一个 ZIP 文件下载。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "JPG转WebP",
+        "网站图片压缩WebP",
+        "JPEG转WebP",
+        "WebP转换器",
+        "批量JPG转WebP"
+      ]
+    },
+    "add-page-numbers-to-pdf": {
+      "name": "添加页码",
+      "summary": "给 PDF 的每一页加上页码。",
+      "action": "添加页码",
+      "title": "免费PDF添加页码：在线给PDF插入页码，无需上传 | Fizzdoc",
+      "description": "在浏览器里给 PDF 添加页码，可选择位置、起始数字和“第 1 页，共 10 页”这样的样式。不会上传任何内容。免费使用，无需注册。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "h1": "给 PDF 添加页码",
+      "lede": "几秒钟就能给报告、论文或合同加上页码。选好页码的位置和起始数字，全程在你的设备上完成。",
+      "steps": [
+        "添加一个 PDF 文件。",
+        "选择位置、样式和起始数字。",
+        "点击“添加页码”并下载。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "可以从 1 以外的数字开始吗？",
+          "可以。把“起始编号”设成任意数字，当这个 PDF 是长文档中的一章时很有用。"
+        ],
+        [
+          "会改变我的内容吗？",
+          "不会。页码只是加在每一页的上面，其他内容保持原样。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "PDF添加页码",
+        "给PDF插入页码",
+        "PDF页码免费",
+        "论文PDF加页码",
+        "PDF底部页码"
+      ]
+    },
+    "watermark-pdf": {
+      "name": "PDF 加水印",
+      "summary": "在每一页上盖上“机密”之类的文字。",
+      "action": "添加水印",
+      "title": "免费PDF加水印：添加文字水印，无需上传 | Fizzdoc",
+      "description": "直接在浏览器里给 PDF 的每一页加上 CONFIDENTIAL 或 DRAFT 之类的文字水印，可调整透明度。不会上传任何内容。免费使用。手机和电脑上都能直接使用。",
+      "h1": "给 PDF 添加水印",
+      "lede": "分享文档之前，先标上 CONFIDENTIAL、DRAFT 或你的名字。水印会斜着铺在每一页上。",
+      "steps": [
+        "添加一个 PDF 文件。",
+        "输入水印文字，并选择透明程度。",
+        "点击“添加水印”并下载。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "水印可以被去掉吗？",
+          "文字水印可以起到防止复制的作用，但有决心的人用 PDF 编辑器可以把它去掉。想要更强的保护，请同时使用“加密 PDF”。"
+        ],
+        [
+          "可以使用哪些字符？",
+          "拉丁字母的字母、数字和常见符号。标准 PDF 字体不支持其他文字。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "PDF加水印",
+        "PDF添加文字水印",
+        "PDF打上机密水印",
+        "PDF水印免费",
+        "PDF草稿水印"
+      ]
+    },
+    "pdf-to-png": {
+      "name": "PDF 转 PNG",
+      "summary": "把每一页保存成无损的 PNG 图片。",
+      "action": "转换为 PNG",
+      "title": "免费PDF转PNG：无损页面图片，无需上传 | Fizzdoc",
+      "description": "在浏览器里把 PDF 的每一页转成清晰的无损 PNG 图片。多页文件会打包成一个 ZIP 下载。不会上传任何内容，免费使用。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "h1": "把 PDF 页面转换成 PNG 图片",
+      "lede": "把每一页渲染成清晰的无损 PNG，很适合做幻灯片、文档和文字锐利的截图。内容不会离开你的设备。",
+      "steps": [
+        "添加一个 PDF 文件。",
+        "点击“转换为 PNG”。",
+        "下载图片，或者下载每页一张 PNG 的 ZIP。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "选 PNG 还是 JPG？",
+          "PNG 能让文字和线条保持完美清晰，但文件更大。照片和扫描件用“PDF 转 JPG”，文件会小得多。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "PDF转PNG",
+        "PDF页面转无损图片",
+        "PDF转幻灯片图片",
+        "PDF保存为PNG",
+        "PDF转PNG免费"
+      ]
+    },
+    "extract-pdf-pages": {
+      "name": "提取 PDF 页面",
+      "summary": "把所选页面保存成新的 PDF。",
+      "action": "提取页面",
+      "title": "免费提取PDF页面：把页面另存为新PDF，无需上传 | Fizzdoc",
+      "description": "在浏览器里把 PDF 中的指定页面提取成新文件，输入 2, 5-7 这样的页码即可。链接和表单字段会保留。不会上传任何内容。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "h1": "提取 PDF 中的页面",
+      "lede": "只需要签字页或某一章？输入想要的页码，就能得到新的 PDF，原文件不会被改动。",
+      "steps": [
+        "添加一个 PDF 文件。",
+        "输入要提取的页码，例如“2, 5-7”。",
+        "点击“提取页面”并下载新的 PDF。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "画质会降低吗？",
+          "不会。页面是原样复制的，不会重新渲染或重新压缩。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "PDF提取页面",
+        "PDF单页另存",
+        "提取PDF指定页面",
+        "PDF复制页面",
+        "PDF页面提取免费"
+      ]
+    },
+    "reorder-pdf-pages": {
+      "name": "调整 PDF 页面顺序",
+      "summary": "把 PDF 的页面按新顺序排列。",
+      "action": "调整页面顺序",
+      "title": "免费调整PDF页面顺序：重新排列页面，无需上传 | Fizzdoc",
+      "description": "输入想要的顺序，例如 3, 1-2, 4-，就能重新排列 PDF 页面。在浏览器里运行，文件不会上传。免费使用，无需注册。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "h1": "调整 PDF 的页面顺序",
+      "lede": "解决扫描时页面顺序错乱的问题，或者把附录移到最前面。输入新的顺序，下载重新排列后的 PDF。",
+      "steps": [
+        "添加一个 PDF 文件。",
+        "输入新的页面顺序，例如“3, 1-2, 4-”。",
+        "点击“调整页面顺序”并下载。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "顺序怎么写？",
+          "用逗号隔开页码和范围。“4-”表示从第 4 页到最后一页。没写的页面不会出现在新文件里。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "PDF页面重新排序",
+        "调整PDF页面顺序",
+        "PDF移动页面",
+        "PDF页面排序",
+        "PDF换页顺序免费"
+      ]
+    },
+    "png-to-pdf": {
+      "name": "PNG 转 PDF",
+      "summary": "把 PNG 截图和图片合成一个 PDF。",
+      "action": "生成 PDF",
+      "title": "免费PNG转PDF：截图合成一个PDF，无需上传 | Fizzdoc",
+      "description": "在浏览器里把 PNG 截图和图片合成一个 PDF，每张图一页，保持原始画质。不会上传任何内容。免费使用，没有水印。手机和电脑上都能直接使用。开源透明，随时可以查看代码。",
+      "h1": "把 PNG 图片转换成 PDF",
+      "lede": "把保存成 PNG 的截图、图表或扫描页放进一个整洁的 PDF，清晰、无损，顺序由你决定。",
+      "steps": [
+        "添加一张或多张 PNG 图片。",
+        "用 ↑ 和 ↓ 按钮调整顺序。",
+        "点击“生成 PDF”并下载。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "透明背景会保留吗？",
+          "会。PNG 图片会原样放进 PDF，包括透明区域。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "PNG转PDF",
+        "截图转PDF",
+        "多张PNG合成PDF",
+        "图片转PDF不降画质",
+        "手机PNG转PDF"
+      ]
+    },
+    "remove-word-metadata": {
+      "name": "删除 Word 元数据",
+      "summary": "清除 .docx 里的作者、公司和编辑者姓名。",
+      "action": "删除元数据",
+      "title": "免费删除Word元数据：清理DOCX文件，无需上传 | Fizzdoc",
+      "description": "在浏览器里删除 Word 文件里的作者、编辑者、公司、标题和缩略图。也适用于从 Google 文档 下载的文件。免费使用，不会上传任何内容。手机和电脑上都能直接使用。",
+      "h1": "删除 Word 中隐藏的元数据",
+      "lede": "每个 .docx 文件都会记录是谁创建的、最后是谁编辑的，以及属于哪家公司。发送之前先把这些信息清除，也不用把文件上传到任何地方。",
+      "steps": [
+        "添加一个 .docx 文件（来自 Word 或 Google 文档）。",
+        "点击“删除元数据”。",
+        "下载干净的 .docx。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "会删除什么？",
+          "作者、最后修改者、标题、主题、说明、关键词、类别、状态、公司、经理、超链接基址、自定义属性，以及内嵌的预览缩略图。创建和修改日期会保留，因为 Office 需要它们。你的内容不会被改动。"
+        ],
+        [
+          "支持 Google 文档 吗？",
+          "支持。在 Google 文档 里选择“文件 → 下载 → Microsoft Word (.docx)”，再把那个文件添加到这里。不会发送给 Google，也不会发送给我们。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "删除Word作者信息",
+        "分享前清理DOCX",
+        "Word文档属性删除",
+        "Word文件匿名化",
+        "去除DOCX公司名称"
+      ]
+    },
+    "extract-images-from-word": {
+      "name": "提取 Word 中的图片",
+      "summary": "以原始画质保存 .docx 里的每一张图片。",
+      "action": "提取图片",
+      "title": "免费提取Word图片：DOCX转ZIP，无需上传 | Fizzdoc",
+      "description": "把嵌在 Word 文件里的每一张图片按原始分辨率下载成 ZIP。也适用于从 Google 文档 下载的文件。免费使用，在浏览器里运行。手机和电脑上都能直接使用。",
+      "h1": "提取 Word 中的所有图片",
+      "lede": "把 .docx 里的每张照片、Logo 和图表图片，以原始格式和分辨率取出来：不用截图，不会重新压缩，也不用上传。",
+      "steps": [
+        "添加一个 .docx 文件（来自 Word 或 Google 文档）。",
+        "点击“提取图片”。",
+        "下载图片的 ZIP。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "图片画质会降低吗？",
+          "不会。它们会按存放在文件里的样子原样复制出来，保持原始格式（PNG、JPG、GIF、SVG、EMF 等）。"
+        ],
+        [
+          "支持 Google 文档 吗？",
+          "支持。在 Google 文档 里选择“文件 → 下载 → Microsoft Word (.docx)”，再把那个文件添加到这里。不会发送给 Google，也不会发送给我们。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "提取Word里的所有图片",
+        "从DOCX下载图片",
+        "导出Google文档图片",
+        "DOCX提取图片免费",
+        "Word图片原始分辨率"
+      ]
+    },
+    "compress-word": {
+      "name": "压缩 Word",
+      "summary": "通过优化图片来缩小 .docx。",
+      "action": "压缩 Word",
+      "title": "免费压缩Word文件：缩小DOCX大小，无需上传 | Fizzdoc",
+      "description": "在浏览器里重新压缩 Word 文件中的照片来缩小体积，内容和格式保持不变。免费使用，不会上传任何内容。手机和电脑上都能直接使用。没有广告，也没有水印。开源透明，随时可以查看代码。",
+      "h1": "压缩 Word",
+      "lede": "重新压缩 .docx 里过大的照片，让它小到可以发邮件。文字、格式和其他一切都保持原样。",
+      "steps": [
+        "添加一个 .docx 文件（来自 Word 或 Google 文档）。",
+        "选择均衡或强力压缩。",
+        "点击“压缩 Word”并下载变小后的文件。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "能缩小多少？",
+          "带大张照片的文件通常能缩小一半甚至更多。以文字为主的文件本身就很小；如果 Fizzdoc 无法让文件变小，会告诉你并保留原文件。"
+        ],
+        [
+          "支持 Google 文档 吗？",
+          "支持。在 Google 文档 里选择“文件 → 下载 → Microsoft Word (.docx)”，再把那个文件添加到这里。不会发送给 Google，也不会发送给我们。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "压缩Word文件",
+        "DOCX图片压缩",
+        "Word文档太大怎么压缩",
+        "发邮件前压缩DOCX",
+        "Word压缩免费"
+      ]
+    },
+    "remove-excel-metadata": {
+      "name": "删除 Excel 元数据",
+      "summary": "清除 .xlsx 里的作者、公司和编辑者姓名。",
+      "action": "删除元数据",
+      "title": "免费删除Excel元数据：清理XLSX文件，无需上传 | Fizzdoc",
+      "description": "在浏览器里删除 Excel 文件里的作者、编辑者、公司、标题和缩略图。也适用于从 Google 表格 下载的文件。免费使用，不会上传任何内容。手机和电脑上都能直接使用。",
+      "h1": "删除 Excel 中隐藏的元数据",
+      "lede": "每个 .xlsx 文件都会记录是谁创建的、最后是谁编辑的，以及属于哪家公司。发送之前先把这些信息清除，也不用把文件上传到任何地方。",
+      "steps": [
+        "添加一个 .xlsx 文件（来自 Excel 或 Google 表格）。",
+        "点击“删除元数据”。",
+        "下载干净的 .xlsx。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "会删除什么？",
+          "作者、最后修改者、标题、主题、说明、关键词、类别、状态、公司、经理、超链接基址、自定义属性，以及内嵌的预览缩略图。创建和修改日期会保留，因为 Office 需要它们。你的内容不会被改动。"
+        ],
+        [
+          "支持 Google 表格 吗？",
+          "支持。在 Google 表格 里选择“文件 → 下载 → Microsoft Excel (.xlsx)”，再把那个文件添加到这里。不会发送给 Google，也不会发送给我们。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "删除Excel作者信息",
+        "分享前清理XLSX",
+        "Excel文档属性删除",
+        "Excel表格匿名化",
+        "去除XLSX公司名称"
+      ]
+    },
+    "extract-images-from-excel": {
+      "name": "提取 Excel 中的图片",
+      "summary": "以原始画质保存 .xlsx 里的每一张图片。",
+      "action": "提取图片",
+      "title": "免费提取Excel图片：XLSX转ZIP，无需上传 | Fizzdoc",
+      "description": "把嵌在 Excel 文件里的每一张图片按原始分辨率下载成 ZIP。也适用于从 Google 表格 下载的文件。免费使用，在浏览器里运行。手机和电脑上都能直接使用。",
+      "h1": "提取 Excel 中的所有图片",
+      "lede": "把 .xlsx 里的每张照片、Logo 和图表图片，以原始格式和分辨率取出来：不用截图，不会重新压缩，也不用上传。",
+      "steps": [
+        "添加一个 .xlsx 文件（来自 Excel 或 Google 表格）。",
+        "点击“提取图片”。",
+        "下载图片的 ZIP。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "图片画质会降低吗？",
+          "不会。它们会按存放在文件里的样子原样复制出来，保持原始格式（PNG、JPG、GIF、SVG、EMF 等）。"
+        ],
+        [
+          "支持 Google 表格 吗？",
+          "支持。在 Google 表格 里选择“文件 → 下载 → Microsoft Excel (.xlsx)”，再把那个文件添加到这里。不会发送给 Google，也不会发送给我们。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "提取Excel里的所有图片",
+        "从XLSX下载图片",
+        "导出Google表格图片",
+        "XLSX提取图片免费",
+        "Excel图片原始分辨率"
+      ]
+    },
+    "compress-excel": {
+      "name": "压缩 Excel",
+      "summary": "通过优化图片来缩小 .xlsx。",
+      "action": "压缩 Excel",
+      "title": "免费压缩Excel文件：缩小XLSX大小，无需上传 | Fizzdoc",
+      "description": "在浏览器里重新压缩 Excel 文件中的照片来缩小体积，内容和格式保持不变。免费使用，不会上传任何内容。手机和电脑上都能直接使用。没有广告，也没有水印。开源透明，随时可以查看代码。",
+      "h1": "压缩 Excel",
+      "lede": "重新压缩 .xlsx 里过大的照片，让它小到可以发邮件。文字、格式和其他一切都保持原样。",
+      "steps": [
+        "添加一个 .xlsx 文件（来自 Excel 或 Google 表格）。",
+        "选择均衡或强力压缩。",
+        "点击“压缩 Excel”并下载变小后的文件。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "能缩小多少？",
+          "带大张照片的文件通常能缩小一半甚至更多。以文字为主的文件本身就很小；如果 Fizzdoc 无法让文件变小，会告诉你并保留原文件。"
+        ],
+        [
+          "支持 Google 表格 吗？",
+          "支持。在 Google 表格 里选择“文件 → 下载 → Microsoft Excel (.xlsx)”，再把那个文件添加到这里。不会发送给 Google，也不会发送给我们。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "压缩Excel文件",
+        "XLSX图片压缩",
+        "Excel表格太大怎么压缩",
+        "发邮件前压缩XLSX",
+        "Excel压缩免费"
+      ]
+    },
+    "remove-powerpoint-metadata": {
+      "name": "删除 PowerPoint 元数据",
+      "summary": "清除 .pptx 里的作者、公司和编辑者姓名。",
+      "action": "删除元数据",
+      "title": "免费删除PowerPoint元数据：清理PPTX文件，无需上传 | Fizzdoc",
+      "description": "在浏览器里删除 PowerPoint 文件里的作者、编辑者、公司、标题和缩略图。也适用于从 Google 幻灯片 下载的文件。免费使用，不会上传任何内容。手机和电脑上都能直接使用。",
+      "h1": "删除 PowerPoint 中隐藏的元数据",
+      "lede": "每个 .pptx 文件都会记录是谁创建的、最后是谁编辑的，以及属于哪家公司。发送之前先把这些信息清除，也不用把文件上传到任何地方。",
+      "steps": [
+        "添加一个 .pptx 文件（来自 PowerPoint 或 Google 幻灯片）。",
+        "点击“删除元数据”。",
+        "下载干净的 .pptx。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "会删除什么？",
+          "作者、最后修改者、标题、主题、说明、关键词、类别、状态、公司、经理、超链接基址、自定义属性，以及内嵌的预览缩略图。创建和修改日期会保留，因为 Office 需要它们。你的内容不会被改动。"
+        ],
+        [
+          "支持 Google 幻灯片 吗？",
+          "支持。在 Google 幻灯片 里选择“文件 → 下载 → Microsoft PowerPoint (.pptx)”，再把那个文件添加到这里。不会发送给 Google，也不会发送给我们。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "删除PPT作者信息",
+        "分享前清理PPTX",
+        "演示文稿属性删除",
+        "PPT文件匿名化",
+        "去除PPTX公司名称"
+      ]
+    },
+    "extract-images-from-powerpoint": {
+      "name": "提取 PowerPoint 中的图片",
+      "summary": "以原始画质保存 .pptx 里的每一张图片。",
+      "action": "提取图片",
+      "title": "免费提取PowerPoint图片：PPTX转ZIP，无需上传 | Fizzdoc",
+      "description": "把嵌在 PowerPoint 文件里的每一张图片按原始分辨率下载成 ZIP。也适用于从 Google 幻灯片 下载的文件。免费使用，在浏览器里运行。手机和电脑上都能直接使用。",
+      "h1": "提取 PowerPoint 中的所有图片",
+      "lede": "把 .pptx 里的每张照片、Logo 和图表图片，以原始格式和分辨率取出来：不用截图，不会重新压缩，也不用上传。",
+      "steps": [
+        "添加一个 .pptx 文件（来自 PowerPoint 或 Google 幻灯片）。",
+        "点击“提取图片”。",
+        "下载图片的 ZIP。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "图片画质会降低吗？",
+          "不会。它们会按存放在文件里的样子原样复制出来，保持原始格式（PNG、JPG、GIF、SVG、EMF 等）。"
+        ],
+        [
+          "支持 Google 幻灯片 吗？",
+          "支持。在 Google 幻灯片 里选择“文件 → 下载 → Microsoft PowerPoint (.pptx)”，再把那个文件添加到这里。不会发送给 Google，也不会发送给我们。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "提取PPT里的所有图片",
+        "从PPTX下载图片",
+        "导出Google幻灯片图片",
+        "PPTX提取图片免费",
+        "PPT图片原始分辨率"
+      ]
+    },
+    "compress-powerpoint": {
+      "name": "压缩 PowerPoint",
+      "summary": "通过优化图片来缩小 .pptx。",
+      "action": "压缩 PowerPoint",
+      "title": "免费压缩PowerPoint文件：缩小PPTX大小，无需上传 | Fizzdoc",
+      "description": "在浏览器里重新压缩 PowerPoint 文件中的照片来缩小体积，内容和格式保持不变。免费使用，不会上传任何内容。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "h1": "压缩 PowerPoint",
+      "lede": "重新压缩 .pptx 里过大的照片，让它小到可以发邮件。文字、格式和其他一切都保持原样。",
+      "steps": [
+        "添加一个 .pptx 文件（来自 PowerPoint 或 Google 幻灯片）。",
+        "选择均衡或强力压缩。",
+        "点击“压缩 PowerPoint”并下载变小后的文件。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "能缩小多少？",
+          "带大张照片的文件通常能缩小一半甚至更多。以文字为主的文件本身就很小；如果 Fizzdoc 无法让文件变小，会告诉你并保留原文件。"
+        ],
+        [
+          "支持 Google 幻灯片 吗？",
+          "支持。在 Google 幻灯片 里选择“文件 → 下载 → Microsoft PowerPoint (.pptx)”，再把那个文件添加到这里。不会发送给 Google，也不会发送给我们。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "压缩PPT文件",
+        "PPTX图片压缩",
+        "PPT太大怎么压缩",
+        "发邮件前压缩PPTX",
+        "PPT压缩免费"
+      ]
+    },
+    "split-audio": {
+      "name": "剪切与分割音频",
+      "summary": "裁剪 MP3 或 M4A，或把它切成几段。保存前可以先试听。",
+      "action": "保存音频",
+      "title": "免费MP3剪切：在线裁剪和分割音频，无需上传 | Fizzdoc",
+      "description": "裁剪 MP3 或 M4A，或按精确时间把它分成几段。可以看波形、试听每一段后再保存。不重新编码，不上传，免费使用。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "h1": "在浏览器里剪切、裁剪和分割音频",
+      "lede": "拖动波形上的滑块，或输入精确时间，试听选中的部分，然后保存。剪切时不会重新编码，所以音质完全不变。",
+      "steps": [
+        "添加一个 MP3 或 M4A 文件。",
+        "选择“裁剪”来保留一段，或选择“分割”把它切成多段。拖动滑块或输入 1:30.5 这样的时间，按“预览”试听。",
+        "点击“保存音频”，下载你的文件，或把所有分段打包成一个 ZIP 下载。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "剪切会降低音质吗？",
+          "不会。Fizzdoc 在音频本来就分好的小块之间切开，所以不会重新编码，每一段听起来和原来完全一样。切点与你选的时间相差不超过百分之几秒。"
+        ],
+        [
+          "支持哪些音频格式？",
+          "MP3 和 M4A（包括 iPhone 的语音备忘录和大多数音乐文件）。WAV、OPUS、WebM 等格式正在计划中，欢迎在 GitHub 上帮忙。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "MP3剪切",
+        "在线剪切音频",
+        "MP3分割成多段",
+        "用歌曲做手机铃声",
+        "M4A剪切不重新编码"
+      ]
+    },
+    "merge-audio": {
+      "name": "合并音频",
+      "summary": "把 MP3 或 M4A 文件按你选的顺序合并成一个。",
+      "action": "合并音频",
+      "title": "免费合并MP3和M4A：在线拼接音频，无需上传 | Fizzdoc",
+      "description": "把 MP3 或 M4A 文件按你选的顺序合并成一个音轨，下载前可以试听。不重新编码，不上传，无需注册，免费使用。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "h1": "把多个音频文件合并成一个",
+      "lede": "添加 MP3 或 M4A 文件，排好顺序，合并成一个音轨。下载前先试听结果；不会重新编码，也不会上传。",
+      "steps": [
+        "添加两个或更多 MP3 文件，或两个或更多 M4A 文件。",
+        "用 ↑ 和 ↓ 按钮调整顺序。",
+        "点击“合并音频”，试听结果后下载。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "可以把 MP3 和 M4A 合并吗？",
+          "暂时不行。请一次只合并同一种类型的文件。格式之间的转换正在计划中，欢迎在 GitHub 上帮忙。"
+        ],
+        [
+          "为什么提示我的文件音频设置不同？",
+          "以不同采样率录制的文件（例如 44.1 kHz 和 48 kHz）不重新编码就无法拼接，而 Fizzdoc 目前还不支持重新编码。来自同一部手机、同一个应用或同一张专辑的文件几乎总是一致的。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "MP3合并",
+        "在线合并音频",
+        "合并歌曲不损音质",
+        "语音备忘录合并",
+        "M4A合并免费"
+      ]
+    },
+    "audio-to-text": {
+      "name": "音频转文字",
+      "summary": "把音频或视频文件里的语音转成文字或字幕。",
+      "action": "转写",
+      "title": "免费音频转文字：在本机转写录音，无需上传 | Fizzdoc",
+      "description": "免费把 MP3、M4A、WAV 或视频文件里的语音转成文字或 SRT 字幕。Whisper 在你的浏览器里运行，录音不会被上传。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "h1": "把音频转换成文字",
+      "lede": "转写访谈、讲座、语音备忘录和会议。Whisper 语音模型在你的设备上运行，录音不会离开设备，完成一次性设置后离线也能用。",
+      "steps": [
+        "选择一个音频或视频文件（MP3、M4A、WAV、OGG、MP4 或 WebM）。",
+        "选择说话的语言，也可以保持自动检测，再选择文本或字幕。",
+        "开始转写。第一次会下载一次语音模型；之后就可以阅读文字并下载。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "准确度如何？",
+          "Fizzdoc 使用 Whisper tiny，这是 OpenAI 开源语音模型的小型版本，完全在你的浏览器里运行。清晰的英语语音识别效果不错；嘈杂的录音、浓重的口音、其他语言，以及印地语夹杂英语这样的混合语音，识别效果会差很多，所以使用前请通读一遍文字。"
+        ],
+        [
+          "为什么第一次运行比较慢？",
+          "第一次使用时，浏览器会下载语音模型（约 58 MB）并保存下来，之后几秒就能启动，离线也可以。较长的录音转写需要一段时间：速度取决于你的设备，笔记本电脑比手机快得多。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "音频转文字",
+        "录音转文字",
+        "语音转文字在线免费",
+        "访谈讲座转写",
+        "不上传的语音转写"
+      ]
+    },
+    "mp3-to-text": {
+      "name": "MP3 转文字",
+      "summary": "把 MP3 录音转写成文字。",
+      "action": "转写 MP3",
+      "title": "免费MP3转文字：转写MP3音频，无需上传 | Fizzdoc",
+      "description": "免费把 MP3 音频转成文字：语音备忘录、播客、讲座和通话都行。由 Whisper 在浏览器里转写，不会上传。支持 TXT 或 SRT。手机和电脑上都能直接使用。",
+      "h1": "把 MP3 转换成文字",
+      "lede": "把 MP3 里的话提取出来：语音备忘录、播客节目、讲座或通话录音。Whisper 直接在你的浏览器里转写，所以别人永远听不到这段录音。",
+      "steps": [
+        "选择一个音频或视频文件（MP3、M4A、WAV、OGG、MP4 或 WebM）。",
+        "选择说话的语言，也可以保持自动检测，再选择文本或字幕。",
+        "开始转写。第一次会下载一次语音模型；之后就可以阅读文字并下载。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "支持 WhatsApp 语音消息吗？",
+          "支持。WhatsApp 语音消息是 OPUS 或 M4A 文件，Chrome、Edge 和 Firefox 都能读取，MP3、WAV 和大多数手机录音也一样。"
+        ],
+        [
+          "为什么第一次运行比较慢？",
+          "第一次使用时，浏览器会下载语音模型（约 58 MB）并保存下来，之后几秒就能启动，离线也可以。较长的录音转写需要一段时间：速度取决于你的设备，笔记本电脑比手机快得多。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "MP3转文字",
+        "播客转文字",
+        "WhatsApp语音转文字",
+        "语音备忘录转文字",
+        "音频文件转文字免费"
+      ]
+    },
+    "video-to-text": {
+      "name": "视频转文字",
+      "summary": "把 MP4 或 WebM 视频里的语音转写成文字。",
+      "action": "转写视频",
+      "title": "免费视频转文字：转写MP4视频语音，无需上传 | Fizzdoc",
+      "description": "免费把 MP4、MOV 或 WebM 视频里的语音转成文字或字幕。Whisper 在浏览器里读取音轨，视频不会被上传。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "h1": "把视频转换成文字",
+      "lede": "为讲座、会议录像、短视频或你下载的视频生成文字稿。Fizzdoc 读取视频的音轨，并在你的设备上转写。",
+      "steps": [
+        "选择一个音频或视频文件（MP3、M4A、WAV、OGG、MP4 或 WebM）。",
+        "选择说话的语言，也可以保持自动检测，再选择文本或字幕。",
+        "开始转写。第一次会下载一次语音模型；之后就可以阅读文字并下载。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "哪些视频能用？",
+          "MP4、M4V 和 WebM 在所有现代浏览器里都能用，MOV 在大多数浏览器里能用。只会使用音轨，画面会被忽略。"
+        ],
+        [
+          "准确度如何？",
+          "Fizzdoc 使用 Whisper tiny，这是 OpenAI 开源语音模型的小型版本，完全在你的浏览器里运行。清晰的英语语音识别效果不错；嘈杂的录音、浓重的口音、其他语言，以及印地语夹杂英语这样的混合语音，识别效果会差很多，所以使用前请通读一遍文字。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "视频转文字",
+        "MP4转文字",
+        "讲座视频转文字稿",
+        "会议录像转文字",
+        "提取视频中的文字"
+      ]
+    },
+    "subtitle-generator": {
+      "name": "字幕生成器",
+      "summary": "根据视频或音频文件生成 SRT 或 VTT 字幕。",
+      "action": "生成字幕",
+      "title": "免费字幕生成：视频转SRT字幕，无需上传 | Fizzdoc",
+      "description": "免费为任何视频或音频生成 SRT 或 VTT 字幕。带时间轴的字幕由 Whisper 在浏览器里生成，视频不会被上传。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "h1": "为视频生成字幕",
+      "lede": "一次就能为视频做好带时间轴的字幕：Fizzdoc 听取音轨，写成 SRT 或 VTT 文件，可用于 YouTube、VLC、Premiere、剪映或任何视频播放器。",
+      "steps": [
+        "选择一个视频或音频文件（MP4、MOV、WebM、MP3、M4A 或 WAV）。",
+        "选择说话的语言，也可以保持自动检测，再选择 SRT 或 VTT。",
+        "点击“生成字幕”，检查字幕后下载文件。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "怎样把字幕加到我的视频上？",
+          "在 YouTube、Facebook 或 LinkedIn 上，把 .srt 文件和视频一起上传；也可以把它拖进 VLC、Premiere Pro、DaVinci Resolve 或剪映。VTT 是网页视频播放器使用的格式。"
+        ],
+        [
+          "准确度如何？",
+          "Fizzdoc 使用 Whisper tiny，这是 OpenAI 开源语音模型的小型版本，完全在你的浏览器里运行。清晰的英语语音识别效果不错；嘈杂的录音、浓重的口音、其他语言，以及印地语夹杂英语这样的混合语音，识别效果会差很多，所以使用前请通读一遍文字。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "字幕生成器",
+        "视频自动加字幕",
+        "视频转SRT",
+        "免费生成视频字幕",
+        "YouTube字幕制作"
+      ]
+    },
+    "unlock-aadhaar-pdf": {
+      "name": "解除 Aadhaar PDF 密码",
+      "summary": "在你的设备上去掉 e-Aadhaar PDF 的密码。",
+      "action": "移除密码",
+      "title": "免费解除Aadhaar PDF密码：去除密码，无需上传 | Fizzdoc",
+      "description": "免费去掉 e-Aadhaar PDF 的密码。输入一次密码，就能得到随处可打开的副本。你的 Aadhaar 不会被上传。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "h1": "去掉 e-Aadhaar PDF 的密码",
+      "lede": "从 UIDAI 下载的 e-Aadhaar 每次打开都要输入密码。直接在你的设备上保存一份没有密码的副本：你的 Aadhaar 卡不会被发送到任何网站。",
+      "steps": [
+        "添加你的 e-Aadhaar PDF。",
+        "点击“移除密码”，按提示输入 Aadhaar 的密码。",
+        "下载无需密码就能打开的副本。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "e-Aadhaar PDF 的密码是什么？",
+          "UIDAI 设定的密码是：Aadhaar 上印的姓名的前 4 个字母（大写），后面加上出生年份。例如 SURESH KUMAR 生于 1990 年，密码是 SURE1990。如果姓名不足 4 个字母，就用完整姓名：RIA 生于 1990 年，密码是 RIA1990。"
+        ],
+        [
+          "为什么不用随便哪个在线解锁网站？",
+          "Aadhaar 卡上有你的姓名、照片、地址、出生日期和 Aadhaar 号码。大多数 PDF 网站会把文件上传到服务器来解锁。Fizzdoc 在你的浏览器里完成，所以这张卡不会离开你的手机或电脑。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "Aadhaar PDF密码",
+        "e-Aadhaar去除密码",
+        "无密码打开Aadhaar PDF",
+        "Aadhaar PDF在线解锁",
+        "Masked Aadhaar PDF密码"
+      ]
+    },
+    "unlock-pan-card-pdf": {
+      "name": "解除 e-PAN PDF 密码",
+      "summary": "去掉 e-PAN 卡 PDF 的密码。",
+      "action": "移除密码",
+      "title": "免费解除e-PAN PDF密码：去除PAN卡密码，无需上传 | Fizzdoc",
+      "description": "免费去掉 e-PAN 卡 PDF 的密码，这样打开时不用再输入出生日期。在浏览器里完成，你的 PAN 不会被上传。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "h1": "去掉 e-PAN 卡 PDF 的密码",
+      "lede": "NSDL（Protean）或 UTIITSL 提供的 e-PAN PDF 用你的出生日期加密。在你自己的设备上保存一份不需要密码的副本，这样你的 PAN 卡就不会发到任何上传网站。",
+      "steps": [
+        "添加你的 e-PAN PDF。",
+        "点击“移除密码”，按提示输入密码。",
+        "下载无需密码就能打开的副本。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "e-PAN PDF 的密码是什么？",
+          "个人的密码是 DDMMYYYY 格式的出生日期，不带斜杠：1990 年 3 月 5 日就是 05031990。公司或合伙企业的密码是成立日期，格式相同。"
+        ],
+        [
+          "这样做允许吗？",
+          "允许，用于你自己的 PAN。Fizzdoc 只有在你输入密码时才会去掉密码，不能打开你不知道密码的 PDF。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "e-PAN PDF密码",
+        "PAN卡PDF去除密码",
+        "NSDL e-PAN密码",
+        "打开PAN卡PDF",
+        "UTIITSL e-PAN密码"
+      ]
+    },
+    "unlock-bank-statement-pdf": {
+      "name": "解除银行对账单 PDF 密码",
+      "summary": "去掉银行或信用卡对账单 PDF 的密码。",
+      "action": "移除密码",
+      "title": "免费解除银行对账单PDF密码：去除密码，无需上传 | Fizzdoc",
+      "description": "免费去掉银行或信用卡对账单 PDF 的密码，方便用于贷款、签证或报税。在浏览器里完成，不会上传任何内容。手机和电脑上都能直接使用。没有广告，也没有水印。开源透明，随时可以查看代码。",
+      "h1": "去掉银行对账单 PDF 的密码",
+      "lede": "银行会用密码锁住电子对账单，但贷款、签证和报税网站常常拒收带密码的文件。在你的设备上保存一份解锁后的副本：你的账户信息不会发到任何上传网站。",
+      "steps": [
+        "添加银行或信用卡机构提供的对账单 PDF。",
+        "点击“移除密码”，输入银行设置的密码。",
+        "下载解锁后的副本，再分享或上传到需要的地方。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "我的银行对账单密码是什么？",
+          "每家银行的规则不同，并会在发送对账单的邮件里说明格式。它通常由你的姓名、出生日期、客户 ID，或账号或手机号的后几位等信息组成。请查看那封邮件，或银行的帮助页面。"
+        ],
+        [
+          "为什么要在我的设备上解锁？",
+          "对账单会显示你的账号、余额和每一笔交易。大多数 PDF 网站会上传文件来解锁；Fizzdoc 在你的浏览器里完成，所以文件不会离开你的设备。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "银行对账单PDF去除密码",
+        "信用卡账单解锁",
+        "贷款用银行对账单解锁",
+        "电子对账单去密码",
+        "对账单PDF无密码"
+      ]
+    },
+    "unlock-itr-pdf": {
+      "name": "解除 ITR PDF 密码",
+      "summary": "去掉 ITR-V 回执或 Form 16 PDF 的密码。",
+      "action": "移除密码",
+      "title": "免费解除ITR PDF密码：去除ITR-V密码，无需上传 | Fizzdoc",
+      "description": "免费去掉 ITR-V 回执 PDF 的密码，这样打开时不用输入 PAN 和出生日期。在浏览器里完成，不会上传任何内容。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "h1": "去掉 ITR-V PDF 的密码",
+      "lede": "所得税网站的 ITR-V 回执用你的 PAN 和出生日期加密。在你的设备上保存一份可以直接打开的副本，让你的税务信息保持私密。",
+      "steps": [
+        "添加 ITR-V 或其他所得税 PDF。",
+        "点击“移除密码”，按提示输入密码。",
+        "下载无需密码就能打开的副本。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "ITR-V PDF 的密码是什么？",
+          "你的 PAN（小写字母），后面紧跟 DDMMYYYY 格式的出生日期，中间没有空格：PAN 为 ABCDE1234F、1990 年 3 月 5 日出生，密码是 abcde1234f05031990。"
+        ],
+        [
+          "Form 16 或其他税务 PDF 也可以吗？",
+          "可以，只要你知道密码。Fizzdoc 不能猜密码，只能去掉你输入的密码。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "ITR-V密码",
+        "ITR回执PDF密码",
+        "Form 16 PDF去除密码",
+        "打开ITR PDF",
+        "所得税PDF解锁"
+      ]
+    },
+    "remove-video-background": {
+      "name": "去除视频背景",
+      "summary": "把人物从视频里抠出来，再放到纯色、模糊或照片背景前，声音也会保留。",
+      "action": "下载视频",
+      "title": "免费视频抠图：无需绿幕去除视频背景，无需上传 | Fizzdoc",
+      "description": "免费去除或更换视频背景，无需绿幕：可换成纯色、模糊或照片背景。保留声音，不会上传任何内容。手机和电脑上都能直接使用。没有广告，也没有水印。开源透明，随时可以查看代码。",
+      "h1": "去除视频的背景",
+      "lede": "不需要绿幕。每一帧都由 AI 在你自己的设备上处理，声音会保留，你可以在后面放纯色、模糊或一张照片。手机上处理短视频效果最好。",
+      "steps": [
+        "选择一个视频（MP4、WebM 或 MOV）。",
+        "以第一帧作为预览，选择放在后面的内容。",
+        "点击“下载视频”，处理每一帧期间请保持标签页打开。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "需要多长时间？",
+          "每一帧都在你自己的设备上处理，所以取决于设备的速度。带显卡的较新笔记本电脑或手机最快；较旧的手机处理几秒钟的视频可能要大约一分钟。开始之前，Fizzdoc 会显示一个预计时间。"
+        ],
+        [
+          "抠出的人物可以在视频编辑软件里用吗？",
+          "可以。选择“绿幕”，人物会保存在纯绿色背景上，视频编辑软件一键就能去掉（色键抠像）。浏览器支持时视频保存为 MP4，否则保存为 WebM。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "视频抠图",
+        "去除视频背景",
+        "更换视频背景",
+        "无绿幕视频抠像",
+        "透明背景视频"
+      ]
+    },
+    "remove-gif-background": {
+      "name": "去除 GIF 背景",
+      "summary": "逐帧把动图 GIF 的背景变透明或换成新颜色。",
+      "action": "下载 GIF",
+      "title": "免费去除GIF背景：制作透明背景动图 | Fizzdoc",
+      "description": "免费去除动图 GIF 的背景：每一帧都在你的设备上抠出来，并保存为透明或换色的 GIF。不会上传任何内容。手机和电脑上都能直接使用。没有广告，也没有水印。开源透明，随时可以查看代码。",
+      "h1": "去除 GIF 的背景",
+      "lede": "动图 GIF 的每一帧都由 AI 在你自己的设备上抠出来。可以保持透明，也可以换成纯色、模糊或一张照片，再保存成 GIF。",
+      "steps": [
+        "选择一个动图 GIF。",
+        "查看预览，选择放在后面的内容。",
+        "选择尺寸，然后点击“下载 GIF”。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "动画的节奏会保留吗？",
+          "会。每一帧都保留自己的延迟，新的 GIF 会和原来一样循环播放。"
+        ],
+        [
+          "为什么边缘比 PNG 更锐利一些？",
+          "GIF 的像素只能是完全透明或完全不透明，所以在透明背景上无法保留柔和的边缘。想要柔和边缘，请在后面选择颜色或照片，而不是“无”。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "去除GIF背景",
+        "透明GIF制作",
+        "GIF背景变透明",
+        "GIF抠图免费",
+        "更换动图背景"
+      ]
+    },
+    "make-background-white": {
+      "name": "白色背景",
+      "summary": "一步给任何照片换上干净的白色背景。",
+      "action": "下载图片",
+      "title": "免费照片换白底：照片背景变白，无需上传 | Fizzdoc",
+      "description": "直接在你的设备上免费把照片背景变成白色，适合网店商品图、头像和表单。原始分辨率，没有水印，不会上传。手机和电脑上都能直接使用。开源透明，随时可以查看代码。无需注册账号。",
+      "h1": "把照片背景变成白色",
+      "lede": "选一张照片，背景会自动变成纯白：适合网店商品图、头像和表单。AI 在你自己的设备上运行，照片保持原始分辨率。",
+      "steps": [
+        "选择一张照片。背景会立刻被去除并换成白色。",
+        "如有需要，可以修补某些地方、添加阴影，或者为网店商品图裁成正方形。",
+        "选择尺寸，然后点击“下载图片”。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "是纯白色吗？",
+          "是的。背景填充的是纯白色（#FFFFFF），这也是大多数网店和表单的要求。头发和毛发的边缘会被处理干净，自然融入白色。"
+        ],
+        [
+          "可以用来做护照或证件照吗？",
+          "它能给出纯白背景，但每个国家对尺寸、光线和姿势都有自己的规定。打印前请先核对；Fizzdoc 不保证能通过官方审核。"
+        ],
+        [
+          "可以改选别的颜色吗？",
+          "可以。在“背景”里可以换成任意颜色、原图的模糊背景、你自己的照片，或者不要背景，得到透明 PNG。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "照片换白底",
+        "背景变白",
+        "证件照白底",
+        "商品图白底",
+        "头像白色背景"
+      ]
+    },
+    "blur-background": {
+      "name": "背景虚化",
+      "summary": "让主体保持清晰，把后面的一切变柔和，像人像模式一样。",
+      "action": "下载图片",
+      "title": "免费照片背景虚化：原尺寸，无需上传 | Fizzdoc",
+      "description": "免费虚化照片背景，让人物或商品保持清晰。在你的设备上以原始分辨率运行，没有水印，不会上传。手机和电脑上都能直接使用。开源透明，随时可以查看代码。无需注册账号。操作简单，几秒就能完成。",
+      "h1": "虚化照片的背景",
+      "lede": "选一张照片，背景会变柔和，而人物、宠物或商品保持清晰，就像人像照片。AI 在你自己的设备上找出主体，照片保持原始分辨率。",
+      "steps": [
+        "选择一张照片。主体会被找出来，背景立刻被虚化。",
+        "修补 AI 漏掉的地方，或者换成纯色或另一张照片背景。",
+        "选择尺寸，然后点击“下载图片”。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "效果像人像模式吗？",
+          "效果类似：主体保持清晰，背景被虚化。它不会测量景深，所以主体后面的一切虚化程度都一样。"
+        ],
+        [
+          "照片会损失画质吗？",
+          "不会。照片保持原始分辨率，只有背景被柔化。你也可以另存一份较小的副本。"
+        ],
+        [
+          "可以完全去掉背景吗？",
+          "可以。在“背景”下选“无”得到透明 PNG，或选白色、任意颜色或另一张照片。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "背景虚化",
+        "照片背景虚化",
+        "在线人像模式",
+        "图片背景模糊免费",
+        "背景模糊编辑器"
+      ]
+    },
+    "whatsapp-sticker-maker": {
+      "name": "WhatsApp 贴纸制作",
+      "summary": "把任何照片做成贴纸：去掉背景，加白色描边，可直接用于 WhatsApp。",
+      "action": "下载贴纸",
+      "title": "免费WhatsApp贴纸制作：用照片做贴纸，无需上传 | Fizzdoc",
+      "description": "免费用任何照片制作 WhatsApp 贴纸：在你的设备上去除背景，得到带白色描边的 512×512 WebP。不会上传。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "h1": "用任何照片制作 WhatsApp 贴纸",
+      "lede": "选一张朋友、宠物或自己的照片。背景消失，加上白色的贴纸描边，就得到可直接用于 WhatsApp 的贴纸：512 × 512 的 WebP，透明背景，小于 100 KB。AI 在你自己的设备上运行。",
+      "steps": [
+        "选择一张照片。背景会被去除并加上贴纸描边。",
+        "需要的话添加文字或表情，修补某些地方，或者关掉描边。",
+        "下载贴纸（在 iPhone 上点“保存到相册”），然后在 WhatsApp 里打开“贴纸 › 创建”并选择它。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "怎样把贴纸添加到 WhatsApp？",
+          "没有网站能直接把贴纸加进 WhatsApp，所以最后一步要用 WhatsApp 自带的贴纸制作功能。在 Android 上，下载贴纸，然后在任意聊天里点表情按钮 › 贴纸 › 创建，从相册里选它。在 iPhone（iOS 17 或更高版本）上，点“保存到相册”，然后在聊天里点“贴纸 › 创建贴纸 › 使用照片”并选择它。点“发送”，WhatsApp 就会把它保存在你的贴纸托盘里。在电脑上，请把文件发到手机，再在手机上操作。"
+        ],
+        [
+          "这是 WhatsApp 做的吗？",
+          "不是。Fizzdoc 是独立的免费工具，与 WhatsApp 或 Meta 没有任何关联。WhatsApp 是其所有者的商标；这里使用这个名称只是为了说明贴纸的用途。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "WhatsApp贴纸制作",
+        "照片做贴纸",
+        "照片转WhatsApp贴纸",
+        "在线制作个人贴纸",
+        "透明贴纸WebP 512"
+      ]
+    },
+    "collage-maker": {
+      "name": "拼图制作",
+      "summary": "把 2 到 9 张照片放进一张图里，可设置间隙、圆角和文字。",
+      "action": "下载拼图",
+      "title": "免费照片拼图制作：无需上传，无水印 | Fizzdoc",
+      "description": "在浏览器里免费制作照片拼图：为 2 到 9 张照片选择布局，设置间隙、圆角和尺寸，还能加文字。无需上传，无需注册，没有水印。手机和电脑上都能直接使用。开源透明，随时可以查看代码。",
+      "h1": "制作照片拼图，不用上传照片",
+      "lede": "选 2 到 9 张照片，挑一个布局和形状（正方形、竖屏、A4 等），在每个格子里移动并缩放照片，再设置间隙、圆角、背景颜色和文字。全部在你的设备上完成。",
+      "steps": [
+        "选择 2 到 9 张照片。列表里的顺序就是拼图里的顺序。",
+        "选择布局和形状，移动并缩放每张照片，再设置间隙、圆角、背景和文字。",
+        "选择尺寸和格式，然后点击“下载拼图”。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "拼图最多可以放几张照片？",
+          "1 到 9 张。每种照片数量都有各自的布局，例如并排、上下堆叠、一张大图配几张小图，或者网格。如果添加超过 9 张，只会使用前 9 张。"
+        ],
+        [
+          "可以移动或缩放每张照片吗？",
+          "可以。打开“照片”，点一张照片选中它，然后拖动来选择格子里显示的部分，用“缩放”拉近。要交换照片，请在文件列表里调整它们的顺序。"
+        ],
+        [
+          "可以保存成哪些尺寸？",
+          "社交媒体用的正方形、竖版 4:5 和竖屏 9:16，宽屏 16:9，以及打印用的 A4：短边 1080 或 2160 像素，A4 为 300 dpi 下的 2480 像素。可保存为 JPG、PNG 或 WebP，没有水印。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "照片拼图制作",
+        "在线拼图免费",
+        "多张照片合成一张",
+        "图片九宫格制作",
+        "无水印照片拼图"
+      ]
+    },
+    "photo-editor": {
+      "name": "照片编辑器",
+      "summary": "直接在浏览器里裁剪、旋转、调亮，并给照片添加文字或表情。",
+      "action": "下载照片",
+      "title": "免费在线修图：裁剪、加文字和表情，无需上传注册 | Fizzdoc",
+      "description": "在浏览器里免费编辑照片：裁剪成正方形、4:5 或竖屏尺寸，调整光线和颜色，加滤镜、文字或表情。无需上传，无需注册，原尺寸保存。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "h1": "在线编辑照片，不用上传",
+      "lede": "裁成正方形或竖屏，旋转和翻转，调整亮度、对比度和颜色，一键选个滤镜，再添加文字或表情。日常修图都在你自己的设备上完成，按原尺寸保存。",
+      "steps": [
+        "选择一张照片。",
+        "裁剪、旋转、调整光线和颜色、选滤镜，或添加文字和表情。预览会随操作实时更新。",
+        "选择尺寸和格式，然后点击“下载照片”。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "编辑会降低画质吗？",
+          "不会比直接保存更多。每一处修改都是从你的原始照片重新绘制的，所以编辑不会层层叠加，照片也会按原尺寸保存，除非你选了较小的尺寸。JPG 和 WebP 以高质量保存；PNG 是无损的。"
+        ],
+        [
+          "手机照片里的位置信息会保留吗？",
+          "不会。保存的照片是只含图像的新文件，所以 GPS 位置、日期和手机型号等隐藏信息都不会带上。"
+        ],
+        [
+          "需要账号吗？",
+          "不需要。打开页面，选一张照片就能编辑。不用注册，什么都不会保存到别处，编辑多少张照片也没有限制。"
+        ],
+        [
+          "手机上能用吗？",
+          "可以。在手机上，照片显示在上方，工具在底部的工具栏里，在照片上左右拖动就能调整亮度、对比度、饱和度或色温。"
+        ],
+        [
+          "怎样把照片做成适合 Instagram 的正方形或 4:5？",
+          "打开“裁剪与旋转”，选“正方形”或“竖版 4:5”，再拖动照片，选择留在画面里的部分。也有“竖屏 9:16”和“宽屏 16:9”。"
+        ],
+        [
+          "可以添加印地语或其他语言的文字吗？",
+          "可以。可以用任何语言输入：“可爱”“温馨”和“大字”样式包含印地语（天城文）字母，其他文字，例如孟加拉语、泰米尔语或泰卢固语，会使用你设备自带的字体。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "在线修图",
+        "照片裁剪成正方形",
+        "给照片加文字",
+        "在线照片滤镜",
+        "不上传的修图工具"
+      ]
+    },
+    "qr-code-generator": {
+      "name": "二维码生成器",
+      "summary": "制作带样式的二维码，可用于链接、UPI、Wi-Fi、名片或 WhatsApp，还能加上你的 Logo。",
+      "action": "下载二维码",
+      "title": "免费二维码生成器：可加Logo，支持UPI和Wi-Fi | Fizzdoc",
+      "description": "免费制作带 Logo、颜色和边框的二维码，适用于链接、UPI 付款、Wi-Fi、名片或 WhatsApp。永不过期，无需注册，不上传。手机和电脑上都能直接使用。",
+      "h1": "免费制作带 Logo 的二维码",
+      "lede": "输入链接、UPI ID、Wi-Fi 登录信息、名片或 WhatsApp 号码，再设计二维码样式：点和角的形状、颜色和渐变、你的 Logo 以及“扫我”边框。可下载为 PNG、SVG、JPG、WebP 或 PDF。二维码永不过期，你输入或上传的任何内容都不会离开你的设备。",
+      "steps": [
+        "选择二维码要放什么内容（链接、UPI、Wi-Fi、名片、WhatsApp 等），并填写详细信息。",
+        "选一个模板，或自己设置形状、颜色、Logo 和边框。预览会随操作实时更新。",
+        "选择格式和尺寸，然后点击“下载二维码”。"
+      ],
+      "faq": [
+        [
+          "二维码会过期吗？",
+          "不会。它是静态码：所有内容都直接写在码里，所以只要里面的链接、UPI ID 或 Wi-Fi 密码有效，它就一直能用。没有任何账号、订阅或跳转可以让它失效。"
+        ],
+        [
+          "可以统计扫描次数，或之后更改链接吗？",
+          "不可以，这是有意为之。扫描次数和可编辑（“动态”）二维码需要一台所有扫描都要经过的服务器，那样就能看到谁扫了你的码。Fizzdoc 在你的设备上生成二维码，永远看不到它。"
+        ],
+        [
+          "加了 Logo 还能扫出来吗？",
+          "能。加了 Logo 后会使用最强的纠错级别（H），即使码有最多 30% 被遮住，手机也能读取。请保持 Logo 为默认大小或更小，保持浅色背景上的深色点，打印前先用手机测试。"
+        ],
+        [
+          "应该按多大尺寸打印？",
+          "近距离扫描的码至少 2 厘米宽；海报大约是扫描距离的十分之一（3 米远需要 30 厘米的码）。打印请下载 SVG 或 PDF：任何尺寸下都保持清晰。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "二维码生成器",
+        "带Logo的二维码",
+        "UPI收款码生成",
+        "Wi-Fi二维码生成",
+        "免费二维码不过期"
+      ]
+    },
+    "qr-code-scanner": {
+      "name": "二维码和条形码扫描",
+      "summary": "用摄像头或照片读取二维码或条形码，离线也能用。",
+      "action": "扫描",
+      "title": "免费二维码条形码扫描：摄像头或图片识别 | Fizzdoc",
+      "description": "免费用摄像头、照片或截图扫描二维码和条形码。可以连接 Wi-Fi、打开链接、保存联系人。离线可用，不上传任何内容。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "h1": "扫描二维码或条形码，用摄像头或照片都行",
+      "lede": "把摄像头对准二维码，或选一张照片，或粘贴截图。Fizzdoc 能读取二维码和条形码（EAN、UPC、Code 128、Data Matrix、PDF417、Aztec 等），一张图里有多个也行，并在你打开之前显示每个码里的内容。离线可用，内容不会离开你的设备。",
+      "steps": [
+        "点击“使用摄像头”并对准二维码，或选一张照片，或粘贴截图。",
+        "找到的每个码都会被框出，并列出其中的内容。",
+        "打开链接、复制 Wi-Fi 密码、保存联系人或用 UPI 付款，也可以直接复制文字。"
+      ],
+      "faq": [
+        [
+          "扫描陌生的二维码安全吗？",
+          "Fizzdoc 会显示每个码的完整文字，也不会自动打开链接，所以你可以先看看它指向哪里。要留意外形相似的网址，以及在你以为是收款时却要求你付款的 UPI 码。"
+        ],
+        [
+          "能读取哪些码？",
+          "二维码（包括 Micro QR）、Data Matrix、Aztec、PDF417，以及条形码：EAN-13、EAN-8、UPC-A、UPC-E、Code 128、Code 39、Code 93、Codabar、ITF 和 DataBar。一张图里有多个码也能找出来。"
+        ],
+        [
+          "离线能用吗？",
+          "能。页面联网打开过一次后，扫描器不用联网，摄像头和照片都能用。"
+        ],
+        [
+          "为什么摄像头没有启动？",
+          "浏览器询问时请允许访问摄像头。如果你之前选了拒绝，请点地址栏旁的锁形图标重新允许。你也可以随时改为选择照片。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "二维码扫描",
+        "在线扫描二维码",
+        "在线条形码扫描免费",
+        "截图识别二维码",
+        "离线二维码扫描器"
+      ]
+    },
+    "wifi-qr-code-generator": {
+      "name": "Wi-Fi 二维码生成器",
+      "summary": "访客扫码就能连上你的 Wi-Fi，不用输入密码。",
+      "action": "下载二维码",
+      "title": "免费Wi-Fi二维码生成器：扫码连Wi-Fi，无需上传 | Fizzdoc",
+      "description": "免费制作 Wi-Fi 二维码：访客用手机相机扫描，不用输入密码就能连接。可加 Logo 和边框。不会上传任何内容。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "h1": "制作 Wi-Fi 二维码，扫码即连",
+      "lede": "输入网络名称和密码，访客把手机相机对准二维码就能连上。用你的 Logo 和“加入 Wi-Fi”边框设计样式，打印出来放在咖啡馆、办公室、商店或家里。密码不会离开你的设备：二维码在你的浏览器里生成。",
+      "steps": [
+        "输入网络名称（SSID）和密码，并选择加密类型（几乎都选 WPA）。",
+        "选一个模板，或设置颜色、Logo 和边框。页面会检测这个码能否扫出来。",
+        "下载 PNG 或 PDF 打印出来，或者分享。"
+      ],
+      "faq": [
+        [
+          "访客怎样使用 Wi-Fi 二维码？",
+          "他们打开手机相机（或 Google 智能镜头）对准二维码。iPhone 和 Android 手机都会显示“加入网络”；点一下就能连上，不用输入密码。"
+        ],
+        [
+          "把 Wi-Fi 密码放进二维码安全吗？",
+          "二维码里包含密码，所以任何能扫它的人都能加入，就像他们能看到密码一样。请放在你本来就愿意分享密码的地方，也可以考虑另设一个访客网络。Fizzdoc 看不到密码：二维码在你的设备上生成。"
+        ],
+        [
+          "应该选哪种加密类型？",
+          "WPA 涵盖 WPA、WPA2 和 WPA3，几乎所有路由器都用它。只有很老的路由器才选 WEP，开放网络选“无密码”。如果你的网络名称不广播，请勾选“隐藏网络”。"
+        ],
+        [
+          "二维码会过期吗？",
+          "不会。码里的所有内容都直接写在码本身里，所以只要里面的信息有效，它就一直能用。没有任何账号、订阅或跳转可以让它失效。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "Wi-Fi二维码生成器",
+        "用二维码分享Wi-Fi密码",
+        "扫码连Wi-Fi",
+        "咖啡馆访客Wi-Fi二维码",
+        "带Logo的WiFi二维码"
+      ]
+    },
+    "upi-qr-code-generator": {
+      "name": "UPI 二维码生成器",
+      "summary": "为你的 UPI ID 生成收款二维码，Google Pay、PhonePe、Paytm 和 BHIM 都能扫。",
+      "action": "下载二维码",
+      "title": "免费UPI二维码生成器：GPay、PhonePe、Paytm通用 | Fizzdoc",
+      "description": "免费为你的店铺或生意制作 UPI 收款二维码：填入 UPI ID、名称和可选的固定金额。所有 UPI 应用都能用。无需注册，不上传。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "h1": "免费制作 UPI 收款二维码",
+      "lede": "输入你的 UPI ID 和名称，也可以加上固定金额和备注，就能得到 Google Pay、PhonePe、Paytm、BHIM 和其他所有 UPI 应用都能扫的收款二维码。再加上你的 Logo 和“用 UPI 付款”边框放在柜台。不用注册银行或应用，你的信息只留在你的设备上。",
+      "steps": [
+        "输入你的 UPI ID（如 name@okhdfcbank）和付款人看到的名称。如果每笔付款金额相同，再加上金额和备注。",
+        "选择“UPI 付款边框”模板，或设置你自己的颜色和 Logo。",
+        "下载 PNG 或 PDF 打印出来放在柜台，或者分享。"
+      ],
+      "faq": [
+        [
+          "这个 UPI 二维码能用于 Google Pay、PhonePe 和 Paytm 吗？",
+          "能。它使用 NPCI 定义的标准 UPI 付款链接（upi://pay），所有 UPI 应用都能读取。付款会直接进入码里的 UPI ID。"
+        ],
+        [
+          "可以固定金额吗？",
+          "可以：输入金额，应用打开时就会自动填好。留空则由付款人自己输入金额，适合店铺柜台。"
+        ],
+        [
+          "安全吗？",
+          "码里只有你的 UPI ID、名称和你设定的金额：没有 PIN 或银行信息。打印前请用你自己的 UPI 应用扫一下，核对显示的名称。Fizzdoc 看不到你的信息。"
+        ],
+        [
+          "二维码会过期吗？",
+          "不会。码里的所有内容都直接写在码本身里，所以只要里面的信息有效，它就一直能用。没有任何账号、订阅或跳转可以让它失效。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "UPI二维码生成器",
+        "店铺Google Pay收款码",
+        "PhonePe二维码生成",
+        "带金额的UPI收款码",
+        "Paytm商户二维码"
+      ]
+    },
+    "whatsapp-qr-code-generator": {
+      "name": "WhatsApp 二维码生成器",
+      "summary": "生成一个二维码，打开与你号码的 WhatsApp 聊天，并带上准备好的消息。",
+      "action": "下载二维码",
+      "title": "免费WhatsApp二维码生成器：扫一下就聊天 | Fizzdoc",
+      "description": "免费制作 WhatsApp 二维码，扫描后打开与你号码的聊天并带上现成的消息。适合店铺、菜单和名片。无需注册，不上传。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "h1": "制作一扫就能开聊的 WhatsApp 二维码",
+      "lede": "输入带国家区号的 WhatsApp 号码，也可以加一条消息，比如“你好，我想下单”。扫码的人会打开与你的聊天，消息已经打好。再用你的 Logo 和边框设计样式，用在店铺、菜单、名片或包装上。",
+      "steps": [
+        "输入带国家区号的号码（如 +91 98765 43210）和可选的现成消息。",
+        "选一个模板，或设置颜色、聊天图标或你的 Logo，以及边框。",
+        "下载 PNG、SVG 或 PDF 打印或分享。"
+      ],
+      "faq": [
+        [
+          "WhatsApp 二维码是怎么工作的？",
+          "它包含一个带有你的号码和消息的 wa.me 链接。扫描后会打开 WhatsApp（或 WhatsApp Business），进入与你的聊天，消息已经输入好，随时可以发送。"
+        ],
+        [
+          "支持 WhatsApp Business 吗？",
+          "支持。同一个链接可以打开 WhatsApp 和 WhatsApp Business 号码的聊天。"
+        ],
+        [
+          "需要国家区号吗？",
+          "需要，一定要加（印度是 91）。空格、短横线和加号会自动去掉。"
+        ],
+        [
+          "二维码会过期吗？",
+          "不会。码里的所有内容都直接写在码本身里，所以只要里面的信息有效，它就一直能用。没有任何账号、订阅或跳转可以让它失效。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "WhatsApp二维码生成器",
+        "WhatsApp聊天二维码",
+        "wa.me二维码",
+        "WhatsApp Business二维码",
+        "扫码打开WhatsApp聊天"
+      ]
+    },
+    "vcard-qr-code-generator": {
+      "name": "名片 (vCard) 二维码生成器",
+      "summary": "生成二维码，把你的姓名、电话、邮箱和公司保存到手机通讯录。",
+      "action": "下载二维码",
+      "title": "免费vCard名片二维码生成器：无需上传 | Fizzdoc",
+      "description": "免费为你的名片制作 vCard 二维码：扫描后会把姓名、电话、邮箱、公司和网站保存到通讯录。无需注册，不上传。手机和电脑上都能直接使用。没有广告，也没有水印。开源透明，随时可以查看代码。",
+      "h1": "制作名片 (vCard) 二维码",
+      "lede": "填写姓名、电话、邮箱、公司、职位、网站和地址，就能得到一个二维码，一点就能把你保存到手机通讯录。可以放在名片、邮件签名、工牌和展台上。你的信息在你的设备上转成二维码，永远不会上传。",
+      "steps": [
+        "填写要分享的信息：姓名、电话、邮箱、公司、职位、网站、地址。",
+        "选一个模板，或设置颜色、你的 Logo 和边框。",
+        "下载 SVG 或 PDF 用于印在名片上，或下载 PNG 用于屏幕。"
+      ],
+      "faq": [
+        [
+          "有人扫描 vCard 二维码时会发生什么？",
+          "手机会显示你的名片，并带有“添加到通讯录”按钮。每台 iPhone 和 Android 相机都能读取这里使用的 vCard 3.0 格式。"
+        ],
+        [
+          "为什么我的 vCard 二维码这么密？",
+          "每项信息都会给二维码增加文字。不需要的字段请留空，Logo 保持小一些，并打印到至少 2.5 厘米宽，手机才容易读取。"
+        ],
+        [
+          "之后可以更新信息吗？",
+          "已经打印的码不行：信息是写在码里的。信息变了就重新做一个码；免费，只要一分钟。"
+        ],
+        [
+          "二维码会过期吗？",
+          "不会。码里的所有内容都直接写在码本身里，所以只要里面的信息有效，它就一直能用。没有任何账号、订阅或跳转可以让它失效。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "vCard二维码生成器",
+        "名片二维码",
+        "联系人二维码",
+        "保存联系人二维码",
+        "电子名片二维码"
+      ]
+    },
+    "passport-photo-maker": {
+      "name": "护照与证件照制作",
+      "summary": "制作 35×45 mm 或 2×2 英寸的白底护照照片，并生成打印版面。",
+      "action": "下载照片",
+      "title": "免费证件照制作：护照照片35x45、2x2，无需上传 | Fizzdoc",
+      "description": "在浏览器里免费制作护照、签证或证件照：印度/英国/申根 35x45 mm，美国/OCI 2x2 英寸，白底，300 DPI 打印版面和 KB 限制。不上传。手机和电脑上都能直接使用。",
+      "h1": "制作护照或证件照，不用上传",
+      "lede": "裁成准确的护照和签证尺寸，在你的设备上换成纯白或浅蓝背景，并导出 300 DPI 的照片或 4×6 英寸 / A4 的打印版面。",
+      "steps": [
+        "从手机或电脑上选一张清晰的正面照片。",
+        "选择你所在国家的预设，把头部对齐到参考框里，也可以选择把背景去成白色。",
+        "选择单张照片（可选 20 到 100 KB 的大小限制）或 4×6 英寸 / A4 的打印版面，然后点击“下载照片”。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "包含哪些护照和签证尺寸？",
+          "印度护照（35 × 45 mm）、美国护照和签证（2 × 2 英寸）、英国和申根签证（35 × 45 mm）、印度 OCI（2 × 2 英寸），以及印度 PAN 和表格照片（25 × 35 mm），全部以 300 DPI 导出。"
+        ],
+        [
+          "可以在一张版面上打印多张吗？",
+          "可以。把输出版面切换成 4 × 6 英寸或 A4，就能以 300 DPI 平铺多张，并带有浅色裁切线。"
+        ],
+        [
+          "可以让 JPG 小于 20 KB 或 50 KB 来满足在线表单吗？",
+          "可以。在单张照片上选择“小于 20 KB”“小于 50 KB”或“小于 100 KB”，就能满足严格的政府表单上传限制。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "证件照在线制作免费",
+        "35x45证件照制作",
+        "护照照片白底",
+        "印度护照照片制作",
+        "2x2签证照片制作"
+      ]
+    },
+    "exif-viewer-remover": {
+      "name": "EXIF 查看与删除",
+      "summary": "查看相机、日期和 GPS 位置标签，然后清除所有元数据。",
+      "action": "删除元数据",
+      "title": "免费EXIF查看和元数据删除：无需上传 | Fizzdoc",
+      "description": "在浏览器里免费查看并删除 JPG、PNG 和 WebP 照片中的 EXIF、GPS 位置、相机型号和日期元数据。支持批量处理，不上传任何内容。手机和电脑上都能直接使用。",
+      "h1": "查看并删除照片的 EXIF 和 GPS 数据，不用上传",
+      "lede": "用通俗的话查看隐藏的相机、日期和 GPS 位置标签，然后无损地清除一张或一批照片的所有元数据。",
+      "steps": [
+        "从手机或电脑上选择一张或多张照片。",
+        "查看找到的相机、日期或 GPS 位置标签（不会加载任何外部地图）。",
+        "点击“删除元数据”，下载已清除所有 EXIF 和 GPS 的干净副本。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "删除 EXIF 会降低 JPEG 画质吗？",
+          "不会。对于 JPEG 文件，Fizzdoc 只清除元数据段（EXIF、XMP、IPTC 和注释），原始图像像素保持不变。"
+        ],
+        [
+          "可以一次清理多张照片吗？",
+          "可以。选择多张照片，就能清除它们全部的元数据，并下载成一个 ZIP 文件。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "EXIF查看器",
+        "删除照片EXIF信息",
+        "去除图片GPS位置信息",
+        "照片元数据清除",
+        "不上传查看图片EXIF"
+      ]
+    },
+    "redact-image": {
+      "name": "图片打码",
+      "summary": "把人脸、文字和敏感区域永久涂黑或模糊。",
+      "action": "下载打码后的图片",
+      "title": "免费图片打码：模糊或涂黑区域，无需上传 | Fizzdoc",
+      "description": "在浏览器里免费把照片中的人脸、车牌、地址和隐私信息永久模糊或涂黑。支持键盘操作，不上传任何内容。手机和电脑上都能直接使用。没有广告，也没有水印。开源透明，随时可以查看代码。",
+      "h1": "模糊或涂黑图片的部分区域，不用上传",
+      "lede": "在你的设备上，用实心黑框或永久模糊盖住敏感区域。导出时像素会被合并，EXIF 元数据也会被删除。",
+      "steps": [
+        "从你的设备选择一张照片。",
+        "选“黑框”或“模糊”，然后在敏感区域上拖动（也可以点“添加方框”，用方向键移动）。",
+        "点击“下载打码后的图片”，保存已永久合并的副本。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "别人之后能撤销模糊或黑框吗？",
+          "不能。Fizzdoc 会把打码直接合并进导出图片的像素里，并删除 EXIF 元数据。"
+        ],
+        [
+          "图片打码工具可以用键盘操作吗？",
+          "可以。点“添加方框”，然后用方向键（按住 Shift 步幅更大）移动，用 + / - 调整大小，按 Delete 删除方框。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "图片打码",
+        "照片人脸模糊免费",
+        "图片文字涂黑",
+        "不上传的照片打码",
+        "隐藏图片敏感信息"
+      ]
+    },
+    "document-scanner": {
+      "name": "文档扫描",
+      "summary": "用摄像头或照片扫描纸质文档，校正边角、应用滤镜，并保存为 PDF。",
+      "action": "下载 PDF",
+      "title": "免费文档扫描：照片转清晰PDF，浏览器内完成 | Fizzdoc",
+      "description": "用摄像头或照片把纸质文档扫描成整洁的多页 PDF，自带透视校正和滤镜。免费，可离线使用，不上传任何内容。手机和电脑上都能直接使用。没有广告，也没有水印。开源透明，随时可以查看代码。",
+      "keywords": [
+        "在线文档扫描免费",
+        "照片转PDF扫描不上传",
+        "纸质文件扫描成PDF",
+        "文档透视矫正PDF",
+        "扫描全能王替代品免费"
+      ]
+    },
+    "video-editor": {
+      "name": "视频编辑器",
+      "summary": "裁剪、静音、调大音量、旋转、提取音频，或压缩 MP4 和 WebM 片段。",
+      "action": "导出视频",
+      "title": "免费视频编辑：在线裁剪、静音、旋转、压缩 | Fizzdoc",
+      "description": "在浏览器里裁剪、静音、调大音量、旋转、提取音频或压缩 MP4 和 WebM 视频。免费，可离线使用，不上传，没有水印。手机和电脑上都能直接使用。开源透明，随时可以查看代码。",
+      "keywords": [
+        "免费视频剪辑不上传",
+        "在线裁剪视频免费",
+        "浏览器里视频静音",
+        "MP4视频旋转免费",
+        "在线调大视频音量"
+      ]
+    },
+    "compress-video": {
+      "name": "压缩视频",
+      "summary": "把 MP4、MOV 或 WebM 视频压缩到 16 MB，适合发 WhatsApp，或压到任意目标大小。",
+      "action": "压缩视频",
+      "title": "免费视频压缩：MP4压缩到16MB，适合WhatsApp | Fizzdoc",
+      "description": "直接在浏览器里把 MP4、MOV 和 WebM 视频压缩到 16 MB 以内发 WhatsApp，或压到任意目标大小。免费，保护隐私，不上传，没有水印。手机和电脑上都能直接使用。",
+      "keywords": [
+        "视频压缩发WhatsApp",
+        "MP4压缩到16MB免费",
+        "在线缩小视频文件大小",
+        "不上传的视频压缩",
+        "浏览器里减小视频体积"
+      ]
+    },
+    "extract-audio-from-video": {
+      "name": "提取视频音频",
+      "summary": "把 MP4、MOV 或 WebM 视频里的音轨提取成 M4A、MP3 或 WAV。",
+      "action": "提取音频",
+      "title": "免费提取视频音频：MP4转M4A、MP3或WAV | Fizzdoc",
+      "description": "直接在浏览器里把 MP4、WebM 或 MOV 视频中的音轨提取成 M4A、MP3 或 WAV。免费，保护隐私，不上传，可离线使用。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "keywords": [
+        "免费提取视频音频",
+        "MP4转MP3不上传",
+        "视频转M4A免费",
+        "浏览器里去掉MP4画面留声音",
+        "在线保存视频声音"
+      ]
+    },
+    "merge-videos": {
+      "name": "合并视频",
+      "summary": "拼接多个 MP4、MOV 或 WebM 片段，可调速、倒放，或调整成 9:16。",
+      "action": "合并并导出",
+      "title": "免费合并视频：拼接MP4片段，调速和倒放 | Fizzdoc",
+      "description": "在浏览器里合并多个 MP4、MOV 或 WebM 片段，可改变视频速度、倒放，或调整成适合 Reels 和 Shorts 的 9:16。免费，不上传。手机和电脑上都能直接使用。",
+      "keywords": [
+        "在线合并视频免费不上传",
+        "浏览器里拼接MP4",
+        "在线视频变速免费",
+        "视频倒放无水印",
+        "本地合并视频文件"
+      ]
+    },
+    "video-for-reels": {
+      "name": "调整视频尺寸适配 Reels",
+      "summary": "把 MP4、MOV 或 WebM 片段调整成 Reels 和 Shorts 用的 9:16，或 1:1 正方形，可裁剪或加边。",
+      "action": "导出视频",
+      "title": "免费视频改9:16：适配Reels和Shorts，1:1方形 | Fizzdoc",
+      "description": "直接在浏览器里把 MP4、MOV 或 WebM 视频调整成适合 Reels 和 Shorts 的 9:16，或 1:1 正方形，可裁剪或加边。免费，可离线使用，不上传。",
+      "keywords": [
+        "视频改成9:16免费",
+        "制作Reels视频",
+        "横屏视频转竖屏",
+        "视频裁剪成1:1方形",
+        "视频比例转换在线"
+      ]
+    },
+    "add-text-to-video": {
+      "name": "给视频添加文字",
+      "summary": "给 MP4 或 WebM 添加定时字幕或标题，设置淡入淡出，并混入背景音乐。",
+      "action": "导出视频",
+      "title": "免费视频加文字：定时字幕、淡入淡出和音乐 | Fizzdoc",
+      "description": "在浏览器里给 MP4、MOV 和 WebM 视频添加定时文字、淡入淡出或背景音乐。免费，可离线使用，不上传，没有水印。手机和电脑上都能直接使用。开源透明，随时可以查看代码。",
+      "keywords": [
+        "视频加文字无水印",
+        "视频添加定时字幕",
+        "视频淡入淡出在线",
+        "MP4加字幕不上传",
+        "给视频加标题本地处理"
+      ]
+    },
+    "add-music-to-video": {
+      "name": "给视频添加音乐",
+      "summary": "给 MP4、MOV 或 WebM 视频混入背景音乐，每个音轨都有音量滑块和淡入淡出。",
+      "action": "导出视频",
+      "title": "免费视频加音乐：混音、调音量和淡入淡出 | Fizzdoc",
+      "description": "直接在浏览器里给 MP4、MOV 或 WebM 视频混入背景音乐，每个音轨可调音量，并有平滑的淡入淡出。免费，不上传。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "keywords": [
+        "在线给视频加音乐免费",
+        "MP4混入背景音乐",
+        "给视频加歌曲无水印",
+        "免费调整视频和音乐音量",
+        "浏览器里给视频配MP3"
+      ]
+    },
+    "video-filters-effects": {
+      "name": "视频滤镜与特效",
+      "summary": "应用颜色滤镜、转场、贴纸、画中画、配音和变声特效。",
+      "action": "导出视频",
+      "title": "免费视频滤镜特效：画中画、贴纸、变声 | Fizzdoc",
+      "description": "在浏览器里给 MP4 和 WebM 应用视频滤镜、转场、贴纸、画中画、配音和变声特效。免费，不上传。手机和电脑上都能直接使用。没有广告，也没有水印。开源透明，随时可以查看代码。",
+      "keywords": [
+        "在线视频滤镜免费不上传",
+        "浏览器画中画视频编辑",
+        "给视频加贴纸无水印",
+        "视频转场特效在线免费",
+        "MP4电影感滤镜本地处理"
+      ]
+    },
+    "video-voiceover": {
+      "name": "视频配音与变声",
+      "summary": "为 MP4 或 WebM 录制或添加配音，内置尖声、低沉、机器人和回声特效。",
+      "action": "导出视频",
+      "title": "免费视频配音：在线录音和变声 | Fizzdoc",
+      "description": "在浏览器里为 MP4 和 WebM 视频录制配音或添加音频，内置变声特效（低沉、尖声、机器人、回声）。免费，不上传。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "keywords": [
+        "在线给视频配音免费",
+        "浏览器视频变声",
+        "MP4录制旁白不上传",
+        "视频尖声低沉机器人变声",
+        "本地视频配音无水印"
+      ]
+    },
+    "notepad": {
+      "name": "记事本",
+      "summary": "用纯文本或 Markdown 写笔记，实时预览，保存在你的浏览器里。",
+      "action": "另存为 PDF",
+      "title": "免费在线记事本：Markdown预览，无需注册 | Fizzdoc",
+      "description": "免费在线记事本：写纯文本或 Markdown，边写边看预览，可保存为 PDF、HTML 或 .md。笔记留在你的浏览器里，无需注册。手机和电脑上都能直接使用。没有广告，也没有水印。",
+      "h1": "带 Markdown 预览的在线记事本",
+      "lede": "写一条快速笔记、一份待办清单或一整篇文档。可以用纯文本，也可以用 Markdown 来写标题、列表、清单、表格、代码和 Mermaid 图表，输入时旁边就能看到效果。笔记保存在这台设备的这个浏览器里，你写的内容不会离开它。",
+      "steps": [
+        "开始输入。上面的按钮可以帮你添加粗体、列表、清单、链接和表格。",
+        "在文字旁边查看预览，也可以切换成“编写”或“预览”单独查看。",
+        "把笔记下载为 .md、.txt 或 .html，或者保存为 PDF。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "我的笔记保存在哪里？",
+          "输入时就保存在这台设备的这个浏览器里。没有账号，别处也没有副本，所以清除浏览器数据会把笔记删掉，也不会出现在你的其他设备上。需要保留的内容请下载一份副本。"
+        ],
+        [
+          "什么是 Markdown？",
+          "一种给纯文本排版的简单方法：# 表示标题，两侧加 ** 表示粗体，- 表示列表项，- [ ] 表示复选框。文字上方的按钮会帮你输入，预览会显示结果。不用这些符号的纯文本也可以。"
+        ],
+        [
+          "支持哪些 Markdown？",
+          "GitHub 风格的 Markdown：标题、粗体、斜体、删除线、无序、有序和待办列表、链接、引用、表格、代码块和分隔线。标记为 mermaid 的代码块会变成图表。网上的图片不会加载，因为这个页面从不连接到任何地方。"
+        ],
+        [
+          "会拖慢我的手机吗？",
+          "不会。它只是一个纯文本框，而且只有在你停下输入时才会绘制预览。只有笔记里有图表时才会加载图表库。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "在线记事本免费",
+        "带实时预览的Markdown编辑器",
+        "自动保存的记事本",
+        "免注册在线文本编辑器",
+        "写笔记并保存为PDF"
+      ]
+    }
+  }
+}

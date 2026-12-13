@@ -54,13 +54,13 @@
 </p>
 
 <p align="center">
-  <a href="https://fizzdoc.com/"><strong>打开 Fizzdoc →</strong></a> &nbsp;·&nbsp;
+  <a href="https://fizzdoc.com/zh/"><strong>打开 Fizzdoc →</strong></a> &nbsp;·&nbsp;
   <a href="../../README.md#all-96-tools"><strong>全部工具（English）</strong></a> &nbsp;·&nbsp;
   <a href="#docker-自行部署">自行部署</a>
 </p>
 
 <p align="center">
-  <a href="https://fizzdoc.com/"><img src="../assets/hero.png" width="960" alt="浅色和深色模式下的 Fizzdoc"></a>
+  <a href="https://fizzdoc.com/zh/"><img src="../assets/hero.png" width="960" alt="浅色和深色模式下的 Fizzdoc"></a>
 </p>
 
 ## 为什么选 Fizzdoc
@@ -84,7 +84,7 @@
 - **音频和视频:** 无损剪切和拼接 MP3/M4A、语音转文字和字幕、视频编辑、视频压缩和合并、给视频添加音乐或文字
 - **更多:** 二维码生成器（UPI、Wi-Fi、WhatsApp、vCard）和扫描器、支持图表的 Markdown 记事本
 
-所有工具请见 [English README](../../README.md#all-96-tools) 或 [fizzdoc.com](https://fizzdoc.com/)。
+所有工具请见 [English README](../../README.md#all-96-tools) 或 [fizzdoc.com](https://fizzdoc.com/zh/)。
 
 ## Docker 自行部署
 

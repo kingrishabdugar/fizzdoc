@@ -1,0 +1,4583 @@
+{
+  "ui": {
+    "nav.label": "주 메뉴",
+    "nav.home": "Fizzdoc 홈",
+    "nav.theme": "색 테마 바꾸기",
+    "nav.star": "스타",
+    "nav.starAria": "GitHub에서 Fizzdoc에 스타 누르기",
+    "lang.label": "언어",
+    "lang.tip": "다른 언어가 편하신가요? 여기서 고르세요.",
+    "lang.tipClose": "닫기",
+    "footer.about": "개인정보를 지키는 문서 도구입니다. 파일은 내 기기에서만 처리되고 업로드되지 않아요.",
+    "footer.license": "오픈 소스 (Apache-2.0)",
+    "footer.licenses": "서드파티 라이선스",
+    "footer.builtOn": "qpdf, pdf.js, pdf-lib, ONNX Runtime, Whisper 기반",
+    "star.title": "무료 오픈 소스, 앞으로도 계속",
+    "star.text": "광고도 계정도 없고, 파일을 들여다보는 서버도 없어요. Fizzdoc이 시간을 아껴 드렸다면 GitHub 스타 하나가 더 많은 사람이 찾는 데 도움이 돼요.",
+    "star.button": "GitHub에서 Fizzdoc에 스타 누르기",
+    "star.hero": "GitHub 스타",
+    "share.button": "Fizzdoc 공유하기",
+    "share.title": "필요한 사람이 떠오르나요? Fizzdoc을 공유해 보세요.",
+    "share.nudge": "도움이 되셨나요? 필요한 친구에게 공유해 주세요.",
+    "share.message": "{name}: 무료이고, 브라우저에서 바로 쓸 수 있고, 파일은 업로드되지 않아요.",
+    "share.on": "{network}에 공유",
+    "share.email": "이메일로 공유",
+    "share.copy": "링크 복사",
+    "share.copied": "링크를 복사했어요",
+    "star.nudge": "Fizzdoc이 도움이 되셨나요? {link} 무료이고, 다른 사람들이 찾는 데 도움이 돼요.",
+    "star.nudgeLink": "★ GitHub에서 스타 누르기",
+    "format.pdf": "PDF",
+    "format.word": "Word",
+    "format.excel": "Excel",
+    "format.powerpoint": "PowerPoint",
+    "format.image": "이미지",
+    "group.title": "{format} 도구",
+    "home.eyebrow": "업로드 0바이트 · 오픈 소스 · 영원히 무료",
+    "home.cta": "PDF 합치기",
+    "home.browse": "도구 {n}개 모두 보기",
+    "home.formats": "지원하는 형식",
+    "home.google": "+ Google 문서, 스프레드시트, 슬라이드",
+    "search.label": "도구 검색",
+    "search.placeholder": "도구 {n}개 검색, 예: PDF 용량 줄이기",
+    "search.count": "일치하는 도구 {n}개",
+    "search.none": "맞는 도구가 없어요. “PDF”, “이미지”, “오디오”로 검색해 보세요.",
+    "home.chip": "이 기기에서 처리돼요",
+    "home.createTitle": "편집하고 만들기",
+    "home.createLede": "사진을 고치고, 콜라주를 만들고, 배경을 지우거나 스티커로 만들어 보세요. 전부 내 기기에서 처리돼요.",
+    "home.toolsTitle": "모든 도구, 기본이 비공개",
+    "home.toolsLede": "도구를 고르세요. 파일은 이 기기에서 처리되고 서버에는 닿지 않아요.",
+    "home.whatTitle": "{name}이란?",
+    "tool.eyebrow": "영원히 무료 · 내 기기에서 실행 · 업로드 0바이트",
+    "tool.uses": "이럴 때도 좋아요",
+    "tool.how": "{tool} 사용 방법",
+    "tool.more": "다른 비공개 도구",
+    "crumbs.label": "탐색 경로",
+    "faq.title": "자주 묻는 질문",
+    "proof.title": "설계부터 비공개, 직접 확인도 가능해요",
+    "proof.lede": "업로드할 곳이 없으니 파일은 절대 업로드되지 않아요.",
+    "proof.noUpload": "업로드 단계가 없어요",
+    "proof.noUploadText": "파일은 이 브라우저 탭 안에서 읽고 저장돼요. 파일을 받을 서버가 없어요.",
+    "proof.csp": "브라우저가 강제해요",
+    "proof.cspText": "이 페이지의 콘텐츠 보안 정책(CSP)은 이 사이트로의 연결만 허용하고, 이 사이트는 앱 자체만 제공해요.",
+    "proof.check": "직접 확인해 보세요",
+    "proof.checkText": "개발자 도구를 열고 네트워크 탭을 보면서 작업을 실행해 보세요. 문서를 보내는 요청은 없어요.",
+    "proof.open": "오픈 소스",
+    "proof.openText": "모든 코드는 {github}에 공개되어 있고, {engines} 기반이에요.",
+    "ws.choosePdf": "PDF 파일 선택",
+    "ws.choosePdfs": "PDF 파일 선택",
+    "ws.chooseImage": "이미지 선택",
+    "ws.before": "변환 전",
+    "ws.after": "변환 후",
+    "ws.chooseImages": "이미지 선택",
+    "ws.chooseFile": "{ext} 파일 선택",
+    "ws.chooseFiles": "{ext} 파일 선택",
+    "ws.dropOne": "또는 여기에 놓으세요 · 이 기기를 벗어나지 않아요",
+    "ws.dropMany": "또는 여기에 놓으세요 · 이 기기를 벗어나지 않아요",
+    "ws.files": "선택한 파일",
+    "ws.reorder": "파일을 끌어서 순서를 바꾸거나 화살표를 쓰세요.",
+    "ws.rotation": "회전",
+    "ws.rot90": "시계 방향 90°",
+    "ws.rot180": "180°",
+    "ws.rot270": "시계 반대 방향 90°",
+    "ws.pagesKeep": "남길 페이지",
+    "ws.pagesDelete": "삭제할 페이지",
+    "ws.pagesRotate": "회전할 페이지 (선택)",
+    "ws.pagesAll": "모든 페이지",
+    "ws.pagesExtract": "추출할 페이지",
+    "ws.pagesOrder": "새 페이지 순서",
+    "ws.example": "예: {example}",
+    "ws.password": "비밀번호",
+    "ws.repeat": "비밀번호 확인",
+    "ws.unlockNote": "수정 권한이 있는 파일만 잠금 해제하세요.",
+    "ws.protectNote": "잊어버린 비밀번호는 복구할 수 없어요. 안전한 곳에 보관하세요.",
+    "ws.cancel": "취소",
+    "ws.download": "다운로드",
+    "ws.compression": "압축",
+    "ws.balanced": "균형 · 최고 화질",
+    "ws.strong": "강하게 · 가장 작은 파일",
+    "ws.levelLow": "약하게 · 최고 화질",
+    "ws.levelMedium": "균형 · 권장",
+    "ws.levelHigh": "강하게 · 더 작은 파일",
+    "ws.levelExtreme": "최대 · 가장 작은 파일",
+    "ws.saveAs": "저장 형식",
+    "ws.fmtOriginal": "각 파일과 같은 형식",
+    "ws.fmtJpeg": "JPG · 사진용, 어디서나 열려요",
+    "ws.fmtWebp": "WebP · 가장 작아요",
+    "ws.fmtPng": "PNG · 무손실",
+    "ws.fmtAuto": "자동 선택: 배경이 투명하면 PNG, 아니면 JPG",
+    "ws.quality": "화질",
+    "ws.width": "너비 (px)",
+    "ws.height": "높이 (px)",
+    "ws.scale": "또는 비율 (%)",
+    "ws.auto": "자동",
+    "ws.mermaidCode": "Mermaid 코드",
+    "ws.fmtSvg": "SVG · 어떤 크기에서도 선명해요",
+    "ws.pngSize": "PNG 크기",
+    "ws.theme": "테마",
+    "ws.themeDefault": "기본",
+    "ws.themeNeutral": "중립",
+    "ws.themeDark": "다크",
+    "ws.themeForest": "포레스트",
+    "ws.transparent": "투명 배경",
+    "mermaid.svgOnly": "이 다이어그램은 SVG로 저장됐어요. 브라우저에서는 라벨을 PNG로 바꿀 수 없어요. SVG는 모든 브라우저와 대부분의 디자인, 오피스 앱에서 열려요.",
+    "examples.mermaid": "시작할 때 쓸 Mermaid 예시",
+    "examples.try": "이 예시 써 보기",
+    "examples.json": "변환 결과 미리 보기",
+    "ws.keepAspect": "가로세로 비율 유지",
+    "ws.header": "첫 행이 열 이름이에요",
+    "ws.position": "위치",
+    "ws.bottomCenter": "하단 중앙",
+    "ws.bottomRight": "하단 오른쪽",
+    "ws.topRight": "상단 오른쪽",
+    "ws.style": "스타일",
+    "ws.pageOf": "10쪽 중 1쪽",
+    "ws.startAt": "시작 번호",
+    "ws.targetKb": "최대 파일 크기 (KB)",
+    "ws.targetAny": "제한 없음",
+    "ws.dpiStandard": "표준 (더 작은 파일)",
+    "ws.dpiHigh": "높음 (작은 글씨도 선명)",
+    "ws.look": "느낌",
+    "ws.lookColor": "컬러",
+    "ws.lookGray": "흑백",
+    "ws.lookScanned": "스캔본 (회색, 살짝 기울어짐)",
+    "ws.keepText": "나머지 텍스트는 검색 가능하게 유지",
+    "ws.wmText": "워터마크 텍스트",
+    "ws.wmDefault": "대외비",
+    "ws.opacity": "불투명도",
+    "pw.title": "이 PDF는 비밀번호로 보호되어 있어요",
+    "pw.titleFile": "“{file}”은(는) 비밀번호로 보호되어 있어요",
+    "pw.hint": "비밀번호를 입력하세요. 이 기기 안에만 머물러요.",
+    "pw.retry": "비밀번호가 맞지 않아요. 다시 시도하세요 ({n}/3).",
+    "pw.unlock": "잠금 해제",
+    "app.working": "처리 중… 파일은 이 기기에만 있어요.",
+    "app.workingPct": "처리 중… {pct}% · 파일은 이 기기에만 있어요.",
+    "app.deviceSpeed": "속도는 기기 성능에 따라 달라요. 휴대폰에서 큰 파일은 더 오래 걸려요.",
+    "app.report": "느리거나 안 되나요? GitHub에 알려 주세요",
+    "app.done": "완료 · {summary}, {size}. 이 기기에서 만들었어요.",
+    "app.ready": "준비됐어요. 인쇄 창에서 “PDF로 저장”을 고른 뒤 저장하세요. 이 기기에서 만들었어요.",
+    "app.saveAsPdf": "PDF로 저장",
+    "app.downloadExt": "{ext} 다운로드",
+    "app.canceled": "취소했어요. 바뀐 것은 없어요.",
+    "app.wrongType": "이 도구에서는 쓸 수 없는 파일 형식이에요.",
+    "app.oneFile": "이 도구는 한 번에 파일 하나만 처리해서 첫 번째 파일만 추가했어요.",
+    "app.tooBig": "파일 크기가 모두 {size}라서 이 기기가 안전하게 처리할 수 있는 한도({max})를 넘었어요.",
+    "app.moveUp": "위로 이동",
+    "app.moveDown": "아래로 이동",
+    "app.remove": "삭제",
+    "error.INVALID_PDF": "이 파일은 PDF로 읽을 수 없어요. 손상되었거나 PDF가 아닐 수 있어요.",
+    "error.BAD_PASSWORD": "비밀번호를 세 번 틀렸어요. 바뀐 것은 없어요.",
+    "error.PASSWORD_REQUIRED": "계속하려면 이 PDF의 비밀번호가 필요해요. 바뀐 것은 없어요.",
+    "error.BAD_RANGE": "페이지 번호를 확인하세요. 문서의 페이지 수 안에서 “1-3, 8”처럼 숫자와 범위로 입력하세요.",
+    "error.onePage": "이 PDF는 1페이지뿐이라서 1페이지만 선택할 수 있어요.",
+    "error.pageCount": "이 PDF는 {count}페이지예요. “1-3, 8”처럼 1부터 {count} 사이의 페이지 번호를 쓰세요.",
+    "error.NOT_ENCRYPTED": "이 PDF는 비밀번호로 보호되어 있지 않아서 잠금을 풀 것이 없어요.",
+    "error.UNSUPPORTED_XFA": "이 PDF는 동적 XFA 양식을 써서 안전하게 편집할 수 없어요. 파일은 바뀌지 않았어요.",
+    "error.NO_PAGES_LEFT": "모든 페이지가 삭제돼요. 최소 한 페이지는 남겨 주세요.",
+    "error.WRONG_FILE_COUNT": "이 도구에 필요한 개수의 파일을 추가하세요.",
+    "error.PROCESSING_FAILED": "처리 중 문제가 생겼어요. 원본 파일은 그대로예요.",
+    "offline.needed": "오프라인 상태이고 이 도구가 아직 이 기기에 없어요. 한 번은 인터넷이 필요해요. 연결한 뒤 다시 시도하세요.",
+    "offline.ready": "준비됐어요. 이제 이 도구는 Wi-Fi나 모바일 데이터를 꺼도 이 기기에서 작동해요.",
+    "offline.badge": "오프라인에서 작동",
+    "offline.install": "Fizzdoc 설치",
+    "offline.iosSteps": "iPhone이나 iPad에 Fizzdoc을 설치하려면 공유 버튼을 누른 뒤 “홈 화면에 추가”를 누르세요.",
+    "error.NO_PASSWORD": "추가할 비밀번호를 입력하세요.",
+    "error.PASSWORDS_DIFFER": "두 비밀번호가 서로 달라요.",
+    "error.NOT_OFFICE": "올바른 Word, Excel, PowerPoint 문서가 아니에요.",
+    "error.NO_IMAGES": "이 문서에는 삽입된 이미지가 없어요.",
+    "error.BAD_IMAGE": "이미지 중 하나를 읽을 수 없어요. JPG나 PNG로 시도해 보세요.",
+    "error.PDF_PASSWORD": "이 PDF는 비밀번호로 보호되어 있어요. 먼저 PDF 잠금 해제로 비밀번호를 제거하세요.",
+    "error.BAD_SIZE": "너비와 높이는 각각 1~16,384픽셀 사이여야 해요.",
+    "error.BAD_SCALE": "비율은 1%~1000% 사이여야 해요.",
+    "error.BAD_TARGET": "크기 제한은 5KB 이상이어야 해요.",
+    "error.TARGET_TOO_SMALL": "이 이미지는 그 제한으로는 알아볼 수 없게 되어버려요. 더 큰 값을 시도하세요. 대부분의 양식은 50~200KB를 받아요.",
+    "error.TOO_LARGE": "브라우저에서 만들기에는 너무 큰 크기예요(1억 화소 초과). 더 작은 크기를 고르세요.",
+    "error.NO_TEXT": "추출할 텍스트가 없어요. 스캔한 이미지일 가능성이 높아요. 먼저 OCR PDF를 실행한 뒤 다시 시도하세요.",
+    "error.NO_WATERMARK": "워터마크 텍스트를 입력하세요(문자, 숫자, 일반 기호).",
+    "error.BAD_JSON": "올바른 JSON 파일이 아니에요. 쉼표, 따옴표, 괄호가 빠졌는지 확인하세요.",
+    "error.BAD_JSON_AT": "올바른 JSON 파일이 아니에요. {line}번째 줄, {column}번째 열 근처에 문제가 있어요. 쉼표, 따옴표, 괄호가 빠졌는지 확인하세요.",
+    "error.SHEET_TOO_BIG": "Excel 시트 하나에 담을 수 있는 양(1,048,576행, 16,384열)을 넘었어요. 데이터를 더 작은 파일로 나누세요.",
+    "error.BG_SETUP_FAILED": "배경 제거 도구를 불러오지 못했어요. 처음 한 번은 다운로드가 필요하니 인터넷 연결을 확인한 뒤 다시 시도하세요.",
+    "error.BACKGROUND_FAILED": "배경 제거가 예기치 않게 멈췄어요. 대개 이 기기의 메모리가 부족해서예요. 더 작은 사진을 쓰거나 다른 탭을 닫고 다시 시도하세요.",
+    "error.IMAGE_TOO_LARGE": "이 사진은 이 브라우저에서 그 크기로 저장하기에는 너무 커요. “크기”에서 더 작은 크기를 고르세요.",
+    "error.NO_DIAGRAM": "Mermaid 코드를 붙여 넣거나 .mmd 또는 .md 파일을 선택하세요.",
+    "error.BAD_DIAGRAM": "다이어그램 코드에 오류가 있어요: {detail}",
+    "error.ENGINE_FAILED": "PDF 엔진이 예기치 않게 멈췄어요. 이 기기에는 파일이 너무 클 수 있어요.",
+    "warning.BOOKMARKS_DROPPED": "두 번째 이후 파일의 북마크는 가져오지 못했어요. 첫 번째 파일의 북마크는 유지했어요.",
+    "warning.BOOKMARKS_BROKEN": "삭제된 페이지를 가리키던 북마크가 있어서 더 이상 연결되지 않아요.",
+    "warning.TAGS_NOT_UPDATED": "이 PDF에는 접근성 태그가 있는데 새 페이지에 맞게 다시 만들지 못해서, 화면 낭독기용 구조가 완전하지 않을 수 있어요.",
+    "warning.SIGNATURES_INVALIDATED": "문서가 바뀌었기 때문에 이 PDF의 전자 서명은 더 이상 유효하지 않아요.",
+    "warning.PASSWORD_REMOVED": "새 파일에는 비밀번호가 없어요.",
+    "warning.PERMISSIONS_REMOVED": "원본의 편집, 인쇄 제한은 새 파일에 적용되지 않아요.",
+    "sum.page": "페이지",
+    "sum.pages": "페이지",
+    "sum.image": "이미지",
+    "sum.images": "이미지",
+    "sum.word": "단어",
+    "sum.words": "단어",
+    "sum.slide": "슬라이드",
+    "sum.slides": "슬라이드",
+    "sum.row": "행",
+    "sum.rows": "행",
+    "sum.sheet": "시트",
+    "sum.sheets": "시트",
+    "sum.edit": "수정",
+    "sum.edits": "수정",
+    "sum.recognized": "인식됨",
+    "sum.numbered": "번호 추가됨",
+    "sum.watermarked": "워터마크 추가됨",
+    "sum.smaller": "더 작아짐",
+    "sum.Already optimized": "이미 최적화됨",
+    "sum.Metadata removed": "메타데이터 제거됨",
+    "ed.tools": "편집 도구",
+    "ed.editText": "텍스트 수정",
+    "ed.addText": "텍스트 추가",
+    "ed.whiteout": "화이트아웃",
+    "ed.undo": "실행 취소",
+    "ed.undoLabel": "마지막 편집 취소",
+    "ed.zoomOut": "축소",
+    "ed.zoomIn": "확대",
+    "ed.page": "{n} / {total}쪽",
+    "ed.editRun": "텍스트 수정: {text}",
+    "ed.move": "끌어서 이동",
+    "ed.removeBox": "텍스트 상자 삭제",
+    "ed.replaced": "표준 PDF 글꼴이 지원하지 않는 문자는 다른 문자로 바뀌었어요.",
+    "ed.hint": "입력한 글자가 PDF 원래 글꼴에 모두 있으면 그 글꼴을 유지하고, 없으면 덮어쓰고 다시 그려요. 화이트아웃은 텍스트를 가릴 뿐이에요. 민감한 정보는 PDF 가리기(Redact PDF)를 쓰세요.",
+    "bg.previewLabel": "새 배경을 적용한 내 사진",
+    "bg.preparing": "배경 제거 도구를 준비하는 중이에요: {loaded}/{total}MB. 이 다운로드는 한 번만 해요.",
+    "bg.working": "배경을 지우는 중… {pct}%",
+    "bg.lite": "이 기기에서는 원활하게 돌아가도록 더 가벼운 모델을 써요. 머리카락이나 털의 가장자리를 가장 깔끔하게 얻으려면 노트북이나 데스크톱을 쓰세요.",
+    "bg.compare": "눌러서 원본 보기",
+    "bg.background": "배경",
+    "bg.none": "없음",
+    "bg.white": "흰색",
+    "bg.black": "검은색",
+    "bg.blue": "파란색",
+    "bg.red": "빨간색",
+    "bg.green": "초록색",
+    "bg.gray": "회색",
+    "bg.custom": "원하는 색",
+    "bg.photo": "내 사진",
+    "bg.blur": "흐리게",
+    "bg.size": "크기",
+    "bg.original": "원본 크기 ({w} × {h}px)",
+    "bg.widthOption": "{w} × {h}px",
+    "bg.customSize": "너비 직접 입력…",
+    "bg.widthLabel": "너비(픽셀)",
+    "bg.touch": "다듬기 (필요할 때)",
+    "bg.touchHint": "놓친 부분이 있나요? 지우기나 복원을 고른 뒤 사진 위를 칠하세요.",
+    "bg.erase": "지우기",
+    "bg.restore": "복원",
+    "bg.brush": "브러시 크기",
+    "bg.soft": "부드러운 가장자리",
+    "bg.redo": "다시 실행",
+    "bg.sharp": "더 선명한 가장자리 (머리카락, 털)",
+    "bg.sharpNote": "그래픽 칩으로 더 정밀하게 처리해요. 처음에는 약 {mb}MB를 다운로드해요.",
+    "bg.sharpFailed": "이 기기에서는 더 선명한 가장자리가 작동하지 않아서 첫 번째 결과를 그대로 뒀어요.",
+    "bg.shareSticker": "사진에 저장",
+    "pe.preview": "편집한 사진 미리보기",
+    "pe.crop": "자르기와 회전",
+    "pe.shape": "모양",
+    "pe.original": "원본",
+    "pe.square": "정사각형",
+    "pe.portrait": "세로 4:5",
+    "pe.wide": "가로 16:9",
+    "pe.story": "스토리 9:16",
+    "pe.zoom": "확대",
+    "pe.dragHint": "사진을 끌어서 프레임에 남길 부분을 고르세요.",
+    "pe.turn": "회전과 뒤집기",
+    "pe.left": "왼쪽으로 회전",
+    "pe.right": "오른쪽으로 회전",
+    "pe.flipH": "좌우 뒤집기",
+    "pe.flipV": "상하 뒤집기",
+    "pe.light": "밝기와 색",
+    "pe.brightness": "밝기",
+    "pe.contrast": "대비",
+    "pe.saturation": "채도",
+    "pe.warmth": "색온도",
+    "pe.reset": "초기화",
+    "pe.swipeHint": "사진 위에서 옆으로 끌면 바뀌어요.",
+    "pe.looks": "필터",
+    "pe.bw": "흑백",
+    "pe.vivid": "선명하게",
+    "pe.warm": "따뜻하게",
+    "pe.cool": "차갑게",
+    "pe.fade": "페이드",
+    "pe.sepia": "세피아",
+    "pe.noir": "느와르",
+    "co.preview": "콜라주 미리보기",
+    "co.layout": "레이아웃",
+    "co.photo": "사진",
+    "co.space": "여백",
+    "co.gap": "간격",
+    "co.corners": "둥근 모서리",
+    "co.a4": "A4 인쇄용",
+    "co.max": "앞의 사진 9장만 사용해요.",
+    "co.order": "사진 순서를 바꾸려면 위 목록에서 순서를 바꾸세요.",
+    "co.tapHint": "사진을 눌러 선택한 뒤 끌어서 프레임 안에서 위치를 옮기세요.",
+    "st.text": "텍스트",
+    "st.hint": "사진 위의 글자를 끌어 옮기세요. 두 손가락으로 모으거나 슬라이더를 쓰면 크기와 각도를 바꿀 수 있어요.",
+    "st.add": "텍스트 추가",
+    "st.addEmoji": "이모지 추가",
+    "st.sample": "안녕!",
+    "st.textLabel": "내 텍스트",
+    "st.style": "글꼴 스타일",
+    "st.funny": "재미있게",
+    "st.cute": "귀엽게",
+    "st.cozy": "포근하게",
+    "st.big": "크게",
+    "st.serious": "진지하게",
+    "st.color": "색",
+    "st.white": "흰색",
+    "st.black": "검은색",
+    "st.green": "초록색",
+    "st.yellow": "노란색",
+    "st.red": "빨간색",
+    "st.blue": "파란색",
+    "st.size": "크기",
+    "st.turn": "회전",
+    "st.delete": "텍스트 삭제",
+    "bg.stickerNote": "스티커가 준비됐어요: 512 × 512, 투명 배경, 흰색 외곽선.",
+    "wa.title": "WhatsApp에 추가하기",
+    "wa.why": "웹사이트에서 스티커를 WhatsApp에 바로 넣을 수는 없어요. 공유한 파일은 사진으로 도착해요. 마지막 단계는 WhatsApp의 스티커 만들기 기능으로 하면, 스티커가 스티커 모음에 저장돼요.",
+    "wa.android": "Android: 스티커를 다운로드하세요. WhatsApp에서 아무 채팅이나 열고(나와의 채팅도 돼요) 이모지 버튼을 누른 뒤 스티커 › 만들기를 눌러 사진에서 스티커를 고르세요. 전송을 누르세요.",
+    "wa.iphone": "iPhone(iOS 17 이상): “사진에 저장”을 눌러 이미지를 저장하세요. WhatsApp에서 아무 채팅이나 열고 스티커 › 스티커 만들기 › 사진 사용을 눌러 고르세요. 전송을 누르세요.",
+    "wa.computer": "컴퓨터: 스티커를 다운로드해서 휴대폰으로 보낸 뒤, 휴대폰에서 위 단계를 따라 하세요.",
+    "bg.magicErase": "눌러서 지우기",
+    "bg.magicRestore": "눌러서 남기기",
+    "bg.magicHint": "더 빠르게: 눌러서 지우기나 눌러서 남기기를 고른 뒤, 남은 조각이나 빠진 부분을 누르세요. 같은 색의 영역 전체가 한 번에 바로잡혀요.",
+    "bg.style": "스타일",
+    "bg.shadow": "그림자",
+    "bg.outline": "외곽선",
+    "bg.crop": "자르기",
+    "bg.cropPhoto": "사진 전체",
+    "bg.cropSubject": "피사체에 맞추기",
+    "bg.cropSquare": "정사각형 (온라인 쇼핑몰용)",
+    "ocr.unsure": "이 텍스트에는 틀린 부분이 있을 수 있어요. 문자 인식은 똑바로 선 영어를 읽어요. 옆으로 누운 사진은 먼저 회전하세요. 다른 문자는 깨져서 나올 수 있어요.",
+    "ocr.copyAll": "전체 텍스트 복사",
+    "ocr.copied": "복사했어요",
+    "ocr.text": "인식된 텍스트",
+    "rd.find": "가릴 단어나 숫자 찾기",
+    "rd.markAll": "모두 표시",
+    "rd.clear": "모두 지우기",
+    "rd.count": "표시한 영역: {n}",
+    "rd.found": "표시한 일치 항목: {n}",
+    "rd.none": "“{text}”와(과) 일치하는 항목이 없어요",
+    "rd.personal": "개인정보 찾기",
+    "rd.personalHint": "이메일, 전화번호, UPI ID, 신분증, 카드, 계좌 번호를 표시해요. 이름과 주소는 검색하거나 직접 드래그해서 가려야 해요.",
+    "rd.personalFound": "표시한 개인정보: {n}. 저장하기 전에 하나씩 확인하세요.",
+    "rd.personalNone": "이메일, 전화번호, 신분증, 카드 번호를 찾지 못했어요. 위에서 이름과 주소를 검색해 보세요.",
+    "rd.remove": "이 표시 삭제",
+    "rd.draw": "상자 그리기",
+    "rd.touchHint": "터치 화면에서는 밀어서 스크롤해요. “상자 그리기”를 누르면 손가락으로 표시할 수 있고, 다시 누르면 스크롤로 돌아와요.",
+    "rd.hint": "페이지 위에서 끌면 텍스트, 서명, 사진 등 무엇이든 가릴 수 있어요. 저장하면 모든 페이지가 이미지가 되어서 가린 내용은 완전히 사라져요. 가리지 않은 텍스트는 계속 검색할 수 있어요.",
+    "footer.madeBy": "디자인 및 제작",
+    "footer.feedback": "버그 신고 또는 도구 제안",
+    "footer.compare": "익숙한 도구의 대안",
+    "footer.privacy": "개인정보",
+    "format.audio": "오디오",
+    "ws.chooseAudio": "MP3 또는 M4A 파일 선택",
+    "ws.chooseAudios": "MP3 또는 M4A 파일 선택",
+    "error.AUDIO_UNSUPPORTED": "이 파일은 MP3나 M4A 오디오로 읽을 수 없어요. WAV, OPUS, WebM 등 다른 형식은 준비 중이에요.",
+    "error.AUDIO_MIXED": "한 번에 한 가지 형식만 합칠 수 있어요. MP3끼리 또는 M4A끼리 선택하세요.",
+    "error.AUDIO_MISMATCH": "이 파일들은 오디오 설정이 서로 달라서(예: 44.1kHz와 48kHz) 아직은 다시 인코딩하지 않고는 합칠 수 없어요.",
+    "error.AUDIO_EMPTY": "소리가 있는 구간을 최소 하나는 남겨 주세요.",
+    "sum.file": "파일",
+    "sum.files": "파일",
+    "au.trim": "자르기",
+    "au.split": "나누기",
+    "au.play": "재생",
+    "au.pause": "일시정지",
+    "au.playSelection": "선택 구간 재생",
+    "au.start": "시작",
+    "au.end": "끝",
+    "au.startHandle": "남길 구간의 시작점",
+    "au.endHandle": "남길 구간의 끝점",
+    "au.setStart": "여기서 시작",
+    "au.setEnd": "여기서 끝",
+    "au.addSplit": "여기서 나누기",
+    "au.every": "간격",
+    "au.minutes": "분",
+    "au.equal": "균등하게 나누기",
+    "au.apply": "적용",
+    "au.clear": "나누기 해제",
+    "au.keep": "남기기",
+    "au.part": "{n}번째 파트",
+    "au.preview": "미리듣기",
+    "au.marker": "나누는 지점 {n}",
+    "au.hint": "파형을 누르면 그 위치로 이동하고, 재생을 눌러 들어보세요. 핸들을 끌거나 1:30.5처럼 정확한 시간을 입력하세요. “여기서 시작”, “여기서 끝”, “여기서 나누기”는 재생 위치를 기준으로 해요.",
+    "au.badTime": "1:30이나 1:30.5처럼 시간을 입력하세요.",
+    "au.results": "내 파일",
+    "au.download": "다운로드",
+    "ws.spokenLanguage": "음성 언어",
+    "ws.langAuto": "자동 감지",
+    "ws.fmtTxt": "텍스트 (.txt)",
+    "ws.fmtSrt": "자막 (.srt)",
+    "ws.fmtVtt": "웹 자막 (.vtt)",
+    "ws.speechModel": "처음에는 브라우저가 음성 모델({mb}MB)을 한 번 내려받아 저장해요. 그 뒤에는 오프라인에서도 몇 초 만에 시작해요.",
+    "ws.speechEnglish": "또렷한 영어 음성에서 가장 잘 작동해요. 다른 언어나 힌디어와 영어가 섞인 음성은 결과가 틀리는 경우가 많으니, 쓰기 전에 텍스트를 확인하세요.",
+    "ws.chooseMedia": "오디오나 동영상 파일 선택",
+    "app.setup": "준비 중… 처음 한 번만 하는 설정: {done}/{total}MB. 다음부터는 바로 시작해요.",
+    "error.NO_AUDIO_TRACK": "이 브라우저에서는 이 파일의 소리를 읽을 수 없어요. MP3, M4A, WAV, MP4 파일로 시도해 보세요.",
+    "error.NO_SPEECH": "이 파일에서 음성을 찾지 못했어요.",
+    "error.SETUP_FAILED": "음성 모델을 불러오지 못했어요. 처음 한 번은 다운로드가 필요하니 인터넷 연결을 확인한 뒤 다시 시도하세요.",
+    "error.TRANSCRIBE_FAILED": "받아쓰기가 예기치 않게 멈췄어요. 더 짧은 파일을 쓰거나, 긴 녹음은 노트북에서 시도하세요.",
+    "ws.chooseVideo": "동영상 선택",
+    "error.BAD_VIDEO": "이 브라우저에서는 이 동영상을 읽을 수 없어요. MP4나 WebM 파일을 쓰거나 최신 Chrome 또는 Edge로 시도해 보세요.",
+    "error.NO_VIDEO_ENCODER": "이 브라우저에서는 동영상을 저장할 수 없어요. 최신 Chrome, Edge, Safari를 사용하세요.",
+    "bg.frame": "배경을 지우는 중: {total}프레임 중 {n}번째…",
+    "bg.gifNote": "움직이는 GIF: 모든 프레임을 처리하고 GIF로 저장해요. GIF는 부드러운 가장자리를 만들 수 없어서 “없음”에서는 외곽선이 조금 더 날카롭게 보여요.",
+    "bg.videoNote": "첫 번째 프레임이에요. 배경을 고른 뒤 저장하세요. 모든 프레임을 이 기기에서 처리하고, 여기서는 약 {min}분 걸려요. 이 탭을 열어 두세요.",
+    "bg.greenScreen": "그린 스크린",
+    "ws.dpiLow": "낮음 (가장 작은 파일, 웹용)",
+    "ws.chooseAny": "열 파일 선택",
+    "vw.page": "{total}쪽 중 {n}쪽",
+    "vw.firstRows": "처음 {n}행만 보여 줘요.",
+    "vw.showAll": "{n}행 모두 보기",
+    "vw.cut": "큰 파일이라 앞부분만 보여 줘요.",
+    "vw.unknown": "아직 보여 줄 수 없는 파일 형식이에요. PDF, Word(.docx), Excel(.xlsx), CSV, 이미지, 텍스트, Markdown 파일은 볼 수 있어요.",
+    "rd.pageKeys": "{n}쪽. Enter 키로 상자를 추가하고, 방향키로 옮기고, Shift와 방향키로 크기를 바꾸고, Delete 키로 삭제하세요.",
+    "bg.keys": "키보드: 도구를 고른 뒤 방향키로 사진 위의 브러시를 옮기고 Space 키로 칠하세요.",
+    "st.keys": "키보드: 방향키로 선택한 텍스트나 이모지를 옮기고, Page Up과 Page Down으로 다른 것을 고르고, Delete 키로 삭제하세요.",
+    "qr.content": "코드에 담을 내용",
+    "qr.kind": "코드 종류",
+    "qr.k.url": "링크",
+    "qr.k.text": "텍스트",
+    "qr.k.email": "이메일",
+    "qr.k.phone": "전화",
+    "qr.k.sms": "문자(SMS)",
+    "qr.k.whatsapp": "WhatsApp",
+    "qr.k.upi": "UPI 결제",
+    "qr.k.wifi": "Wi-Fi",
+    "qr.k.vcard": "연락처",
+    "qr.k.event": "일정",
+    "qr.k.location": "위치",
+    "qr.k.crypto": "암호화폐",
+    "qr.f.url": "웹 주소",
+    "qr.f.text": "텍스트",
+    "qr.f.to": "이메일 주소",
+    "qr.f.subject": "제목",
+    "qr.f.body": "내용",
+    "qr.f.phone": "전화번호",
+    "qr.f.message": "메시지",
+    "qr.f.pa": "UPI ID (예: name@okhdfcbank)",
+    "qr.f.pn": "결제하는 사람에게 보이는 이름",
+    "qr.f.am": "금액 ₹ (선택)",
+    "qr.f.tn": "메모 (선택)",
+    "qr.f.ssid": "네트워크 이름",
+    "qr.f.password": "비밀번호",
+    "qr.f.security": "보안",
+    "qr.f.hidden": "숨겨진 네트워크",
+    "qr.f.first": "이름",
+    "qr.f.last": "성",
+    "qr.f.email": "이메일",
+    "qr.f.org": "회사",
+    "qr.f.title": "직함",
+    "qr.f.website": "웹사이트",
+    "qr.f.address": "주소",
+    "qr.f.summary": "일정 이름",
+    "qr.f.start": "시작",
+    "qr.f.end": "종료",
+    "qr.f.location": "장소",
+    "qr.f.lat": "위도",
+    "qr.f.lng": "경도",
+    "qr.f.coin": "코인",
+    "qr.f.wallet": "지갑 주소",
+    "qr.f.amount": "금액 (선택)",
+    "qr.o.WPA": "WPA / WPA2 / WPA3",
+    "qr.o.WEP": "WEP",
+    "qr.o.nopass": "비밀번호 없음",
+    "qr.o.bitcoin": "Bitcoin",
+    "qr.o.ethereum": "Ethereum",
+    "qr.o.litecoin": "Litecoin",
+    "qr.templates": "템플릿",
+    "qr.t.classic": "클래식",
+    "qr.t.rounded": "둥근 모양",
+    "qr.t.dots": "점",
+    "qr.t.ocean": "오션 그라데이션",
+    "qr.t.sunset": "선셋 그라데이션",
+    "qr.t.forest": "포레스트",
+    "qr.t.scan": "“스캔해 주세요” 라벨",
+    "qr.t.upi": "UPI 결제 프레임",
+    "qr.t.wifi": "Wi-Fi 라벨",
+    "qr.t.night": "어두운 배경에 밝게",
+    "qr.t.radial": "방사형 그라데이션",
+    "qr.t.clear": "투명 배경",
+    "qr.shapes": "모양",
+    "qr.dots": "점",
+    "qr.eyeFrame": "모서리 프레임",
+    "qr.eyeBall": "모서리 중심",
+    "qr.s.square": "사각형",
+    "qr.s.rounded": "둥근 모양",
+    "qr.s.extra": "더 둥근 모양",
+    "qr.s.classy": "클래시",
+    "qr.s.dots": "점",
+    "qr.s.circle": "원",
+    "qr.s.none": "없음",
+    "qr.s.linear": "선형",
+    "qr.s.radial": "방사형",
+    "qr.s.label": "아래에 라벨",
+    "qr.s.box": "라벨이 있는 상자",
+    "qr.s.L": "낮음 (7%)",
+    "qr.s.M": "보통 (15%)",
+    "qr.s.Q": "높음 (25%)",
+    "qr.s.H": "가장 높음 (30%)",
+    "qr.colors": "색",
+    "qr.color": "점",
+    "qr.gradient": "그라데이션",
+    "qr.color2": "그라데이션 끝색",
+    "qr.eyeColor": "모서리",
+    "qr.background": "배경",
+    "qr.clear": "투명 배경",
+    "qr.logoTitle": "로고",
+    "qr.logo": "내 로고 추가",
+    "qr.logoRemove": "로고 삭제",
+    "qr.logoSize": "로고 크기",
+    "qr.logoBad": "그 사진을 열 수 없어요. PNG나 JPG로 시도해 보세요.",
+    "qr.logoHint": "로고는 이 기기에만 있어요. 로고를 넣으면 코드가 계속 스캔되도록 가장 강한 오류 정정을 사용해요.",
+    "qr.frameTitle": "프레임",
+    "qr.frame": "프레임",
+    "qr.frameText": "프레임 문구",
+    "qr.frameColor": "프레임 색",
+    "qr.more": "더 보기",
+    "qr.margin": "여백",
+    "qr.ecc": "오류 정정",
+    "qr.format": "형식",
+    "qr.size": "크기",
+    "qr.name": "파일 이름",
+    "qr.download": "QR 코드 다운로드",
+    "qr.copy": "이미지 복사",
+    "qr.share": "공유",
+    "qr.empty": "내용을 입력하면 여기에 코드가 나타나요.",
+    "qr.tooLong": "QR 코드 하나에 담기에는 텍스트가 너무 길어요. 더 짧게 줄이세요.",
+    "qr.previewOf": "QR 코드: {text}",
+    "qr.lowContrast": "대비가 낮아요. 일부 휴대폰은 이 코드를 읽지 못할 수 있어요. 점을 더 어둡게 하거나 배경을 더 밝게 하세요.",
+    "qr.inverted": "어두운 배경에 밝은 점은 많은 휴대폰 카메라가 읽지 못해요. 인쇄하기 전에 꼭 테스트하세요.",
+    "qr.saved": "{name}을(를) 저장했어요.",
+    "qr.copied": "복사했어요. 어디에나 붙여 넣으세요.",
+    "qr.copyFailed": "이 브라우저에서는 이미지를 복사할 수 없어요. 다운로드를 이용하세요.",
+    "qr.scanOk": "확인했어요. 이 코드는 스캔돼요.",
+    "qr.scanBad": "확인해 보니 이 코드는 스캔되지 않았어요. 점을 더 어둡게 하거나, 로고를 더 작게 하거나, 클래식 템플릿을 써 보세요.",
+    "qr.icons": "기본 아이콘",
+    "qr.i.wifi": "Wi-Fi 아이콘",
+    "qr.i.upi": "루피 아이콘",
+    "qr.i.chat": "채팅 아이콘",
+    "qr.i.phone": "전화 아이콘",
+    "qr.i.email": "이메일 아이콘",
+    "qr.i.location": "위치 아이콘",
+    "qr.i.link": "링크 아이콘",
+    "qr.imageTitle": "배경 사진",
+    "qr.image": "배경 사진 추가",
+    "qr.imageRemove": "배경 사진 삭제",
+    "qr.imageHint": "사진은 코드 뒤에 은은하게 보여요. 점은 어둡게 유지하세요. 미리보기 옆의 확인 표시로 여전히 스캔되는지 알 수 있어요.",
+    "scan.camera": "카메라 사용",
+    "scan.stop": "카메라 끄기",
+    "scan.photo": "사진 선택",
+    "scan.hint": "또는 스크린샷을 붙여 넣거나(Ctrl+V) 여기에 사진을 놓으세요.",
+    "scan.cameraView": "카메라 화면",
+    "scan.results": "찾은 코드",
+    "scan.reading": "사진을 읽는 중…",
+    "scan.looking": "카메라를 코드에 맞추세요.",
+    "scan.found": "{n}개를 찾았어요.",
+    "scan.none": "코드를 찾지 못했어요. 더 선명하거나 더 가까이서 찍은 사진으로 시도해 보세요.",
+    "scan.noCamera": "카메라가 시작되지 않았어요. 카메라 접근을 허용하거나, 대신 사진을 선택하세요.",
+    "scan.open": "열기",
+    "scan.copy": "텍스트 복사",
+    "scan.copied": "복사했어요",
+    "scan.copyPassword": "비밀번호 복사",
+    "scan.wifi": "Wi-Fi 네트워크: {name}",
+    "scan.upi": "{name}({id})에게 결제 {amount}",
+    "scan.pay": "UPI 앱으로 결제",
+    "scan.contact": "연락처 저장",
+    "scan.event": "캘린더에 추가",
+    "scan.csv": "목록 다운로드 (CSV)",
+    "scan.torch": "손전등",
+    "scan.flip": "카메라 전환",
+    "scan.zoom": "확대",
+    "scan.warnHttp": "암호화되지 않았어요(http). 같은 네트워크의 누구나 이 페이지를 보거나 바꿀 수 있어요.",
+    "scan.warnLookalike": "주소에 비슷하게 생긴 문자가 쓰였어요. 열기 전에 꼼꼼히 확인하세요.",
+    "scan.warnIp": "이 링크는 웹사이트 이름이 아니라 숫자 주소로 연결돼요.",
+    "scan.warnAt": "실제 웹사이트는 {host}예요. @ 앞부분은 속이기 위한 것일 뿐이에요.",
+    "scan.warnShort": "단축 링크예요. 열기 전에는 어디로 가는지 알 수 없어요.",
+    "home.scan": "QR 스캔",
+    "home.mine": "내 도구",
+    "home.mineLede": "고정한 도구와 최근 쓴 도구예요. 이 브라우저에만 저장돼요.",
+    "home.filter": "다음 도구 보기",
+    "home.all": "전체",
+    "pin.add": "{name} 고정",
+    "pin.page": "홈에 고정",
+    "pin.pageOn": "홈에 고정됨",
+    "np.text": "내 메모 (일반 텍스트 또는 Markdown)",
+    "np.format": "서식",
+    "np.bold": "굵게 (Ctrl+B)",
+    "np.italic": "기울임 (Ctrl+I)",
+    "np.strike": "취소선",
+    "np.heading": "제목",
+    "np.bullets": "글머리 기호 목록",
+    "np.numbers": "번호 목록",
+    "np.task": "체크리스트",
+    "np.quote": "인용",
+    "np.code": "코드",
+    "np.link": "링크 (Ctrl+K)",
+    "np.table": "표",
+    "np.column": "열",
+    "np.linkText": "링크 텍스트",
+    "np.view": "보기",
+    "np.write": "쓰기",
+    "np.split": "나란히 보기",
+    "np.preview": "미리보기",
+    "np.previewTitle": "미리보기",
+    "np.notes": "내 메모",
+    "np.new": "새 메모",
+    "np.delete": "삭제",
+    "np.deleteConfirm": "“{title}”을(를) 삭제할까요? 되돌릴 수 없어요.",
+    "np.open": "파일 열기",
+    "np.untitled": "제목 없음",
+    "np.downloadMd": ".md 다운로드",
+    "np.downloadTxt": ".txt 다운로드",
+    "np.downloadHtml": ".html 다운로드",
+    "np.pdf": "PDF로 저장",
+    "np.saving": "저장 중…",
+    "np.saved": "이 브라우저에 저장됨",
+    "np.notSaved": "저장되지 않았어요. 이 브라우저가 여기서 저장 공간을 막고 있어요. 보관하려면 사본을 다운로드하세요.",
+    "np.count": "{words}단어 · {chars}자",
+    "np.tooBig": "이 파일은 5MB가 넘어서 메모장에서 열 수 없어요. 텍스트 편집기로 여세요.",
+    "np.diagramError": "이 다이어그램에 오류가 있어요: {detail}",
+    "np.warn": "메모는 이 기기의 이 브라우저에만 저장돼요. 브라우저 데이터를 지우면 사라지니, 보관해야 할 내용은 사본을 다운로드하세요.",
+    "np.welcome": "# 메모장에 오신 것을 환영해요\n\n일반 텍스트로 쓰거나 **Markdown**으로 서식을 넣어 보세요. 입력하는 동안 미리보기가 바로 바뀌어요.\n\n- [x] 입력하는 동안 메모가 이 브라우저에 저장돼요\n- [ ] 위의 버튼이나 Ctrl+B, Ctrl+I, Ctrl+K를 눌러 보세요\n\n| 이렇게 입력하면 | 이렇게 돼요 |\n| --- | --- |\n| `# 제목` | 제목 |\n| `**굵게**` | **굵게** |\n| `- [ ] 할 일` | 체크박스 |\n\n> mermaid로 표시한 코드 블록은 다이어그램이 돼요.\n",
+    "error.VIDEO_TOO_LONG": "20초보다 긴 동영상을 거꾸로 재생하면 브라우저 메모리를 넘을 수 있어요. 먼저 더 짧게 자르세요.",
+    "id.preview": "증명사진 미리보기예요. 사진을 끌거나 방향키로 움직여서 머리를 가이드 안에 맞추세요.",
+    "id.size": "크기와 국가",
+    "id.india-passport": "인도 여권 (35 × 45mm)",
+    "id.us-passport": "미국 여권과 비자 (2 × 2인치)",
+    "id.uk-schengen": "영국과 솅겐 비자 (35 × 45mm)",
+    "id.oci": "인도 OCI 카드 (2 × 2인치)",
+    "id.pan-form": "인도 PAN과 양식 (25 × 35mm)",
+    "id.background": "배경",
+    "id.blue": "연한 파랑",
+    "id.grey": "연한 회색",
+    "id.removing": "이 기기에서 배경을 지우는 중이에요…",
+    "id.removeFailed": "이 기기에서는 배경을 지우지 못했어요. 더 작은 사진을 쓰거나 원본을 유지하세요.",
+    "id.guide": "머리 가이드",
+    "id.layout": "레이아웃",
+    "id.single": "사진 한 장",
+    "id.sheet4x6": "4 × 6인치 시트",
+    "id.sheetA4": "A4 시트",
+    "id.limit": "파일 크기 (사진 한 장)",
+    "id.best": "최고 화질",
+    "id.under": "{kb}KB 이하",
+    "id.copies": "{sheet} 시트에 {n}장 · {dpi}DPI",
+    "ex.optExif": "EXIF와 GPS 제거 (카메라, 날짜, 위치)",
+    "ex.optXmp": "XMP 제거 (편집 기록)",
+    "ex.optOther": "IPTC와 주석 제거",
+    "ex.gps": "이 사진에는 촬영 위치가 들어 있어요: {lat}, {lon}. 메타데이터를 제거하면 위치가 빠져요.",
+    "ex.make": "카메라 제조사",
+    "ex.model": "카메라 모델",
+    "ex.date": "촬영 날짜",
+    "ex.software": "소프트웨어",
+    "ex.otherOnly": "카메라나 위치 정보는 없지만, 다른 메타데이터(XMP, IPTC, 주석)는 제거할 수 있어요.",
+    "ex.none": "이 이미지에서는 카메라나 위치 정보를 찾지 못했어요.",
+    "ri.hint": "사진 위를 끌어 영역을 가리거나, “상자 추가”를 누르고 방향키를 쓰세요.",
+    "ri.canvas": "가리기 상자가 있는 사진이에요. 방향키는 선택한 상자를 옮기고, +와 −는 크기를 바꾸고, Delete는 삭제해요.",
+    "ri.style": "스타일",
+    "ri.black": "검은 상자",
+    "ri.add": "상자 추가",
+    "ri.remove": "선택 항목 삭제",
+    "ri.clear": "모두 지우기",
+    "ri.count": "상자: {n}. 사진 위를 끌거나 키보드를 쓰세요.",
+    "ds.camera": "카메라 열기",
+    "ds.capture": "페이지 촬영",
+    "ds.closeCamera": "카메라 닫기",
+    "ds.choose": "사진 선택",
+    "ds.canvas": "페이지 모서리예요. 모서리를 끌거나, 1~4를 눌러 하나를 고른 뒤 방향키로 옮기세요.",
+    "ds.filter": "필터",
+    "ds.magic": "매직 컬러",
+    "ds.bw": "흑백",
+    "ds.gray": "그레이스케일",
+    "ds.auto": "모서리 찾기",
+    "ds.full": "사진 전체",
+    "ds.add": "페이지 추가",
+    "ds.download": "PDF 다운로드",
+    "ds.adjust": "필요하면 네 모서리를 페이지 가장자리로 옮기고, 필터를 고른 뒤 “페이지 추가”를 누르세요.",
+    "ds.pages": "스캔한 페이지: {n}",
+    "ds.page": "{n}쪽",
+    "ds.up": "{n}쪽을 위로 이동",
+    "ds.down": "{n}쪽을 아래로 이동",
+    "ds.point": "카메라를 페이지에 비추고 “페이지 촬영”을 누르세요.",
+    "ds.noCamera": "카메라를 쓸 수 없거나 권한이 거부됐어요. 대신 사진을 선택하세요.",
+    "ds.queued": "모서리를 확인하고 “페이지 추가”를 누르세요. 대기 중인 사진: {n}.",
+    "ds.working": "페이지를 반듯하게 펴는 중…",
+    "ds.added": "{n}쪽을 추가했어요. 다른 페이지를 스캔하거나 “PDF 다운로드”를 누르세요.",
+    "ds.bad": "그 모양은 펼 수 없어요. 네 모서리가 페이지 윤곽을 따라가게 옮기세요.",
+    "ds.building": "PDF를 만드는 중…",
+    "ds.saved": "저장했어요: PDF 하나에 {n}쪽.",
+    "vq.noAudio": "소리 없음",
+    "vq.memBig": "이 동영상은 250MB가 넘어서 휴대폰 브라우저에서는 무거울 수 있어요. 더 짧은 부분을 자르거나 720p를 고르세요.",
+    "vq.memLong": "90초가 넘는 1080p 동영상은 휴대폰 브라우저에서 무거울 수 있어요. 더 짧은 부분을 자르거나 720p를 고르세요.",
+    "vq.memHeavy": "길고 해상도가 높은 동영상은 메모리가 많이 필요해요. 더 짧은 부분을 자르거나 720p를 고르면 도움이 돼요.",
+    "vq.action": "할 작업",
+    "vq.modeTrim": "자르기와 간단한 편집",
+    "vq.modeCompress": "WhatsApp용으로 작게 만들기 (16MB)",
+    "vq.modeAudio": "소리만 저장 (M4A, MP3, WAV)",
+    "vq.start": "시작 (초)",
+    "vq.end": "끝 (초)",
+    "vq.rotate": "회전",
+    "vq.rotNone": "없음",
+    "vq.rotRight": "오른쪽으로 90°",
+    "vq.rotLeft": "왼쪽으로 90°",
+    "vq.mute": "소리 제거",
+    "vq.volume": "볼륨: {n}%",
+    "vq.target": "크기 제한 (MB)",
+    "vq.cap": "해상도",
+    "vq.cap720": "720p (휴대폰에서 더 가벼워요)",
+    "vq.cap480": "480p (가장 작아요)",
+    "vq.audioFormat": "오디오 형식",
+    "vq.wav": "WAV (비압축)",
+    "vm.memReverse": "거꾸로 재생은 모든 프레임을 메모리에 담아 두기 때문에 최대 20초까지 가능해요. 휴대폰에서는 720p나 480p를 고르세요.",
+    "vm.memBig": "이 동영상들을 합치면 250MB가 넘어서 휴대폰 브라우저에서는 무거울 수 있어요. 클립 수를 줄이거나 720p를 고르세요.",
+    "vm.memLong": "90초가 넘는 1080p 클립을 합치면 휴대폰 브라우저에서 무거울 수 있어요. 720p나 480p를 고르세요.",
+    "vm.aspect": "모양",
+    "vm.original": "첫 번째 클립과 같게",
+    "vm.reels": "릴스와 쇼츠 (9:16)",
+    "vm.square": "정사각형 (1:1)",
+    "vm.portrait": "세로 (4:5)",
+    "vm.wide": "와이드 (16:9)",
+    "vm.fit": "맞추기",
+    "vm.crop": "프레임 가득 채우기 (가장자리 자르기)",
+    "vm.pad": "전체 보기 (여백 추가)",
+    "vm.padColor": "여백 색",
+    "vm.speed": "속도",
+    "vm.normal": "1배 (보통)",
+    "vm.reverse": "거꾸로 재생",
+    "vt.text": "텍스트 {n}",
+    "vt.placeholder": "자막이나 제목을 입력하세요",
+    "vt.position": "위치",
+    "vt.top": "위",
+    "vt.middle": "가운데",
+    "vt.bottom": "아래",
+    "vt.color": "색",
+    "vt.addText": "텍스트 추가",
+    "vt.music": "배경 음악 (선택)",
+    "vt.videoVolume": "동영상 소리: {n}%",
+    "vt.musicVolume": "음악: {n}%",
+    "vt.loop": "음악이 동영상보다 짧으면 반복",
+    "vt.fadeIn": "페이드 인 (초)",
+    "vt.fadeOut": "페이드 아웃 (초)",
+    "vf.memPip": "긴 1080p 동영상에 효과나 화면 속 화면을 쓰면 휴대폰 브라우저에서 무거울 수 있어요. 720p를 고르세요.",
+    "vf.filter": "컬러 필터",
+    "vf.bw": "흑백",
+    "vf.vintage": "빈티지",
+    "vf.vivid": "선명하게",
+    "vf.warm": "따뜻하게",
+    "vf.cool": "차갑게",
+    "vf.cinematic": "시네마틱",
+    "vf.transition": "시작과 끝 효과",
+    "vf.fade": "페이드",
+    "vf.wipe": "와이프",
+    "vf.transitionLength": "효과 길이 (초)",
+    "vf.sticker": "스티커 (이모지나 짧은 텍스트)",
+    "vf.stickerImage": "스티커 이미지 (선택)",
+    "vf.pip": "화면 속 화면 (동영상이나 사진)",
+    "vf.pipCorner": "모서리",
+    "vf.bottomRight": "오른쪽 아래",
+    "vf.bottomLeft": "왼쪽 아래",
+    "vf.topRight": "오른쪽 위",
+    "vf.topLeft": "왼쪽 위",
+    "vf.record": "보이스오버 녹음",
+    "vf.stop": "녹음 중지",
+    "vf.recorded": "보이스오버를 녹음했어요.",
+    "vf.recording": "녹음 중… 끝나면 “녹음 중지”를 누르세요.",
+    "vf.noMic": "마이크를 쓸 수 없거나 권한이 거부됐어요. 대신 오디오 파일을 선택할 수 있어요.",
+    "vf.voiceFile": "또는 보이스오버 파일 선택",
+    "vf.voice": "음성 변조",
+    "vf.natural": "없음 (원래 목소리)",
+    "vf.high": "높은 음",
+    "vf.deep": "낮은 목소리",
+    "vf.robot": "로봇",
+    "vf.echo": "에코",
+    "vf.muteOriginal": "동영상의 원래 소리 제거",
+    "vm.meta": "클립: {n}개 · 총 {s}초 · {mb}MB"
+  },
+  "home": {
+    "title": "Fizzdoc: 무료 PDF 도구, 사진 편집, 배경 제거. 업로드 없음",
+    "description": "브라우저에서 쓰는 무료 도구예요. PDF 편집과 변환, 사진 편집, AI 배경 제거, 콜라주 만들기, 음성 텍스트 변환까지 업로드와 가입 없이 쓸 수 있어요.",
+    "h1": "내 파일을 보지 않는 무료 PDF, 사진, 오디오 도구",
+    "lede": "사진을 편집하고, 배경을 지우고, 콜라주를 만들어 보세요. PDF를 편집, 압축, 변환하고 OCR로 글자도 읽을 수 있어요. 음성을 텍스트로 바꾸고, 오디오를 자르고, Word, Excel, PowerPoint 파일도 변환해요. 모든 작업은 브라우저 안에서 이뤄지고 파일은 내 기기를 벗어나지 않아요.",
+    "what": "Fizzdoc은 PDF, 사진, 오디오, Word, Excel, PowerPoint를 다루는 무료 오픈 소스 파일 도구 모음이고, 모든 작업이 웹 브라우저 안에서만 이뤄져요. PDF는 qpdf, pdf.js, pdf-lib 엔진으로 처리하고, 글자 인식은 Tesseract, 음성 텍스트 변환은 Whisper, 배경 제거는 BiRefNet AI 모델을 써요. 전부 내 기기에서 돌아가기 때문에 서버에 업로드되는 것은 아무것도 없어요.",
+    "faq": [
+      [
+        "내 파일이 어딘가에 업로드되나요?",
+        "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+      ],
+      [
+        "은행 거래 내역, 신분증, 진료 기록에 써도 안전한가요?",
+        "네. 파일은 브라우저 탭 안에서 열고 처리되며 어디로도 보내지지 않아요. 그래서 유출되거나 팔리거나 해킹당할 수 있는 사본이 서버에 남지 않아요. 이는 브라우저가 보장하고, 네트워크 탭에서 확인할 수 있어요. 탭을 닫으면 모든 것이 지워져요."
+      ],
+      [
+        "Fizzdoc은 다른 온라인 PDF 도구와 무엇이 다른가요?",
+        "많은 온라인 PDF 도구는 문서를 자기 서버에서 처리해요. Fizzdoc은 대신 브라우저 탭 안에서 처리하기 때문에 업로드할 것도, 보관할 것도, 나중에 지울 것도 없어요. 또 오픈 소스이고, 북마크처럼 옮기지 못하는 것이 있으면 조용히 빼 버리지 않고 알려 줘요."
+      ],
+      [
+        "Google 문서, 스프레드시트, 슬라이드에서도 쓸 수 있나요?",
+        "네. Google에서 Word, Excel, PowerPoint 파일로 다운로드한 뒤(파일 → 다운로드) 맞는 Fizzdoc 도구를 쓰세요. Google에도 Fizzdoc에도 아무것도 전송되지 않아요."
+      ],
+      [
+        "휴대폰에서도 되나요?",
+        "네. Fizzdoc은 데스크톱과 모바일의 최신 Chrome, Safari, Firefox, Edge에서 작동해요. 아주 큰 파일은 휴대폰 메모리를 넘을 수 있는데, Fizzdoc이 시작하기 전에 확인해 줘요."
+      ],
+      [
+        "Fizzdoc은 무료인가요?",
+        "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+      ]
+    ]
+  },
+  "tools": {
+    "merge-pdf": {
+      "name": "PDF 합치기",
+      "summary": "여러 PDF를 원하는 순서대로 하나로 합쳐요.",
+      "action": "PDF 합치기",
+      "title": "PDF 합치기 무료: 업로드 없이 여러 PDF를 하나로 | Fizzdoc",
+      "description": "브라우저에서 여러 PDF 파일을 하나로 합쳐요. 파일은 업로드되지 않고 양식 필드와 링크도 유지돼요. 무료, 가입 불필요, 오픈 소스예요. 설치할 것은 없어요.",
+      "h1": "파일 업로드 없이 PDF 합치기",
+      "lede": "여러 PDF를 브라우저에서 바로 하나의 문서로 합쳐요. 서버로 보내는 것은 없고, 양식 필드와 내부 링크도 합친 뒤에 그대로 남아요.",
+      "steps": [
+        "PDF 파일을 2개 이상 추가하세요. 끌어다 놓거나 눌러서 고르면 돼요.",
+        "↑와 ↓ 버튼으로 순서를 정하세요.",
+        "“PDF 합치기”를 누르고 합쳐진 파일을 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "북마크, 양식 필드, 링크는 유지되나요?",
+          "모든 파일의 양식 필드와 내부 링크는 유지돼요. 북마크는 첫 번째 파일의 것만 유지되고, 나머지 파일의 북마크는 아직 합칠 수 없어요. 이럴 때 Fizzdoc은 조용히 빼 버리지 않고 알려 드려요."
+        ],
+        [
+          "비밀번호가 걸린 PDF도 합칠 수 있나요?",
+          "네. 비밀번호는 내 기기에서 입력하고, 합친 파일은 비밀번호 없이 저장돼요."
+        ],
+        [
+          "크기 제한이 있나요?",
+          "페이지 수 제한은 없어요. 크기 제한은 기기 메모리에 따라 다르고, 보통 합계 몇백 MB예요. 기기에 너무 큰 작업이면 시작하기 전에 Fizzdoc이 알려 드려요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "PDF 합치기",
+        "PDF 하나로 합치기",
+        "PDF 합치기 업로드 없이",
+        "스캔 PDF 합치기",
+        "PDF 합치기 모바일"
+      ]
+    },
+    "split-pdf": {
+      "name": "PDF 나누기",
+      "summary": "필요한 페이지만 뽑아 새 PDF로 만들어요.",
+      "action": "페이지 추출",
+      "title": "PDF 나누기 무료: 필요한 페이지만 추출, 업로드 없음 | Fizzdoc",
+      "description": "브라우저에서 PDF의 원하는 페이지를 추출해요. “1-3, 8”처럼 범위를 입력하면 되고, 파일은 기기를 벗어나지 않아요. 무료, 가입 불필요, 오픈 소스예요.",
+      "h1": "PDF를 나누고 페이지를 추출하기, 비공개로",
+      "lede": "필요한 페이지를 새 PDF로 뽑아 보세요. “1-3, 8”처럼 범위를 입력하면 입력한 순서대로 페이지가 나와요.",
+      "steps": [
+        "PDF 파일 하나를 추가하세요.",
+        "남길 페이지를 입력하세요. 예를 들어 “1-3, 8” 또는 5페이지부터 끝까지는 “5-”처럼 쓰면 돼요.",
+        "“페이지 추출”을 누르고 새 PDF를 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "추출하면서 페이지 순서도 바꿀 수 있나요?",
+          "네. 입력한 순서대로 페이지가 나와요. 그래서 “3, 1-2”라고 쓰면 3페이지가 맨 앞에 와요."
+        ],
+        [
+          "북마크와 양식 필드는 어떻게 되나요?",
+          "북마크는 유지돼요. 북마크가 남기지 않은 페이지를 가리키면 Fizzdoc이 알려 드려요. 삭제된 페이지의 양식 필드는 깔끔하게 제거돼요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "PDF 나누기",
+        "PDF 한 페이지만 추출",
+        "PDF 용량 큰 파일 분할",
+        "PDF 페이지 자르기 무료",
+        "PDF 분할 프로그램 없이"
+      ]
+    },
+    "rotate-pdf": {
+      "name": "PDF 회전",
+      "summary": "옆으로 누운 페이지를 바로 세워 그대로 저장해요.",
+      "action": "페이지 회전",
+      "title": "PDF 회전 무료: 페이지를 돌려 그대로 저장, 업로드 없음 | Fizzdoc",
+      "description": "PDF의 모든 페이지나 일부를 90°, 180°, 270° 회전해서 저장해요. 브라우저에서 처리되고 파일은 업로드되지 않아요. 무료예요. 가입은 필요 없어요.",
+      "h1": "PDF 페이지를 회전하고 그대로 저장하기",
+      "lede": "옆으로 누운 스캔본을 완전히 바로잡아요. 모든 페이지 또는 고른 페이지만 회전하고, 다시 그리지 않아서 화질은 그대로예요.",
+      "steps": [
+        "PDF 파일 하나를 추가하세요.",
+        "회전 각도와, 필요하면 회전할 페이지를 고르세요.",
+        "“페이지 회전”을 누르고 바로잡은 PDF를 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "회전하면 화질이 떨어지나요?",
+          "아니요. Fizzdoc은 각 페이지의 회전 설정만 바꿔요. 페이지 내용은 다시 그리거나 다시 압축하지 않아요."
+        ],
+        [
+          "일부 페이지만 회전할 수 있나요?",
+          "네. “2, 5-7”처럼 페이지를 입력하세요. 비워 두면 모든 페이지가 회전해요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "PDF 회전 저장",
+        "스캔 PDF 방향 바로잡기",
+        "PDF 한 페이지만 회전",
+        "PDF 페이지 90도 돌리기",
+        "PDF 회전 무료 온라인"
+      ]
+    },
+    "delete-pdf-pages": {
+      "name": "PDF 페이지 삭제",
+      "summary": "공유하고 싶지 않은 페이지를 지워요.",
+      "action": "페이지 삭제",
+      "title": "PDF 페이지 삭제 무료: 원하지 않는 페이지 제거, 업로드 없음 | Fizzdoc",
+      "description": "브라우저에서 PDF의 불필요한 페이지를 지워요. 삭제할 페이지를 입력하면 되고, 파일은 기기를 벗어나지 않아요. 무료 오픈 소스예요. 가입은 필요 없어요.",
+      "h1": "PDF 페이지를 비공개로 삭제하기",
+      "lede": "문서를 공유하기 전에 빈 페이지, 중복 페이지, 기밀 페이지를 누구에게도 맡기지 않고 지워요.",
+      "steps": [
+        "PDF 파일 하나를 추가하세요.",
+        "삭제할 페이지를 입력하세요. 예: “2, 7-9”.",
+        "“페이지 삭제”를 누르고 더 짧아진 PDF를 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "삭제한 페이지는 정말 사라지나요?",
+          "네. 삭제한 페이지는 새 파일에 쓰이지 않아요. 내 기기에 있는 원본 파일은 바뀌지 않아요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "PDF 페이지 삭제",
+        "PDF 빈 페이지 삭제",
+        "PDF 페이지 삭제 어도비 없이",
+        "PDF 마지막 페이지 삭제",
+        "PDF 페이지 지우기 무료"
+      ]
+    },
+    "unlock-pdf": {
+      "name": "PDF 잠금 해제",
+      "summary": "내가 아는 비밀번호를 없앤 사본을 저장해요.",
+      "action": "비밀번호 제거",
+      "title": "PDF 비밀번호 해제 무료: 잠금 풀기, 업로드 없음 | Fizzdoc",
+      "description": "열 수 있는 PDF의 비밀번호를 제거해요. 복호화는 내 기기에서 이뤄지고 아무것도 업로드되지 않아요. 무료, 가입 불필요예요. 수정 권한이 있는 파일에만 쓰세요.",
+      "h1": "PDF 비밀번호 제거, 내 기기에서",
+      "lede": "이미 열 수 있는 보호된 PDF의 잠금을 푼 사본을 저장해요. 비밀번호와 문서는 내 기기를 벗어나지 않아요.",
+      "steps": [
+        "보호된 PDF를 추가하세요.",
+        "“비밀번호 제거”를 누르고 요청하면 비밀번호를 입력하세요.",
+        "잠금이 풀린 사본을 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "모르는 비밀번호도 Fizzdoc이 풀 수 있나요?",
+          "아니요. Fizzdoc은 비밀번호를 알고 있을 때, 또는 PDF가 비밀번호 없이 열리고 편집이나 인쇄만 제한된 경우에만 보호를 풀어요. 수정 권한이 있는 파일만 잠금 해제하세요."
+        ],
+        [
+          "비밀번호가 어딘가로 전송되나요?",
+          "아니요. 비밀번호는 이 페이지에 입력되고 브라우저 탭에서 실행되는 엔진만 사용해요. 저장하거나 기록하지 않아요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "PDF 비밀번호 해제",
+        "은행 명세서 PDF 잠금 해제",
+        "PDF 비밀번호 묻지 않게 하기",
+        "PDF 제한 해제",
+        "PDF 잠금 풀기 무료"
+      ]
+    },
+    "protect-pdf": {
+      "name": "PDF 보호",
+      "summary": "비밀번호와 AES-256 암호화로 PDF를 잠가요.",
+      "action": "PDF 보호",
+      "title": "PDF 비밀번호 걸기 무료: AES-256 암호화, 업로드 없음 | Fizzdoc",
+      "description": "브라우저에서 AES-256 암호화로 PDF에 비밀번호를 걸어요. 파일과 비밀번호는 기기를 벗어나지 않아요. 무료, 가입 불필요예요. 어도비 프로그램이 없어도 돼요.",
+      "h1": "PDF에 비밀번호 걸기, 내 기기에서",
+      "lede": "AES-256으로 PDF를 암호화해서 내 비밀번호로만 열리게 해요. 암호화는 이 탭 안에서 이뤄지고 파일도 비밀번호도 어디로도 전송되지 않아요.",
+      "steps": [
+        "PDF 파일 하나를 추가하세요.",
+        "비밀번호를 두 번 입력하세요.",
+        "“PDF 보호”를 누르고 암호화된 사본을 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "보호 수준은 얼마나 강한가요?",
+          "Fizzdoc은 qpdf 엔진으로 PDF 표준이 정의한 가장 강력한 암호화인 AES-256을 써요. Adobe Acrobat, Chrome, Edge, Firefox, Preview 등 모든 최신 PDF 뷰어에서 열려요."
+        ],
+        [
+          "비밀번호를 잊어버리면 어떻게 되나요?",
+          "복구할 수 없어요. Fizzdoc도, 누구도 못 해요. 비밀번호 관리자 같은 안전한 곳에 보관하세요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "PDF 비밀번호 걸기",
+        "PDF AES-256 암호화",
+        "PDF 파일 잠그기",
+        "PDF 암호 설정 어도비 없이",
+        "이메일 보내기 전 PDF 보안"
+      ]
+    },
+    "remove-pdf-metadata": {
+      "name": "PDF 메타데이터 제거",
+      "summary": "작성자, 제목, 프로그램, XMP 정보를 지워요.",
+      "action": "메타데이터 제거",
+      "title": "PDF 메타데이터 제거 무료: 작성자, 제목, XMP, 업로드 없음 | Fizzdoc",
+      "description": "파일을 공유하기 전에 작성자, 제목, 작성 프로그램, XMP 같은 PDF 숨은 정보를 지워요. 브라우저에서 처리되고 업로드되지 않아요. 무료예요.",
+      "h1": "PDF의 숨은 메타데이터 제거",
+      "lede": "PDF는 누가, 어떤 앱으로, 언제 만들었는지 조용히 기록해요. 공유하기 전에 작성자, 제목, 주제, 키워드, 생성기, XMP 메타데이터를 지우세요.",
+      "steps": [
+        "PDF 파일 하나를 추가하세요.",
+        "“메타데이터 제거”를 누르세요.",
+        "깨끗해진 사본을 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "정확히 무엇이 제거되나요?",
+          "문서 정보 사전(작성자, 제목, 주제, 키워드, 작성 프로그램, 생성기)과 XMP 메타데이터 스트림이에요. 파일이 방금 수정된 것은 사실이므로 수정 날짜만 남겨요. 페이지 내용은 그대로예요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "PDF 작성자 이름 삭제",
+        "PDF 공유 전 메타데이터 정리",
+        "PDF 숨은 정보 삭제",
+        "XMP 메타데이터 제거",
+        "PDF 익명화"
+      ]
+    },
+    "jpg-to-pdf": {
+      "name": "JPG PDF 변환",
+      "summary": "사진과 스캔본을 하나의 PDF로 만들어요.",
+      "action": "PDF 만들기",
+      "title": "JPG PDF 변환 무료: 사진을 PDF로, 업로드 없음 | Fizzdoc",
+      "description": "JPG, PNG, WebP 등 이미지를 브라우저에서 PDF 하나로 변환해요. 사진은 기기를 벗어나지 않아요. 무료, 워터마크 없음, 가입 불필요예요.",
+      "h1": "JPG와 PNG 이미지를 PDF로 비공개 변환",
+      "lede": "사진, 스크린샷, 스캔본을 이미지당 한 페이지씩 원본 해상도로 PDF 하나에 합쳐요. 사진은 내 기기에만 있어요.",
+      "steps": [
+        "JPG, PNG, WebP, GIF 등 이미지를 하나 이상 추가하세요.",
+        "↑와 ↓ 버튼으로 순서를 정하세요.",
+        "“PDF 만들기”를 누르고 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "이미지 화질이 떨어지나요?",
+          "아니요. JPG와 PNG 이미지는 다시 압축하지 않고 그대로 PDF에 넣어요. 다른 형식은 한 번 고화질로 변환해요."
+        ],
+        [
+          "iPhone 사진도 변환할 수 있나요?",
+          "네, 브라우저가 표시할 수 있다면요. Safari는 HEIC 사진을 바로 열어요. 다른 브라우저에서는 먼저 JPG로 공유하세요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "사진 PDF 변환",
+        "이미지 PDF 하나로 합치기",
+        "이미지 PDF 변환 무료",
+        "JPG PDF 변환 모바일",
+        "사진으로 PDF 만들기"
+      ]
+    },
+    "pdf-to-jpg": {
+      "name": "PDF JPG 변환",
+      "summary": "모든 페이지를 선명한 JPG 이미지로 저장해요.",
+      "action": "JPG로 변환",
+      "title": "PDF JPG 변환 무료: 고화질 이미지로, 업로드 없음 | Fizzdoc",
+      "description": "PDF의 각 페이지를 브라우저에서 고화질 JPG 이미지로 변환해요. 아무것도 업로드되지 않고, 페이지가 많으면 ZIP 하나로 받아요. 무료예요.",
+      "h1": "PDF 페이지를 JPG 이미지로 비공개 변환",
+      "lede": "Mozilla의 pdf.js로 모든 페이지를 150DPI의 선명한 JPG로 이 브라우저에서 바로 만들어요. 여러 페이지 PDF는 ZIP 하나로 다운로드돼요.",
+      "steps": [
+        "PDF 파일 하나를 추가하세요.",
+        "“JPG로 변환”을 누르세요.",
+        "이미지를 다운로드하거나, 페이지마다 이미지 하나씩 담긴 ZIP을 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "이미지 해상도는 얼마인가요?",
+          "150DPI예요. 화면에서 선명하고 원래 크기로 인쇄해도 충분해요. A4 한 페이지가 1240 × 1754픽셀 이미지가 돼요."
+        ],
+        [
+          "비밀번호가 걸린 PDF에서도 되나요?",
+          "먼저 PDF 잠금 해제로 비밀번호를 제거한 뒤 변환하세요. 두 단계 모두 내 기기에서 처리돼요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "PDF 페이지 이미지 변환",
+        "PDF JPG 저장",
+        "PDF 이미지 변환 고화질",
+        "PDF 한 페이지 사진으로 추출",
+        "PDF JPG 변환 모바일"
+      ]
+    },
+    "compress-pdf": {
+      "name": "PDF 압축",
+      "summary": "이미지를 최적화해서 PDF 용량을 줄여요. 글자는 선명해요.",
+      "action": "PDF 용량 줄이기",
+      "title": "PDF 용량 줄이기 무료: PDF 압축, 업로드 없음 | Fizzdoc",
+      "description": "너무 큰 이미지를 다시 압축해서 브라우저에서 PDF 용량을 줄여요. 글자는 선명하고 선택도 돼요. 업로드 없음, 무료 오픈 소스예요. 가입은 필요 없어요.",
+      "h1": "PDF 압축, 업로드 없이",
+      "lede": "이메일로 보내거나 포털에 올릴 수 있게 PDF를 작게 만들어요. Fizzdoc이 큰 사진과 스캔본만 다시 압축하고 텍스트와 벡터 그래픽은 그대로 둬요.",
+      "steps": [
+        "PDF 파일 하나를 추가하세요.",
+        "압축 정도를 고르세요: 약하게, 균형, 강하게, 최대.",
+        "“PDF 용량 줄이기”를 누르고 더 작아진 파일을 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "PDF가 얼마나 작아지나요?",
+          "스캔이나 사진으로 만든 PDF는 보통 40~80% 줄어요. 텍스트만 있는 PDF는 대개 이미 작아요. Fizzdoc이 더 작게 만들 수 없으면 알려 드리고 원본을 그대로 둬요."
+        ],
+        [
+          "글자가 흐려지나요?",
+          "아니요. 삽입된 그림만 다시 압축해요. 텍스트, 글꼴, 벡터 그림은 그대로 복사해서 글자가 선명하고 선택도 돼요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "PDF 용량 줄이기",
+        "화질 유지 PDF 압축",
+        "이메일용 PDF 용량 줄이기",
+        "포털 업로드용 PDF 압축",
+        "스캔 PDF 용량 줄이기"
+      ]
+    },
+    "edit-pdf": {
+      "name": "PDF 편집",
+      "summary": "페이지에서 바로 기존 텍스트를 고치고, 텍스트를 추가하고, 화이트아웃해요.",
+      "action": "PDF 저장",
+      "title": "PDF 편집 무료: 같은 글꼴로 글자 수정, 업로드 없음 | Fizzdoc",
+      "description": "PDF 텍스트를 원래 글꼴로 편집해요. 줄을 눌러 고치거나 텍스트 추가, 화이트아웃을 브라우저에서 바로 하세요. 업로드 없음, 무료, 가입 불필요예요.",
+      "h1": "페이지에서 바로 PDF 글자 편집",
+      "lede": "원본 파일 없이 오타, 날짜, 금액을 고쳐요. 글자를 누르고 입력하면 PDF에 그 글자가 있을 때 PDF 자체 글꼴이 유지되고, 모든 작업은 내 기기에서 이뤄져요.",
+      "steps": [
+        "PDF 파일 하나를 추가하세요.",
+        "수정할 글자를 누르거나, 도구 모음에서 텍스트 추가와 화이트아웃을 쓰세요.",
+        "“PDF 저장”을 누르고 편집한 파일을 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "글꼴을 바꾸지 않고 PDF 글자를 수정하려면 어떻게 하나요?",
+          "줄을 누르고 입력하세요. 대부분의 PDF에서 Fizzdoc은 입력한 글자가 모두 그 글꼴에 있으면 PDF 안의 글꼴, 크기, 색으로 줄을 다시 써요. 없는 글자가 있으면 그 줄은 같은 크기와 위치에서 가장 비슷한 표준 글꼴(고딕, 명조, 고정폭)을 써요."
+        ],
+        [
+          "원래 글자는 지워지나요?",
+          "PDF 자체 글꼴로 줄을 다시 쓰면 그렇습니다. 파일에서 이전 문구가 바뀌어요. 표준 글꼴이나 화이트아웃을 쓰면 원본은 가려질 뿐이에요. 민감한 정보에는 PDF 가리기(Redact PDF)를 쓰세요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "PDF 글자 수정",
+        "PDF 글자 바꾸기 무료",
+        "PDF 텍스트 추가",
+        "PDF 같은 글꼴로 수정",
+        "가입 없이 PDF 편집기"
+      ]
+    },
+    "redact-pdf": {
+      "name": "PDF 가리기",
+      "summary": "글자, 서명, 사진을 검게 가려서 완전히 지워요.",
+      "action": "가린 PDF 저장",
+      "title": "PDF 가리기 무료: 글자를 완전히 검게, 업로드 없음 | Fizzdoc",
+      "description": "PDF의 이름, 번호, 서명, 사진을 검게 가려서 실제로 사라진 사본을 저장해요. 브라우저에서 처리되고 업로드는 없어요. 무료예요. 가입은 필요 없어요.",
+      "h1": "PDF 가리기: 무엇이든 완전히 검게",
+      "lede": "사라져야 할 곳 위로 끌거나, 이름이나 번호를 검색해서 일치하는 항목을 모두 표시하세요. 저장하면 각 페이지가 이미지가 되어 가린 글자는 복사도 복구도 안 되고, 나머지는 검색할 수 있어요.",
+      "steps": [
+        "PDF 파일 하나를 추가하세요.",
+        "페이지에서 끌어서 영역을 가리거나, 단어를 입력하고 “모두 표시”를 누르세요.",
+        "화질과 느낌을 고른 뒤 “가린 PDF 저장”을 누르고 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "가린 글자는 정말 사라지나요?",
+          "네. Fizzdoc은 모든 페이지를 검은 표시가 새겨진 이미지로 다시 그리고, 그 이미지로 새 PDF를 만들어요. 원래 글꼴과 문서 메타데이터는 복사하지 않고, 표시 아래의 글자는 다시 추가하지 않아서 선택, 검색, 복구가 안 돼요."
+        ],
+        [
+          "나머지 텍스트는 검색하거나 복사할 수 있나요?",
+          "네. 가리지 않은 텍스트는 각 페이지 이미지 위에 보이지 않는 레이어로 다시 추가돼요. 그래서 검색, 선택, 복사가 돼요. 표시 아래의 글자와, 이미 검은 상자 아래에 가려진 단어처럼 페이지에 보이지 않는 글자는 제외돼요. 이미지로만 된 파일을 원하면 “나머지 텍스트는 검색 가능하게 유지”의 체크를 해제하세요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "PDF 글자 검게 가리기",
+        "PDF 개인정보 가리기",
+        "어도비 프로 없이 PDF 가리기",
+        "PDF 민감 정보 제거",
+        "PDF 이름 가리기"
+      ]
+    },
+    "pdf-to-scanned-pdf": {
+      "name": "PDF 스캔본 변환",
+      "summary": "모든 페이지를 이미지로 바꿔 스캔한 문서처럼 만들어요.",
+      "action": "스캔 PDF 만들기",
+      "title": "PDF 스캔본 변환 무료: 스캔한 것처럼, 업로드 없음 | Fizzdoc",
+      "description": "PDF를 이미지로만 된 스캔 PDF로 바꿔요. 컬러, 흑백, 실제 스캐너 느낌 중에서 고를 수 있어요. 브라우저에서 처리되고 업로드는 없어요. 무료예요.",
+      "h1": "PDF를 스캔 PDF로 변환",
+      "lede": "모든 페이지가 이미지가 되어 글자를 선택하거나 편집할 수 없어요. 색을 유지하거나, 흑백으로 하거나, 살짝 기울이고 종이 질감을 더해 스캔한 느낌을 낼 수 있어요.",
+      "steps": [
+        "PDF 파일 하나를 추가하세요.",
+        "화질과 느낌을 고르세요: 컬러, 흑백, 스캔본.",
+        "“스캔 PDF 만들기”를 누르고 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "스캔한 PDF가 왜 필요한가요?",
+          "스캔본을 요구하는 사무실이나 포털이 있고, 이미지로만 된 PDF는 글자를 쉽게 복사하거나 고치지 못하게 해요. 양식 필드와 주석도 페이지에 보이는 모습으로 합쳐져요."
+        ],
+        [
+          "파일이 더 커지나요?",
+          "대개 그래요. 페이지가 그림으로 저장되기 때문이에요. 표준 화질(150DPI)은 파일을 작게 유지하고, 고화질(300DPI)은 작은 글씨를 선명하게 유지해요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "PDF 스캔본처럼 만들기",
+        "PDF 이미지로 합치기",
+        "PDF 이미지 전용 변환",
+        "흑백 스캔 효과",
+        "PDF 텍스트 복사 방지"
+      ]
+    },
+    "ocr-pdf": {
+      "name": "PDF OCR",
+      "summary": "스캔한 PDF를 검색하고 복사할 수 있게 만들어요.",
+      "action": "텍스트 인식",
+      "title": "PDF OCR 무료: 스캔 PDF 검색 가능하게, 업로드 없음 | Fizzdoc",
+      "description": "브라우저에서 실행되는 영어 OCR로 스캔한 PDF를 검색하고 복사할 수 있는 문서로 바꿔요. 무료이고, 페이지 화질은 그대로이며 업로드는 없어요.",
+      "h1": "OCR로 스캔한 PDF를 검색 가능하게 만들기",
+      "lede": "스캔한 페이지의 영어 글자를 인식해서 보이지 않는 레이어로 추가하면 검색, 선택, 복사를 할 수 있어요. 페이지 자체는 바뀌지 않아요.",
+      "steps": [
+        "스캔한 PDF 하나를 추가하세요.",
+        "“텍스트 인식”을 누르고 각 페이지를 읽는 동안 기다리세요.",
+        "검색 가능한 PDF를 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "어떤 언어를 지원하나요?",
+          "영어예요. 인식 엔진(Tesseract)과 영어 언어 데이터는 OCR 도구를 처음 쓸 때 브라우저로 한 번 내려받아요. 용량은 몇 MB 정도예요."
+        ],
+        [
+          "OCR을 하면 페이지 모양이 바뀌나요?",
+          "아니요. 스캔한 페이지는 그대로 두고, 인식한 텍스트를 그 위에 보이지 않는 레이어로 추가해요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "스캔 PDF 검색 가능하게",
+        "PDF OCR 무료",
+        "스캔 PDF 글자 복사",
+        "스캔 PDF 텍스트 변환",
+        "업로드 없는 검색 가능한 PDF"
+      ]
+    },
+    "pdf-to-word": {
+      "name": "PDF Word 변환",
+      "summary": "PDF 글자를 편집할 수 있는 docx로 바꿔요.",
+      "action": "Word로 변환",
+      "title": "PDF Word 변환 무료: 편집 가능한 DOCX, 업로드 없음 | Fizzdoc",
+      "description": "브라우저에서 PDF를 편집할 수 있는 Word 문서로 변환해요. 제목, 문단, 페이지 나눔이 유지돼요. 업로드 없음, 무료, 가입 불필요예요. 설치할 것은 없어요.",
+      "h1": "PDF를 편집할 수 있는 Word 문서로 변환",
+      "lede": "PDF의 글자를 제목과 문단을 다시 만들어 Word로 옮겨서 편집할 수 있게 해요. 변환은 내 기기에서 이뤄져요.",
+      "steps": [
+        "PDF 파일 하나를 추가하세요.",
+        "“Word로 변환”을 누르세요.",
+        "docx 파일을 다운로드해서 Word, Google 문서, LibreOffice에서 여세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "레이아웃이 PDF와 똑같이 나오나요?",
+          "Fizzdoc은 제목, 문단, 굵게와 기울임, 페이지 나눔 같은 텍스트 흐름을 다시 만들어서 문서를 쉽게 편집할 수 있게 해요. 단, 열, 표, 이미지가 있는 복잡한 레이아웃은 단순해져요."
+        ],
+        [
+          "스캔한 PDF는 어떤가요?",
+          "스캔한 페이지는 텍스트가 아니라 그림이에요. 먼저 OCR PDF를 실행한 뒤 그 결과를 Word로 변환하세요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "PDF 편집 가능한 Word 변환",
+        "PDF DOCX 변환 무료",
+        "Word에서 PDF 편집",
+        "제목 유지 PDF Word 변환",
+        "PDF Word 변환 모바일"
+      ]
+    },
+    "pdf-to-powerpoint": {
+      "name": "PDF PowerPoint 변환",
+      "summary": "PDF의 각 페이지를 슬라이드로 바꿔요.",
+      "action": "PowerPoint로 변환",
+      "title": "PDF PPT 변환 무료: PDF를 PPTX로, 업로드 없음 | Fizzdoc",
+      "description": "PDF를 페이지마다 선명한 슬라이드 한 장씩의 PowerPoint 프레젠테이션으로 브라우저에서 바로 변환해요. 업로드 없음, 무료 오픈 소스예요.",
+      "h1": "PDF를 PowerPoint 프레젠테이션으로 변환",
+      "lede": "PDF를 슬라이드로 발표하세요. 모든 페이지가 고해상도 전체 크기 슬라이드가 되어, PowerPoint, Keynote, Google 슬라이드에서 열 수 있는 pptx가 돼요.",
+      "steps": [
+        "PDF 파일 하나를 추가하세요.",
+        "“PowerPoint로 변환”을 누르세요.",
+        "pptx 파일을 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "슬라이드의 텍스트를 편집할 수 있나요?",
+          "각 슬라이드는 페이지를 찍은 그림이라서 PDF와 똑같이 보여요. 문구를 고치려면 대신 PDF Word 변환을 쓰거나, PowerPoint에서 위에 텍스트 상자를 추가하세요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "PDF 슬라이드 변환",
+        "PDF PPT 변환 무료",
+        "PDF PowerPoint로 발표",
+        "PDF 프레젠테이션 변환",
+        "PDF Google 슬라이드 변환"
+      ]
+    },
+    "pdf-to-text": {
+      "name": "PDF 텍스트 변환",
+      "summary": "PDF의 모든 텍스트를 txt 파일로 추출해요.",
+      "action": "텍스트 추출",
+      "title": "PDF 텍스트 추출 무료: PDF에서 글자 추출, 업로드 없음 | Fizzdoc",
+      "description": "PDF의 글자를 읽는 순서대로 일반 txt 파일로 브라우저에서 추출해요. 업로드 없음, 무료, 가입 불필요, 오픈 소스예요. 설치할 것은 없고 읽는 순서를 지켜요.",
+      "h1": "PDF에서 텍스트 추출",
+      "lede": "PDF의 모든 글자를 줄과 문단이 읽는 순서로 일반 텍스트로 꺼내요. 복사, 검색, 다른 도구에 넣을 때 좋아요.",
+      "steps": [
+        "PDF 파일 하나를 추가하세요.",
+        "“텍스트 추출”을 누르세요.",
+        "txt 파일을 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "텍스트 파일이 비어 있는 이유는 뭔가요?",
+          "스캔한 PDF에는 텍스트가 아니라 글자 모양의 그림이 들어 있어요. 먼저 OCR PDF를 실행한 뒤 텍스트를 추출하세요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "PDF 텍스트 추출",
+        "PDF 글자 전체 복사",
+        "PDF TXT 변환 무료",
+        "PDF 일반 텍스트 변환",
+        "PDF에서 글자 꺼내기"
+      ]
+    },
+    "pdf-to-markdown": {
+      "name": "PDF Markdown 변환",
+      "summary": "PDF를 제목과 목록이 있는 깔끔한 Markdown으로 바꿔요.",
+      "action": "Markdown으로 변환",
+      "title": "PDF Markdown 변환 무료: 문서, 노트, AI용, 업로드 없음 | Fizzdoc",
+      "description": "제목과 목록을 인식해서 PDF를 문서, 노트, AI 도구에 쓸 Markdown으로 변환해요. 브라우저에서 처리되고 업로드는 없어요. 무료예요. 설치할 것은 없어요.",
+      "h1": "PDF를 Markdown으로 변환",
+      "lede": "PDF를 제목, 문단, 목록이 있는 깔끔한 Markdown으로 바꿔서 Notion, Obsidian, GitHub 등 Markdown을 읽는 어떤 도구에서도 쓰세요.",
+      "steps": [
+        "PDF 파일 하나를 추가하세요.",
+        "“Markdown으로 변환”을 누르세요.",
+        "md 파일을 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "제목은 어떻게 찾나요?",
+          "글자 크기로 찾아요. 본문보다 눈에 띄게 큰 줄은 제목이 되고, 글머리 기호나 번호가 붙은 줄은 목록이 돼요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "PDF Markdown 변환 ChatGPT용",
+        "PDF MD 변환 무료",
+        "PDF Notion Obsidian",
+        "PDF 제목 목록 추출",
+        "AI 도구용 PDF 준비"
+      ]
+    },
+    "text-to-pdf": {
+      "name": "텍스트 PDF 변환",
+      "summary": "txt 파일을 깔끔한 PDF로 만들어요.",
+      "action": "PDF 만들기",
+      "title": "텍스트 PDF 변환 무료: 모든 언어 TXT PDF, 업로드 없음 | Fizzdoc",
+      "description": "일반 텍스트 파일을 읽기 좋은 PDF로 브라우저에서 변환해요. 한국어를 포함한 모든 언어와 문자를 지원해요. 무료이고 업로드는 없어요. 설치할 것은 없어요.",
+      "h1": "텍스트 파일을 PDF로 변환",
+      "lede": "메모, 로그, 모든 txt 파일을 깔끔하게 정리된 A4 PDF로 바꿔요. 모든 언어와 문자를 지원해요.",
+      "steps": [
+        "txt 파일 하나를 추가하세요.",
+        "“PDF 만들기”를 누르세요.",
+        "열리는 창에서 “PDF로 저장”을 고르고 저장을 누르세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "왜 인쇄 창이 열리나요?",
+          "브라우저에는 모든 언어와 글꼴을 완벽하게 처리하는 PDF 작성 기능이 있어요. Fizzdoc이 문서를 준비해서 그 기능에 넘기면, 대상으로 “PDF로 저장”을 고르고 저장을 누르면 돼요. 인쇄되거나 어디로 전송되는 것은 없어요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "TXT PDF 변환",
+        "메모 PDF로 저장",
+        "한글 텍스트 PDF 변환",
+        "일반 텍스트 PDF 변환 무료",
+        "텍스트로 PDF 만들기"
+      ]
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown PDF 변환",
+      "summary": "md 파일을 서식이 있는 PDF로 만들어요.",
+      "action": "PDF 만들기",
+      "title": "Markdown PDF 변환 무료: MD를 PDF로, 업로드 없음 | Fizzdoc",
+      "description": "Markdown을 제목, 목록, 표, 코드 블록이 있는 PDF로 브라우저에서 바로 변환해요. 업로드 없음, 무료 오픈 소스예요. 가입도 설치도 필요 없어요.",
+      "h1": "Markdown을 PDF로 변환",
+      "lede": "Markdown으로 쓴 README, 메모, 문서를 제목, 목록, 표, 코드 블록이 있는 깔끔한 인쇄용 PDF로 만들어요.",
+      "steps": [
+        "md 파일 하나를 추가하세요.",
+        "“PDF 만들기”를 누르세요.",
+        "열리는 창에서 “PDF로 저장”을 고르고 저장을 누르세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "어떤 Markdown 기능을 지원하나요?",
+          "제목, 굵게, 기울임, 인라인 코드와 코드 블록, 번호 목록과 글머리 기호 목록, 인용, 링크, 가로줄, 표를 지원해요. 안전을 위해 HTML 원문은 텍스트로 보여 줘요."
+        ],
+        [
+          "왜 인쇄 창이 열리나요?",
+          "브라우저에는 모든 언어와 글꼴을 완벽하게 처리하는 PDF 작성 기능이 있어요. Fizzdoc이 문서를 준비해서 그 기능에 넘기면, 대상으로 “PDF로 저장”을 고르고 저장을 누르면 돼요. 인쇄되거나 어디로 전송되는 것은 없어요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "README PDF 변환",
+        "MD PDF 변환 무료",
+        "Markdown PDF로 인쇄",
+        "표가 있는 Markdown PDF 변환",
+        "Markdown 메모 PDF로 내보내기"
+      ]
+    },
+    "view": {
+      "name": "파일 열기",
+      "summary": "PDF, Word, Excel, 이미지, 텍스트 파일을 브라우저에서 바로 봐요.",
+      "action": "열기",
+      "title": "파일 뷰어 무료: PDF, Word, Excel 열기, 업로드 없음 | Fizzdoc",
+      "description": "PDF, Word 문서, Excel 시트, CSV, 이미지, 텍스트, Markdown 파일을 브라우저에서 무료로 열고 읽어요. 업로드, 가입, 앱 설치가 필요 없어요.",
+      "h1": "브라우저에서 어떤 파일이든 열기",
+      "lede": "파일을 고르면 페이지에서 바로 열려요. PDF, Word, Excel, CSV, 이미지, 텍스트, Markdown을 지원해요. 설치할 것도, 미리 고를 것도 없고 파일은 기기를 벗어나지 않아요.",
+      "steps": [
+        "파일을 선택하거나 페이지에 끌어다 놓으세요.",
+        "바로 읽어 보세요. 긴 PDF와 큰 시트는 스크롤하면 불러와요.",
+        "다른 파일을 선택하면 그 파일이 대신 열려요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "어떤 파일을 열 수 있나요?",
+          "PDF, Word(.docx), Excel(.xlsx), CSV, 이미지(JPG, PNG, WebP, GIF, SVG 등), 일반 텍스트, JSON, Markdown을 열 수 있어요. PowerPoint는 곧 지원해요."
+        ],
+        [
+          "Word 파일이 Word에서 보는 것과 똑같이 보이나요?",
+          "비슷하지만 똑같지는 않아요. 텍스트, 제목, 목록, 표, 그림은 보여 주지만 페이지 나눔과 일부 레이아웃 세부 사항은 다를 수 있어요. 정확한 모양을 유지하려면 먼저 Word에서 PDF로 저장하세요."
+        ],
+        [
+          "누가 보내 준 파일을 열어도 안전한가요?",
+          "파일은 보여 주기만 해요. 안에서 실행되는 것은 없어요. 문서는 스크립트가 꺼진 잠긴 프레임에 표시되고, 이 페이지는 어디로도 아무것도 보낼 수 없어요."
+        ],
+        [
+          "파일을 편집할 수 있나요?",
+          "이 페이지는 보여 주기만 해요. PDF를 바꾸려면 PDF 편집을, 사진은 사진 편집기를 쓰세요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "온라인 파일 뷰어",
+        "PDF 온라인으로 열기",
+        "docx 뷰어",
+        "엑셀 파일 온라인 열기",
+        "업로드 없이 파일 보기"
+      ]
+    },
+    "word-to-pdf": {
+      "name": "Word PDF 변환",
+      "summary": "docx를 모든 언어를 지원하는 PDF로 바꿔요.",
+      "action": "PDF로 변환",
+      "title": "Word PDF 변환 무료: DOCX를 PDF로, 업로드 없음 | Fizzdoc",
+      "description": "Word 문서를 제목, 목록, 표, 이미지를 유지한 채 브라우저에서 PDF로 변환해요. Google 문서에서 받은 파일도 돼요. 무료이고 업로드는 없어요.",
+      "h1": "Word 문서를 PDF로 변환",
+      "lede": "브라우저 자체의 PDF 기능으로 docx를 제목, 목록, 표, 그림이 있는 PDF로 만들어요. 문서는 내 기기를 벗어나지 않아요.",
+      "steps": [
+        "docx 파일 하나를 추가하세요(Word나 Google 문서에서 받은 파일).",
+        "“PDF로 변환”을 누르세요.",
+        "열리는 창에서 “PDF로 저장”을 고르고 저장을 누르세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "Word에서 보는 것과 똑같이 나오나요?",
+          "텍스트, 제목, 목록, 표, 링크, 그림은 유지돼요. 머리글, 바닥글, 텍스트 상자와 다단 구역 같은 고급 레이아웃은 단순해져요."
+        ],
+        [
+          "왜 인쇄 창이 열리나요?",
+          "브라우저에는 모든 언어와 글꼴을 완벽하게 처리하는 PDF 작성 기능이 있어요. Fizzdoc이 문서를 준비해서 그 기능에 넘기면, 대상으로 “PDF로 저장”을 고르고 저장을 누르면 돼요. 인쇄되거나 어디로 전송되는 것은 없어요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "DOCX PDF 변환",
+        "워드 PDF로 저장 무료",
+        "구글 문서 PDF 변환",
+        "이력서 PDF 변환",
+        "Word PDF 변환 모바일"
+      ]
+    },
+    "word-to-html": {
+      "name": "Word HTML 변환",
+      "summary": "docx를 독립된 HTML 파일로 바꿔요.",
+      "action": "HTML로 변환",
+      "title": "Word HTML 변환 무료: DOCX를 HTML로, 업로드 없음 | Fizzdoc",
+      "description": "Word 문서를 스타일, 표, 링크, 이미지를 유지한 채 브라우저에서 독립된 HTML 파일로 변환해요. 아무것도 업로드되지 않고 무료예요. 설치할 것은 없어요.",
+      "h1": "Word 문서를 HTML로 변환",
+      "lede": "docx에서 스타일, 표, 링크, 이미지가 파일 안에 포함된 독립된 html 파일을 만들어요. 문서는 내 기기를 벗어나지 않아요.",
+      "steps": [
+        "docx 파일 하나를 추가하세요.",
+        "“HTML로 변환”을 누르세요.",
+        "html 파일을 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "이미지도 HTML에 들어가나요?",
+          "네. 지원하는 이미지는 HTML 파일 안에 포함되어 별도의 이미지 파일이 필요 없어요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "DOCX HTML 변환",
+        "Word HTML 변환",
+        "DOCX HTML 변환기",
+        "Word HTML로 내보내기",
+        "워드 문서 HTML 변환"
+      ]
+    },
+    "word-to-markdown": {
+      "name": "Word Markdown 변환",
+      "summary": "docx를 제목, 목록, 표가 있는 Markdown으로 바꿔요.",
+      "action": "Markdown으로 변환",
+      "title": "Word Markdown 변환 무료: DOCX를 MD로, 업로드 없음 | Fizzdoc",
+      "description": "Word 문서를 브라우저에서 Markdown으로 변환해요. 제목, 목록, 표, 링크, 이미지 설명이 유지되고 업로드는 없어요. 무료 오픈 소스예요.",
+      "h1": "Word 문서를 Markdown으로 변환",
+      "lede": "docx를 제목, 목록, 표, 링크, 이미지 설명이 있는 Markdown 파일로 바꿔서 메모, 문서, GitHub에 바로 쓰세요.",
+      "steps": [
+        "docx 파일 하나를 추가하세요.",
+        "“Markdown으로 변환”을 누르세요.",
+        "md 파일을 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "무엇이 유지되나요?",
+          "제목, 굵은 글씨와 기울임, 링크, 목록, 표 셀을 Markdown으로 변환해요. 이미지는 대체 텍스트로 표시돼요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "DOCX Markdown 변환",
+        "Word MD 변환",
+        "DOCX Markdown 변환기",
+        "Word Markdown으로 내보내기",
+        "워드 문서 Markdown 변환"
+      ]
+    },
+    "excel-to-pdf": {
+      "name": "Excel PDF 변환",
+      "summary": "Excel 통합 문서의 모든 시트를 PDF로 인쇄해요.",
+      "action": "PDF로 변환",
+      "title": "Excel PDF 변환 무료: XLSX를 PDF로, 업로드 없음 | Fizzdoc",
+      "description": "Excel 통합 문서의 모든 시트를 인쇄용 PDF로 브라우저에서 변환해요. 시트마다 한 페이지씩 나오고 업로드는 없어요. 무료예요. 가입은 필요 없고 오픈 소스예요.",
+      "h1": "Excel을 PDF로 변환",
+      "lede": "xlsx 통합 문서의 모든 시트를 PDF로 인쇄해요. 시트마다 제목이 있고 새 페이지에서 시작하며, 스프레드시트는 내 기기에 남아요.",
+      "steps": [
+        "xlsx 통합 문서 하나를 추가하세요.",
+        "“PDF로 변환”을 누르세요.",
+        "열리는 창에서 “PDF로 저장”을 고르고 저장을 누르세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "왜 인쇄 창이 열리나요?",
+          "브라우저에는 모든 언어와 글꼴을 완벽하게 처리하는 PDF 작성 기능이 있어요. Fizzdoc이 문서를 준비해서 그 기능에 넘기면, 대상으로 “PDF로 저장”을 고르고 저장을 누르면 돼요. 인쇄되거나 어디로 전송되는 것은 없어요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "XLSX PDF 변환",
+        "엑셀 통합 문서 PDF 인쇄",
+        "엑셀 시트 PDF로 저장",
+        "구글 스프레드시트 PDF 변환",
+        "엑셀 PDF 변환 무료"
+      ]
+    },
+    "excel-to-csv": {
+      "name": "Excel CSV 변환",
+      "summary": "xlsx의 모든 시트를 CSV로 내보내요.",
+      "action": "CSV로 변환",
+      "title": "Excel CSV 변환 무료: XLSX를 CSV로, 업로드 없음 | Fizzdoc",
+      "description": "Excel 스프레드시트를 브라우저에서 무료로 CSV로 변환해요. 모든 시트를 내보내고 날짜는 ISO 형식이 되며 업로드는 없어요. 구글 시트도 돼요.",
+      "h1": "Excel을 CSV로 변환",
+      "lede": "xlsx 통합 문서의 시트마다 어디서나 제대로 열리는 UTF-8 CSV 파일로 내보내요. 날짜, 숫자, 텍스트는 있는 그대로 유지돼요.",
+      "steps": [
+        "xlsx 파일 하나를 추가하세요(Excel이나 Google 스프레드시트에서 받은 파일).",
+        "“CSV로 변환”을 누르세요.",
+        "CSV를 다운로드하거나, 시트마다 CSV 하나씩 담긴 ZIP을 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "수식은 어떻게 되나요?",
+          "CSV는 값만 저장해서 각 셀의 마지막 계산 값을 내보내요. Excel도 똑같이 해요."
+        ],
+        [
+          "영어가 아닌 글자도 유지되나요?",
+          "네. CSV는 바이트 순서 표시(BOM)가 있는 UTF-8이라서 Excel, Google 스프레드시트 등이 악센트와 라틴 문자가 아닌 글자를 제대로 읽어요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "XLSX CSV 변환",
+        "엑셀 시트 CSV로 저장",
+        "구글 시트 CSV 변환",
+        "모든 시트 CSV로 변환",
+        "XLSX CSV 변환 무료"
+      ]
+    },
+    "csv-to-excel": {
+      "name": "CSV Excel 변환",
+      "summary": "csv를 제대로 된 xlsx 통합 문서로 바꿔요.",
+      "action": "Excel로 변환",
+      "title": "CSV Excel 변환 무료: CSV를 XLSX로, 업로드 없음 | Fizzdoc",
+      "description": "CSV 파일을 Excel xlsx 통합 문서로 브라우저에서 변환해요. 숫자는 숫자로, 앞자리 0도 유지되고 업로드는 없어요. 무료예요. 설치할 것은 없어요.",
+      "h1": "CSV를 Excel로 변환",
+      "lede": "CSV를 진짜 Excel 통합 문서로 바꿔요. 숫자는 숫자가 되고, 007 같은 코드는 앞자리 0이 유지되고, 구분 기호는 알아서 감지해요.",
+      "steps": [
+        "csv 파일 하나를 추가하세요.",
+        "“Excel로 변환”을 누르세요.",
+        "xlsx 파일을 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "세미콜론과 탭도 처리하나요?",
+          "네. 쉼표, 세미콜론, 탭, 파이프를 자동으로 감지하고, 안에 줄바꿈이 있는 따옴표 필드도 처리해요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "CSV 엑셀에서 제대로 열기",
+        "CSV XLSX 변환 무료",
+        "CSV 앞자리 0 유지",
+        "CSV 스프레드시트 변환",
+        "CSV Excel 변환 모바일"
+      ]
+    },
+    "excel-to-json": {
+      "name": "Excel JSON 변환",
+      "summary": "스프레드시트 행을 깔끔한 JSON 객체로 바꿔요.",
+      "action": "JSON으로 변환",
+      "title": "Excel JSON 변환 무료: XLSX를 JSON으로, 업로드 없음 | Fizzdoc",
+      "description": "Excel이나 Google 스프레드시트를 구조화된 JSON으로 브라우저에서 무료로 변환해요. 각 행은 머리글 행을 키로 한 객체가 되고 업로드는 없어요.",
+      "h1": "Excel을 JSON으로 변환",
+      "lede": "스프레드시트를 API, 데이터베이스 시드, 코드에 쓸 구조화된 JSON으로 바꿔요. 각 행이 열 이름을 키로 한 객체가 되고, 숫자와 true/false 타입이 유지되며, 모든 시트가 포함돼요.",
+      "steps": [
+        "xlsx 파일 하나를 추가하세요(Excel이나 Google 스프레드시트에서 받은 파일).",
+        "객체로 받으려면 “첫 행이 열 이름이에요”를 체크한 채로 두고, 일반 행으로 받으려면 체크를 해제하세요.",
+        "“JSON으로 변환”을 누르고 json 파일을 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "JSON은 어떤 모양인가요?",
+          "각 행은 {\"Name\": \"Asha\", \"Age\": 31} 같은 객체가 돼요. 시트가 여러 개인 통합 문서는 시트마다 키가 있는 하나의 객체가 돼요. 빈 셀은 null, 날짜는 2024-05-01 같은 텍스트, TRUE/FALSE는 true/false가 돼요."
+        ],
+        [
+          "수식은 어떻게 되나요?",
+          "각 셀의 마지막 계산 값을 내보내고, 이는 Excel에 표시되는 값이에요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "엑셀 JSON 변환",
+        "XLSX JSON 객체 배열",
+        "구글 시트 JSON 변환",
+        "API용 스프레드시트 JSON",
+        "머리글 있는 엑셀 JSON 변환"
+      ]
+    },
+    "json-to-excel": {
+      "name": "JSON Excel 변환",
+      "summary": "JSON을 머리글 행이 있는 스프레드시트로 바꿔요.",
+      "action": "Excel로 변환",
+      "title": "JSON Excel 변환 무료: JSON을 XLSX로, 업로드 없음 | Fizzdoc",
+      "description": "JSON을 Excel xlsx 파일로 브라우저에서 무료로 변환해요. 객체는 행, 키는 열 머리글이 되고 중첩 필드는 펼쳐져요. 업로드는 없어요.",
+      "h1": "JSON을 Excel로 변환",
+      "lede": "API 응답, 내보내기, 데이터 파일을 진짜 스프레드시트로 열어 보세요. 각 객체는 행, 각 키는 굵은 열 머리글이 되고, 중첩 필드는 address.city 같은 열이 되며, 목록을 담은 객체는 목록마다 시트가 돼요.",
+      "steps": [
+        "json 파일 하나를 추가하세요.",
+        "“Excel로 변환”을 누르세요.",
+        "xlsx 파일을 다운로드해서 Excel, Google 스프레드시트, Numbers에서 여세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "어떤 JSON 모양을 쓸 수 있나요?",
+          "객체 목록(가장 흔해요), 목록의 목록, 객체 하나, 또는 값이 목록인 객체가 가능해요. 마지막 경우는 {\"Customers\": [...], \"Orders\": [...]}처럼 목록마다 시트 하나가 돼요."
+        ],
+        [
+          "중첩된 데이터는 어떻게 되나요?",
+          "중첩된 객체는 address.city처럼 점으로 이은 열이 돼요. 레코드 안의 목록은 JSON 텍스트로 한 셀에 담겨서 사라지는 것이 없어요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "JSON 엑셀 변환",
+        "JSON XLSX 변환 온라인 무료",
+        "엑셀에서 JSON 파일 열기",
+        "API 응답 스프레드시트 변환",
+        "중첩 JSON 엑셀 변환"
+      ]
+    },
+    "mermaid-to-image": {
+      "name": "Mermaid 이미지 변환",
+      "summary": "Mermaid 다이어그램 코드를 PNG나 SVG로 바꿔요.",
+      "action": "이미지 만들기",
+      "title": "Mermaid PNG SVG 변환 무료: 다이어그램 이미지, 업로드 없음 | Fizzdoc",
+      "description": "Mermaid 코드를 선명한 PNG나 SVG로 브라우저에서 무료로 바꿔요. 순서도, 시퀀스, 클래스, 간트 다이어그램을 지원하고 업로드는 없어요.",
+      "h1": "Mermaid를 PNG나 SVG로 변환",
+      "lede": "Mermaid 코드를 붙여 넣으면 슬라이드, 문서, README, 채팅에 쓸 이미지가 나와요. 순서도, 시퀀스, 클래스, 상태, ER, 간트 다이어그램을 내 기기에서 그리고, 다운로드 전에 그림을 확인할 수 있어요.",
+      "steps": [
+        "Mermaid 코드를 붙여 넣거나 .mmd 또는 .md 파일을 선택하세요.",
+        "PNG나 SVG, 크기, 테마를 고르세요.",
+        "“이미지 만들기”를 누르고 미리보기를 확인한 뒤 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "어떤 다이어그램을 쓸 수 있나요?",
+          "Mermaid가 그릴 수 있는 건 전부 돼요. 순서도, 시퀀스, 클래스, 상태, 개체 관계, 간트, 파이, 마인드맵, 타임라인, Git 그래프가 포함돼요. 코드에 실수가 있으면 Mermaid의 메시지가 고칠 곳을 알려 줘요."
+        ],
+        [
+          "PNG와 SVG 중 어느 쪽이 좋나요?",
+          "SVG는 어떤 크기에서도 선명해서 웹사이트와 디자인 도구에 가장 알맞아요. PNG는 Word, PowerPoint, 채팅 앱을 포함해 어디서나 돼요. 선명한 슬라이드와 인쇄에는 2배나 4배를 고르세요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "Mermaid PNG 변환",
+        "Mermaid SVG 온라인 무료",
+        "Mermaid 다이어그램 이미지로 내보내기",
+        "Mermaid 순서도 그림으로",
+        "Mermaid 라이브 에디터 대안"
+      ]
+    },
+    "mermaid-to-png": {
+      "name": "Mermaid PNG 변환",
+      "summary": "Mermaid 다이어그램을 선명한 PNG 이미지로 저장해요.",
+      "action": "PNG 만들기",
+      "title": "Mermaid PNG 변환 무료: 다이어그램 이미지 내보내기 | Fizzdoc",
+      "description": "Mermaid 코드를 선명한 PNG로 브라우저에서 무료로 변환해요. 슬라이드와 인쇄용으로 4배까지 되고 투명 배경도 선택할 수 있어요. 업로드는 없어요.",
+      "h1": "Mermaid를 PNG로 변환",
+      "lede": "Mermaid 코드를 붙여 넣고 Word, PowerPoint, Google 문서, Notion, 채팅에 바로 넣을 선명한 PNG를 받으세요. 고해상도 슬라이드와 인쇄에는 2배나 4배를 고르세요. 모든 작업은 내 기기에서 이뤄져요.",
+      "steps": [
+        "Mermaid 코드를 붙여 넣거나 .mmd 또는 .md 파일을 선택하세요.",
+        "크기(대부분의 화면에서는 2배가 선명해요)와 테마를 고르세요.",
+        "“PNG 만들기”를 누르고 미리보기를 확인한 뒤 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "고해상도 PNG는 어떻게 만드나요?",
+          "PNG 크기에서 4배를 고르세요. 다이어그램이 평소 크기의 네 배로 그려져서 큰 화면, 슬라이드, 인쇄에서도 선명해요."
+        ],
+        [
+          "PNG의 배경을 투명하게 할 수 있나요?",
+          "네. “투명 배경”을 체크하면 색이 있는 슬라이드나 어두운 페이지에 다이어그램을 올릴 수 있어요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "Mermaid PNG 변환기",
+        "Mermaid 다이어그램 PNG로 내보내기",
+        "Mermaid PNG 고해상도",
+        "Mermaid 투명 배경 다이어그램",
+        "Mermaid 순서도 PNG 변환"
+      ]
+    },
+    "mermaid-to-svg": {
+      "name": "Mermaid SVG 변환",
+      "summary": "Mermaid 다이어그램을 크기 조절이 되는 SVG로 저장해요.",
+      "action": "SVG 만들기",
+      "title": "Mermaid SVG 변환 무료: 벡터 다이어그램 내보내기 | Fizzdoc",
+      "description": "Mermaid 코드를 깔끔한 SVG로 브라우저에서 무료로 변환해요. 어떤 크기에서도 선명해서 웹사이트, Figma, 문서에 알맞아요. 업로드는 없어요.",
+      "h1": "Mermaid를 SVG로 변환",
+      "lede": "Mermaid 코드를 실제 너비와 높이가 있는 독립된 SVG로 바꿔요. 확대해도 선명하고, Figma, Illustrator, Inkscape에서 열리고, 웹사이트와 README에 깔끔하게 들어가요.",
+      "steps": [
+        "Mermaid 코드를 붙여 넣거나 .mmd 또는 .md 파일을 선택하세요.",
+        "테마를 고르고, 원하면 투명 배경도 고르세요.",
+        "“SVG 만들기”를 누르고 미리보기를 확인한 뒤 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "나중에 SVG를 편집할 수 있나요?",
+          "네. 텍스트는 실제 텍스트로, 도형은 벡터 경로로 남아서 Figma, Illustrator, Inkscape와 대부분의 디자인 도구에서 열고 편집할 수 있어요."
+        ],
+        [
+          "SVG를 웹사이트에 올려도 안전한가요?",
+          "Mermaid가 엄격 모드로 실행되어 라벨의 스크립트와 클릭 핸들러를 제거하므로, SVG에는 그림과 스타일만 들어 있어요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "Mermaid SVG 변환기",
+        "Mermaid 다이어그램 SVG로 내보내기",
+        "Mermaid SVG 다운로드",
+        "Figma용 Mermaid 다이어그램",
+        "Mermaid 차트 벡터 이미지 변환"
+      ]
+    },
+    "compress-image": {
+      "name": "이미지 압축",
+      "summary": "JPG, PNG, WebP 이미지의 용량을 줄여요.",
+      "action": "이미지 용량 줄이기",
+      "title": "이미지 용량 줄이기 무료: 화질 유지, 업로드 없음 | Fizzdoc",
+      "description": "JPG, PNG, WebP 등 이미지 용량을 브라우저에서 한꺼번에 줄여요. 화질을 고르거나 무손실로 둘 수 있어요. 사진은 업로드되지 않고 무료예요.",
+      "h1": "이미지를 업로드 없이 압축하기",
+      "lede": "이메일, 웹사이트, 양식에 쓸 사진과 스크린샷을 줄여요. 화질 수준을 고르거나 무손실로 유지할 수 있고, 모두 내 기기에서 한꺼번에 처리돼요.",
+      "steps": [
+        "이미지를 하나 이상 추가하세요.",
+        "출력 형식과 화질을 고르세요.",
+        "“이미지 용량 줄이기”를 누르고 결과를 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "화질 손실 없이 압축할 수 있나요?",
+          "네. 픽셀 단위로 완벽한 무손실 결과를 원하면 PNG를 고르세요. 사진은 80% 화질의 JPG나 WebP가 보통 똑같아 보이면서 훨씬 작아요."
+        ],
+        [
+          "위치 정보는 제거되나요?",
+          "네. 다시 인코딩하면 GPS 위치나 카메라 정보 같은 숨은 EXIF 메타데이터가 사라져요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "이미지 용량 줄이기 화질 유지",
+        "사진 용량 줄이기",
+        "JPG PNG 한꺼번에 압축",
+        "웹사이트용 이미지 용량 줄이기",
+        "이미지 KB 줄이기"
+      ]
+    },
+    "compress-image-to-20kb": {
+      "name": "이미지 20KB로 압축",
+      "summary": "온라인 양식용으로 사진이나 서명을 20KB 아래로 만들어요.",
+      "action": "이미지 용량 줄이기",
+      "title": "이미지 20KB 줄이기 무료: 양식용, 업로드 없음 | Fizzdoc",
+      "description": "시험, 구직, 정부 양식에 쓸 JPG, PNG, WebP 사진을 최대한 선명하게 유지하며 20KB 아래로 줄여요. 무료이고 업로드는 없어요. 가입은 필요 없어요.",
+      "h1": "이미지를 20KB 이하로 압축",
+      "lede": "양식에서 사진이나 서명을 20KB 아래로 요구하는 경우가 많아요. Fizzdoc은 사진을 최대한 크고 선명하게 두고, 필요한 만큼만 JPG 화질을 낮추며, 사진을 업로드하지 않아요.",
+      "steps": [
+        "이미지를 하나 이상 추가하세요(JPG, PNG, WebP 또는 휴대폰 사진).",
+        "제한을 확인하세요(20KB가 입력되어 있어요. 양식이 다른 크기를 요구하면 바꾸세요).",
+        "“이미지 용량 줄이기”를 누르고 결과를 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "사진을 어떻게 선명하게 유지하나요?",
+          "메신저 앱처럼 먼저 사진의 긴 변을 약 1600픽셀로 유지하고, JPG 화질을 한 단계씩 낮춰요. 사진이 1000픽셀 이상이면 50% 아래로는 내리지 않아요. 그래도 크면 그때서야 사진 크기를 줄여요."
+        ],
+        [
+          "양식이 정확한 픽셀 크기도 요구하면요?",
+          "먼저 이미지 크기 조절로 양식이 요구하는 너비와 높이를 맞춘 뒤, 결과를 여기서 압축하세요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "사진 20KB로 줄이기",
+        "20KB 이하 서명 이미지",
+        "시험 원서용 사진 용량 줄이기",
+        "SSC UPSC 양식 20KB 이미지",
+        "JPG 20KB 이하"
+      ]
+    },
+    "compress-image-to-50kb": {
+      "name": "이미지 50KB로 압축",
+      "summary": "온라인 양식용으로 사진이나 서명을 50KB 아래로 만들어요.",
+      "action": "이미지 용량 줄이기",
+      "title": "이미지 50KB 줄이기 무료: 양식용, 업로드 없음 | Fizzdoc",
+      "description": "시험, 구직, 정부 양식에 쓸 JPG, PNG, WebP 사진을 최대한 선명하게 유지하며 50KB 아래로 줄여요. 무료이고 업로드는 없어요. 가입은 필요 없어요.",
+      "h1": "이미지를 50KB 이하로 압축",
+      "lede": "양식에서 사진이나 서명을 50KB 아래로 요구하는 경우가 많아요. Fizzdoc은 사진을 최대한 크고 선명하게 두고, 필요한 만큼만 JPG 화질을 낮추며, 사진을 업로드하지 않아요.",
+      "steps": [
+        "이미지를 하나 이상 추가하세요(JPG, PNG, WebP 또는 휴대폰 사진).",
+        "제한을 확인하세요(50KB가 입력되어 있어요. 양식이 다른 크기를 요구하면 바꾸세요).",
+        "“이미지 용량 줄이기”를 누르고 결과를 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "사진을 어떻게 선명하게 유지하나요?",
+          "메신저 앱처럼 먼저 사진의 긴 변을 약 1600픽셀로 유지하고, JPG 화질을 한 단계씩 낮춰요. 사진이 1000픽셀 이상이면 50% 아래로는 내리지 않아요. 그래도 크면 그때서야 사진 크기를 줄여요."
+        ],
+        [
+          "양식이 정확한 픽셀 크기도 요구하면요?",
+          "먼저 이미지 크기 조절로 양식이 요구하는 너비와 높이를 맞춘 뒤, 결과를 여기서 압축하세요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "사진 50KB로 줄이기",
+        "50KB 이하 여권 사진",
+        "정부 양식용 이미지 압축",
+        "이미지 50KB 줄이기 온라인",
+        "JPG 50KB 이하"
+      ]
+    },
+    "compress-image-to-100kb": {
+      "name": "이미지 100KB로 압축",
+      "summary": "온라인 양식용으로 사진이나 서명을 100KB 아래로 만들어요.",
+      "action": "이미지 용량 줄이기",
+      "title": "이미지 100KB 줄이기 무료: 양식용, 업로드 없음 | Fizzdoc",
+      "description": "시험, 구직, 정부 양식에 쓸 JPG, PNG, WebP 사진을 최대한 선명하게 유지하며 100KB 아래로 줄여요. 무료이고 업로드는 없어요. 가입은 필요 없어요.",
+      "h1": "이미지를 100KB 이하로 압축",
+      "lede": "양식에서 사진이나 서명을 100KB 아래로 요구하는 경우가 많아요. Fizzdoc은 사진을 최대한 크고 선명하게 두고, 필요한 만큼만 JPG 화질을 낮추며, 사진을 업로드하지 않아요.",
+      "steps": [
+        "이미지를 하나 이상 추가하세요(JPG, PNG, WebP 또는 휴대폰 사진).",
+        "제한을 확인하세요(100KB가 입력되어 있어요. 양식이 다른 크기를 요구하면 바꾸세요).",
+        "“이미지 용량 줄이기”를 누르고 결과를 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "사진을 어떻게 선명하게 유지하나요?",
+          "메신저 앱처럼 먼저 사진의 긴 변을 약 1600픽셀로 유지하고, JPG 화질을 한 단계씩 낮춰요. 사진이 1000픽셀 이상이면 50% 아래로는 내리지 않아요. 그래도 크면 그때서야 사진 크기를 줄여요."
+        ],
+        [
+          "양식이 정확한 픽셀 크기도 요구하면요?",
+          "먼저 이미지 크기 조절로 양식이 요구하는 너비와 높이를 맞춘 뒤, 결과를 여기서 압축하세요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "사진 100KB로 줄이기",
+        "입사 지원용 이미지 압축",
+        "온라인 양식용 100KB 이하 사진",
+        "이미지 100KB 줄이기 온라인",
+        "JPG 100KB 이하"
+      ]
+    },
+    "resize-image": {
+      "name": "이미지 크기 조절",
+      "summary": "픽셀이나 퍼센트로 이미지를 키우거나 줄여요.",
+      "action": "이미지 크기 조절",
+      "title": "이미지 크기 조절 무료: 사진 픽셀 변경, 업로드 없음 | Fizzdoc",
+      "description": "이미지를 정확한 픽셀이나 퍼센트로 브라우저에서 한꺼번에 줄이거나 키워요. 가로세로 비율 유지도 선택할 수 있고 업로드는 없어요. 무료예요. 가입은 필요 없어요.",
+      "h1": "이미지 크기 조절: 크게 또는 작게",
+      "lede": "정확한 너비와 높이를 정하거나 퍼센트로 줄여요. 사진 하나든 여러 장이든 돼요. 따로 끄지 않으면 가로세로 비율이 유지돼요.",
+      "steps": [
+        "이미지를 하나 이상 추가하세요.",
+        "새 크기나 비율을 입력하세요.",
+        "“이미지 크기 조절”을 누르고 결과를 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "이미지를 키우면 디테일이 추가되나요?",
+          "키우면 부드러운 고품질 확대로 그림이 커지지만, 촬영되지 않은 디테일을 만들어 내지는 못해요. 최소 크기 요건을 맞추는 데 알맞아요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "이미지 픽셀 크기 변경",
+        "사진 크기 바꾸기",
+        "여권 비자 사진 크기 조절",
+        "이미지 일괄 크기 조절",
+        "이미지 확대 축소"
+      ]
+    },
+    "convert-image": {
+      "name": "이미지 변환",
+      "summary": "JPG, PNG, WebP 사이에서 형식을 바꿔요.",
+      "action": "이미지 변환",
+      "title": "이미지 변환 무료: JPG PNG WebP 변환, 업로드 없음 | Fizzdoc",
+      "description": "이미지를 JPG, PNG, WebP로 브라우저에서 무료로 바꿔요. 브라우저가 열 수 있는 GIF, BMP, AVIF, iPhone 사진도 돼요. 업로드는 없어요.",
+      "h1": "이미지를 JPG, PNG, WebP로 변환",
+      "lede": "이미지 한 장이나 여러 장의 형식을 바꿔요. 예를 들어 WebP를 JPG로, PNG를 WebP로 바꿀 수 있고 어디로도 보내지 않아요.",
+      "steps": [
+        "이미지를 하나 이상 추가하세요.",
+        "필요한 형식을 고르세요.",
+        "“이미지 변환”을 누르고 결과를 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "어떤 형식을 골라야 하나요?",
+          "어디서나 열려야 하는 사진은 JPG, 선명한 가장자리나 투명도가 필요한 스크린샷과 그래픽은 PNG, 웹에서 가장 작은 파일을 원하면 WebP를 고르세요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "AVIF BMP JPG 변환",
+        "이미지 형식 바꾸기",
+        "GIF BMP PNG 변환",
+        "이미지 일괄 변환",
+        "이미지 WebP 변환"
+      ]
+    },
+    "image-to-text": {
+      "name": "이미지 텍스트 변환 (OCR)",
+      "summary": "사진이나 스크린샷의 글자를 선택하고 복사해요.",
+      "action": "텍스트 인식",
+      "title": "이미지 텍스트 변환 무료: 사진 글자 복사(OCR) | Fizzdoc",
+      "description": "브라우저의 영어 OCR로 사진과 스크린샷의 글자를 무료로 추출하고, 이미지 위에서 바로 선택해 복사해요. 업로드는 없어요. 가입은 필요 없고 오픈 소스예요.",
+      "h1": "이미지에서 글자 복사",
+      "lede": "사진, 스캔본, 스크린샷의 영어 글자를 인식한 뒤 그림 위에서 바로 선택해요. iPhone의 텍스트 인식처럼 쓰고, 아무것도 내 기기를 벗어나지 않아요.",
+      "steps": [
+        "이미지 하나를 추가하세요.",
+        "“텍스트 인식”을 누르세요.",
+        "이미지에서 바로 텍스트를 선택하거나, 전체를 복사하거나, txt 파일로 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "어떤 언어를 지원하나요?",
+          "영어예요. 인식 엔진과 영어 데이터는 OCR을 처음 쓸 때 브라우저로 한 번 내려받아요."
+        ],
+        [
+          "가장 좋은 결과를 얻으려면 어떻게 하나요?",
+          "선명하고, 밝고, 정면에서 찍은 사진을 쓰세요. 인쇄된 글자가 가장 잘 인식돼요. 손글씨는 덜 정확해요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "사진에서 글자 복사",
+        "스크린샷 텍스트 변환",
+        "이미지 텍스트 추출 무료",
+        "OCR 이미지 텍스트 변환",
+        "휴대폰 사진 글자 복사"
+      ]
+    },
+    "remove-background": {
+      "name": "배경 제거",
+      "summary": "사람, 제품, 반려동물을 오려내고 뒤에 원하는 것을 넣어요.",
+      "action": "이미지 다운로드",
+      "title": "배경 제거 무료: 원본 크기, 업로드 없음, 워터마크 없음 | Fizzdoc",
+      "description": "내 기기에서 사진 배경을 무료로 지워요. 투명 PNG, 흰색, 원하는 색, 흐림을 원본 해상도로 워터마크 없이 만들고 사진은 업로드되지 않아요.",
+      "h1": "어떤 사진이든 배경 제거",
+      "lede": "사진을 고르면 배경이 저절로 사라져요. 투명하게 두거나 흰색, 원하는 색, 부드러운 흐림, 다른 사진을 뒤에 넣을 수 있어요. AI가 내 기기에서 돌아가서 사진은 밖으로 나가지 않아요.",
+      "steps": [
+        "사진을 고르세요. 배경이 바로 지워져요.",
+        "뒤에 둘 것을 고르세요. 없음, 색, 흐림, 내 사진 중에서 고를 수 있어요. 필요하면 부분을 다듬으세요.",
+        "크기를 고른 뒤 “이미지 다운로드”를 누르세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "사진 화질이 떨어지나요?",
+          "아니요. 오려낸 결과는 사진의 원래 해상도를 유지하고, Fizzdoc이 크기를 제한하지 않아요. 머리카락과 털의 가장자리는 원래 크기에서 다듬어서 어떤 새 배경에서도 자연스럽게 보여요. 더 작은 사본으로 저장할 수도 있어요."
+        ],
+        [
+          "업로드 없이 어떻게 작동하나요?",
+          "오픈 소스 AI 모델(BiRefNet)이 브라우저 안에서 실행돼요. 기기에 그래픽 칩이 있으면 그 칩에서 돌아가요. 한 번 약 110MB를 내려받으면 오프라인에서도 작동해요. 메모리가 적은 휴대폰은 더 작은 모델(U²-Net)을 써요."
+        ],
+        [
+          "워터마크나 제한이 있나요?",
+          "워터마크도, 크레딧도, 가입도, 하루 제한도 없어요. 결과는 사진의 원래 해상도로 저장돼요. 사진 크기는 기기 메모리만 제한해요."
+        ],
+        [
+          "휴대폰에서도 되나요?",
+          "네, 어떤 최신 휴대폰 브라우저에서든요. 휴대폰은 탭의 메모리가 부족하지 않도록 더 작은 모델(4.6MB)을 써서 머리카락 가장자리가 노트북보다 조금 부드러워요."
+        ],
+        [
+          "배경을 흰색으로 만들려면 어떻게 하나요?",
+          "배경이 지워지면 배경에서 흰색을 고르고 JPG나 PNG로 저장하세요. 원하는 색, 원래 배경을 흐리게 한 것, 다른 사진을 고를 수도 있어요."
+        ],
+        [
+          "GIF나 동영상의 배경도 지울 수 있나요?",
+          "네. GIF 배경 제거는 모든 프레임과 타이밍을 유지하고, 동영상 배경 제거는 소리를 유지해요. 둘 다 내 기기에서 실행돼요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "이미지 배경 제거 무료",
+        "배경 투명하게 만들기",
+        "사진 배경 흰색으로 바꾸기",
+        "업로드 없이 배경 제거",
+        "사진 배경 지우개"
+      ]
+    },
+    "png-to-jpg": {
+      "name": "PNG JPG 변환",
+      "summary": "PNG 이미지를 한꺼번에 JPG로 바꿔요.",
+      "action": "JPG로 변환",
+      "title": "PNG JPG 변환 무료: 이미지 변환, 업로드 없음 | Fizzdoc",
+      "description": "PNG 이미지를 한 장이든 여러 장이든 브라우저에서 JPG로 변환해요. 빠르고 무료이며 워터마크가 없고 이미지는 업로드되지 않아요. 가입은 필요 없어요.",
+      "h1": "PNG를 JPG로 비공개 변환",
+      "lede": "JPG는 사진일 때 훨씬 작고, 오래된 소프트웨어나 PNG를 받지 않는 업로드 양식을 포함해 어디서나 열려요. Fizzdoc이 PNG 파일을 내 기기에서 바로 변환해요.",
+      "steps": [
+        "PNG 이미지를 하나 이상 추가하세요.",
+        "화질을 고르거나 기본값을 그대로 두세요.",
+        "“JPG로 변환”을 누르고 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "왜 PNG를 JPG로 변환하나요?",
+          "JPG 파일은 사진일 때 훨씬 작고, 오래된 소프트웨어나 PNG를 받지 않는 업로드 양식을 포함해 어디서나 열려요."
+        ],
+        [
+          "이미지를 한꺼번에 많이 변환할 수 있나요?",
+          "네. 원하는 만큼 추가하세요. 이미지가 여러 개면 ZIP 파일 하나로 함께 다운로드돼요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "PNG JPG 변환 무료",
+        "PNG JPEG 변환",
+        "PNG 용량 줄이기",
+        "스크린샷 JPG 변환",
+        "PNG JPG 일괄 변환"
+      ]
+    },
+    "jpg-to-png": {
+      "name": "JPG PNG 변환",
+      "summary": "JPG 이미지를 한꺼번에 PNG로 바꿔요.",
+      "action": "PNG로 변환",
+      "title": "JPG PNG 변환 무료: 이미지 변환, 업로드 없음 | Fizzdoc",
+      "description": "JPG 이미지를 한 장이든 여러 장이든 브라우저에서 PNG로 변환해요. 빠르고 무료이며 워터마크가 없고 이미지는 업로드되지 않아요. 가입은 필요 없어요.",
+      "h1": "JPG를 PNG로 비공개 변환",
+      "lede": "PNG는 무손실이라서 다시 편집하고 저장해도 화질이 더 떨어지지 않아요. Fizzdoc이 JPG 파일을 내 기기에서 바로 변환해요.",
+      "steps": [
+        "JPG 이미지를 하나 이상 추가하세요.",
+        "설정할 것이 없어요. PNG는 무손실이에요.",
+        "“PNG로 변환”을 누르고 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "왜 JPG를 PNG로 변환하나요?",
+          "PNG는 무손실이라서 다시 편집하고 저장해도 화질이 더 떨어지지 않아요."
+        ],
+        [
+          "이미지를 한꺼번에 많이 변환할 수 있나요?",
+          "네. 원하는 만큼 추가하세요. 이미지가 여러 개면 ZIP 파일 하나로 함께 다운로드돼요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "JPG PNG 변환 무료",
+        "JPEG PNG 변환",
+        "사진 PNG로 저장",
+        "무손실 이미지 사본",
+        "JPG PNG 일괄 변환"
+      ]
+    },
+    "webp-to-jpg": {
+      "name": "WebP JPG 변환",
+      "summary": "WebP 이미지를 한꺼번에 JPG로 바꿔요.",
+      "action": "JPG로 변환",
+      "title": "WebP JPG 변환 무료: 이미지 변환, 업로드 없음 | Fizzdoc",
+      "description": "WebP 이미지를 한 장이든 여러 장이든 브라우저에서 JPG로 변환해요. 빠르고 무료이며 워터마크가 없고 이미지는 업로드되지 않아요. 가입은 필요 없어요.",
+      "h1": "WebP를 JPG로 비공개 변환",
+      "lede": "웹사이트에서 저장한 WebP 이미지를 아직 열지 못하는 앱, 프린터, 업로드 양식이 많아요. JPG는 어디서나 돼요. Fizzdoc이 WebP 파일을 내 기기에서 바로 변환해요.",
+      "steps": [
+        "WebP 이미지를 하나 이상 추가하세요.",
+        "화질을 고르거나 기본값을 그대로 두세요.",
+        "“JPG로 변환”을 누르고 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "왜 WebP를 JPG로 변환하나요?",
+          "웹사이트에서 저장한 WebP 이미지를 아직 열지 못하는 앱, 프린터, 업로드 양식이 많아요. JPG는 어디서나 돼요."
+        ],
+        [
+          "이미지를 한꺼번에 많이 변환할 수 있나요?",
+          "네. 원하는 만큼 추가하세요. 이미지가 여러 개면 ZIP 파일 하나로 함께 다운로드돼요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "WebP JPG 변환 무료",
+        "WebP 이미지 열기",
+        "WebP JPEG 변환",
+        "WebP JPG로 저장",
+        "WebP JPG 일괄 변환"
+      ]
+    },
+    "jpg-to-webp": {
+      "name": "JPG WebP 변환",
+      "summary": "JPG 이미지를 한꺼번에 WebP로 바꿔요.",
+      "action": "WebP로 변환",
+      "title": "JPG WebP 변환 무료: 이미지 변환, 업로드 없음 | Fizzdoc",
+      "description": "JPG 이미지를 한 장이든 여러 장이든 브라우저에서 WebP로 변환해요. 빠르고 무료이며 워터마크가 없고 이미지는 업로드되지 않아요. 가입은 필요 없어요.",
+      "h1": "JPG를 WebP로 비공개 변환",
+      "lede": "WebP 이미지는 같은 화질에서 보통 JPG보다 25~35% 작아서 웹사이트가 더 빨리 열려요. Fizzdoc이 JPG 파일을 내 기기에서 바로 변환해요.",
+      "steps": [
+        "JPG 이미지를 하나 이상 추가하세요.",
+        "화질을 고르거나 기본값을 그대로 두세요.",
+        "“WebP로 변환”을 누르고 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "왜 JPG를 WebP로 변환하나요?",
+          "WebP 이미지는 같은 화질에서 보통 JPG보다 25~35% 작아서 웹사이트가 더 빨리 열려요."
+        ],
+        [
+          "이미지를 한꺼번에 많이 변환할 수 있나요?",
+          "네. 원하는 만큼 추가하세요. 이미지가 여러 개면 ZIP 파일 하나로 함께 다운로드돼요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "JPG WebP 변환 무료",
+        "웹사이트용 이미지 용량 줄이기",
+        "JPEG WebP 변환",
+        "WebP 변환기",
+        "JPG WebP 일괄 변환"
+      ]
+    },
+    "add-page-numbers-to-pdf": {
+      "name": "PDF 페이지 번호 추가",
+      "summary": "PDF의 모든 페이지에 번호를 매겨요.",
+      "action": "페이지 번호 추가",
+      "title": "PDF 페이지 번호 넣기 무료: 온라인, 업로드 없음 | Fizzdoc",
+      "description": "브라우저에서 PDF에 페이지 번호를 넣어요. 위치, 시작 번호, “10쪽 중 1쪽” 같은 스타일을 고를 수 있어요. 업로드 없음, 무료, 가입 불필요예요.",
+      "h1": "PDF에 페이지 번호 추가",
+      "lede": "보고서, 논문, 계약서의 페이지에 번호를 몇 초 만에 매겨요. 번호를 넣을 위치와 시작 번호를 정하세요. 모든 작업은 내 기기에서 이뤄져요.",
+      "steps": [
+        "PDF 파일 하나를 추가하세요.",
+        "위치, 스타일, 시작 번호를 고르세요.",
+        "“페이지 번호 추가”를 누르고 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "1이 아닌 번호부터 시작할 수 있나요?",
+          "네. “시작 번호”를 원하는 숫자로 설정하세요. PDF가 더 긴 문서의 한 장일 때 유용해요."
+        ],
+        [
+          "내용이 바뀌나요?",
+          "아니요. 번호는 각 페이지 위에 추가되고, 나머지는 그대로예요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "PDF 페이지 번호 매기기",
+        "PDF 10쪽 중 1쪽 넣기",
+        "PDF 페이지 번호 삽입 무료",
+        "논문 PDF 페이지 번호",
+        "PDF 하단 페이지 번호"
+      ]
+    },
+    "watermark-pdf": {
+      "name": "PDF 워터마크",
+      "summary": "모든 페이지에 “대외비” 같은 글자를 찍어요.",
+      "action": "워터마크 추가",
+      "title": "PDF 워터마크 넣기 무료: 글자 워터마크, 업로드 없음 | Fizzdoc",
+      "description": "PDF의 모든 페이지에 “대외비”나 “초안” 같은 글자 워터마크를 브라우저에서 넣어요. 투명도를 고를 수 있고 업로드는 없어요. 무료예요. 가입은 필요 없어요.",
+      "h1": "PDF에 워터마크 추가",
+      "lede": "공유하기 전에 문서에 “대외비”, “초안”, 내 이름 같은 표시를 넣어요. 워터마크는 모든 페이지에 대각선으로 그려져요.",
+      "steps": [
+        "PDF 파일 하나를 추가하세요.",
+        "워터마크 텍스트를 입력하고 투명도를 고르세요.",
+        "“워터마크 추가”를 누르고 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "워터마크를 지울 수 있나요?",
+          "텍스트 워터마크는 복사를 막는 효과가 있지만, 마음먹은 사람이 PDF 편집기로 지울 수 있어요. 더 강하게 보호하려면 PDF 보호도 함께 쓰세요."
+        ],
+        [
+          "어떤 문자를 쓸 수 있나요?",
+          "라틴 문자의 글자, 숫자, 일반 기호를 쓸 수 있어요. 다른 문자는 표준 PDF 글꼴이 지원하지 않아요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "PDF 대외비 넣기",
+        "PDF 초안 도장 찍기",
+        "PDF 워터마크 무료",
+        "PDF 글자 워터마크 추가",
+        "PDF 한글 워터마크"
+      ]
+    },
+    "pdf-to-png": {
+      "name": "PDF PNG 변환",
+      "summary": "모든 페이지를 무손실 PNG 이미지로 저장해요.",
+      "action": "PNG로 변환",
+      "title": "PDF PNG 변환 무료: 무손실 페이지 이미지, 업로드 없음 | Fizzdoc",
+      "description": "PDF의 각 페이지를 선명한 무손실 PNG 이미지로 브라우저에서 변환해요. 페이지가 많으면 ZIP 하나로 받아요. 업로드 없음, 무료예요. 가입은 필요 없어요.",
+      "h1": "PDF 페이지를 PNG 이미지로 변환",
+      "lede": "모든 페이지를 또렷한 무손실 PNG로 만들어요. 슬라이드, 문서, 글자가 선명해야 하는 스크린샷에 알맞아요. 아무것도 내 기기를 벗어나지 않아요.",
+      "steps": [
+        "PDF 파일 하나를 추가하세요.",
+        "“PNG로 변환”을 누르세요.",
+        "이미지를 다운로드하거나, 페이지마다 PNG 하나씩 담긴 ZIP을 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "PNG와 JPG 중 어느 쪽이 좋나요?",
+          "PNG는 글자와 선을 완벽하게 선명하게 유지하지만 파일이 더 커요. 사진과 스캔본은 PDF JPG 변환이 파일이 훨씬 작아요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "PDF PNG 변환",
+        "PDF 페이지 무손실 이미지",
+        "슬라이드용 선명한 PDF 이미지",
+        "PDF 슬라이드 PNG로 저장",
+        "PDF PNG 변환 무료"
+      ]
+    },
+    "extract-pdf-pages": {
+      "name": "PDF 페이지 추출",
+      "summary": "선택한 페이지를 새 PDF로 저장해요.",
+      "action": "페이지 추출",
+      "title": "PDF 페이지 추출 무료: 새 PDF로 저장, 업로드 없음 | Fizzdoc",
+      "description": "PDF에서 특정 페이지를 새 파일로 브라우저에서 꺼내요. 2, 5-7처럼 페이지를 입력하세요. 링크와 양식 필드는 유지되고 업로드는 없어요. 무료예요.",
+      "h1": "PDF에서 페이지 추출",
+      "lede": "서명 페이지나 한 챕터만 필요하세요? 원하는 페이지를 입력하면 새 PDF로 받아요. 원본은 그대로 남아요.",
+      "steps": [
+        "PDF 파일 하나를 추가하세요.",
+        "추출할 페이지를 입력하세요. 예: “2, 5-7”.",
+        "“페이지 추출”을 누르고 새 PDF를 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "화질이 떨어지나요?",
+          "아니요. 페이지를 그대로 복사하고, 다시 그리거나 다시 압축하지 않아요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "PDF 한 페이지만 저장",
+        "PDF 페이지 새 PDF로 추출",
+        "PDF 페이지 빼내기",
+        "PDF 페이지 복사",
+        "PDF 페이지 추출 무료"
+      ]
+    },
+    "reorder-pdf-pages": {
+      "name": "PDF 페이지 순서 바꾸기",
+      "summary": "PDF의 페이지를 새 순서로 배열해요.",
+      "action": "페이지 순서 바꾸기",
+      "title": "PDF 페이지 순서 바꾸기 무료: 재배열, 업로드 없음 | Fizzdoc",
+      "description": "원하는 순서를 3, 1-2, 4-처럼 입력해서 PDF 페이지를 재배열해요. 브라우저에서 처리되고 파일은 업로드되지 않아요. 무료, 가입 불필요예요.",
+      "h1": "PDF 페이지 순서 바꾸기",
+      "lede": "순서가 뒤섞여 스캔된 페이지를 바로잡거나 부록을 앞으로 옮기세요. 새 순서를 입력하고 재배열된 PDF를 다운로드하면 돼요.",
+      "steps": [
+        "PDF 파일 하나를 추가하세요.",
+        "새 페이지 순서를 입력하세요. 예: “3, 1-2, 4-”.",
+        "“페이지 순서 바꾸기”를 누르고 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "순서는 어떻게 쓰나요?",
+          "페이지와 범위를 쉼표로 구분해 나열하세요. “4-”는 4페이지부터 끝까지예요. 쓰지 않은 페이지는 새 파일에서 빠져요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "PDF 페이지 재배열",
+        "PDF 페이지 순서 변경",
+        "PDF 페이지 이동",
+        "PDF 페이지 정렬",
+        "PDF 순서 바꾸기 무료"
+      ]
+    },
+    "png-to-pdf": {
+      "name": "PNG PDF 변환",
+      "summary": "PNG 스크린샷과 이미지를 하나의 PDF로 만들어요.",
+      "action": "PDF 만들기",
+      "title": "PNG PDF 변환 무료: 스크린샷을 PDF 하나로, 업로드 없음 | Fizzdoc",
+      "description": "PNG 스크린샷과 이미지를 이미지당 한 페이지씩 원본 화질로 브라우저에서 PDF 하나로 합쳐요. 업로드 없음, 무료, 워터마크 없음이에요. 가입은 필요 없어요.",
+      "h1": "PNG 이미지를 PDF로 변환",
+      "lede": "PNG로 저장한 스크린샷, 다이어그램, 스캔 페이지를 선명하고 무손실로, 고른 순서대로 깔끔한 PDF 하나에 담아요.",
+      "steps": [
+        "PNG 이미지를 하나 이상 추가하세요.",
+        "↑와 ↓ 버튼으로 순서를 정하세요.",
+        "“PDF 만들기”를 누르고 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "투명도가 유지되나요?",
+          "네. PNG 이미지는 투명한 영역을 포함해 그대로 PDF에 들어가요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "스크린샷 PDF 변환",
+        "PNG PDF 변환 무료",
+        "PNG 이미지 PDF로 합치기",
+        "화질 손실 없는 이미지 PDF 변환",
+        "PNG PDF 변환 모바일"
+      ]
+    },
+    "remove-word-metadata": {
+      "name": "Word 메타데이터 제거",
+      "summary": "docx에서 작성자, 회사, 편집자 이름을 지워요.",
+      "action": "메타데이터 제거",
+      "title": "Word 메타데이터 제거 무료: DOCX 정리, 업로드 없음 | Fizzdoc",
+      "description": "Word 파일의 작성자, 편집자, 회사, 제목, 썸네일을 브라우저에서 지워요. Google 문서에서 받은 파일도 돼요. 무료이고 업로드는 없어요.",
+      "h1": "Word 문서의 숨은 메타데이터 제거",
+      "lede": "모든 docx에는 누가 만들었고 마지막으로 누가 편집했고 어느 회사 소속인지가 기록돼요. 보내기 전에 그 정보를 지우세요. 파일은 어디에도 업로드되지 않아요.",
+      "steps": [
+        "docx 파일 하나를 추가하세요(Word나 Google 문서에서 받은 파일).",
+        "“메타데이터 제거”를 누르세요.",
+        "깨끗해진 docx 파일을 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "무엇이 제거되나요?",
+          "작성자, 마지막 수정자, 제목, 주제, 설명, 키워드, 범주, 상태, 회사, 관리자, 하이퍼링크 기준, 사용자 지정 속성, 삽입된 미리보기 썸네일이에요. 만든 날짜와 수정한 날짜는 Office에 필요해서 유지돼요. 내용은 건드리지 않아요."
+        ],
+        [
+          "Google 문서에서도 되나요?",
+          "네. Google 문서에서 파일 → 다운로드 → Microsoft Word(.docx)를 고른 뒤 그 파일을 여기에 추가하세요. Google이나 저희에게 아무것도 전송되지 않아요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "Word 문서 작성자 삭제",
+        "공유 전 DOCX 정리",
+        "Word 문서 속성 삭제",
+        "Word 파일 익명화",
+        "DOCX 회사 이름 삭제"
+      ]
+    },
+    "extract-images-from-word": {
+      "name": "Word에서 이미지 추출",
+      "summary": "docx 안의 모든 그림을 원본 화질로 저장해요.",
+      "action": "이미지 추출",
+      "title": "Word 이미지 추출 무료: DOCX를 ZIP으로, 업로드 없음 | Fizzdoc",
+      "description": "Word 문서에 삽입된 모든 그림을 원본 해상도로 ZIP 하나로 다운로드해요. Google 문서에서 받은 파일도 돼요. 무료이고 브라우저에서 처리돼요.",
+      "h1": "Word 문서에서 모든 이미지 추출",
+      "lede": "docx 안의 사진, 로고, 차트 이미지를 원래 형식과 해상도 그대로 꺼내요. 스크린샷도 다시 압축도 업로드도 필요 없어요.",
+      "steps": [
+        "docx 파일 하나를 추가하세요(Word나 Google 문서에서 받은 파일).",
+        "“이미지 추출”을 누르세요.",
+        "이미지가 담긴 ZIP을 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "이미지 화질이 떨어지나요?",
+          "아니요. 파일 안에 저장된 그대로, 원래 형식(PNG, JPG, GIF, SVG, EMF 등)으로 꺼내요."
+        ],
+        [
+          "Google 문서에서도 되나요?",
+          "네. Google 문서에서 파일 → 다운로드 → Microsoft Word(.docx)를 고른 뒤 그 파일을 여기에 추가하세요. Google이나 저희에게 아무것도 전송되지 않아요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "Word 파일 이미지 모두 저장",
+        "DOCX 사진 다운로드",
+        "구글 문서 사진 꺼내기",
+        "DOCX 이미지 추출 무료",
+        "Word 이미지 원본 해상도"
+      ]
+    },
+    "compress-word": {
+      "name": "Word 압축",
+      "summary": "그림을 최적화해서 docx 용량을 줄여요.",
+      "action": "Word 용량 줄이기",
+      "title": "Word 용량 줄이기 무료: DOCX 압축, 업로드 없음 | Fizzdoc",
+      "description": "Word 파일 안의 사진을 다시 압축해서 브라우저에서 용량을 줄여요. 내용과 서식은 그대로예요. 무료이고 업로드는 없어요. 가입도 필요 없어요.",
+      "h1": "Word 문서 압축",
+      "lede": "문서 안의 너무 큰 사진을 다시 압축해서 docx를 이메일로 보낼 만큼 작게 만들어요. 텍스트, 서식, 나머지는 그대로 유지돼요.",
+      "steps": [
+        "docx 파일 하나를 추가하세요(Word나 Google 문서에서 받은 파일).",
+        "균형이나 강하게 압축을 고르세요.",
+        "“Word 용량 줄이기”를 누르고 더 작아진 파일을 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "얼마나 작아지나요?",
+          "큰 사진이 있는 파일은 보통 절반 이상 줄어요. 대부분 텍스트인 파일은 이미 작아요. Fizzdoc이 더 작게 만들 수 없으면 알려 드리고 원본을 그대로 둬요."
+        ],
+        [
+          "Google 문서에서도 되나요?",
+          "네. Google 문서에서 파일 → 다운로드 → Microsoft Word(.docx)를 고른 뒤 그 파일을 여기에 추가하세요. Google이나 저희에게 아무것도 전송되지 않아요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "Word 파일 용량 줄이기",
+        "이미지 있는 DOCX 압축",
+        "이메일용 Word 문서 용량 줄이기",
+        "DOCX 줄이기",
+        "Word 압축 무료"
+      ]
+    },
+    "remove-excel-metadata": {
+      "name": "Excel 메타데이터 제거",
+      "summary": "xlsx에서 작성자, 회사, 편집자 이름을 지워요.",
+      "action": "메타데이터 제거",
+      "title": "Excel 메타데이터 제거 무료: XLSX 정리, 업로드 없음 | Fizzdoc",
+      "description": "Excel 파일의 작성자, 편집자, 회사, 제목, 썸네일을 브라우저에서 지워요. Google 스프레드시트에서 받은 파일도 돼요. 무료이고 업로드는 없어요.",
+      "h1": "Excel 스프레드시트의 숨은 메타데이터 제거",
+      "lede": "모든 xlsx에는 누가 만들었고 마지막으로 누가 편집했고 어느 회사 소속인지가 기록돼요. 보내기 전에 그 정보를 지우세요. 파일은 어디에도 업로드되지 않아요.",
+      "steps": [
+        "xlsx 파일 하나를 추가하세요(Excel이나 Google 스프레드시트에서 받은 파일).",
+        "“메타데이터 제거”를 누르세요.",
+        "깨끗해진 xlsx 파일을 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "무엇이 제거되나요?",
+          "작성자, 마지막 수정자, 제목, 주제, 설명, 키워드, 범주, 상태, 회사, 관리자, 하이퍼링크 기준, 사용자 지정 속성, 삽입된 미리보기 썸네일이에요. 만든 날짜와 수정한 날짜는 Office에 필요해서 유지돼요. 내용은 건드리지 않아요."
+        ],
+        [
+          "Google 스프레드시트에서도 되나요?",
+          "네. Google 스프레드시트에서 파일 → 다운로드 → Microsoft Excel(.xlsx)을 고른 뒤 그 파일을 여기에 추가하세요. Google이나 저희에게 아무것도 전송되지 않아요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "Excel 파일 작성자 삭제",
+        "공유 전 XLSX 정리",
+        "Excel 문서 속성 삭제",
+        "스프레드시트 익명화",
+        "XLSX 회사 이름 삭제"
+      ]
+    },
+    "extract-images-from-excel": {
+      "name": "Excel에서 이미지 추출",
+      "summary": "xlsx 안의 모든 그림을 원본 화질로 저장해요.",
+      "action": "이미지 추출",
+      "title": "Excel 이미지 추출 무료: XLSX를 ZIP으로, 업로드 없음 | Fizzdoc",
+      "description": "Excel 스프레드시트에 삽입된 모든 그림을 원본 해상도로 ZIP 하나로 다운로드해요. Google 스프레드시트에서 받은 파일도 돼요. 무료이고 브라우저에서 처리돼요.",
+      "h1": "Excel 스프레드시트에서 모든 이미지 추출",
+      "lede": "xlsx 안의 사진, 로고, 차트 이미지를 원래 형식과 해상도 그대로 꺼내요. 스크린샷도 다시 압축도 업로드도 필요 없어요.",
+      "steps": [
+        "xlsx 파일 하나를 추가하세요(Excel이나 Google 스프레드시트에서 받은 파일).",
+        "“이미지 추출”을 누르세요.",
+        "이미지가 담긴 ZIP을 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "이미지 화질이 떨어지나요?",
+          "아니요. 파일 안에 저장된 그대로, 원래 형식(PNG, JPG, GIF, SVG, EMF 등)으로 꺼내요."
+        ],
+        [
+          "Google 스프레드시트에서도 되나요?",
+          "네. Google 스프레드시트에서 파일 → 다운로드 → Microsoft Excel(.xlsx)을 고른 뒤 그 파일을 여기에 추가하세요. Google이나 저희에게 아무것도 전송되지 않아요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "Excel 파일 이미지 모두 저장",
+        "XLSX 사진 다운로드",
+        "구글 시트 이미지 꺼내기",
+        "XLSX 이미지 추출 무료",
+        "Excel 이미지 원본 해상도"
+      ]
+    },
+    "compress-excel": {
+      "name": "Excel 압축",
+      "summary": "그림을 최적화해서 xlsx 용량을 줄여요.",
+      "action": "Excel 용량 줄이기",
+      "title": "Excel 용량 줄이기 무료: XLSX 압축, 업로드 없음 | Fizzdoc",
+      "description": "Excel 파일 안의 사진을 다시 압축해서 브라우저에서 용량을 줄여요. 내용과 서식은 그대로예요. 무료이고 업로드는 없어요. 가입도 필요 없어요.",
+      "h1": "Excel 스프레드시트 압축",
+      "lede": "문서 안의 너무 큰 사진을 다시 압축해서 xlsx를 이메일로 보낼 만큼 작게 만들어요. 텍스트, 서식, 나머지는 그대로 유지돼요.",
+      "steps": [
+        "xlsx 파일 하나를 추가하세요(Excel이나 Google 스프레드시트에서 받은 파일).",
+        "균형이나 강하게 압축을 고르세요.",
+        "“Excel 용량 줄이기”를 누르고 더 작아진 파일을 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "얼마나 작아지나요?",
+          "큰 사진이 있는 파일은 보통 절반 이상 줄어요. 대부분 텍스트인 파일은 이미 작아요. Fizzdoc이 더 작게 만들 수 없으면 알려 드리고 원본을 그대로 둬요."
+        ],
+        [
+          "Google 스프레드시트에서도 되나요?",
+          "네. Google 스프레드시트에서 파일 → 다운로드 → Microsoft Excel(.xlsx)을 고른 뒤 그 파일을 여기에 추가하세요. Google이나 저희에게 아무것도 전송되지 않아요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "Excel 파일 용량 줄이기",
+        "이미지 있는 XLSX 압축",
+        "이메일용 스프레드시트 용량 줄이기",
+        "XLSX 줄이기",
+        "Excel 압축 무료"
+      ]
+    },
+    "remove-powerpoint-metadata": {
+      "name": "PowerPoint 메타데이터 제거",
+      "summary": "pptx에서 작성자, 회사, 편집자 이름을 지워요.",
+      "action": "메타데이터 제거",
+      "title": "PowerPoint 메타데이터 제거 무료: PPTX 정리, 업로드 없음 | Fizzdoc",
+      "description": "PowerPoint 파일의 작성자, 편집자, 회사, 제목, 썸네일을 브라우저에서 지워요. Google 슬라이드에서 받은 파일도 돼요. 무료이고 업로드는 없어요.",
+      "h1": "PowerPoint 프레젠테이션의 숨은 메타데이터 제거",
+      "lede": "모든 pptx에는 누가 만들었고 마지막으로 누가 편집했고 어느 회사 소속인지가 기록돼요. 보내기 전에 그 정보를 지우세요. 파일은 어디에도 업로드되지 않아요.",
+      "steps": [
+        "pptx 파일 하나를 추가하세요(PowerPoint나 Google 슬라이드에서 받은 파일).",
+        "“메타데이터 제거”를 누르세요.",
+        "깨끗해진 pptx 파일을 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "무엇이 제거되나요?",
+          "작성자, 마지막 수정자, 제목, 주제, 설명, 키워드, 범주, 상태, 회사, 관리자, 하이퍼링크 기준, 사용자 지정 속성, 삽입된 미리보기 썸네일이에요. 만든 날짜와 수정한 날짜는 Office에 필요해서 유지돼요. 내용은 건드리지 않아요."
+        ],
+        [
+          "Google 슬라이드에서도 되나요?",
+          "네. Google 슬라이드에서 파일 → 다운로드 → Microsoft PowerPoint(.pptx)를 고른 뒤 그 파일을 여기에 추가하세요. Google이나 저희에게 아무것도 전송되지 않아요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "PowerPoint 작성자 삭제",
+        "공유 전 PPTX 정리",
+        "프레젠테이션 속성 삭제",
+        "프레젠테이션 익명화",
+        "PPTX 회사 이름 삭제"
+      ]
+    },
+    "extract-images-from-powerpoint": {
+      "name": "PowerPoint에서 이미지 추출",
+      "summary": "pptx 안의 모든 그림을 원본 화질로 저장해요.",
+      "action": "이미지 추출",
+      "title": "PowerPoint 이미지 추출 무료: PPTX를 ZIP으로, 업로드 없음 | Fizzdoc",
+      "description": "PowerPoint 프레젠테이션에 삽입된 모든 그림을 원본 해상도로 ZIP 하나로 다운로드해요. Google 슬라이드에서 받은 파일도 돼요. 무료이고 브라우저에서 처리돼요.",
+      "h1": "PowerPoint 프레젠테이션에서 모든 이미지 추출",
+      "lede": "pptx 안의 사진, 로고, 차트 이미지를 원래 형식과 해상도 그대로 꺼내요. 스크린샷도 다시 압축도 업로드도 필요 없어요.",
+      "steps": [
+        "pptx 파일 하나를 추가하세요(PowerPoint나 Google 슬라이드에서 받은 파일).",
+        "“이미지 추출”을 누르세요.",
+        "이미지가 담긴 ZIP을 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "이미지 화질이 떨어지나요?",
+          "아니요. 파일 안에 저장된 그대로, 원래 형식(PNG, JPG, GIF, SVG, EMF 등)으로 꺼내요."
+        ],
+        [
+          "Google 슬라이드에서도 되나요?",
+          "네. Google 슬라이드에서 파일 → 다운로드 → Microsoft PowerPoint(.pptx)를 고른 뒤 그 파일을 여기에 추가하세요. Google이나 저희에게 아무것도 전송되지 않아요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "프레젠테이션 이미지 모두 저장",
+        "PPTX 사진 다운로드",
+        "구글 슬라이드 이미지 꺼내기",
+        "PPTX 이미지 추출 무료",
+        "슬라이드 이미지 원본 해상도"
+      ]
+    },
+    "compress-powerpoint": {
+      "name": "PowerPoint 압축",
+      "summary": "그림을 최적화해서 pptx 용량을 줄여요.",
+      "action": "PowerPoint 용량 줄이기",
+      "title": "PowerPoint 용량 줄이기 무료: PPTX 압축, 업로드 없음 | Fizzdoc",
+      "description": "PowerPoint 파일 안의 사진을 다시 압축해서 브라우저에서 용량을 줄여요. 내용과 서식은 그대로예요. 무료이고 업로드는 없어요. 가입도 필요 없어요.",
+      "h1": "PowerPoint 프레젠테이션 압축",
+      "lede": "문서 안의 너무 큰 사진을 다시 압축해서 pptx를 이메일로 보낼 만큼 작게 만들어요. 텍스트, 서식, 나머지는 그대로 유지돼요.",
+      "steps": [
+        "pptx 파일 하나를 추가하세요(PowerPoint나 Google 슬라이드에서 받은 파일).",
+        "균형이나 강하게 압축을 고르세요.",
+        "“PowerPoint 용량 줄이기”를 누르고 더 작아진 파일을 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "얼마나 작아지나요?",
+          "큰 사진이 있는 파일은 보통 절반 이상 줄어요. 대부분 텍스트인 파일은 이미 작아요. Fizzdoc이 더 작게 만들 수 없으면 알려 드리고 원본을 그대로 둬요."
+        ],
+        [
+          "Google 슬라이드에서도 되나요?",
+          "네. Google 슬라이드에서 파일 → 다운로드 → Microsoft PowerPoint(.pptx)를 고른 뒤 그 파일을 여기에 추가하세요. Google이나 저희에게 아무것도 전송되지 않아요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "PowerPoint 파일 용량 줄이기",
+        "이미지 있는 PPTX 압축",
+        "이메일용 프레젠테이션 용량 줄이기",
+        "PPTX 줄이기",
+        "PowerPoint 압축 무료"
+      ]
+    },
+    "split-audio": {
+      "name": "오디오 자르기 및 나누기",
+      "summary": "MP3나 M4A를 자르거나 여러 파트로 나눠요. 저장 전에 들어볼 수 있어요.",
+      "action": "오디오 저장",
+      "title": "MP3 자르기 무료: 오디오 편집, 나누기, 업로드 없음 | Fizzdoc",
+      "description": "MP3나 M4A를 정확한 시간에 자르거나 나눠요. 파형을 보고 각 파트를 들은 뒤 저장해요. 재인코딩도, 업로드도 없고 무료예요. 설치할 것은 없어요.",
+      "h1": "브라우저에서 오디오 자르기와 나누기",
+      "lede": "파형의 핸들을 끌거나 정확한 시간을 입력하고, 고른 구간을 들어 본 뒤 저장해요. 재인코딩 없이 자르기 때문에 음질이 그대로예요.",
+      "steps": [
+        "MP3 또는 M4A 파일 하나를 추가하세요.",
+        "한 구간만 남기려면 자르기를, 여러 개로 나누려면 나누기를 고르세요. 핸들을 끌거나 1:30.5처럼 시간을 입력하고, 미리듣기를 눌러 들어 보세요.",
+        "“오디오 저장”을 누르고 파일을 다운로드하세요. 여러 파트는 ZIP 하나로 받을 수 있어요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "자르면 음질이 떨어지나요?",
+          "아니요. Fizzdoc은 오디오가 이미 저장된 작은 블록 사이에서 자르기 때문에 다시 인코딩하지 않고, 각 파트가 원본과 똑같이 들려요. 자르는 위치는 고른 시간에서 100분의 몇 초 이내예요."
+        ],
+        [
+          "어떤 오디오 형식을 쓸 수 있나요?",
+          "MP3와 M4A예요(iPhone 음성 메모와 대부분의 음악 파일 포함). WAV, OPUS, WebM 등은 준비 중이고, GitHub에서 도움을 주시면 좋아요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "MP3 자르기 무료",
+        "오디오 파일 자르기",
+        "MP3 나누기",
+        "노래로 벨소리 만들기",
+        "M4A 재인코딩 없이 자르기"
+      ]
+    },
+    "merge-audio": {
+      "name": "오디오 합치기",
+      "summary": "MP3나 M4A 파일을 원하는 순서로 하나로 합쳐요.",
+      "action": "오디오 합치기",
+      "title": "MP3 합치기 무료: 오디오 파일 이어 붙이기, 업로드 없음 | Fizzdoc",
+      "description": "MP3나 M4A 파일을 원하는 순서로 하나의 트랙으로 합치고, 다운로드 전에 들어 보세요. 재인코딩도, 업로드도, 가입도 없고 무료예요. 설치할 것은 없어요.",
+      "h1": "오디오 파일을 하나로 합치기",
+      "lede": "MP3나 M4A 파일을 추가하고 순서를 정해 하나의 트랙으로 이어 붙여요. 다운로드하기 전에 결과를 들어 볼 수 있고, 재인코딩이나 업로드는 없어요.",
+      "steps": [
+        "MP3 파일 2개 이상, 또는 M4A 파일 2개 이상을 추가하세요.",
+        "↑와 ↓ 버튼으로 순서를 정하세요.",
+        "“오디오 합치기”를 누르고 결과를 들어 본 뒤 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "MP3와 M4A를 같이 합칠 수 있나요?",
+          "아직은 안 돼요. 한 번에 한 가지 형식만 합칠 수 있어요. 형식 간 변환은 준비 중이고, GitHub에서 도움을 주시면 좋아요."
+        ],
+        [
+          "파일의 오디오 설정이 다르다는 메시지가 나오는 이유는 뭔가요?",
+          "샘플링 레이트가 다르게(예: 44.1kHz와 48kHz) 녹음된 파일은 다시 인코딩하지 않고는 합칠 수 없는데, Fizzdoc은 아직 재인코딩을 하지 않아요. 같은 휴대폰, 앱, 앨범의 파일은 거의 항상 일치해요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "MP3 파일 하나로 합치기",
+        "오디오 파일 합치기 온라인",
+        "음질 손실 없이 노래 합치기",
+        "음성 메모 이어 붙이기",
+        "M4A 파일 합치기 무료"
+      ]
+    },
+    "audio-to-text": {
+      "name": "오디오 텍스트 변환",
+      "summary": "오디오나 동영상 파일의 음성을 텍스트나 자막으로 바꿔요.",
+      "action": "받아쓰기",
+      "title": "오디오 텍스트 변환 무료: 내 기기에서 받아쓰기 | Fizzdoc",
+      "description": "MP3, M4A, WAV, 동영상의 음성을 텍스트나 SRT 자막으로 무료로 바꿔요. Whisper가 브라우저에서 실행되어 녹음이 업로드되지 않아요.",
+      "h1": "오디오를 텍스트로 변환",
+      "lede": "인터뷰, 강의, 음성 메모, 회의를 받아써요. Whisper 음성 모델이 내 기기에서 실행되어 녹음이 기기를 벗어나지 않고, 처음 한 번만 준비하면 오프라인에서도 작동해요.",
+      "steps": [
+        "오디오나 동영상 파일을 선택하세요(MP3, M4A, WAV, OGG, MP4, WebM).",
+        "음성 언어를 고르거나 자동 감지로 두고, 텍스트와 자막 중 하나를 고르세요.",
+        "시작하세요. 처음에는 음성 모델을 한 번 내려받아요. 그다음 텍스트를 읽고 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "얼마나 정확한가요?",
+          "Fizzdoc은 OpenAI의 오픈 음성 모델의 작은 버전인 Whisper tiny를 쓰고, 브라우저 안에서 완전히 실행돼요. 또렷한 영어 음성은 잘 나와요. 잡음이 있는 녹음, 강한 억양, 다른 언어, 힌디어와 영어가 섞인 음성은 훨씬 거칠게 나오니, 쓰기 전에 텍스트를 끝까지 읽어 보세요."
+        ],
+        [
+          "처음 실행이 더 느린 이유는 뭔가요?",
+          "처음에는 브라우저가 음성 모델(약 58MB)을 내려받아 저장해요. 그래서 다음부터는 오프라인에서도 몇 초 만에 시작해요. 긴 녹음은 변환에 시간이 걸려요. 속도는 기기에 따라 다르고, 노트북이 휴대폰보다 훨씬 빨라요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "오디오 텍스트 변환 무료",
+        "음성 텍스트 변환 온라인",
+        "녹음 파일 텍스트 변환",
+        "인터뷰 강의 받아쓰기",
+        "업로드 없는 녹취록 변환"
+      ]
+    },
+    "mp3-to-text": {
+      "name": "MP3 텍스트 변환",
+      "summary": "MP3 녹음을 텍스트로 받아써요.",
+      "action": "MP3 받아쓰기",
+      "title": "MP3 텍스트 변환 무료: MP3 녹취, 업로드 없음 | Fizzdoc",
+      "description": "음성 메모, 팟캐스트, 강의, 통화 녹음 같은 MP3 오디오를 무료로 텍스트로 바꿔요. 브라우저의 Whisper가 변환하고 업로드는 없어요. TXT나 SRT로 받아요.",
+      "h1": "MP3를 텍스트로 변환",
+      "lede": "음성 메모, 팟캐스트 에피소드, 강의, 통화 녹음 등 MP3의 말을 글로 옮겨요. Whisper가 브라우저에서 바로 변환해서 다른 누구도 녹음을 듣지 못해요.",
+      "steps": [
+        "오디오나 동영상 파일을 선택하세요(MP3, M4A, WAV, OGG, MP4, WebM).",
+        "음성 언어를 고르거나 자동 감지로 두고, 텍스트와 자막 중 하나를 고르세요.",
+        "시작하세요. 처음에는 음성 모델을 한 번 내려받아요. 그다음 텍스트를 읽고 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "WhatsApp 음성 메시지도 되나요?",
+          "네. WhatsApp 음성 메시지는 OPUS나 M4A 파일이고 Chrome, Edge, Firefox에서 읽을 수 있어요. MP3, WAV, 대부분의 휴대폰 녹음도 마찬가지예요."
+        ],
+        [
+          "처음 실행이 더 느린 이유는 뭔가요?",
+          "처음에는 브라우저가 음성 모델(약 58MB)을 내려받아 저장해요. 그래서 다음부터는 오프라인에서도 몇 초 만에 시작해요. 긴 녹음은 변환에 시간이 걸려요. 속도는 기기에 따라 다르고, 노트북이 휴대폰보다 훨씬 빨라요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "MP3 텍스트 변환",
+        "팟캐스트 녹취록",
+        "WhatsApp 음성 메시지 텍스트 변환",
+        "음성 메모 텍스트 변환",
+        "오디오 파일 텍스트 변환 무료"
+      ]
+    },
+    "video-to-text": {
+      "name": "동영상 텍스트 변환",
+      "summary": "MP4나 WebM 동영상의 음성을 텍스트로 받아써요.",
+      "action": "동영상 받아쓰기",
+      "title": "동영상 텍스트 변환 무료: MP4 음성 녹취, 업로드 없음 | Fizzdoc",
+      "description": "MP4, MOV, WebM 동영상의 음성을 텍스트나 자막으로 무료로 바꿔요. Whisper가 브라우저에서 소리를 읽고 동영상은 업로드되지 않아요.",
+      "h1": "동영상을 텍스트로 변환",
+      "lede": "강의, 회의 녹화, 릴스, 내려받은 동영상의 녹취록을 만들어요. Fizzdoc이 동영상의 소리 트랙을 읽어 내 기기에서 받아써요.",
+      "steps": [
+        "오디오나 동영상 파일을 선택하세요(MP3, M4A, WAV, OGG, MP4, WebM).",
+        "음성 언어를 고르거나 자동 감지로 두고, 텍스트와 자막 중 하나를 고르세요.",
+        "시작하세요. 처음에는 음성 모델을 한 번 내려받아요. 그다음 텍스트를 읽고 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "어떤 동영상을 쓸 수 있나요?",
+          "MP4, M4V, WebM은 모든 최신 브라우저에서, MOV는 대부분의 브라우저에서 돼요. 소리 트랙만 사용하고 화면은 무시해요."
+        ],
+        [
+          "얼마나 정확한가요?",
+          "Fizzdoc은 OpenAI의 오픈 음성 모델의 작은 버전인 Whisper tiny를 쓰고, 브라우저 안에서 완전히 실행돼요. 또렷한 영어 음성은 잘 나와요. 잡음이 있는 녹음, 강한 억양, 다른 언어, 힌디어와 영어가 섞인 음성은 훨씬 거칠게 나오니, 쓰기 전에 텍스트를 끝까지 읽어 보세요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "MP4 텍스트 변환",
+        "동영상 텍스트 변환",
+        "강의 영상 녹취록",
+        "회의 녹화 텍스트 변환",
+        "영상에서 텍스트 추출"
+      ]
+    },
+    "subtitle-generator": {
+      "name": "자막 생성기",
+      "summary": "동영상이나 오디오 파일로 SRT나 VTT 자막을 만들어요.",
+      "action": "자막 만들기",
+      "title": "자막 생성기 무료: 영상 SRT 자막 만들기, 업로드 없음 | Fizzdoc",
+      "description": "모든 동영상이나 오디오에서 SRT, VTT 자막을 무료로 만들어요. 시간이 맞는 자막을 브라우저의 Whisper가 만들고 동영상은 업로드되지 않아요.",
+      "h1": "동영상으로 자막 만들기",
+      "lede": "동영상의 시간 맞춤 자막을 한 번에 만들어요. Fizzdoc이 소리 트랙을 듣고 YouTube, VLC, Premiere, CapCut 등 어떤 플레이어에서도 쓸 SRT나 VTT 파일을 써요.",
+      "steps": [
+        "동영상이나 오디오 파일을 선택하세요(MP4, MOV, WebM, MP3, M4A, WAV).",
+        "음성 언어를 고르거나 자동 감지로 두고, SRT와 VTT 중 하나를 고르세요.",
+        "“자막 만들기”를 누르고, 자막을 확인한 뒤 파일을 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "자막을 동영상에 어떻게 넣나요?",
+          "YouTube, Facebook, LinkedIn에서 동영상 옆에 .srt 파일을 업로드하거나, VLC, Premiere Pro, DaVinci Resolve, CapCut에 끌어다 놓으세요. VTT는 웹 동영상 플레이어가 쓰는 형식이에요."
+        ],
+        [
+          "얼마나 정확한가요?",
+          "Fizzdoc은 OpenAI의 오픈 음성 모델의 작은 버전인 Whisper tiny를 쓰고, 브라우저 안에서 완전히 실행돼요. 또렷한 영어 음성은 잘 나와요. 잡음이 있는 녹음, 강한 억양, 다른 언어, 힌디어와 영어가 섞인 음성은 훨씬 거칠게 나오니, 쓰기 전에 텍스트를 끝까지 읽어 보세요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "SRT 자막 만들기",
+        "영상 자동 자막",
+        "동영상 자막 생성 무료",
+        "영상 SRT 변환",
+        "유튜브 자막 만들기"
+      ]
+    },
+    "unlock-aadhaar-pdf": {
+      "name": "Aadhaar PDF 잠금 해제",
+      "summary": "내 기기에서 e-Aadhaar PDF의 비밀번호를 제거해요.",
+      "action": "비밀번호 제거",
+      "title": "Aadhaar PDF 비밀번호 해제 무료, 업로드 없음 | Fizzdoc",
+      "description": "e-Aadhaar PDF의 비밀번호를 무료로 제거해요. 비밀번호를 한 번만 입력하면 어디서나 열리는 사본을 받아요. Aadhaar는 업로드되지 않아요.",
+      "h1": "e-Aadhaar PDF 비밀번호 제거",
+      "lede": "UIDAI에서 받은 e-Aadhaar는 열 때마다 비밀번호를 물어봐요. 내 기기에서 비밀번호 없는 사본을 저장하세요. Aadhaar 카드는 어느 웹사이트로도 전송되지 않아요.",
+      "steps": [
+        "e-Aadhaar PDF를 추가하세요.",
+        "“비밀번호 제거”를 누르고 요청하면 Aadhaar 비밀번호를 입력하세요.",
+        "비밀번호 없이 열리는 사본을 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "e-Aadhaar PDF 비밀번호는 무엇인가요?",
+          "UIDAI가 정한 규칙으로, Aadhaar에 인쇄된 이름의 앞 4글자를 대문자로 쓰고 그 뒤에 태어난 해를 붙여요. 1990년생 SURESH KUMAR는 SURE1990이에요. 이름이 4글자보다 짧으면 이름 전체를 써요. 1990년생 RIA는 RIA1990이에요."
+        ],
+        [
+          "아무 온라인 잠금 해제 사이트를 쓰면 안 되나요?",
+          "Aadhaar 카드에는 이름, 사진, 주소, 생년월일, Aadhaar 번호가 들어 있어요. 대부분의 PDF 사이트는 잠금을 풀려고 파일을 서버에 업로드해요. Fizzdoc은 브라우저 안에서 처리하니까 카드가 휴대폰이나 컴퓨터를 벗어나지 않아요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "Aadhaar PDF 비밀번호",
+        "e-Aadhaar 비밀번호 제거",
+        "Aadhaar 카드 PDF 비밀번호 없이 열기",
+        "Aadhaar PDF 잠금 해제 무료",
+        "마스킹 Aadhaar PDF 비밀번호"
+      ]
+    },
+    "unlock-pan-card-pdf": {
+      "name": "e-PAN PDF 잠금 해제",
+      "summary": "e-PAN 카드 PDF의 비밀번호를 제거해요.",
+      "action": "비밀번호 제거",
+      "title": "e-PAN PDF 비밀번호 해제 무료, 업로드 없음 | Fizzdoc",
+      "description": "e-PAN 카드 PDF의 비밀번호를 무료로 제거해서 생년월일 입력 없이 열어요. 브라우저에서 처리되고 PAN은 업로드되지 않아요. 가입은 필요 없고 오픈 소스예요.",
+      "h1": "e-PAN 카드 PDF 비밀번호 제거",
+      "lede": "NSDL(Protean)이나 UTIITSL의 e-PAN PDF는 생년월일로 잠겨 있어요. 내 기기에서 비밀번호 없이 열리는 사본을 저장하면 PAN 카드가 업로드 사이트로 가지 않아요.",
+      "steps": [
+        "e-PAN PDF를 추가하세요.",
+        "“비밀번호 제거”를 누르고 요청하면 비밀번호를 입력하세요.",
+        "비밀번호 없이 열리는 사본을 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "e-PAN PDF 비밀번호는 무엇인가요?",
+          "개인은 슬래시 없이 DDMMYYYY 형식의 생년월일이에요. 1990년 3월 5일이면 05031990이에요. 회사나 단체는 같은 형식의 설립일이에요."
+        ],
+        [
+          "이렇게 해도 되나요?",
+          "네, 본인의 PAN이라면요. Fizzdoc은 입력한 비밀번호로만 잠금을 풀고, 비밀번호를 모르는 PDF는 열 수 없어요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "e-PAN PDF 비밀번호",
+        "PAN 카드 PDF 비밀번호 제거",
+        "NSDL e-PAN 비밀번호",
+        "PAN 카드 PDF 열기",
+        "UTIITSL e-PAN 비밀번호"
+      ]
+    },
+    "unlock-bank-statement-pdf": {
+      "name": "은행 명세서 PDF 잠금 해제",
+      "summary": "은행이나 카드 명세서 PDF의 비밀번호를 제거해요.",
+      "action": "비밀번호 제거",
+      "title": "은행 명세서 PDF 비밀번호 해제 무료, 업로드 없음 | Fizzdoc",
+      "description": "은행이나 카드 명세서 PDF의 비밀번호를 무료로 제거해서 대출, 비자, 세금 신고에 제출해요. 브라우저에서 처리되고 업로드되지 않아요. 가입은 필요 없어요.",
+      "h1": "은행 명세서 PDF 비밀번호 제거",
+      "lede": "은행은 전자 명세서를 비밀번호로 잠그지만, 대출, 비자, 세금 포털은 잠긴 파일을 받지 않는 경우가 많아요. 내 기기에서 잠금을 푼 사본을 저장하면 계좌 정보가 업로드 사이트로 가지 않아요.",
+      "steps": [
+        "은행이나 카드사에서 받은 명세서 PDF를 추가하세요.",
+        "“비밀번호 제거”를 누르고 은행이 정한 비밀번호를 입력하세요.",
+        "잠금이 풀린 사본을 다운로드해서 필요한 곳에 공유하거나 업로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "은행 명세서 비밀번호는 무엇인가요?",
+          "은행마다 다르고, 명세서가 담긴 이메일에 형식이 적혀 있어요. 보통 이름, 생년월일, 고객 ID, 계좌번호나 휴대폰 번호의 끝자리 같은 정보로 만들어져요. 그 이메일이나 은행 도움말 페이지를 확인하세요."
+        ],
+        [
+          "왜 내 기기에서 잠금을 풀어야 하나요?",
+          "명세서에는 계좌번호, 잔액, 모든 거래 내역이 나와요. 대부분의 PDF 사이트는 잠금을 풀려고 파일을 업로드해요. Fizzdoc은 브라우저에서 처리해서 파일이 기기를 벗어나지 않아요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "은행 명세서 PDF 비밀번호 제거",
+        "카드 명세서 PDF 잠금 해제",
+        "대출용 은행 명세서 잠금 해제",
+        "전자 명세서 비밀번호 제거",
+        "비밀번호 없는 명세서 PDF"
+      ]
+    },
+    "unlock-itr-pdf": {
+      "name": "ITR PDF 잠금 해제",
+      "summary": "ITR-V 접수증이나 Form 16 PDF의 비밀번호를 제거해요.",
+      "action": "비밀번호 제거",
+      "title": "ITR PDF 비밀번호 해제 무료: ITR-V 잠금 풀기 | Fizzdoc",
+      "description": "ITR-V 접수증 PDF의 비밀번호를 무료로 제거해서 PAN과 생년월일 없이 열어요. 브라우저에서 처리되고 아무것도 업로드되지 않아요. 가입은 필요 없고 오픈 소스예요.",
+      "h1": "ITR-V PDF 비밀번호 제거",
+      "lede": "소득세 포털의 ITR-V 접수증은 PAN과 생년월일로 잠겨 있어요. 내 기기에서 바로 열리는 사본을 저장하면 세금 정보가 비공개로 유지돼요.",
+      "steps": [
+        "ITR-V 또는 다른 소득세 PDF를 추가하세요.",
+        "“비밀번호 제거”를 누르고 요청하면 비밀번호를 입력하세요.",
+        "비밀번호 없이 열리는 사본을 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "ITR-V PDF 비밀번호는 무엇인가요?",
+          "소문자로 쓴 PAN 뒤에 DDMMYYYY 형식의 생년월일을 공백 없이 붙여요. 1990년 3월 5일생이고 PAN이 ABCDE1234F이면 abcde1234f05031990이에요."
+        ],
+        [
+          "Form 16이나 다른 세금 PDF에도 쓸 수 있나요?",
+          "네, 비밀번호를 아는 PDF라면 모두 가능해요. Fizzdoc은 비밀번호를 추측하지 못하고, 입력한 비밀번호만 제거해요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "ITR-V 비밀번호",
+        "ITR 접수증 PDF 비밀번호",
+        "Form 16 PDF 비밀번호 제거",
+        "ITR PDF 열기",
+        "소득세 PDF 잠금 해제"
+      ]
+    },
+    "remove-video-background": {
+      "name": "동영상 배경 제거",
+      "summary": "동영상에서 사람을 오려내고 뒤에 색, 흐림, 사진을 넣어요. 소리도 유지돼요.",
+      "action": "동영상 다운로드",
+      "title": "동영상 배경 제거 무료: 그린 스크린 없이, 업로드 없음 | Fizzdoc",
+      "description": "그린 스크린 없이 동영상 배경을 무료로 지우거나 바꿔요. 뒤에 색, 흐림, 사진을 넣을 수 있고 소리는 유지되며 업로드는 없어요. 가입은 필요 없어요.",
+      "h1": "동영상에서 배경 제거",
+      "lede": "그린 스크린이 필요 없어요. 모든 프레임을 내 기기의 AI가 처리하고 소리는 유지되며, 뒤에 색, 흐림, 사진을 넣을 수 있어요. 휴대폰에서는 짧은 클립이 잘 돼요.",
+      "steps": [
+        "동영상을 선택하세요(MP4, WebM, MOV).",
+        "첫 프레임을 미리보기 삼아 뒤에 둘 것을 고르세요.",
+        "“동영상 다운로드”를 누르고, 모든 프레임이 처리되는 동안 탭을 열어 두세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "시간이 얼마나 걸리나요?",
+          "모든 프레임을 내 기기에서 처리하므로 기기 속도에 달려 있어요. 그래픽 칩이 있는 최신 노트북이나 휴대폰이 가장 빨라요. 오래된 휴대폰은 몇 초 분량의 동영상에 1분쯤 걸릴 수 있어요. Fizzdoc이 시작하기 전에 예상 시간을 보여 줘요."
+        ],
+        [
+          "오려낸 결과를 동영상 편집기에서 쓸 수 있나요?",
+          "네. “그린 스크린”을 고르면 사람이 단색 초록 배경 위에 저장되고, 동영상 편집기에서 한 번에 지울 수 있어요(크로마키). 동영상은 브라우저가 지원하면 MP4로, 아니면 WebM으로 저장돼요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "동영상 배경 제거 무료",
+        "동영상 배경 제거기",
+        "영상 배경 바꾸기",
+        "그린 스크린 없이 영상 배경 제거",
+        "투명 배경 영상"
+      ]
+    },
+    "remove-gif-background": {
+      "name": "GIF 배경 제거",
+      "summary": "움직이는 GIF의 배경을 프레임마다 투명하게 하거나 다른 색으로 바꿔요.",
+      "action": "GIF 다운로드",
+      "title": "GIF 배경 제거 무료: 투명 움직이는 GIF, 업로드 없음 | Fizzdoc",
+      "description": "움직이는 GIF의 배경을 무료로 지워요. 모든 프레임을 내 기기에서 오려내 투명하거나 색이 바뀐 GIF로 저장하고 업로드는 없어요. 가입은 필요 없어요.",
+      "h1": "GIF에서 배경 제거",
+      "lede": "움직이는 GIF의 모든 프레임을 내 기기의 AI가 오려내요. 투명하게 두거나 뒤에 색, 흐림, 사진을 넣고 다시 GIF로 저장하세요.",
+      "steps": [
+        "움직이는 GIF를 선택하세요.",
+        "미리보기를 보고 뒤에 둘 것을 고르세요.",
+        "크기를 고르고 “GIF 다운로드”를 누르세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "애니메이션의 타이밍이 유지되나요?",
+          "네. 모든 프레임이 각자의 지연 시간을 유지하고, 새 GIF도 원본처럼 반복돼요."
+        ],
+        [
+          "왜 PNG보다 가장자리가 조금 더 날카로운가요?",
+          "GIF 픽셀은 완전히 투명하거나 완전히 불투명하기만 해서 투명 배경에서는 부드러운 가장자리를 유지할 수 없어요. 부드러운 가장자리를 원하면 “없음” 대신 뒤에 색이나 사진을 고르세요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "GIF 배경 제거",
+        "투명 GIF 만들기",
+        "GIF 배경 투명하게 만들기",
+        "GIF 배경 제거기 무료",
+        "움직이는 GIF 배경 바꾸기"
+      ]
+    },
+    "make-background-white": {
+      "name": "흰색 배경 만들기",
+      "summary": "어떤 사진이든 깔끔한 흰색 배경을 한 번에 넣어요.",
+      "action": "이미지 다운로드",
+      "title": "사진 배경 흰색으로 무료: 흰 배경 사진, 업로드 없음 | Fizzdoc",
+      "description": "쇼핑몰 상품, 프로필, 양식에 쓸 사진 배경을 내 기기에서 무료로 흰색으로 만들어요. 원본 해상도, 워터마크 없음, 업로드 없음이에요. 가입은 필요 없어요.",
+      "h1": "사진 배경을 흰색으로 만들기",
+      "lede": "사진을 고르면 배경이 저절로 깨끗한 흰색이 돼요. 온라인 쇼핑몰 상품, 프로필 사진, 양식에 알맞아요. AI가 내 기기에서 돌아가고 사진은 원본 해상도를 유지해요.",
+      "steps": [
+        "사진을 고르세요. 배경이 지워지고 바로 흰색으로 바뀌어요.",
+        "필요하면 부분을 다듬고, 그림자를 넣거나, 쇼핑몰 상품용으로 정사각형으로 자르세요.",
+        "크기를 고른 뒤 “이미지 다운로드”를 누르세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "흰색이 순수한 흰색인가요?",
+          "네. 배경은 대부분의 쇼핑몰과 양식이 요구하는 순수한 흰색(#FFFFFF)으로 채워져요. 머리카락과 털의 가장자리는 흰색에 자연스럽게 섞이도록 다듬어요."
+        ],
+        [
+          "여권이나 증명사진에 써도 되나요?",
+          "깔끔한 흰 배경은 만들어 주지만, 나라마다 크기, 조명, 포즈 규정이 따로 있어요. 인쇄하기 전에 확인하세요. Fizzdoc은 공식 승인을 보장하지 않아요."
+        ],
+        [
+          "다른 색을 고를 수도 있나요?",
+          "네. 배경에서 원하는 색, 원본을 흐리게 한 것, 내 사진으로 바꾸거나, 투명 PNG를 위해 배경 없음을 고를 수 있어요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "배경 흰색으로 만들기",
+        "흰 배경 사진",
+        "사진 배경 흰색 변경",
+        "상품 사진 흰 배경",
+        "프로필 사진 흰 배경"
+      ]
+    },
+    "blur-background": {
+      "name": "배경 흐리게",
+      "summary": "피사체는 선명하게 두고 뒤쪽을 인물 사진 모드처럼 부드럽게 만들어요.",
+      "action": "이미지 다운로드",
+      "title": "사진 배경 흐리게 무료: 원본 크기, 업로드 없음 | Fizzdoc",
+      "description": "사람이나 제품은 선명하게 두고 사진 배경을 무료로 흐리게 해요. 내 기기에서 원본 해상도로 처리되고 워터마크도 업로드도 없어요. 가입은 필요 없어요.",
+      "h1": "사진 배경 흐리게 하기",
+      "lede": "사진을 고르면 사람, 반려동물, 제품은 선명하게 남고 배경은 인물 사진처럼 부드러워져요. AI가 내 기기에서 피사체를 찾고 사진은 원본 해상도를 유지해요.",
+      "steps": [
+        "사진을 고르세요. 피사체를 찾고 바로 배경을 흐리게 해요.",
+        "AI가 놓친 부분을 다듬거나, 뒤에 색이나 다른 사진을 고르세요.",
+        "크기를 고른 뒤 “이미지 다운로드”를 누르세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "인물 사진 모드처럼 작동하나요?",
+          "비슷한 느낌이에요. 피사체는 선명하게 남고 배경이 흐려져요. 깊이를 측정하지는 않아서 피사체 뒤의 모든 것이 같은 정도로 흐려져요."
+        ],
+        [
+          "사진 화질이 떨어지나요?",
+          "아니요. 사진은 원래 해상도를 유지하고 배경만 부드러워져요. 더 작은 사본으로 저장할 수도 있어요."
+        ],
+        [
+          "배경을 완전히 지울 수도 있나요?",
+          "네. 배경에서 없음을 고르면 투명 PNG가 되고, 흰색, 원하는 색, 다른 사진도 고를 수 있어요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "배경 흐리게",
+        "사진 배경 블러",
+        "온라인 인물 사진 모드",
+        "사진 배경 흐리게 무료",
+        "배경 블러 편집기"
+      ]
+    },
+    "whatsapp-sticker-maker": {
+      "name": "WhatsApp 스티커 만들기",
+      "summary": "사진을 배경을 지우고 흰 외곽선을 넣은 WhatsApp용 스티커로 만들어요.",
+      "action": "스티커 다운로드",
+      "title": "WhatsApp 스티커 만들기 무료: 사진으로, 업로드 없음 | Fizzdoc",
+      "description": "어떤 사진이든 WhatsApp 스티커로 무료로 만들어요. 배경을 내 기기에서 지워 흰 외곽선이 있는 512×512 WebP를 받아요. 업로드는 없어요.",
+      "h1": "사진으로 WhatsApp 스티커 만들기",
+      "lede": "친구, 반려동물, 내 사진을 고르세요. 배경이 지워지고 흰색 스티커 외곽선이 더해져서 WhatsApp용 스티커가 나와요. 512 × 512 WebP, 투명 배경, 100KB 미만이에요. AI가 내 기기에서 돌아가요.",
+      "steps": [
+        "사진을 고르세요. 배경이 지워지고 스티커 외곽선이 추가돼요.",
+        "원하면 텍스트나 이모지를 넣고, 부분을 다듬거나, 외곽선을 끄세요.",
+        "스티커를 다운로드하세요(iPhone에서는 “사진에 저장”을 누르세요). 그다음 WhatsApp에서 스티커 › 만들기를 열고 고르세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "스티커를 WhatsApp에 어떻게 추가하나요?",
+          "웹사이트에서 WhatsApp에 스티커를 직접 추가할 수는 없어서 마지막 단계는 WhatsApp의 스티커 만들기로 해요. Android에서는 스티커를 다운로드한 뒤, 아무 채팅에서나 이모지 버튼 › 스티커 › 만들기를 누르고 사진에서 고르세요. iPhone(iOS 17 이상)에서는 “사진에 저장”을 누른 뒤, 채팅에서 스티커 › 스티커 만들기 › 사진 사용을 누르고 고르세요. 전송을 누르면 WhatsApp이 스티커 모음에 보관해요. 컴퓨터에서는 파일을 휴대폰으로 보내 휴대폰에서 하세요."
+        ],
+        [
+          "WhatsApp에서 만든 건가요?",
+          "아니요. Fizzdoc은 독립적인 무료 도구이며 WhatsApp이나 Meta와 관련이 없어요. WhatsApp은 그 소유자의 상표이고, 여기서는 스티커의 용도를 설명하려고 이름만 썼어요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "WhatsApp 스티커 만들기",
+        "사진으로 스티커 만들기",
+        "사진 WhatsApp 스티커 변환",
+        "나만의 스티커 만들기 온라인",
+        "투명 스티커 WebP 512"
+      ]
+    },
+    "collage-maker": {
+      "name": "콜라주 만들기",
+      "summary": "사진 2~9장을 간격, 둥근 모서리, 텍스트와 함께 한 장에 담아요.",
+      "action": "콜라주 다운로드",
+      "title": "사진 콜라주 만들기 무료: 업로드 없음, 워터마크 없음 | Fizzdoc",
+      "description": "브라우저에서 사진 콜라주를 무료로 만들어요. 사진 2~9장의 레이아웃을 고르고 간격, 모서리, 크기를 정하고 텍스트도 넣어요. 가입도 업로드도 없어요.",
+      "h1": "사진을 업로드하지 않고 콜라주 만들기",
+      "lede": "사진을 2~9장 고르고, 레이아웃과 모양(정사각형, 스토리, A4 등)을 정하고, 프레임 안에서 각 사진을 옮기고 확대하고, 간격, 둥근 모서리, 배경색, 텍스트를 더하세요. 모든 작업은 내 기기에서 이뤄져요.",
+      "steps": [
+        "사진을 2~9장 선택하세요. 목록의 순서가 콜라주의 순서예요.",
+        "레이아웃과 모양을 고르고, 각 사진을 옮기고 확대하고, 간격, 모서리, 배경, 텍스트를 설정하세요.",
+        "크기와 형식을 고른 뒤 “콜라주 다운로드”를 누르세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "콜라주에 사진을 몇 장까지 넣을 수 있나요?",
+          "1장에서 9장까지예요. 사진 수마다 나란히, 위아래로, 큰 사진 하나에 작은 사진들, 격자 같은 고유한 레이아웃이 있어요. 9장보다 많이 추가하면 처음 9장만 써요."
+        ],
+        [
+          "각 사진을 옮기거나 확대할 수 있나요?",
+          "네. 사진을 열어 선택하고 끌어서 프레임에 보일 부분을 정하고, 확대로 더 가까이 볼 수 있어요. 사진을 서로 바꾸려면 파일 목록에서 순서를 바꾸세요."
+        ],
+        [
+          "어떤 크기로 저장할 수 있나요?",
+          "SNS용 정사각형, 세로 4:5, 스토리 9:16, 가로 16:9, 인쇄용 A4예요. 짧은 변이 1080이나 2160픽셀이고, A4는 300dpi에서 2480픽셀이에요. JPG, PNG, WebP로 워터마크 없이 저장돼요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "사진 콜라주 만들기",
+        "콜라주 만들기 온라인 무료",
+        "사진 하나로 합치기",
+        "사진 격자 만들기",
+        "워터마크 없는 사진 콜라주"
+      ]
+    },
+    "photo-editor": {
+      "name": "사진 편집기",
+      "summary": "브라우저에서 사진을 자르고, 돌리고, 밝게 하고, 글자와 이모지를 넣어요.",
+      "action": "사진 다운로드",
+      "title": "사진 편집기 무료: 업로드도 가입도 없이 자르기, 글자, 이모지 | Fizzdoc",
+      "description": "브라우저에서 사진을 무료로 편집해요. 정사각형, 4:5, 스토리 크기로 자르고 밝기와 색을 고치고 필터, 글자, 이모지를 넣어요. 업로드도 가입도 없어요.",
+      "h1": "사진을 업로드하지 않고 온라인으로 편집하기",
+      "lede": "정사각형이나 스토리 크기로 자르고, 돌리고, 뒤집고, 밝기, 대비, 색을 고치고, 한 번에 적용되는 필터를 고르고, 글자와 이모지를 넣어요. 일상적인 사진 편집을 내 기기에서 하고 원본 크기로 저장해요.",
+      "steps": [
+        "사진을 고르세요.",
+        "자르고, 회전하고, 밝기와 색을 조절하고, 필터를 고르거나, 텍스트와 이모지를 추가하세요. 미리보기가 바로 바뀌어요.",
+        "크기와 형식을 고른 뒤 “사진 다운로드”를 누르세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "편집하면 화질이 떨어지나요?",
+          "저장할 때 이상으로는 떨어지지 않아요. 모든 변경은 원본 사진에서 다시 그려서 편집이 쌓이지 않고, 더 작은 크기를 고르지 않는 한 사진은 원래 크기로 저장돼요. JPG와 WebP는 고화질로 저장되고 PNG는 무손실이에요."
+        ],
+        [
+          "휴대폰 사진의 위치 정보가 남나요?",
+          "아니요. 저장된 사진은 그림만 담긴 새 파일이라서 GPS 위치, 날짜, 휴대폰 모델 같은 숨은 정보는 빠져요."
+        ],
+        [
+          "계정이 필요한가요?",
+          "아니요. 페이지를 열고 사진을 골라 편집하면 돼요. 가입도 없고, 어디에도 저장되지 않으며, 편집할 수 있는 사진 수에도 제한이 없어요."
+        ],
+        [
+          "휴대폰에서도 되나요?",
+          "네. 휴대폰에서는 사진이 위에 있고 도구가 아래쪽 바에 있어요. 사진 위에서 옆으로 끌면 밝기, 대비, 채도, 색온도를 바꿀 수 있어요."
+        ],
+        [
+          "Instagram용으로 사진을 정사각형이나 4:5로 만들려면 어떻게 하나요?",
+          "자르기와 회전을 열고 정사각형이나 세로 4:5를 고른 뒤, 사진을 끌어서 프레임에 남길 부분을 고르세요. 스토리 9:16과 가로 16:9도 있어요."
+        ],
+        [
+          "힌디어나 다른 언어로 텍스트를 추가할 수 있나요?",
+          "네. 어떤 언어로든 입력하세요. 귀엽게, 포근하게, 크게 스타일에는 힌디어(데바나가리) 글자가 들어 있고, 벵골어, 타밀어, 텔루구어 같은 다른 문자는 기기의 기본 글꼴을 써요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "무료 온라인 사진 편집기",
+        "사진 정사각형으로 자르기",
+        "사진에 글자 넣기",
+        "사진 필터 온라인",
+        "업로드 없이 사진 편집"
+      ]
+    },
+    "qr-code-generator": {
+      "name": "QR 코드 만들기",
+      "summary": "링크, UPI, Wi-Fi, 연락처, WhatsApp용 QR 코드를 내 로고와 함께 꾸며 만들어요.",
+      "action": "QR 코드 다운로드",
+      "title": "QR 코드 만들기 무료: 로고, UPI, Wi-Fi, vCard | Fizzdoc",
+      "description": "링크, UPI 결제, Wi-Fi, 연락처, WhatsApp용 QR 코드를 로고, 색, 프레임과 함께 무료로 만들어요. 만료되지 않고 가입도 업로드도 없어요.",
+      "h1": "로고가 들어간 QR 코드 무료로 만들기",
+      "lede": "링크, UPI ID, Wi-Fi 정보, 연락처, WhatsApp 번호를 입력하고 코드를 꾸며 보세요. 점과 모서리 모양, 색과 그라데이션, 로고, “스캔해 주세요” 프레임을 정하고 PNG, SVG, JPG, WebP, PDF로 받아요. 코드는 만료되지 않고, 입력하거나 올린 것은 내 기기를 벗어나지 않아요.",
+      "steps": [
+        "코드에 담을 내용(링크, UPI, Wi-Fi, 연락처, WhatsApp 등)을 고르고 세부 정보를 입력하세요.",
+        "템플릿을 고르거나 모양, 색, 로고, 프레임을 직접 설정하세요. 미리보기가 바로 바뀌어요.",
+        "형식과 크기를 고른 뒤 “QR 코드 다운로드”를 누르세요."
+      ],
+      "faq": [
+        [
+          "QR 코드에 유효 기간이 있나요?",
+          "아니요. 정적 코드라서 담긴 내용이 코드 자체에 기록돼요. 그래서 안에 든 링크, UPI ID, Wi-Fi 비밀번호가 유효한 동안은 계속 작동해요. 코드를 멈출 계정, 구독, 리디렉션이 없어요."
+        ],
+        [
+          "스캔을 추적하거나 나중에 링크를 바꿀 수 있나요?",
+          "아니요, 일부러 그렇게 했어요. 스캔 횟수와 수정할 수 있는(“동적”) 코드는 모든 스캔이 거치는 서버가 필요하고, 그러면 누가 코드를 스캔하는지 서버가 알게 돼요. Fizzdoc은 코드를 내 기기에서 만들고 절대 보지 않아요."
+        ],
+        [
+          "로고를 넣어도 스캔되나요?",
+          "네. 로고를 넣으면 가장 강한 오류 정정(H)을 써서 코드의 최대 30%가 가려져도 휴대폰이 읽을 수 있어요. 로고는 기본 크기 이하로 유지하고, 밝은 배경에 어두운 점을 쓰고, 인쇄하기 전에 휴대폰으로 테스트하세요."
+        ],
+        [
+          "UPI 결제 QR 코드는 어떻게 만드나요?",
+          "UPI를 고르고 UPI ID(예: name@okhdfcbank), 이름, 원하면 고정 금액과 메모를 입력하세요. Google Pay, PhonePe, Paytm, BHIM을 포함한 모든 UPI 앱이 코드를 스캔하면 결제 화면을 열어요."
+        ],
+        [
+          "어느 크기로 인쇄해야 하나요?",
+          "가까이서 쓰는 코드는 폭 2cm 이상, 포스터는 스캔 거리의 약 10분의 1이에요(3m 거리면 30cm 코드). 인쇄용으로는 SVG나 PDF를 다운로드하세요. 어떤 크기에서도 선명해요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "로고 QR 코드 만들기",
+        "UPI QR 코드 만들기",
+        "Wi-Fi QR 코드 만들기",
+        "만료되지 않는 QR 코드",
+        "가입 없는 무료 QR 코드"
+      ]
+    },
+    "qr-code-scanner": {
+      "name": "QR 코드 및 바코드 스캐너",
+      "summary": "카메라나 사진으로 QR 코드와 바코드를 읽어요. 오프라인에서도 돼요.",
+      "action": "스캔",
+      "title": "QR 코드 바코드 스캔 무료: 카메라나 사진으로 | Fizzdoc",
+      "description": "카메라, 사진, 스크린샷으로 QR 코드와 바코드를 무료로 스캔해요. Wi-Fi 접속, 링크 열기, 연락처 저장을 하고 오프라인에서도 돼요. 업로드는 없어요.",
+      "h1": "카메라나 사진으로 QR 코드와 바코드 스캔",
+      "lede": "카메라를 코드에 비추거나, 사진을 고르거나, 스크린샷을 붙여 넣으세요. Fizzdoc은 QR 코드와 바코드(EAN, UPC, Code 128, Data Matrix, PDF417, Aztec 등)를 사진 한 장에서 여러 개 읽고, 열기 전에 각각 무엇이 담겼는지 보여 줘요. 오프라인에서도 작동하고 아무것도 내 기기를 벗어나지 않아요.",
+      "steps": [
+        "“카메라 사용”을 누르고 코드에 비추거나, 사진을 고르거나, 스크린샷을 붙여 넣으세요.",
+        "찾은 코드마다 테두리가 표시되고 담긴 내용과 함께 목록에 나와요.",
+        "링크를 열고, Wi-Fi 비밀번호를 복사하고, 연락처를 저장하고, UPI로 결제하거나, 텍스트만 복사하세요."
+      ],
+      "faq": [
+        [
+          "모르는 QR 코드를 스캔해도 안전한가요?",
+          "Fizzdoc은 모든 코드의 전체 텍스트를 보여 주고 링크를 스스로 열지 않아서, 어디로 가는지 먼저 확인할 수 있어요. 비슷하게 생긴 웹 주소와, 돈을 받을 줄 알았는데 결제하라고 하는 UPI 코드를 조심하세요."
+        ],
+        [
+          "어떤 코드를 읽을 수 있나요?",
+          "QR 코드(마이크로 QR 포함), Data Matrix, Aztec, PDF417, 그리고 EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar, ITF, DataBar 바코드를 읽어요. 사진 한 장에서 여러 코드를 찾아요."
+        ],
+        [
+          "오프라인에서도 되나요?",
+          "네. 인터넷이 켜진 상태에서 페이지를 한 번 열면, 그 뒤로는 연결 없이도 카메라나 사진으로 스캔할 수 있어요."
+        ],
+        [
+          "카메라가 시작되지 않는 이유는 뭔가요?",
+          "브라우저가 물으면 카메라 접근을 허용하세요. 이전에 거부했다면 주소 옆의 자물쇠 아이콘에서 다시 허용하세요. 언제든 대신 사진을 선택할 수도 있어요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "이미지에서 QR 코드 스캔",
+        "온라인 QR 코드 스캐너 카메라",
+        "바코드 스캐너 온라인 무료",
+        "스크린샷 QR 코드 읽기",
+        "앱 없이 오프라인 QR 스캔"
+      ]
+    },
+    "wifi-qr-code-generator": {
+      "name": "Wi-Fi QR 코드 만들기",
+      "summary": "손님이 코드를 스캔하면 비밀번호를 입력하지 않고 Wi-Fi에 접속해요.",
+      "action": "QR 코드 다운로드",
+      "title": "Wi-Fi QR 코드 만들기 무료: 스캔해서 접속, 업로드 없음 | Fizzdoc",
+      "description": "손님이 휴대폰 카메라로 스캔하면 비밀번호 입력 없이 접속하는 Wi-Fi QR 코드를 무료로 만들어요. 로고와 프레임도 넣을 수 있고 업로드는 없어요.",
+      "h1": "Wi-Fi QR 코드 만들기: 스캔해서 접속",
+      "lede": "네트워크 이름과 비밀번호를 입력하면 손님이 휴대폰 카메라를 코드에 비추는 것만으로 접속해요. 로고와 “Wi-Fi 접속” 프레임으로 꾸며 카페, 사무실, 가게, 집에 붙여 보세요. 비밀번호는 내 기기를 벗어나지 않고 코드는 브라우저에서 만들어져요.",
+      "steps": [
+        "네트워크 이름(SSID)과 비밀번호를 입력하고 보안 종류를 고르세요(거의 항상 WPA가 맞아요).",
+        "템플릿을 고르거나 색, 로고, 프레임을 설정하세요. 페이지가 코드가 스캔되는지 확인해 줘요.",
+        "PNG나 PDF로 다운로드해서 인쇄하거나 공유하세요."
+      ],
+      "faq": [
+        [
+          "손님은 Wi-Fi QR 코드를 어떻게 쓰나요?",
+          "휴대폰 카메라(또는 Google 렌즈)를 열고 코드를 비추면 돼요. iPhone과 Android 휴대폰에 “네트워크 참여”가 나타나고, 한 번 누르면 비밀번호를 입력하지 않고 연결돼요."
+        ],
+        [
+          "Wi-Fi 비밀번호를 QR 코드에 넣어도 안전한가요?",
+          "코드에 비밀번호가 들어 있어서, 스캔할 수 있는 사람은 누구나 비밀번호를 읽은 것처럼 접속할 수 있어요. 어차피 비밀번호를 알려도 되는 곳에 두고, 손님용 네트워크를 따로 두는 것도 고려하세요. Fizzdoc은 비밀번호를 보지 않아요. 코드는 내 기기에서 만들어져요."
+        ],
+        [
+          "어떤 보안 종류를 골라야 하나요?",
+          "WPA는 WPA, WPA2, WPA3를 모두 포함하고 거의 모든 공유기가 써요. WEP는 아주 오래된 공유기에만, “비밀번호 없음”은 개방형 네트워크에 고르세요. 네트워크 이름이 공개되지 않으면 “숨겨진 네트워크”를 체크하세요."
+        ],
+        [
+          "QR 코드에 유효 기간이 있나요?",
+          "아니요. 코드에 담긴 모든 내용이 코드 자체에 기록돼서, 안에 든 정보가 유효한 동안은 계속 작동해요. 코드를 멈출 계정, 구독, 리디렉션이 없어요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "Wi-Fi QR 코드 만들기",
+        "QR 코드로 Wi-Fi 비밀번호 공유",
+        "스캔해서 Wi-Fi 접속",
+        "카페 손님용 Wi-Fi QR 코드",
+        "로고 Wi-Fi QR 코드"
+      ]
+    },
+    "upi-qr-code-generator": {
+      "name": "UPI QR 코드 만들기",
+      "summary": "Google Pay, PhonePe, Paytm, BHIM이 스캔할 수 있는 내 UPI ID 결제 QR 코드예요.",
+      "action": "QR 코드 다운로드",
+      "title": "UPI QR 코드 만들기 무료: GPay, PhonePe, Paytm | Fizzdoc",
+      "description": "가게나 사업용 UPI 결제 QR 코드를 무료로 만들어요. UPI ID, 이름, 선택 사항인 고정 금액을 넣고 모든 UPI 앱에서 쓸 수 있어요. 가입도 업로드도 없어요.",
+      "h1": "UPI 결제 QR 코드 무료로 만들기",
+      "lede": "UPI ID와 이름, 원하면 고정 금액과 메모를 입력하면 Google Pay, PhonePe, Paytm, BHIM 등 모든 UPI 앱이 스캔할 수 있는 결제 QR 코드가 나와요. 계산대용으로 로고와 “UPI로 결제” 프레임도 넣어 보세요. 은행이나 앱 가입은 필요 없고 내 정보는 내 기기에 남아요.",
+      "steps": [
+        "UPI ID(예: name@okhdfcbank)와 결제하는 사람에게 보일 이름을 입력하세요. 모든 결제 금액이 같다면 금액과 메모도 추가하세요.",
+        "“UPI 결제 프레임” 템플릿이나 원하는 색과 로고를 고르세요.",
+        "PNG나 PDF로 다운로드해서 계산대용으로 인쇄하거나 공유하세요."
+      ],
+      "faq": [
+        [
+          "이 UPI QR 코드는 Google Pay, PhonePe, Paytm에서 작동하나요?",
+          "네. NPCI가 정의한 표준 UPI 결제 링크(upi://pay)를 쓰고, 모든 UPI 앱이 읽을 수 있어요. 결제는 코드에 든 UPI ID로 바로 들어가요."
+        ],
+        [
+          "금액을 고정할 수 있나요?",
+          "네. 금액을 입력하면 앱이 그 금액이 채워진 상태로 열려요. 비워 두면 결제하는 사람이 금액을 입력하고, 가게 계산대에 알맞아요."
+        ],
+        [
+          "안전한가요?",
+          "코드에는 UPI ID, 이름, 설정한 금액만 들어 있어요. PIN이나 은행 정보는 없어요. 인쇄하기 전에 내 UPI 앱으로 스캔해서 표시되는 이름을 확인하세요. Fizzdoc은 내 정보를 보지 않아요."
+        ],
+        [
+          "QR 코드에 유효 기간이 있나요?",
+          "아니요. 코드에 담긴 모든 내용이 코드 자체에 기록돼서, 안에 든 정보가 유효한 동안은 계속 작동해요. 코드를 멈출 계정, 구독, 리디렉션이 없어요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "UPI QR 코드 만들기 무료",
+        "가게용 Google Pay QR 코드",
+        "PhonePe QR 코드 만들기",
+        "금액이 있는 UPI 결제 QR",
+        "사업용 Paytm QR 코드"
+      ]
+    },
+    "whatsapp-qr-code-generator": {
+      "name": "WhatsApp QR 코드 만들기",
+      "summary": "내 번호로 WhatsApp 채팅이 열리고 메시지가 미리 입력된 QR 코드예요.",
+      "action": "QR 코드 다운로드",
+      "title": "WhatsApp QR 코드 만들기 무료: 스캔 한 번으로 채팅 | Fizzdoc",
+      "description": "내 번호로 채팅이 열리고 메시지가 미리 입력되는 WhatsApp QR 코드를 무료로 만들어요. 가게, 메뉴, 명함에 좋아요. 가입도 업로드도 없어요.",
+      "h1": "채팅이 열리는 WhatsApp QR 코드 만들기",
+      "lede": "국가 번호를 포함한 WhatsApp 번호와, 원하면 “주문하고 싶어요” 같은 메시지를 입력하세요. 코드를 스캔한 사람은 메시지가 이미 입력된 채로 나와의 채팅이 열려요. 가게, 메뉴, 명함, 포장에 쓸 로고와 프레임으로 꾸밀 수 있어요.",
+      "steps": [
+        "국가 번호를 포함한 번호(예: +91 98765 43210)와 선택 사항인 미리 쓴 메시지를 입력하세요.",
+        "템플릿을 고르거나 색, 채팅 아이콘 또는 로고, 프레임을 설정하세요.",
+        "PNG, SVG, PDF로 다운로드해서 인쇄하거나 공유하세요."
+      ],
+      "faq": [
+        [
+          "WhatsApp QR 코드는 어떻게 작동하나요?",
+          "내 번호와 메시지가 담긴 wa.me 링크가 들어 있어요. 스캔하면 WhatsApp(또는 WhatsApp Business)이 열리고, 나와의 채팅에 메시지가 입력된 상태로 바로 보낼 수 있어요."
+        ],
+        [
+          "WhatsApp Business에서도 되나요?",
+          "네. 같은 링크가 WhatsApp과 WhatsApp Business 번호의 채팅을 열어요."
+        ],
+        [
+          "국가 번호가 꼭 필요한가요?",
+          "네, 항상 추가하세요(인도는 91). 공백, 대시, 더하기 기호는 알아서 제거돼요."
+        ],
+        [
+          "QR 코드에 유효 기간이 있나요?",
+          "아니요. 코드에 담긴 모든 내용이 코드 자체에 기록돼서, 안에 든 정보가 유효한 동안은 계속 작동해요. 코드를 멈출 계정, 구독, 리디렉션이 없어요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "WhatsApp QR 코드 만들기",
+        "WhatsApp 채팅 QR 코드",
+        "wa.me QR 코드",
+        "WhatsApp Business QR 코드",
+        "WhatsApp 채팅 열기 QR 코드"
+      ]
+    },
+    "vcard-qr-code-generator": {
+      "name": "연락처 카드(vCard) QR 코드 만들기",
+      "summary": "이름, 전화, 이메일, 회사를 휴대폰 연락처에 저장하는 QR 코드예요.",
+      "action": "QR 코드 다운로드",
+      "title": "vCard QR 코드 만들기 무료: 연락처 QR, 업로드 없음 | Fizzdoc",
+      "description": "명함용 vCard QR 코드를 무료로 만들어요. 스캔하면 이름, 전화, 이메일, 회사, 웹사이트가 연락처에 저장돼요. 가입도 업로드도 없어요. 만료되지 않아요.",
+      "h1": "연락처 카드(vCard) QR 코드 만들기",
+      "lede": "이름, 전화, 이메일, 회사, 직함, 웹사이트, 주소를 입력하면 한 번 눌러 휴대폰 연락처에 저장되는 QR 코드가 나와요. 명함, 이메일 서명, 명찰, 스탠드에 넣어 보세요. 입력한 정보는 내 기기에서 코드로 바뀌고 업로드되지 않아요.",
+      "steps": [
+        "공유할 정보를 입력하세요: 이름, 전화, 이메일, 회사, 직함, 웹사이트, 주소.",
+        "템플릿을 고르거나 색, 로고, 프레임을 설정하세요.",
+        "명함에 인쇄하려면 SVG나 PDF로, 화면용이면 PNG로 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "누가 vCard QR 코드를 스캔하면 어떻게 되나요?",
+          "휴대폰에 “연락처에 추가” 버튼이 있는 내 연락처 카드가 나타나요. 모든 iPhone과 Android 카메라가 여기서 쓰는 vCard 3.0 형식을 읽어요."
+        ],
+        [
+          "내 vCard QR 코드가 왜 이렇게 빽빽한가요?",
+          "정보를 하나 넣을 때마다 코드에 텍스트가 늘어나요. 필요 없는 항목은 빼고, 로고는 작게 하고, 휴대폰이 쉽게 읽도록 폭 2.5cm 이상으로 인쇄하세요."
+        ],
+        [
+          "나중에 정보를 바꿀 수 있나요?",
+          "인쇄된 코드는 안 돼요. 정보가 코드 안에 기록되어 있어요. 정보가 바뀌면 새 코드를 만드세요. 무료이고 1분이면 돼요."
+        ],
+        [
+          "QR 코드에 유효 기간이 있나요?",
+          "아니요. 코드에 담긴 모든 내용이 코드 자체에 기록돼서, 안에 든 정보가 유효한 동안은 계속 작동해요. 코드를 멈출 계정, 구독, 리디렉션이 없어요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "vCard QR 코드 만들기",
+        "명함 QR 코드",
+        "연락처 QR 코드",
+        "연락처 저장 QR 코드",
+        "디지털 명함 QR"
+      ]
+    },
+    "passport-photo-maker": {
+      "name": "여권 및 증명사진 만들기",
+      "summary": "흰 배경의 35×45mm 또는 2×2인치 여권 사진과 인쇄용 시트를 만들어요.",
+      "action": "사진 다운로드",
+      "title": "여권 사진 만들기 무료: 35x45, 2x2, 업로드 없음 | Fizzdoc",
+      "description": "브라우저에서 여권, 비자, 증명사진을 무료로 만들어요. 35x45mm, 2x2in, 흰 배경, 300DPI 인쇄 시트, KB 제한을 지원하고 업로드는 없어요.",
+      "h1": "업로드 없이 여권 사진, 증명사진 만들기",
+      "lede": "여권과 비자의 정확한 크기로 자르고, 내 기기에서 흰색이나 연한 파란색 배경으로 바꿔 300DPI 사진이나 4×6 / A4 인쇄용 시트로 내보내요.",
+      "steps": [
+        "휴대폰이나 컴퓨터에서 정면을 보고 찍은 선명한 사진을 고르세요.",
+        "국가 프리셋을 고르고, 가이드 안에 머리를 맞춘 뒤, 원하면 배경을 흰색으로 지우세요.",
+        "사진 한 장(20~100KB 제한 선택 가능) 또는 4×6 / A4 인쇄용 시트를 고른 뒤 “사진 다운로드”를 누르세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "어떤 여권, 비자 크기가 들어 있나요?",
+          "인도 여권(35 × 45mm), 미국 여권과 비자(2 × 2인치), 영국과 솅겐 비자(35 × 45mm), 인도 OCI(2 × 2인치), 인도 PAN과 양식 사진(25 × 35mm)이 있고, 모두 300DPI로 내보내요."
+        ],
+        [
+          "한 장에 여러 장을 인쇄할 수 있나요?",
+          "네. 출력 레이아웃을 4 × 6인치나 A4 시트로 바꾸면 300DPI로 여러 장을 나란히 배치하고 얇은 재단선을 넣어 줘요."
+        ],
+        [
+          "온라인 양식용으로 JPG를 20KB나 50KB 아래로 만들 수 있나요?",
+          "네. 사진 한 장에서 20KB 이하, 50KB 이하, 100KB 이하를 고르면 엄격한 정부 양식의 업로드 제한에 맞출 수 있어요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "여권 사진 온라인 무료",
+        "35x45 사진 만들기",
+        "여권 사진 흰 배경",
+        "인도 여권 사진 만들기",
+        "2x2 비자 사진 무료 만들기"
+      ]
+    },
+    "exif-viewer-remover": {
+      "name": "EXIF 뷰어 및 제거",
+      "summary": "카메라, 날짜, GPS 위치 정보를 살펴보고 모든 메타데이터를 지워요.",
+      "action": "메타데이터 제거",
+      "title": "EXIF 보기 및 제거 무료: 사진 정보 삭제, 업로드 없음 | Fizzdoc",
+      "description": "JPG, PNG, WebP 사진의 EXIF, GPS 위치, 카메라 모델, 날짜 정보를 브라우저에서 무료로 보고 지워요. 여러 장 일괄 처리, 업로드 없음이에요.",
+      "h1": "업로드 없이 사진의 EXIF와 GPS 정보 보고 지우기",
+      "lede": "숨은 카메라, 날짜, GPS 위치 정보를 쉬운 말로 확인하고, 사진 한 장이나 여러 장에서 모든 메타데이터를 화질 손실 없이 지워요.",
+      "steps": [
+        "휴대폰이나 컴퓨터에서 사진을 하나 이상 선택하세요.",
+        "발견된 카메라, 날짜, GPS 위치 정보를 확인하세요(외부 지도는 불러오지 않아요).",
+        "“메타데이터 제거”를 누르면 EXIF와 GPS가 모두 지워진 깨끗한 사본을 다운로드해요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "EXIF를 지우면 JPEG 화질이 떨어지나요?",
+          "아니요. JPEG 파일은 Fizzdoc이 메타데이터 부분(EXIF, XMP, IPTC, 주석)만 제거하고 원본 이미지 픽셀은 건드리지 않아요."
+        ],
+        [
+          "사진 여러 장을 한 번에 정리할 수 있나요?",
+          "네. 사진을 여러 장 선택하면 모두에서 메타데이터를 지우고 ZIP 파일 하나로 다운로드해요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "EXIF 보기 온라인 무료",
+        "사진 EXIF 정보 삭제",
+        "이미지 GPS 정보 제거",
+        "사진 메타데이터 제거",
+        "업로드 없이 이미지 EXIF 보기"
+      ]
+    },
+    "redact-image": {
+      "name": "이미지 가리기",
+      "summary": "얼굴, 글자, 민감한 부분을 검게 가리거나 흐리게 해서 영구히 지워요.",
+      "action": "가린 이미지 다운로드",
+      "title": "이미지 가리기 무료: 영역 흐리게 또는 검게, 업로드 없음 | Fizzdoc",
+      "description": "사진 속 얼굴, 번호판, 주소, 개인 정보를 브라우저에서 무료로 영구히 흐리게 하거나 검게 가려요. 키보드로도 쓸 수 있고 업로드는 없어요. 가입은 필요 없어요.",
+      "h1": "업로드 없이 이미지 일부를 흐리게 하거나 검게 가리기",
+      "lede": "민감한 부분 위에 검은 상자나 영구적인 흐림을 내 기기에서 그려요. 내보낼 때 픽셀이 합쳐지고 EXIF 메타데이터도 제거돼요.",
+      "steps": [
+        "기기에서 사진을 고르세요.",
+        "검은 상자나 흐림을 고른 뒤 민감한 부분 위로 끌어 주세요(또는 상자 추가를 누르고 방향키로 옮기세요).",
+        "“가린 이미지 다운로드”를 누르면 영구적으로 합쳐진 사본이 저장돼요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "나중에 누가 흐림이나 검은 상자를 되돌릴 수 있나요?",
+          "아니요. Fizzdoc은 가린 부분을 내보내는 이미지의 픽셀에 직접 합치고 EXIF 메타데이터도 제거해요."
+        ],
+        [
+          "이미지 가리기를 키보드로 쓸 수 있나요?",
+          "네. 상자 추가를 누른 뒤 방향키(Shift를 누르면 더 크게 이동), + / -로 크기 조절, Delete로 상자 삭제를 하세요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "이미지 가리기 온라인 무료",
+        "사진 얼굴 흐리게 무료",
+        "이미지 글자 검게 가리기",
+        "업로드 없이 사진 모자이크",
+        "이미지 민감 정보 숨기기"
+      ]
+    },
+    "document-scanner": {
+      "name": "문서 스캐너",
+      "summary": "카메라나 사진으로 종이 문서를 스캔하고, 모서리를 펴고, 필터를 적용해 PDF로 저장해요.",
+      "action": "PDF 다운로드",
+      "title": "문서 스캐너 무료: 사진을 깔끔한 PDF로, 브라우저에서 | Fizzdoc",
+      "description": "카메라나 사진으로 종이 문서를 스캔해 원근 보정과 필터가 적용된 여러 페이지 PDF로 만들어요. 무료, 오프라인 가능, 업로드 없음이에요. 가입은 필요 없어요.",
+      "h1": "종이 문서를 업로드 없이 PDF로 스캔",
+      "lede": "카메라로 페이지를 촬영하거나 사진을 고르고, 네 모서리를 조절하고, 원근을 펴고, 매직 컬러, 흑백, 그레이스케일 필터를 적용한 뒤, 내 기기에서 여러 페이지를 PDF 하나로 합쳐요.",
+      "steps": [
+        "“카메라 열기”를 눌러 페이지를 촬영하거나, “사진 선택”을 눌러 기존 이미지를 고르세요.",
+        "필요하면 자동으로 감지된 네 모서리를 조절하고, 필터(매직 컬러, 흑백, 그레이스케일)를 고른 뒤 “페이지 추가”를 누르세요.",
+        "페이지를 더 추가하려면 반복하고, “PDF 다운로드”를 눌러 여러 페이지 문서를 저장하세요."
+      ],
+      "faq": [
+        [
+          "스캐너가 카메라 사진을 서버로 보내나요?",
+          "아니요. 카메라 촬영, 모서리 감지, 원근 보정, 필터, PDF 만들기가 모두 브라우저 탭 안에서 이뤄져요."
+        ],
+        [
+          "어떤 필터를 골라야 하나요?",
+          "매직 컬러는 종이를 하얗게 하고 글자를 선명하게 하면서 색이 있는 도장과 서명은 유지해요. 흑백은 적응형 임계값을 써서 복사본처럼 또렷하게 스캔해요."
+        ],
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "무료 문서 스캐너 온라인",
+        "업로드 없는 사진 PDF 스캐너",
+        "브라우저에서 종이 PDF 스캔",
+        "문서 원근 보정 PDF",
+        "무료 캠스캐너 대안"
+      ]
+    },
+    "video-editor": {
+      "name": "동영상 편집기",
+      "summary": "MP4와 WebM 클립을 자르고, 음소거하고, 볼륨을 키우고, 회전하고, 오디오를 추출하거나 압축해요.",
+      "action": "동영상 내보내기",
+      "title": "동영상 편집기 무료: 자르기, 음소거, 회전, 압축, 온라인 | Fizzdoc",
+      "description": "MP4와 WebM 동영상을 브라우저에서 자르고, 음소거하고, 볼륨을 키우고, 회전하고, 오디오를 추출하거나 압축해요. 무료, 오프라인 가능, 업로드 없음이에요.",
+      "h1": "업로드 없이 브라우저에서 동영상 편집",
+      "lede": "WebCodecs로 내 기기에서 MP4와 WebM 클립을 자르고, 음소거하고, 볼륨을 키우고, 회전하고, 오디오를 추출하거나 용량을 줄여요. 업로드도 워터마크도 가입도 없어요.",
+      "steps": [
+        "동영상 파일을 선택하세요(MP4, MOV, WebM, MKV).",
+        "작업을 고르세요: 시작과 끝 시간 자르기, 회전, 음소거나 볼륨 키우기, WhatsApp용 압축, 오디오 추출.",
+        "“동영상 내보내기”를 누르고 완성된 파일을 브라우저에서 바로 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "어떤 브라우저와 형식을 지원하나요?",
+          "WebCodecs를 지원하는 최신 브라우저(Chrome, Edge, Safari, 최신 Firefox)면 돼요. MP4, MOV, WebM, MKV 파일을 열고 H.264 MP4나 VP9 WebM으로 저장해요."
+        ],
+        [
+          "긴 1080p 동영상을 처리하면 휴대폰이 멈추나요?",
+          "큰 클립은 휴대폰 브라우저에서 다시 인코딩하는 데 메모리가 많이 필요해요. Fizzdoc이 시작하기 전에 경고하고, 출력 해상도를 720p나 480p로 제한하거나 더 짧은 구간을 자르게 해 줘요."
+        ],
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "업로드 없는 무료 동영상 편집기",
+        "동영상 자르기 온라인 무료",
+        "브라우저에서 동영상 음소거",
+        "MP4 동영상 회전 무료",
+        "동영상 볼륨 키우기 온라인"
+      ]
+    },
+    "compress-video": {
+      "name": "동영상 압축",
+      "summary": "MP4, MOV, WebM 동영상을 WhatsApp용 16MB나 원하는 크기로 줄여요.",
+      "action": "동영상 용량 줄이기",
+      "title": "동영상 용량 줄이기 무료: WhatsApp용 16MB MP4 | Fizzdoc",
+      "description": "MP4, MOV, WebM 동영상을 WhatsApp용 16MB나 원하는 크기에 맞게 브라우저에서 줄여요. 무료이고 비공개이며 업로드도 워터마크도 없어요.",
+      "h1": "WhatsApp용 동영상을 업로드 없이 압축",
+      "lede": "WhatsApp용 16MB 같은 목표 파일 크기를 고르고, 필요하면 해상도를 720p나 480p로 제한한 뒤 브라우저에서 바로 다시 인코딩해요.",
+      "steps": [
+        "기기에서 MP4, MOV, WebM 동영상을 선택하세요.",
+        "목표 크기를 MB로 설정하고(기본값은 WhatsApp용 16MB) 필요하면 해상도 제한도 설정하세요.",
+        "“동영상 용량 줄이기”를 누르고 더 작아진 파일을 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "16MB WhatsApp 프리셋은 어떻게 작동하나요?",
+          "Fizzdoc이 클립 길이에서 안전한 비디오와 오디오 비트레이트를 계산해서 완성된 MP4가 16MB 아래로 유지되게 하고, 긴 클립은 자동으로 720p나 480p로 낮춰요."
+        ],
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "WhatsApp 동영상 용량 줄이기",
+        "MP4 16MB로 줄이기 무료",
+        "동영상 파일 용량 줄이기 온라인",
+        "업로드 없는 동영상 압축기",
+        "브라우저에서 동영상 용량 줄이기"
+      ]
+    },
+    "extract-audio-from-video": {
+      "name": "동영상에서 오디오 추출",
+      "summary": "MP4, MOV, WebM 동영상의 소리 트랙을 M4A, MP3, WAV로 꺼내요.",
+      "action": "오디오 추출",
+      "title": "동영상 오디오 추출 무료: MP4를 M4A, MP3, WAV로 | Fizzdoc",
+      "description": "MP4, WebM, MOV 동영상의 오디오 트랙을 브라우저에서 M4A, MP3, WAV로 꺼내요. 무료, 비공개, 업로드 없음, 오프라인에서도 돼요.",
+      "h1": "업로드 없이 동영상에서 오디오 추출",
+      "lede": "MP4, MOV, WebM 동영상의 소리 트랙을 내 기기에서 M4A, MP3, WAV로 저장해요. 구간 자르기와 볼륨 키우기도 선택할 수 있어요.",
+      "steps": [
+        "오디오 트랙이 있는 동영상 파일을 선택하세요.",
+        "M4A, MP3, WAV 중 하나를 고르고, 필요하면 시작과 끝 시간을 자르거나 볼륨을 조절하세요.",
+        "“오디오 추출”을 누르고 오디오 파일을 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "어떤 오디오 형식을 골라야 하나요?",
+          "M4A(AAC)는 용량이 작고 휴대폰과 노트북에서 재생돼요. 무손실 편집에는 WAV를, 브라우저가 MP3 WebCodecs 인코딩을 지원하면 MP3를 고르세요."
+        ],
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "동영상 오디오 추출 무료",
+        "업로드 없이 MP4 MP3 변환",
+        "동영상 M4A 변환기 무료",
+        "MP4에서 소리만 분리",
+        "영상 소리 저장 온라인"
+      ]
+    },
+    "merge-videos": {
+      "name": "동영상 합치기",
+      "summary": "MP4, MOV, WebM 클립을 합치고, 속도를 바꾸고, 거꾸로 재생하거나 9:16으로 크기를 바꿔요.",
+      "action": "합치고 내보내기",
+      "title": "동영상 합치기 무료: MP4 클립 이어 붙이기, 속도, 거꾸로 | Fizzdoc",
+      "description": "여러 MP4, MOV, WebM 클립을 합치고, 속도를 바꾸고, 거꾸로 재생하거나 릴스와 쇼츠용 9:16으로 바꿔요. 브라우저에서 처리되고 무료, 업로드 없음이에요.",
+      "h1": "업로드 없이 동영상 합치기와 속도 바꾸기",
+      "lede": "클립을 원하는 순서로 이어 붙이고, 재생 속도를 0.25배에서 4배까지 바꾸고, 짧은 클립은 거꾸로 재생하고, 릴스와 쇼츠에 맞게 프레임을 바꿔요. 모두 브라우저에서 해요.",
+      "steps": [
+        "MP4, MOV, WebM 동영상 클립을 하나 이상 추가하고 순서를 정하세요.",
+        "화면 비율(원본, 9:16 릴스, 1:1 정사각형), 속도, 거꾸로 재생을 고르세요.",
+        "“합치고 내보내기”를 누르면 완성된 동영상을 기기에서 만들어 다운로드해요."
+      ],
+      "faq": [
+        [
+          "해상도가 다른 동영상도 합칠 수 있나요?",
+          "네. Fizzdoc이 모든 클립을 하나의 캔버스에 꽉 채우거나(자르기) 여백을 두는(맞추기) 방식으로 배치해서, 크기가 다른 클립도 자연스럽게 이어져요."
+        ],
+        [
+          "긴 클립은 왜 거꾸로 재생이 제한되나요?",
+          "거꾸로 재생하려면 디코딩한 프레임을 메모리에 담아 둬야 해요. 거꾸로 재생할 클립은 짧게(20초 이내) 하고, 휴대폰에서는 720p를 써서 메모리 부족을 피하세요."
+        ],
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "동영상 합치기 업로드 없이 무료",
+        "MP4 클립 브라우저에서 합치기",
+        "동영상 속도 바꾸기 온라인 무료",
+        "동영상 거꾸로 재생 워터마크 없이",
+        "동영상 파일 내 기기에서 합치기"
+      ]
+    },
+    "video-for-reels": {
+      "name": "릴스용 동영상 크기 조절",
+      "summary": "MP4, MOV, WebM 클립을 릴스와 쇼츠용 9:16이나 1:1 정사각형으로 자르거나 여백을 둬서 바꿔요.",
+      "action": "동영상 내보내기",
+      "title": "릴스용 동영상 크기 조절 무료: 9:16 쇼츠, 1:1 | Fizzdoc",
+      "description": "MP4, MOV, WebM 동영상을 릴스와 쇼츠용 9:16이나 1:1 정사각형으로 자르거나 여백을 둬서 브라우저에서 바꿔요. 무료, 오프라인 가능, 업로드 없음이에요.",
+      "h1": "릴스와 쇼츠용 9:16으로 업로드 없이 동영상 크기 조절",
+      "lede": "가로나 정사각형 클립을 세로 9:16 릴스와 YouTube 쇼츠, 1:1 정사각형, 4:5 세로로 바꿔요. 깔끔한 자르기나 색 있는 여백을 내 기기에서 적용해요.",
+      "steps": [
+        "기기에서 동영상 클립을 하나 이상 선택하세요.",
+        "9:16 릴스 / 쇼츠, 1:1 정사각형, 4:5 세로 중에서 고르고, 꽉 채우기(자르기)나 배경 여백으로 맞추기를 고르세요.",
+        "“동영상 내보내기”를 누르면 워터마크 없이 프레임을 바꾼 클립이 저장돼요."
+      ],
+      "faq": [
+        [
+          "자르기와 여백의 차이는 무엇인가요?",
+          "자르기는 가로로 넓은 동영상의 양옆을 잘라서 9:16 프레임을 가득 채워요. 여백은 원본 프레임 전체를 보여 주고 위아래에 단색 배경을 추가해요."
+        ],
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "동영상 9:16으로 바꾸기 무료",
+        "릴스용 영상 만들기 온라인",
+        "가로 영상 쇼츠로 변환",
+        "동영상 1:1 정사각형 자르기 무료",
+        "브라우저 동영상 비율 변환기"
+      ]
+    },
+    "add-text-to-video": {
+      "name": "동영상에 텍스트 추가",
+      "summary": "MP4, WebM에 시간 맞춤 자막이나 제목을 넣고, 페이드와 배경 음악을 더해요.",
+      "action": "동영상 내보내기",
+      "title": "동영상에 글자 넣기 무료: 시간 맞춤 자막, 페이드, 음악 | Fizzdoc",
+      "description": "MP4, MOV, WebM 동영상에 시간 맞춤 텍스트, 페이드 인과 아웃, 배경 음악을 브라우저에서 더해요. 무료, 오프라인 가능, 업로드도 워터마크도 없어요.",
+      "h1": "업로드 없이 동영상에 텍스트와 페이드 추가",
+      "lede": "클립의 위, 가운데, 아래에 시간 맞춤 자막이나 제목을 놓고, 부드러운 페이드 인과 아웃을 넣고, 원하면 배경 음악도 내 기기에서 섞어요.",
+      "steps": [
+        "기기에서 MP4, MOV, WebM 동영상을 선택하세요.",
+        "시작과 끝 초, 위치, 색을 정한 자막 텍스트를 하나 이상 추가하고, 원하면 음악과 페이드도 넣으세요.",
+        "“동영상 내보내기”를 누르면 워터마크 없이 완성된 클립을 만들어 다운로드해요."
+      ],
+      "faq": [
+        [
+          "시점마다 다른 자막을 여러 개 넣을 수 있나요?",
+          "네. “+ 텍스트 추가”를 눌러 필요한 만큼 자막을 만들고, 각각 시작 시간, 종료 시간, 위치, 색을 정하세요."
+        ],
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "동영상에 글자 넣기 워터마크 없이",
+        "영상 시간 맞춤 텍스트 브라우저",
+        "영상 페이드 인 페이드 아웃 온라인",
+        "MP4 자막 넣기 업로드 없이",
+        "영상에 제목 넣기"
+      ]
+    },
+    "add-music-to-video": {
+      "name": "동영상에 음악 추가",
+      "summary": "MP4, MOV, WebM 동영상에 배경 음악을 트랙별 볼륨과 페이드로 섞어요.",
+      "action": "동영상 내보내기",
+      "title": "동영상에 음악 넣기 무료: 오디오 믹스, 볼륨, 페이드 | Fizzdoc",
+      "description": "MP4, MOV, WebM 동영상에 배경 음악을 트랙별 볼륨 슬라이더와 부드러운 페이드 인과 아웃으로 브라우저에서 섞어요. 무료이고 업로드는 없어요.",
+      "h1": "업로드 없이 동영상에 배경 음악 추가",
+      "lede": "MP3, M4A, WAV 음악을 동영상 위에 깔고, 원래 소리와 음악의 볼륨을 따로 맞추고, 짧은 곡은 반복하고, 부드러운 페이드를 넣어요.",
+      "steps": [
+        "동영상 파일을 선택하세요(MP4, MOV, WebM).",
+        "배경 음악 파일을 고르고, 동영상 볼륨과 음악 볼륨 슬라이더를 조절하고, 페이드 인/아웃 초를 정하세요.",
+        "“동영상 내보내기”를 누르면 믹스한 동영상을 브라우저에서 바로 저장해요."
+      ],
+      "faq": [
+        [
+          "음악이 동영상보다 짧으면 어떻게 되나요?",
+          "“동영상보다 짧으면 음악 반복”을 체크해 두면 Fizzdoc이 곡을 끊김 없이 반복해서 클립 전체를 채워요."
+        ],
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "동영상에 음악 넣기 온라인 무료",
+        "MP4에 배경 소리 섞기",
+        "워터마크 없이 영상에 노래 넣기",
+        "영상과 음악 볼륨 조절 무료",
+        "브라우저에서 영상에 MP3 넣기"
+      ]
+    },
+    "video-filters-effects": {
+      "name": "동영상 필터와 효과",
+      "summary": "컬러 필터, 전환 효과, 스티커, 화면 속 화면, 보이스오버, 음성 효과를 적용해요.",
+      "action": "동영상 내보내기",
+      "title": "동영상 필터 효과 무료: 화면 속 화면, 스티커, 음성 | Fizzdoc",
+      "description": "MP4와 WebM에 필터, 전환 효과, 스티커, 화면 속 화면, 보이스오버, 음성 변조 효과를 브라우저에서 적용해요. 무료이고 업로드는 없어요.",
+      "h1": "업로드 없이 동영상에 필터, 스티커, 화면 속 화면 추가",
+      "lede": "MP4, MOV, WebM 클립에 컬러 필터, 페이드 와이프 줌 전환, 스티커, 화면 속 화면 오버레이, 보이스오버, 음성 변조 효과를 내 기기에서 적용해요.",
+      "steps": [
+        "동영상 파일을 선택하세요(MP4, MOV, WebM).",
+        "컬러 필터, 전환 효과, 스티커, 화면 속 화면 오버레이를 고르거나, 음성 효과를 넣어 보이스오버를 녹음하세요.",
+        "“동영상 내보내기”를 누르면 워터마크 없이 클립을 만들어 다운로드해요."
+      ],
+      "faq": [
+        [
+          "사진이나 다른 동영상을 화면 속 화면으로 올릴 수 있나요?",
+          "네. 화면 속 화면 선택기에서 이미지나 동영상 파일을 고르고, 놓을 모서리를 선택하세요."
+        ],
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "동영상 필터 온라인 무료 업로드 없이",
+        "브라우저 화면 속 화면 동영상 편집기",
+        "워터마크 없이 영상에 스티커 넣기",
+        "영상 전환 효과 온라인 무료",
+        "MP4 시네마틱 필터 내 기기에서"
+      ]
+    },
+    "video-voiceover": {
+      "name": "동영상 보이스오버와 음성 변조",
+      "summary": "MP4, WebM에 보이스오버를 녹음하거나 넣고 높은 목소리, 낮은 목소리, 로봇, 에코 효과를 써요.",
+      "action": "동영상 내보내기",
+      "title": "동영상 보이스오버 넣기 무료: 녹음, 음성 변조 | Fizzdoc",
+      "description": "MP4와 WebM에 보이스오버를 녹음하거나 오디오를 넣고, 낮은 목소리, 높은 목소리, 로봇, 에코 음성 변조를 브라우저에서 써요. 무료, 업로드 없음이에요.",
+      "h1": "동영상에 보이스오버 녹음과 음성 변조를 내 기기에서",
+      "lede": "마이크로 바로 나레이션을 녹음하거나 오디오 파일을 올리고, 높은 목소리, 낮은 목소리, 로봇, 에코 효과를 적용해서 업로드 없이 새 동영상으로 저장해요.",
+      "steps": [
+        "기기에서 MP4, MOV, WebM 동영상을 선택하세요.",
+        "“보이스오버 녹음”을 누르거나(또는 오디오 파일을 고르고) 원하면 음성 변조 프리셋을 고르세요.",
+        "“동영상 내보내기”를 누르면 나레이션을 합친 동영상을 만들어 다운로드해요."
+      ],
+      "faq": [
+        [
+          "마이크 녹음이 어디로 업로드되나요?",
+          "아니요. 보이스오버는 브라우저 메모리에만 있고, WebCodecs로 내 기기에서 합쳐지며, 탭을 닫으면 바로 지워져요."
+        ],
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "동영상 보이스오버 넣기 온라인 무료",
+        "브라우저 동영상 음성 변조",
+        "업로드 없이 MP4에 나레이션 녹음",
+        "높은 목소리 낮은 목소리 로봇 영상 무료",
+        "영상 더빙 워터마크 없이"
+      ]
+    },
+    "notepad": {
+      "name": "메모장",
+      "summary": "일반 텍스트나 Markdown으로 메모하고 실시간 미리보기를 보며, 브라우저에 저장해요.",
+      "action": "PDF로 저장",
+      "title": "온라인 메모장 무료: Markdown 미리보기, 가입 없음 | Fizzdoc",
+      "description": "무료 온라인 메모장이에요. 일반 텍스트나 Markdown으로 쓰면서 미리보기를 보고, PDF, HTML, md로 저장해요. 메모는 브라우저에 남고 가입은 없어요.",
+      "h1": "Markdown 미리보기가 있는 온라인 메모장",
+      "lede": "간단한 메모, 할 일 목록, 긴 문서까지 써 보세요. 일반 텍스트나, 제목, 목록, 체크리스트, 표, 코드, Mermaid 다이어그램을 위한 Markdown을 쓰면 옆에서 결과가 바로 보여요. 메모는 이 기기의 이 브라우저에 저장되고, 쓴 내용은 밖으로 나가지 않아요.",
+      "steps": [
+        "입력을 시작하세요. 위의 버튼이 굵게, 목록, 체크리스트, 링크, 표를 대신 넣어 줘요.",
+        "텍스트 옆의 미리보기를 보거나, 쓰기나 미리보기로 바꿔서 하나씩 보세요.",
+        "메모를 .md, .txt, .html로 다운로드하거나 PDF로 저장하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "내 메모는 어디에 저장되나요?",
+          "입력하는 동안 이 기기의 이 브라우저에 저장돼요. 계정도 없고 다른 곳에 사본도 없어서, 브라우저 데이터를 지우면 메모가 사라지고 다른 기기에도 나타나지 않아요. 보관해야 할 내용은 사본을 다운로드하세요."
+        ],
+        [
+          "Markdown이 뭔가요?",
+          "일반 텍스트에 서식을 넣는 간단한 방법이에요. 제목은 #, 굵게는 단어 앞뒤에 **, 목록은 -, 체크박스는 - [ ]를 써요. 텍스트 위의 버튼이 대신 입력해 주고 미리보기가 결과를 보여 줘요. 아무것도 쓰지 않은 일반 텍스트도 괜찮아요."
+        ],
+        [
+          "어떤 Markdown을 지원하나요?",
+          "GitHub 스타일 Markdown이에요. 제목, 굵게, 기울임, 취소선, 글머리 기호, 번호, 체크 목록, 링크, 인용, 표, 코드 블록, 가로줄을 지원해요. mermaid로 표시한 코드 블록은 다이어그램이 돼요. 이 페이지는 어디에도 연결하지 않아서 웹의 그림은 불러오지 않아요."
+        ],
+        [
+          "휴대폰이 느려지나요?",
+          "아니요. 일반 텍스트 상자이고, 미리보기는 입력을 멈췄을 때만 그려요. 다이어그램 라이브러리는 메모에 다이어그램이 있을 때만 불러와요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
+      "keywords": [
+        "온라인 메모장 무료",
+        "실시간 미리보기 Markdown 에디터",
+        "자동 저장 메모장",
+        "가입 없는 온라인 텍스트 편집기",
+        "메모 쓰고 PDF로 저장"
+      ]
+    }
+  }
+}
