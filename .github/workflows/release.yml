@@ -14,6 +14,10 @@ on:
       version:
         description: Version to release, without the v (e.g. 1.1.0)
         required: true
+      only:
+        description: "Optional: only these channels, for an existing release (e.g. npm,aur). Empty = all."
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -107,33 +111,34 @@ jobs:
       - run: bash packaging/fill.sh "$VERSION" dist/SHA256SUMS /tmp/pkg && cp /tmp/pkg/scoop/fizzdoc.json dist/
       - name: GitHub release
         run: |
-          if gh release view "v$VERSION" >/dev/null 2>&1; then echo "v$VERSION already exists"; exit 1; fi
+          if gh release view "v$VERSION" >/dev/null 2>&1; then
+            # Re-running an existing release for some channels only ("only" input) is fine; a full run is not.
+            [ -n "${{ inputs.only }}" ] && { echo "v$VERSION exists; publishing to: ${{ inputs.only }}"; exit 0; }
+            echo "v$VERSION already exists. Use a new version, or fill in \"only\" to publish it to some channels again."; exit 1
+          fi
           gh release create "v$VERSION" dist/* --target "$GITHUB_SHA" --title "Fizzdoc $VERSION" --generate-notes
       - name: Docker image (GHCR)
+        if: inputs.only == ''
         run: gh workflow run docker.yml --ref "v$VERSION" || echo "No docker.yml on this ref; skipped."
 
   npm:
     needs: release
+    if: inputs.only == '' || contains(format(',{0},', inputs.only), ',npm,')
     runs-on: ubuntu-latest
     permissions:
       contents: read
       id-token: write
     env:
-      # First release: an NPM_TOKEN secret. After that, npm "trusted publishing" (no token) once the
-      # repository variable NPM_TRUSTED_PUBLISHING is set to true.
+      # npm trusted publishing (configured on npmjs.com for release.yml); NPM_TOKEN is only a fallback.
       NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-      ON: ${{ secrets.NPM_TOKEN != '' || vars.NPM_TRUSTED_PUBLISHING == 'true' }}
     steps:
       - uses: actions/checkout@v7
-        if: env.ON == 'true'
       - uses: actions/setup-node@v7
-        if: env.ON == 'true'
         with:
           node-version: 22
           cache: npm
           registry-url: https://registry.npmjs.org
-      - if: env.ON == 'true'
-        run: |
+      - run: |
           npm install -g npm@latest
           npm ci
           npm version "$VERSION" --no-git-tag-version -w cli -w mcp
@@ -141,6 +146,7 @@ jobs:
 
   pypi:
     needs: release
+    if: inputs.only == '' || contains(format(',{0},', inputs.only), ',pypi,')
     runs-on: ubuntu-latest
     env:
       TOKEN: ${{ secrets.PYPI_API_TOKEN }}
@@ -169,6 +175,7 @@ jobs:
 
   chocolatey:
     needs: release
+    if: inputs.only == '' || contains(format(',{0},', inputs.only), ',chocolatey,')
     runs-on: windows-latest
     env:
       TOKEN: ${{ secrets.CHOCO_API_KEY }}
@@ -188,6 +195,7 @@ jobs:
 
   winget:
     needs: release
+    if: inputs.only == '' || contains(format(',{0},', inputs.only), ',winget,')
     runs-on: windows-latest
     env:
       TOKEN: ${{ secrets.WINGET_GITHUB_TOKEN }}
@@ -208,6 +216,7 @@ jobs:
 
   aur:
     needs: release
+    if: inputs.only == '' || contains(format(',{0},', inputs.only), ',aur,')
     runs-on: ubuntu-latest
     env:
       TOKEN: ${{ secrets.AUR_SSH_PRIVATE_KEY }}
@@ -219,7 +228,7 @@ jobs:
         run: |
           gh release download "v$VERSION" -p SHA256SUMS
           bash packaging/fill.sh "$VERSION" SHA256SUMS pkg
-      - uses: KSXGitHub/github-actions-deploy-aur@v4
+      - uses: KSXGitHub/github-actions-deploy-aur@v4.2.0
         if: env.TOKEN != ''
         with:
           pkgname: fizzdoc-bin
@@ -231,6 +240,7 @@ jobs:
 
   apt-dnf:
     needs: release
+    if: inputs.only == '' || contains(format(',{0},', inputs.only), ',apt-dnf,')
     runs-on: ubuntu-latest
     env:
       CLOUDSMITH_API_KEY: ${{ secrets.CLOUDSMITH_API_KEY }}
@@ -247,6 +257,7 @@ jobs:
 
   snap:
     needs: release
+    if: inputs.only == '' || contains(format(',{0},', inputs.only), ',snap,')
     strategy:
       matrix:
         runner: [ubuntu-latest, ubuntu-24.04-arm]
