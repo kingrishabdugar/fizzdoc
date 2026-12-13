@@ -8,13 +8,13 @@ Fizzdoc's PDF, audio, Office and image tools as a JavaScript library and a comma
 |---|---|
 | npm | `npm install -g fizzdoc` (or `npx fizzdoc --help`) |
 | pip | `pip install fizzdoc` |
-| Homebrew | `brew install kingrishabdugar/tap/fizzdoc` |
-| Scoop | `scoop bucket add fizzdoc https://github.com/kingrishabdugar/homebrew-tap` then `scoop install fizzdoc` |
+| Scoop | `scoop install https://github.com/kingrishabdugar/fizzdoc/releases/latest/download/fizzdoc.json` |
 | Chocolatey | `choco install fizzdoc` |
 | winget | `winget install RishabDugar.Fizzdoc` |
 | Arch (AUR) | `yay -S fizzdoc-bin` |
-| Debian, Ubuntu | `sudo apt install ./fizzdoc_<version>_amd64.deb` from the [releases](https://github.com/kingrishabdugar/fizzdoc/releases) |
-| Fedora, RHEL | `sudo dnf install ./fizzdoc-<version>.x86_64.rpm` from the releases |
+| Snap | `sudo snap install fizzdoc` |
+| Debian, Ubuntu (apt) | `curl -1sLf https://dl.cloudsmith.io/public/fizzdoc/fizzdoc/setup.deb.sh \| sudo -E bash` then `sudo apt install fizzdoc` |
+| Fedora, RHEL (dnf) | `curl -1sLf https://dl.cloudsmith.io/public/fizzdoc/fizzdoc/setup.rpm.sh \| sudo -E bash` then `sudo dnf install fizzdoc` |
 | Anything else | a single file for Windows, macOS or Linux from the [releases](https://github.com/kingrishabdugar/fizzdoc/releases) |
 
 ## Command line

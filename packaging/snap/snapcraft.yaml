@@ -1,0 +1,31 @@
+name: fizzdoc
+base: core24
+version: '@VERSION@'
+summary: PDF, audio, Office and image tools that run on your computer
+description: |
+  Merge, split, rotate, protect and unlock PDFs, cut and join MP3/M4A without
+  re-encoding, convert Word and Excel, strip metadata and make QR codes.
+  Everything runs on your computer: no upload, no account, no network.
+  Run "fizzdoc --help" for the commands.
+website: https://fizzdoc.com
+source-code: https://github.com/kingrishabdugar/fizzdoc
+license: Apache-2.0
+grade: stable
+confinement: strict
+
+platforms:
+  amd64:
+  arm64:
+
+apps:
+  fizzdoc:
+    command: fizzdoc
+    plugs: [home, removable-media]
+
+parts:
+  fizzdoc:
+    plugin: dump
+    source:
+      - on amd64: https://github.com/kingrishabdugar/fizzdoc/releases/download/v@VERSION@/fizzdoc-@VERSION@-linux-x64.tar.gz
+      - on arm64: https://github.com/kingrishabdugar/fizzdoc/releases/download/v@VERSION@/fizzdoc-@VERSION@-linux-arm64.tar.gz
+    stage: [fizzdoc, LICENSE]

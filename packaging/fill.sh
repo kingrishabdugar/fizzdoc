@@ -10,7 +10,7 @@ while read -r sha file; do
   [[ $key == "$file" ]] && continue
   args+=(-e "s/@SHA_${key}@/$sha/g")
 done <"$sums"
-find "$out" -type f ! -name fill.sh -exec sed -i "${args[@]}" {} +
-if grep -rq '@SHA_\|@VERSION@' "$out" --exclude=fill.sh --exclude=nfpm.yaml; then
-  echo "Unfilled placeholders:" && grep -rn '@SHA_\|@VERSION@' "$out" --exclude=fill.sh --exclude=nfpm.yaml && exit 1
+find "$out" -type f ! -name fill.sh ! -name README.md -exec sed -i "${args[@]}" {} +
+if grep -rq '@SHA_\|@VERSION@' "$out" --exclude=fill.sh --exclude=nfpm.yaml --exclude=README.md; then
+  echo "Unfilled placeholders:" && grep -rn '@SHA_\|@VERSION@' "$out" --exclude=fill.sh --exclude=nfpm.yaml --exclude=README.md && exit 1
 fi

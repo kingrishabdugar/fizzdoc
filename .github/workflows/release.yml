@@ -3,9 +3,11 @@ name: Release
 # One click: Actions → Release → Run workflow → type the version (e.g. 1.1.0).
 # Builds the fizzdoc program for Windows, macOS and Linux, makes the GitHub release, then publishes
 # to every package manager whose secret is set (a missing secret just skips that one):
-#   npm (fizzdoc + fizzdoc-mcp) NPM_TOKEN · PyPI PYPI_API_TOKEN · Homebrew + Scoop TAP_GITHUB_TOKEN
-#   Chocolatey CHOCO_API_KEY · winget WINGET_GITHUB_TOKEN · AUR AUR_SSH_PRIVATE_KEY
-# Docker (GHCR) is started by the same run; .deb and .rpm files are attached to the release.
+#   npm (fizzdoc + fizzdoc-mcp) NPM_TOKEN · PyPI PYPI_API_TOKEN · Chocolatey CHOCO_API_KEY
+#   winget WINGET_GITHUB_TOKEN · apt + dnf repo CLOUDSMITH_API_KEY · Snap SNAPCRAFT_STORE_CREDENTIALS
+#   AUR AUR_SSH_PRIVATE_KEY
+# The release also carries the Scoop manifest (fizzdoc.json), .deb, .rpm and SHA256SUMS; Docker (GHCR)
+# is started by the same run.
 on:
   workflow_dispatch:
     inputs:
@@ -100,6 +102,8 @@ jobs:
           path: dist
           merge-multiple: true
       - run: cd dist && sha256sum * > SHA256SUMS && cat SHA256SUMS
+      # Scoop installs straight from the release: scoop install <release>/fizzdoc.json
+      - run: bash packaging/fill.sh "$VERSION" dist/SHA256SUMS /tmp/pkg && cp /tmp/pkg/scoop/fizzdoc.json dist/
       - name: GitHub release
         run: |
           if gh release view "v$VERSION" >/dev/null 2>&1; then echo "v$VERSION already exists"; exit 1; fi
@@ -114,18 +118,22 @@ jobs:
       contents: read
       id-token: write
     env:
+      # First release: an NPM_TOKEN secret. After that, npm "trusted publishing" (no token) once the
+      # repository variable NPM_TRUSTED_PUBLISHING is set to true.
       NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      ON: ${{ secrets.NPM_TOKEN != '' || vars.NPM_TRUSTED_PUBLISHING == 'true' }}
     steps:
       - uses: actions/checkout@v7
-        if: env.NODE_AUTH_TOKEN != ''
+        if: env.ON == 'true'
       - uses: actions/setup-node@v7
-        if: env.NODE_AUTH_TOKEN != ''
+        if: env.ON == 'true'
         with:
           node-version: 22
           cache: npm
           registry-url: https://registry.npmjs.org
-      - if: env.NODE_AUTH_TOKEN != ''
+      - if: env.ON == 'true'
         run: |
+          npm install -g npm@latest
           npm ci
           npm version "$VERSION" --no-git-tag-version -w cli -w mcp
           npm publish -w cli -w mcp --provenance --access public
@@ -147,26 +155,6 @@ jobs:
         with:
           password: ${{ secrets.PYPI_API_TOKEN }}
           packages-dir: wheels
-
-  homebrew-scoop:
-    needs: release
-    runs-on: ubuntu-latest
-    env:
-      TOKEN: ${{ secrets.TAP_GITHUB_TOKEN }}
-      GH_TOKEN: ${{ github.token }}
-    steps:
-      - uses: actions/checkout@v7
-        if: env.TOKEN != ''
-      - if: env.TOKEN != ''
-        run: |
-          gh release download "v$VERSION" -p SHA256SUMS
-          bash packaging/fill.sh "$VERSION" SHA256SUMS /tmp/pkg
-          git clone -q "https://x-access-token:$TOKEN@github.com/kingrishabdugar/homebrew-tap.git" tap
-          mkdir -p tap/Formula tap/bucket
-          cp /tmp/pkg/homebrew/fizzdoc.rb tap/Formula/ && cp /tmp/pkg/scoop/fizzdoc.json tap/bucket/
-          cd tap && git add -A
-          git -c user.name="Rishab Dugar" -c user.email="rishabdugar.jain@gmail.com" commit -qm "fizzdoc $VERSION"
-          git push -q
 
   chocolatey:
     needs: release
@@ -229,3 +217,48 @@ jobs:
           commit_email: rishabdugar.jain@gmail.com
           ssh_private_key: ${{ secrets.AUR_SSH_PRIVATE_KEY }}
           commit_message: fizzdoc ${{ inputs.version }}
+
+  apt-dnf:
+    needs: release
+    runs-on: ubuntu-latest
+    env:
+      CLOUDSMITH_API_KEY: ${{ secrets.CLOUDSMITH_API_KEY }}
+      REPO: ${{ vars.CLOUDSMITH_REPO || 'fizzdoc/fizzdoc' }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      # A hosted, signed apt and dnf repository: apt install fizzdoc / dnf install fizzdoc.
+      - if: env.CLOUDSMITH_API_KEY != ''
+        run: |
+          gh release download "v$VERSION" -R "$GITHUB_REPOSITORY" -p '*.deb' -p '*.rpm'
+          pip install -q cloudsmith-cli
+          for f in *.deb; do cloudsmith push deb "$REPO/any-distro/any-version" "$f"; done
+          for f in *.rpm; do cloudsmith push rpm "$REPO/any-distro/any-version" "$f"; done
+
+  snap:
+    needs: release
+    strategy:
+      matrix:
+        runner: [ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    env:
+      TOKEN: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        if: env.TOKEN != ''
+      - if: env.TOKEN != ''
+        run: |
+          gh release download "v$VERSION" -p SHA256SUMS
+          bash packaging/fill.sh "$VERSION" SHA256SUMS pkg
+      - uses: snapcore/action-build@v1
+        if: env.TOKEN != ''
+        id: build
+        with:
+          path: pkg/snap
+      - uses: snapcore/action-publish@v1
+        if: env.TOKEN != ''
+        env:
+          SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}
+        with:
+          snap: ${{ steps.build.outputs.snap }}
+          release: stable

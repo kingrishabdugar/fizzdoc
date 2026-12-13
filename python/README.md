@@ -21,4 +21,4 @@ fizzdoc.strip("photo.jpg")  # remove EXIF metadata
 
 Every command from `fizzdoc --help` works as a function: dashes become underscores (`page-numbers` → `page_numbers`) and options become keyword arguments. Each call returns a dict with the files written, a summary and any notes, and raises `fizzdoc.FizzdocError` with a plain-English message when something is wrong.
 
-The wheel bundles the same single-file `fizzdoc` program that Homebrew, Scoop, Chocolatey, winget and the Linux packages install. More tools (compress, OCR, redact, background removal) run in your browser at [fizzdoc.com](https://fizzdoc.com). Source: [github.com/kingrishabdugar/fizzdoc](https://github.com/kingrishabdugar/fizzdoc). Apache-2.0.
+The wheel bundles the same single-file `fizzdoc` program that the npm, Snap, Chocolatey, winget, Scoop, apt and dnf packages install. More tools (compress, OCR, redact, background removal) run in your browser at [fizzdoc.com](https://fizzdoc.com). Source: [github.com/kingrishabdugar/fizzdoc](https://github.com/kingrishabdugar/fizzdoc). Apache-2.0.
