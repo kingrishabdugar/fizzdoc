@@ -31,7 +31,7 @@
 
 <p align="center">
   96 tools to compress, convert, edit, redact, merge, split, OCR and transcribe PDFs, photos, Office files, audio and video. They run entirely in your browser, so your files never leave your device.<br>
-  <strong>No upload, no sign-up, no watermark, no limits. 17 languages.</strong>
+  <strong>No upload, no sign-up, no watermark, no limits. 19 languages.</strong>
 </p>
 
 <p align="center"><sub>Open source. Edits PDF text in the file’s own font, transcribes audio with Whisper on your device, and never hands your files to anyone.</sub></p>
@@ -68,7 +68,7 @@ Most free online file tools ask you to upload your contract, payslip, bank state
 | **Edit PDF text in its own font** | Changed lines are rewritten inside the PDF with its embedded font, size and colour |
 | **Speech to text on the device** | Whisper runs in the browser: TXT, SRT or VTT, offline after a one-time download |
 | **Free forever** | No account, no daily limits, no watermark, no premium tier |
-| **17 languages** | Including Hindi, Bengali, Marathi, Tamil and Telugu |
+| **19 languages** | Including Hindi, Chinese, Korean, Japanese and Spanish |
 | **Nothing to install** | Any modern browser, on phones too |
 | **Your tools first** | Pin the tools you use; pinned and recently used tools open from the top of the home page (kept in your browser only) |
 | **Works with the internet off** | Open a tool once, then turn off Wi-Fi or mobile data: it keeps working, an easy way to check that nothing is uploaded |
@@ -100,7 +100,7 @@ Most free online file tools ask you to upload your contract, payslip, bank state
       <a href="https://fizzdoc.com/merge-pdf/"><img src="docs/assets/merge.gif" alt="Merging and reordering PDFs" width="100%"></a>
     </td>
     <td width="50%" valign="top">
-      <strong>17 languages</strong><br>
+      <strong>19 languages</strong><br>
       <sub>Every page, tool and error message, from Hindi and Tamil to German, Vietnamese and Japanese.</sub><br><br>
       <a href="https://fizzdoc.com/hi/"><img src="docs/assets/lang.gif" alt="Fizzdoc in Hindi, Spanish, Tamil, German, Bengali and Vietnamese" width="100%"></a>
     </td>
@@ -151,7 +151,7 @@ Most free online file tools ask you to upload your contract, payslip, bank state
 
 **Google Docs, Sheets and Slides** work too: download as .docx / .xlsx / .pptx and use the matching tool. Nothing is sent to Google.
 
-**Languages:** English · हिन्दी · বাংলা · मराठी · தமிழ் · తెలుగు · Español · Português · Français · Deutsch · Italiano · Nederlands · Polski · Türkçe · Bahasa Indonesia · Tiếng Việt · 日本語 · [add yours](CONTRIBUTING.md#-translate-fizzdoc-no-coding-needed).
+**Languages:** English · हिन्दी · বাংলা · मराठी · தமிழ் · తెలుగు · Español · Português · Français · Deutsch · Italiano · Nederlands · Polski · Türkçe · Bahasa Indonesia · Tiếng Việt · 日本語 · 한국어 · 简体中文 · [add yours](CONTRIBUTING.md#-translate-fizzdoc-no-coding-needed).
 
 ## Command line and library
 
@@ -229,7 +229,7 @@ When something genuinely can't be carried over (a digital signature, accessibili
 
 - **Static site, zero backend.** Nothing to scale, nothing to breach, nothing to pay for.
 - **Lazy engines.** First load is about 15 KB of gzipped app code; each engine, including the Whisper speech model, downloads only when a tool needs it.
-- **One registry drives everything.** Add a tool in `src/site.ts` and its page, SEO tags, sitemap entry and footer link appear in all 17 languages.
+- **One registry drives everything.** Add a tool in `src/site.ts` and its page, SEO tags, sitemap entry and footer link appear in all 19 languages.
 
 Explore the interactive [architecture map](https://fizzdoc.com/architecture.html) or read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 

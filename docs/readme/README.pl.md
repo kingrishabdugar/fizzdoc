@@ -73,7 +73,7 @@ Większość darmowych narzędzi do plików online każe wysłać umowę, pasek 
 - 🖼️ **Usuwaj tło** ze zdjęć, animowanych GIF-ów i filmów, w pełnej rozdzielczości, modelem AI działającym na Twoim urządzeniu.
 - 🎙️ **Mowa na tekst na Twoim urządzeniu** dzięki Whisper: TXT, SRT lub VTT.
 - 🆓 **Darmowe na zawsze.** Bez konta, bez dziennych limitów, bez znaku wodnego, bez wersji premium.
-- 🌍 **17 języków** na stronie.
+- 🌍 **19 języków** na stronie.
 - 📖 **Otwarty kod** na licencji Apache-2.0.
 
 ## Co możesz zrobić
