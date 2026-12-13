@@ -55,15 +55,15 @@
 
 <p align="center">
   <a href="https://fizzdoc.com/de/"><strong>Fizzdoc öffnen →</strong></a> &nbsp;·&nbsp;
-  <a href="../../README.md#-all-96-tools"><strong>Alle Tools (English)</strong></a> &nbsp;·&nbsp;
-  <a href="#-selbst-hosten-mit-docker">Selbst hosten</a>
+  <a href="../../README.md#all-96-tools"><strong>Alle Tools (English)</strong></a> &nbsp;·&nbsp;
+  <a href="#selbst-hosten-mit-docker">Selbst hosten</a>
 </p>
 
 <p align="center">
   <a href="https://fizzdoc.com/de/"><img src="../assets/hero.png" width="960" alt="Fizzdoc im hellen und dunklen Modus"></a>
 </p>
 
-## ✨ Warum Fizzdoc
+## Warum Fizzdoc
 
 Die meisten kostenlosen Online-Datei-Tools wollen, dass du deinen Vertrag, deine Gehaltsabrechnung, deinen Kontoauszug oder dein Passfoto auf den Server von jemand anderem hochlädst. **Fizzdoc hat keinen Server, auf den man etwas hochladen könnte.** Alles läuft im Tab deines Browsers.
 
@@ -76,7 +76,7 @@ Die meisten kostenlosen Online-Datei-Tools wollen, dass du deinen Vertrag, deine
 - 🌍 **17 Sprachen** auf der Website.
 - 📖 **Open Source** unter Apache-2.0.
 
-## 🧰 Was du tun kannst
+## Was du tun kannst
 
 - **PDF:** zusammenführen, teilen, komprimieren, Text bearbeiten, schwärzen, OCR, entsperren (auch Aadhaar, e-PAN und Kontoauszüge), schützen, drehen, Seiten neu anordnen, Seitenzahlen, Wasserzeichen, PDF in Word, PowerPoint, Text und Bilder umwandeln, Bilder in PDF umwandeln
 - **Bilder:** Hintergrund entfernen oder ändern, Fotoeditor, Collage erstellen, Passfoto, auf eine genaue Größe komprimieren (20 KB, 50 KB…), Größe ändern, umwandeln, Metadaten entfernen, WhatsApp-Sticker-Maker, Dokumentenscanner
@@ -84,9 +84,9 @@ Die meisten kostenlosen Online-Datei-Tools wollen, dass du deinen Vertrag, deine
 - **Audio und Video:** MP3/M4A ohne Qualitätsverlust schneiden und zusammenfügen, Sprache zu Text und Untertitel, Videoeditor, Videos komprimieren und zusammenführen, Musik oder Text zu einem Video hinzufügen
 - **Mehr:** QR-Code-Generator (UPI, Wi-Fi, WhatsApp, vCard) und Scanner, Markdown-Notizblock mit Diagrammen
 
-Alle Tools findest du im [englischen README](../../README.md#-all-96-tools) oder auf [fizzdoc.com](https://fizzdoc.com/de/).
+Alle Tools findest du im [englischen README](../../README.md#all-96-tools) oder auf [fizzdoc.com](https://fizzdoc.com/de/).
 
-## 🐳 Selbst hosten mit Docker
+## Selbst hosten mit Docker
 
 Fizzdoc ist eine statische Seite ohne Backend. Das Image ist nginx mit allen Tools und Modellen darin, deshalb läuft es auch offline:
 
@@ -96,7 +96,7 @@ docker run -d -p 8080:8080 --name fizzdoc ghcr.io/kingrishabdugar/fizzdoc
 
 Öffne danach http://localhost:8080.
 
-## 🤖 Für AI-Agenten
+## Für AI-Agenten
 
 `fizzdoc-mcp` ist ein lokaler MCP-Server, damit AI-Agenten auf deinem Rechner PDFs zusammenführen, teilen, drehen, schützen oder entsperren und Audio schneiden oder zusammenfügen können, ohne dass etwas hochgeladen wird:
 
@@ -104,10 +104,10 @@ docker run -d -p 8080:8080 --name fizzdoc ghcr.io/kingrishabdugar/fizzdoc
 npx -y fizzdoc-mcp
 ```
 
-## ⭐ Unterstützen
+## Unterstützen
 
 Wenn dir Fizzdoc Zeit spart, **gib dem Repo einen Stern**. So finden andere es leichter. Bugs und Ideen sind in den [Issues](https://github.com/kingrishabdugar/fizzdoc/issues) willkommen.
 
-## 📄 Lizenz
+## Lizenz
 
 Apache-2.0. Erstellt von [Rishab Dugar](https://rishabdugarjain.in).

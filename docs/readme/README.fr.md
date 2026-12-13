@@ -55,15 +55,15 @@
 
 <p align="center">
   <a href="https://fizzdoc.com/fr/"><strong>Ouvrir Fizzdoc →</strong></a> &nbsp;·&nbsp;
-  <a href="../../README.md#-all-96-tools"><strong>Tous les outils (English)</strong></a> &nbsp;·&nbsp;
-  <a href="#-auto-hébergement-avec-docker">Auto-héberger</a>
+  <a href="../../README.md#all-96-tools"><strong>Tous les outils (English)</strong></a> &nbsp;·&nbsp;
+  <a href="#auto-hébergement-avec-docker">Auto-héberger</a>
 </p>
 
 <p align="center">
   <a href="https://fizzdoc.com/fr/"><img src="../assets/hero.png" width="960" alt="Fizzdoc en mode clair et sombre"></a>
 </p>
 
-## ✨ Pourquoi Fizzdoc
+## Pourquoi Fizzdoc
 
 La plupart des outils de fichiers gratuits en ligne vous demandent d'envoyer votre contrat, votre fiche de paie, votre relevé bancaire ou votre photo de passeport sur le serveur de quelqu'un d'autre. **Fizzdoc n'a aucun serveur où envoyer quoi que ce soit.** Tout s'exécute dans l'onglet de votre navigateur.
 
@@ -76,7 +76,7 @@ La plupart des outils de fichiers gratuits en ligne vous demandent d'envoyer vot
 - 🌍 **17 langues** sur le site.
 - 📖 **Open source** sous licence Apache-2.0.
 
-## 🧰 Ce que vous pouvez faire
+## Ce que vous pouvez faire
 
 - **PDF :** fusionner, diviser, compresser, modifier le texte, caviarder, OCR, déverrouiller (y compris Aadhaar, e-PAN et relevés bancaires), protéger, pivoter, réorganiser les pages, numéros de page, filigrane, PDF en Word, PowerPoint, texte et images, images en PDF
 - **Images :** supprimer ou changer l'arrière-plan, éditeur photo, créateur de collage, photo de passeport, compresser à une taille exacte (20 KB, 50 KB…), redimensionner, convertir, supprimer les métadonnées, créateur de stickers WhatsApp, scanner de documents
@@ -84,9 +84,9 @@ La plupart des outils de fichiers gratuits en ligne vous demandent d'envoyer vot
 - **Audio et vidéo :** couper et assembler des MP3/M4A sans perte de qualité, audio en texte et sous-titres, éditeur vidéo, compresser et fusionner des vidéos, ajouter de la musique ou du texte à une vidéo
 - **Et plus :** générateur de QR code (UPI, Wi-Fi, WhatsApp, vCard) et lecteur, bloc-notes Markdown avec diagrammes
 
-Voyez tous les outils dans le [README en anglais](../../README.md#-all-96-tools) ou sur [fizzdoc.com](https://fizzdoc.com/fr/).
+Voyez tous les outils dans le [README en anglais](../../README.md#all-96-tools) ou sur [fizzdoc.com](https://fizzdoc.com/fr/).
 
-## 🐳 Auto-hébergement avec Docker
+## Auto-hébergement avec Docker
 
 Fizzdoc est un site statique sans backend. L'image est nginx avec tous les outils et modèles à l'intérieur, donc elle fonctionne aussi hors ligne :
 
@@ -96,7 +96,7 @@ docker run -d -p 8080:8080 --name fizzdoc ghcr.io/kingrishabdugar/fizzdoc
 
 Ouvrez ensuite http://localhost:8080.
 
-## 🤖 Pour les agents AI
+## Pour les agents AI
 
 `fizzdoc-mcp` est un serveur MCP local, pour que les agents AI puissent fusionner, diviser, pivoter, protéger ou déverrouiller des PDF et couper ou assembler de l'audio sur votre machine, sans rien envoyer :
 
@@ -104,10 +104,10 @@ Ouvrez ensuite http://localhost:8080.
 npx -y fizzdoc-mcp
 ```
 
-## ⭐ Soutien
+## Soutien
 
 Si Fizzdoc vous fait gagner du temps, **mettez une étoile au dépôt**. Cela aide d'autres personnes à le trouver. Les bugs et les idées sont les bienvenus dans [Issues](https://github.com/kingrishabdugar/fizzdoc/issues).
 
-## 📄 Licence
+## Licence
 
 Apache-2.0. Créé par [Rishab Dugar](https://rishabdugarjain.in).
