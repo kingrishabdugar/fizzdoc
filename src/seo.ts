@@ -514,7 +514,8 @@ ${proofHtml(c)}`;
     <div class="tool-search" role="search">
       <label class="visually-hidden" for="tool-search">${esc(c.t('search.label'))}</label>
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="tool-search" type="search" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="${esc(c.t('search.placeholder', { n: TOOLS.length }))}" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="tool-results">
+      <input id="tool-search" type="search" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="${esc(c.t('search.placeholder', { n: TOOLS.length }))}" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="tool-results" aria-keyshortcuts="Control+K Meta+K /">
+      <kbd class="search-kbd" aria-hidden="true"></kbd>
       <ul id="tool-results" class="tool-results" role="listbox" aria-label="${esc(c.t('search.label'))}" hidden></ul>
       <p id="tool-search-status" class="search-status" aria-live="polite" data-count="${esc(c.t('search.count'))}" data-none="${esc(c.t('search.none'))}"></p>
     </div>
@@ -898,7 +899,8 @@ export function renderPage(template: string, page: Page, withCsp: boolean, stars
     .replace('<!--share-icon-->', `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${SHARE_ICON}"/></svg>`)
     .replaceAll('{{home}}', c.link())
     .replace(/\{\{t:([\w.]+)\}\}/g, (_, key: UiKey) => esc(c.t(key)))
-    .replaceAll('<!--stars-->', stars ? `<span class="star-count">${formatStars(stars)}</span>` : '')
+    // A small count next to the star button reads as "nobody uses this": show it from 500 up.
+    .replaceAll('<!--stars-->', stars && stars >= 500 ? `<span class="star-count">${formatStars(stars)}</span>` : '')
     .replace('data-tool=""', `data-tool="${page.tool?.op ?? ''}"${page.tool ? ` data-format="${page.tool.format}" data-page="${page.tool.slug}"` : ''}`);
 }
 

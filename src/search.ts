@@ -152,4 +152,16 @@ export function setUpSearch() {
   document.addEventListener('pointerdown', (event) => {
     if (!(event.target as Element).closest('.tool-search')) list.hidden = true;
   });
+  // Ctrl+K (⌘K on a Mac) or "/" jumps to the search box from anywhere on the page.
+  const mac = /Mac|iPhone|iPad/.test(navigator.platform);
+  const hint = input.parentElement!.querySelector('kbd');
+  if (hint) hint.textContent = mac ? '⌘K' : 'Ctrl K';
+  document.addEventListener('keydown', (event) => {
+    const typing = (event.target as Element).closest('input, textarea, select, [contenteditable]');
+    if (((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') || (event.key === '/' && !typing)) {
+      event.preventDefault();
+      input.focus();
+      input.select();
+    }
+  });
 }
