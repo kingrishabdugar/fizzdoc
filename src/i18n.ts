@@ -38,6 +38,7 @@ export const UI = {
   'footer.license': 'Open source (Apache-2.0)',
   'footer.licenses': 'Third-party licenses',
   'footer.builtOn': 'Built on qpdf, pdf.js, pdf-lib, ONNX Runtime and Whisper',
+  'footer.get': 'Also as a command line, library and self-hosted app:',
   'footer.madeBy': 'Designed and built by',
   'footer.feedback': 'Report a bug or suggest a tool',
   'footer.compare': 'Alternatives to familiar tools',

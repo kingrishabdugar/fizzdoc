@@ -1040,7 +1040,9 @@ The site is available in ${SITE_LANGS.length} languages: ${SITE_LANGS.map((lang)
 - [Excel to JSON](${SITE.url}/excel-to-json/): each row becomes an object keyed by the header row; numbers, true/false, ISO dates and null keep their types; a workbook becomes one key per sheet.
 - [JSON to Excel](${SITE.url}/json-to-excel/): a list of objects, a list of rows or an object of lists (one sheet each); nested fields become columns such as address.city; bold, frozen header row.
 - [Mermaid to PNG](${SITE.url}/mermaid-to-png/) and [Mermaid to SVG](${SITE.url}/mermaid-to-svg/): flowchart, sequence, class, state, ER, Gantt, pie, mind map, timeline and Git graph diagrams; PNG up to 4×, optional transparent background, Mermaid's strict security mode, with ready-to-use examples.
-- A local MCP server (\`npx -y fizzdoc-mcp\`) lets AI coding agents and assistants work on PDFs, MP3/M4A audio, Word and Excel files, CSV and JSON, and JPG photos on the user's own machine, and make QR codes, with nothing uploaded: ${SITE.repo}/tree/main/mcp
+- The PDF, audio, Office and metadata tools also run offline as a \`fizzdoc\` command line and library: [npm](https://www.npmjs.com/package/fizzdoc) (\`npm install -g fizzdoc\`), [PyPI](https://pypi.org/project/fizzdoc/) (\`pip install fizzdoc\`), and single files for Windows, macOS and Linux on [GitHub Releases](${SITE.repo}/releases/latest).
+- The whole website self-hosts as a Docker image: \`docker run -p 8080:8080 ghcr.io/kingrishabdugar/fizzdoc\` (nginx serving static files; works offline).
+- A local MCP server (\`npx -y fizzdoc-mcp\` or \`uvx fizzdoc-mcp\`) lets AI coding agents and assistants work on PDFs, MP3/M4A audio, Word and Excel files, CSV and JSON, and JPG photos on the user's own machine, and make QR codes, with nothing uploaded: ${SITE.repo}/tree/main/mcp
 
 ## Alternatives to familiar tools
 
@@ -1078,7 +1080,8 @@ Pages for people looking for a private, free replacement for a familiar tool (Fi
 - [Awesome PWA](https://github.com/hemanth/awesome-pwa), a curated list of installable web apps
 - [Tesseract OCR documentation](https://tesseract-ocr.github.io/tessdoc/User-Projects-%E2%80%93-3rdParty.html), third-party projects (Fizzdoc OCR PDF)
 - [Up For Grabs](https://up-for-grabs.net/#/filters?names=fizzdoc), open-source projects welcoming new contributors
-- The MCP server: [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.kingrishabdugar/fizzdoc), [Glama](https://glama.ai/mcp/servers/kingrishabdugar/fizzdoc), [Serverdex](https://serverdex.io/server/io-github-kingrishabdugar-fizzdoc), [mcpservers.org](https://mcpservers.org/servers/github-com-kingrishabdugar-fizzdoc-tree-main-mcp), [npm](https://www.npmjs.com/package/fizzdoc-mcp)
+- The MCP server: [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.kingrishabdugar/fizzdoc), [Glama](https://glama.ai/mcp/servers/kingrishabdugar/fizzdoc), [Serverdex](https://serverdex.io/server/io-github-kingrishabdugar-fizzdoc), [mcpservers.org](https://mcpservers.org/servers/github-com-kingrishabdugar-fizzdoc-tree-main-mcp), [npm](https://www.npmjs.com/package/fizzdoc-mcp), [PyPI](https://pypi.org/project/fizzdoc-mcp/)
+- The command line and library: [npm](https://www.npmjs.com/package/fizzdoc), [PyPI](https://pypi.org/project/fizzdoc/), [GitHub Container Registry](${SITE.repo}/pkgs/container/fizzdoc) (Docker)
 
 ## Source
 

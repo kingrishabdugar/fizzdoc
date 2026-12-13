@@ -47,8 +47,16 @@
   <a href="https://github.com/kingrishabdugar/fizzdoc/stargazers"><img src="https://img.shields.io/github/stars/kingrishabdugar/fizzdoc?style=flat-square&logo=github&label=stars&color=111827" alt="GitHub stars"></a>
   <a href="https://github.com/kingrishabdugar/fizzdoc/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/kingrishabdugar/fizzdoc/ci.yml?branch=main&style=flat-square&label=tests" alt="Tests"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-111827?style=flat-square" alt="Apache-2.0 license"></a>
+  <a href="https://github.com/kingrishabdugar/fizzdoc/releases"><img src="https://img.shields.io/github/v/release/kingrishabdugar/fizzdoc?style=flat-square&color=111827" alt="Latest release"></a>
+</p>
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/fizzdoc"><img src="https://img.shields.io/npm/v/fizzdoc?style=flat-square&logo=npm&label=npm&color=111827" alt="fizzdoc on npm"></a>
+  <a href="https://pypi.org/project/fizzdoc/"><img src="https://img.shields.io/pypi/v/fizzdoc?style=flat-square&logo=pypi&logoColor=white&label=pypi&color=111827" alt="fizzdoc on PyPI"></a>
   <a href="https://www.npmjs.com/package/fizzdoc-mcp"><img src="https://img.shields.io/npm/v/fizzdoc-mcp?style=flat-square&logo=npm&label=fizzdoc-mcp&color=111827" alt="fizzdoc-mcp on npm"></a>
-  <a href="#self-host-in-30-seconds"><img src="https://img.shields.io/badge/docker-ghcr.io-111827?style=flat-square&logo=docker&logoColor=white" alt="Docker image"></a>
+  <a href="https://pypi.org/project/fizzdoc-mcp/"><img src="https://img.shields.io/pypi/v/fizzdoc-mcp?style=flat-square&logo=pypi&logoColor=white&label=pypi%20mcp&color=111827" alt="fizzdoc-mcp on PyPI"></a>
+  <a href="https://www.npmjs.com/package/fizzdoc-mcp"><img src="https://img.shields.io/npm/dm/fizzdoc-mcp?style=flat-square&label=mcp%20downloads&color=111827" alt="fizzdoc-mcp monthly downloads"></a>
+  <a href="https://github.com/kingrishabdugar/fizzdoc/pkgs/container/fizzdoc"><img src="https://img.shields.io/badge/docker-ghcr.io-111827?style=flat-square&logo=docker&logoColor=white" alt="Docker image on GitHub Container Registry"></a>
 </p>
 
 <p align="center">
@@ -158,13 +166,21 @@ Most free online file tools ask you to upload your contract, payslip, bank state
 The PDF, audio, Office and metadata tools also come as a `fizzdoc` command and library that run on your own computer, offline.
 
 ```sh
-npm install -g fizzdoc        # or: pip install fizzdoc, choco install fizzdoc, winget install RishabDugar.Fizzdoc
+npm install -g fizzdoc        # or: pip install fizzdoc
 fizzdoc merge a.pdf b.pdf -o both.pdf
 fizzdoc unlock locked.pdf --password secret
 fizzdoc mcp                   # the same tools as an MCP server for AI agents
 ```
 
-Also on Scoop, Snap, apt and dnf, and as a single file for Windows, macOS and Linux. See [cli/README.md](cli/README.md).
+| Where | Install |
+|---|---|
+| [npm](https://www.npmjs.com/package/fizzdoc) | `npm install -g fizzdoc` |
+| [PyPI](https://pypi.org/project/fizzdoc/) | `pip install fizzdoc` |
+| [GitHub Releases](https://github.com/kingrishabdugar/fizzdoc/releases/latest) | Single file for Windows, macOS and Linux, plus `.deb`, `.rpm` and a Scoop manifest |
+| [Docker](#self-host-in-30-seconds) | The whole website: `docker run -p 8080:8080 ghcr.io/kingrishabdugar/fizzdoc` |
+| Chocolatey, winget, Snap | Submitted, waiting for the stores' review |
+
+See [cli/README.md](cli/README.md).
 
 ## Use it from AI agents (MCP)
 
