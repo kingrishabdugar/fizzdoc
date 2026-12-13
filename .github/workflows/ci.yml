@@ -7,6 +7,9 @@ on:
   pull_request:
   workflow_dispatch: # Actions → CI → Run workflow: run the tests by hand
 
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest

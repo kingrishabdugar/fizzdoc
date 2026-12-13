@@ -48,8 +48,12 @@ export async function renderSvg(code: string, theme: Theme, transparent: boolean
   } catch (error) {
     throw new LocalError('BAD_DIAGRAM', { detail: firstLines(error) });
   }
-  const doc = new DOMParser().parseFromString(svg, 'image/svg+xml');
-  const root = doc.documentElement;
+  // Mermaid already sanitizes labels (securityLevel strict); DOMPurify's SVG profile is a second, standard pass,
+  // and it hands back nodes, so the markup is never parsed again from text.
+  const { default: purify } = await import('dompurify');
+  const clean = purify.sanitize(svg, { USE_PROFILES: { svg: true, svgFilters: true }, ADD_TAGS: ['style'], RETURN_DOM_FRAGMENT: true });
+  const root = clean?.querySelector('svg');
+  if (!root) throw new LocalError('BAD_DIAGRAM', { detail: 'The diagram has no size.' });
   const [x, y, width, height] = (root.getAttribute('viewBox') ?? '').split(/[\s,]+/).map(Number);
   if (!(width > 0 && height > 0)) throw new LocalError('BAD_DIAGRAM', { detail: 'The diagram has no size.' });
   // Mermaid sizes the SVG to its container; a file needs its own size.
@@ -58,11 +62,11 @@ export async function renderSvg(code: string, theme: Theme, transparent: boolean
   root.style.removeProperty('max-width');
   if (!root.getAttribute('style')) root.removeAttribute('style');
   if (!transparent) {
-    const rect = doc.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
     for (const [name, value] of Object.entries({ x, y, width, height, fill: BACKGROUND[theme] })) rect.setAttribute(name, String(value));
     root.insertBefore(rect, root.firstChild);
   }
-  return { svg: new XMLSerializer().serializeToString(doc), width, height };
+  return { svg: new XMLSerializer().serializeToString(root), width, height };
 }
 
 async function toPng(svg: string, width: number, height: number, scale: number) {

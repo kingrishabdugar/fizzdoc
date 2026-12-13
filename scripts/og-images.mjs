@@ -14,7 +14,7 @@ const font = new URL('node_modules/@fontsource-variable/inter/files/inter-latin-
 const COLORS = { pdf: '#e5322d', word: '#2f6fdb', excel: '#1d9a5b', powerpoint: '#e0632a', image: '#8b5cf6', audio: '#db2777' };
 const CHIPS = [['PDF', 'pdf'], ['DOC', 'word'], ['XLS', 'excel'], ['PPT', 'powerpoint'], ['IMG', 'image'], ['MP3', 'audio'], ['{ }', 'excel'], ['MMD', 'image']];
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const decode = (s) => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;/g, "'").replace(/&quot;/g, '"');
+const decode = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
 
 function read(lang) {
   const html = readFileSync(new URL(`${lang ? `${lang}/` : ''}index.html`, dist), 'utf8');

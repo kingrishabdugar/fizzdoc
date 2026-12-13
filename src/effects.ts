@@ -87,7 +87,9 @@ function setUpLanguage() {
   const select = document.getElementById('lang-select') as HTMLSelectElement | null;
   const tip = document.getElementById('lang-tip');
   if (!select || !tip) return;
-  select.addEventListener('change', () => location.assign(select.value));
+  select.addEventListener('change', () => {
+    if (/^\/[\w/-]*$/.test(select.value)) location.assign(select.value); // only this site's own pages
+  });
   try {
     if (localStorage.getItem('langTip')) return;
     localStorage.setItem('langTip', '1');

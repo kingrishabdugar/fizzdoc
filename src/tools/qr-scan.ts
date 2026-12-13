@@ -22,7 +22,7 @@ const saveFile = (text: string, name: string, type: string) => {
 /** Fields of a WIFI:T:WPA;S:name;P:pass;; code, with its backslash escapes undone. */
 export function wifiFields(text: string): Record<string, string> {
   const fields: Record<string, string> = {};
-  for (const [, key, value] of text.slice(5).matchAll(/([A-Z]):((?:\\.|[^;])*);/g)) fields[key] = value.replace(/\\(.)/g, '$1');
+  for (const [, key, value] of text.slice(5).matchAll(/([A-Z]):((?:\\.|[^;\\])*);/g)) fields[key] = value.replace(/\\(.)/g, '$1');
   return fields;
 }
 
@@ -111,7 +111,7 @@ export function openScanner(root: HTMLElement) {
   stage.hidden = true;
   const video = Object.assign(element('video'), { muted: true, playsInline: true });
   video.setAttribute('aria-label', t('scan.cameraView'));
-  const still = Object.assign(element('img', 'scan-still'), { alt: '' });
+  const still = element('canvas', 'scan-still'); // the decoded pixels, never the file itself
   const overlay = element('canvas', 'scan-overlay');
   overlay.setAttribute('aria-hidden', 'true');
   stage.append(video, still, overlay);
@@ -169,8 +169,7 @@ export function openScanner(root: HTMLElement) {
     const { readCodes } = await import('../engine/scan');
     const found = await readCodes(file);
     const bitmap = await createImageBitmap(file);
-    if (still.src) URL.revokeObjectURL(still.src);
-    still.src = URL.createObjectURL(file);
+    Object.assign(still, { width: bitmap.width, height: bitmap.height }).getContext('2d')!.drawImage(bitmap, 0, 0);
     still.hidden = false;
     video.hidden = true;
     stage.hidden = false;
