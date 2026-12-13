@@ -7,6 +7,8 @@ export interface Job {
   op: Op;
   /** Page selection such as "1-3, 8". Required for split/delete, optional for rotate. */
   pages?: string;
+  /** Split into files of this many pages each; the parts come back in Result.parts. */
+  every?: number;
   angle?: 90 | 180 | 270;
   /** New password for protect. */
   password?: string;
@@ -17,6 +19,7 @@ export type ErrorCode =
   | 'BAD_PASSWORD'
   | 'PASSWORD_REQUIRED'
   | 'BAD_RANGE'
+  | 'BAD_EVERY'
   | 'NOT_ENCRYPTED'
   | 'UNSUPPORTED_XFA'
   | 'NO_PAGES_LEFT'
@@ -61,6 +64,8 @@ export interface Result {
   output: Uint8Array;
   pageCount: number;
   warnings: Warning[];
+  /** Split-every-N parts, named by page range ("1-10.pdf"); output is empty then. */
+  parts?: { name: string; bytes: Uint8Array }[];
 }
 
 const OUT = '/out.pdf';
@@ -247,6 +252,24 @@ export async function runJob(
     // qpdf carries over form fields and links from every input, but only the primary's bookmarks.
     if (infos.slice(1).some((info) => info.bookmarkPages.length)) warnings.add('BOOKMARKS_DROPPED');
     if (infos.some((info) => info.tagged)) warnings.add('TAGS_NOT_UPDATED');
+  }
+  if (job.op === 'split' && job.every !== undefined) {
+    if (!Number.isInteger(job.every) || job.every < 1) throw new PdfError('BAD_EVERY');
+    // Every part keeps the bookmarks pointing into it; the rest lose their target.
+    if (first.bookmarkPages.length) warnings.add('BOOKMARKS_BROKEN');
+    if (first.tagged) warnings.add('TAGS_NOT_UPDATED');
+    const parts: { name: string; bytes: Uint8Array }[] = [];
+    for (let start = 1; start <= first.pages; start += job.every) {
+      const end = Math.min(start + job.every - 1, first.pages);
+      // No --progress here: qpdf would restart the percentage for every part.
+      const status = q.callMain([...args.filter((arg) => arg !== '--progress'), '--pages', '.', `${start}-${end}`, '--', OUT]);
+      if (!ok(status)) throw new PdfError('PROCESSING_FAILED');
+      parts.push({ name: `${start}-${end}.pdf`, bytes: q.FS.readFile(OUT) });
+      q.FS.unlink(OUT);
+    }
+    passwords.fill('');
+    args.fill('');
+    return { output: new Uint8Array(), pageCount: first.pages, warnings: [...warnings], parts };
   }
   if (job.op === 'split' || job.op === 'delete') {
     const chosen = parsePages(job.pages ?? '', first.pages);
