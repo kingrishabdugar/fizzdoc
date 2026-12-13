@@ -73,7 +73,7 @@ De meeste gratis online bestandstools laten je je contract, loonstrook, bankafsc
 - 🖼️ **Verwijder achtergronden** van foto's, geanimeerde GIF's en video's, in volledige resolutie, met een AI-model dat op je apparaat draait.
 - 🎙️ **Spraak naar tekst op je apparaat** met Whisper: TXT, SRT of VTT.
 - 🆓 **Voor altijd gratis.** Geen account, geen dagelijkse limieten, geen watermerk, geen premiumabonnement.
-- 🌍 **17 talen** op de website.
+- 🌍 **19 talen** op de website.
 - 📖 **Open source** onder Apache-2.0.
 
 ## Wat je kunt doen

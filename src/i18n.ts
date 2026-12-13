@@ -19,6 +19,8 @@ export const LANGS = {
   id: 'Bahasa Indonesia',
   vi: 'Tiếng Việt',
   ja: '日本語',
+  ko: '한국어',
+  zh: '简体中文',
 } as const;
 export type Lang = keyof typeof LANGS;
 

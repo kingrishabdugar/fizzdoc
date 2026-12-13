@@ -414,7 +414,7 @@ export async function docxToHtml(file: File): Promise<{ html: string; title: str
       else if (child.tag === 'w:tbl') partBlocks.push({ html: renderTable(child, partRels, partMedia) });
     }
     const html = nestLists(partBlocks);
-    return (html.replace(/<[^>]*>/g, '').trim() || /<img/.test(html)) ? html : ''; // an empty part adds nothing
+    return /<img/.test(html) || />\s*[^<\s]/.test(`>${html}`) ? html : ''; // an empty part (no text, no picture) adds nothing
   };
   const header = part('header');
   const footer = part('footer');

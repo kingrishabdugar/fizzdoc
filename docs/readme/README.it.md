@@ -73,7 +73,7 @@ La maggior parte degli strumenti gratuiti online ti chiede di caricare il tuo co
 - 🖼️ **Rimuovi lo sfondo** da foto, GIF animate e video, a piena risoluzione, con un modello di AI che gira sul tuo dispositivo.
 - 🎙️ **Da voce a testo sul tuo dispositivo** con Whisper: TXT, SRT o VTT.
 - 🆓 **Gratis per sempre.** Nessun account, nessun limite giornaliero, nessuna filigrana, nessun piano premium.
-- 🌍 **17 lingue** sul sito.
+- 🌍 **19 lingue** sul sito.
 - 📖 **Open source** con licenza Apache-2.0.
 
 ## Cosa puoi fare

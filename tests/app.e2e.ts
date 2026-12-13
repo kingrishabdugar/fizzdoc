@@ -1354,6 +1354,12 @@ test('finds a tool from the home page search without anything leaving the page',
   await page.goto('/');
   const search = page.getByRole('combobox', { name: 'Search tools' });
   const results = page.locator('#tool-results');
+  // Ctrl+K and "/" jump to the search box from anywhere on the page.
+  await page.keyboard.press('Control+k');
+  await expect(search).toBeFocused();
+  await search.blur();
+  await page.keyboard.press('/');
+  await expect(search).toBeFocused();
   await search.fill('pdf to word');
   await expect(results.getByRole('option').first()).toHaveText('PDF to Word');
   await search.press('ArrowDown');
