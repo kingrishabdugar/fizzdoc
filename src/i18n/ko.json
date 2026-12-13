@@ -795,7 +795,16 @@
     "vf.robot": "로봇",
     "vf.echo": "에코",
     "vf.muteOriginal": "동영상의 원래 소리 제거",
-    "vm.meta": "클립: {n}개 · 총 {s}초 · {mb}MB"
+    "vm.meta": "클립: {n}개 · 총 {s}초 · {mb}MB",
+    "footer.get": "명령줄, 라이브러리, 직접 설치하는 앱으로도 쓸 수 있어요:",
+    "np.page": "페이지",
+    "np.markdown": "Markdown",
+    "np.slash": "/를 입력하면 제목, 목록, 체크리스트, 표 등을 넣을 수 있어요",
+    "np.blocks": "블록",
+    "np.diagram": "다이어그램",
+    "np.divider": "구분선",
+    "np.linkAddress": "링크 주소",
+    "np.done": "완료"
   },
   "home": {
     "title": "Fizzdoc: 무료 PDF 도구, 사진 편집, 배경 제거. 업로드 없음",
