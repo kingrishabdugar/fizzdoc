@@ -1638,8 +1638,14 @@ dialog p {
   color: var(--faint);
   font-size: 0.85rem;
 }
-.footer-line a {
+.footer-line a,
+.footer-get a {
   color: var(--muted);
+}
+.footer-get {
+  margin-top: 8px;
+  color: var(--faint);
+  font-size: 0.85rem;
 }
 @media (max-width: 860px) {
   .footer-grid {
