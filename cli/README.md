@@ -53,4 +53,6 @@ Every package above also runs Fizzdoc as a local MCP server for Claude, Codex, C
 { "mcpServers": { "fizzdoc": { "command": "fizzdoc", "args": ["mcp"] } } }
 ```
 
+The apt and dnf repositories are hosted for free by [Cloudsmith](https://cloudsmith.com) for open-source projects.
+
 Apache-2.0 · [Source](https://github.com/kingrishabdugar/fizzdoc)
