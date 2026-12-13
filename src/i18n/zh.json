@@ -795,7 +795,16 @@
     "vf.robot": "机器人",
     "vf.echo": "回声",
     "vf.muteOriginal": "去掉视频自带的声音",
-    "vm.meta": "片段：{n} 个 · 共 {s} 秒 · {mb} MB"
+    "vm.meta": "片段：{n} 个 · 共 {s} 秒 · {mb} MB",
+    "footer.get": "也提供命令行、代码库和自托管应用：",
+    "np.page": "页面",
+    "np.markdown": "Markdown",
+    "np.slash": "输入 / 可插入标题、列表、待办清单、表格等",
+    "np.blocks": "内容块",
+    "np.diagram": "图示",
+    "np.divider": "分隔线",
+    "np.linkAddress": "链接地址",
+    "np.done": "完成"
   },
   "home": {
     "title": "Fizzdoc：免费PDF工具、照片编辑、抠图，无需上传",
