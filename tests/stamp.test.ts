@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { PDFDocument } from 'pdf-lib';
 import { describe, expect, it } from 'vitest';
 import { PDFDocument as Doc, degrees } from 'pdf-lib';
-import { addPageNumbers, fromDisplayed, numberAt, watermarkPdf, winAnsiSafe } from '../src/engine/stamp';
+import { addImageStamp, addPageNumbers, fromDisplayed, numberAt, watermarkPdf, winAnsiSafe } from '../src/engine/stamp';
 
 const file = (name: string) => new File([readFileSync(new URL(`./fixtures/${name}`, import.meta.url))], name, { type: 'application/pdf' });
 const contents = async (blob: Blob) => {
@@ -67,5 +67,25 @@ describe('watermarkPdf', () => {
   // Text outside Latin-1 is drawn by the browser instead (covered in the e2e suite).
   it('knows which text the standard fonts can draw', () => {
     expect(winAnsiSafe('Café ✓ 2026')).toBe('Café  2026');
+  });
+});
+
+describe('addImageStamp', () => {
+  // 1x1 transparent PNG.
+  const png = () => new File([Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8Xw8AAwMCAO+ip1sAAAAASUVORK5CYII=', 'base64')], 'seal.png', { type: 'image/png' });
+  it('stamps fixed coordinates on chosen pages only', async () => {
+    const out = await addImageStamp(file('mixed.pdf'), png(), [
+      { page: 0, x: 40, y: 50, width: 120, height: 60 },
+      { page: 2, x: 40, y: 50, width: 120, height: 60 },
+    ]);
+    expect(out.name).toBe('mixed-stamped.pdf');
+    expect(out.summary).toBe('Stamp added to 2 pages');
+    const pdf = await PDFDocument.load(new Uint8Array(await out.blob.arrayBuffer()));
+    expect(pdf.getPages().length).toBe(3);
+  });
+  it('refuses no placement and non-image files', async () => {
+    await expect(addImageStamp(file('mixed.pdf'), png(), [])).rejects.toMatchObject({ code: 'NO_STAMP' });
+    const bad = new File(['hello'], 'x.txt', { type: 'text/plain' });
+    await expect(addImageStamp(file('mixed.pdf'), bad, [{ page: 0, x: 0, y: 0, width: 10, height: 10 }])).rejects.toMatchObject({ code: 'BAD_IMAGE' });
   });
 });
