@@ -20,6 +20,7 @@ export type ToolOp =
   | 'id-photo'
   | 'qr'
   | 'qr-scan'
+  | 'fizzdrop'
   | 'scan-pdf'
   | 'ocr-pdf'
   | 'pdf-to-word'
@@ -1781,6 +1782,47 @@ TOOLS.push(
     preset: { kind: 'vcard' },
   },
   {
+    op: 'fizzdrop',
+    format: 'image',
+    slug: 'drop',
+    name: 'FizzDrop: Send Files to Nearby Devices',
+    summary: 'Send files and text straight to another phone or computer on the same Wi-Fi. No app, no upload.',
+    action: 'Send',
+    title: 'FizzDrop: Send Files Between Devices Free, No App | Fizzdoc',
+    description:
+      'Send files and text from phone to laptop, Android to iPhone, in your browser. Devices connect directly over Wi-Fi. Free, no app, nothing uploaded.',
+    h1: 'FizzDrop: send files between any two devices',
+    lede: 'Phone to laptop, Android to iPhone, Windows to Mac. Scan one QR code each way and the two devices connect directly over your Wi-Fi or hotspot, encrypted, with no server in between and no app to install.',
+    steps: [
+      'Open this page on both devices and click “Send from this device” on one of them.',
+      'Scan its code with the other device, then scan the code that device shows back.',
+      'Choose files or type text on either device: it goes straight to the other one.',
+    ],
+    faq: [
+      [
+        'Is it really sent with no server?',
+        'Yes. The two QR codes carry each device’s connection details, so the browsers connect to each other directly over your network. The files never touch Fizzdoc or any other server, and there is nothing to log in to.',
+      ],
+      [
+        'Is it encrypted?',
+        'Yes. The browsers encrypt the link themselves (WebRTC with DTLS). The keys’ fingerprints travel inside the QR codes, by camera, so nobody can slip in between; both screens show the same safety code to confirm it.',
+      ],
+      [
+        'Do both devices need to be on the same Wi-Fi?',
+        'Yes, or on one device’s hotspot. Some office, school and hotel Wi-Fi networks stop devices from seeing each other; a phone hotspot always works, even with no internet.',
+      ],
+      [
+        'Which devices does it work on?',
+        'Any phone, tablet or computer with a modern browser: Android, iPhone, iPad, Windows, Mac and Linux, in any mix. Nothing to install.',
+      ],
+      [
+        'Is there a size limit?',
+        'Files go across in pieces, so large files work; the receiving device keeps a file in memory until you save it, so very large videos depend on how much memory that device has.',
+      ],
+      PRIVACY_FAQ[1],
+    ],
+  },
+  {
     op: 'qr-scan',
     format: 'image',
     slug: 'qr-code-scanner',
@@ -2431,6 +2473,13 @@ for (const o of OFFICE) {
 
 /** Real search phrases per tool, English; translations carry their own. */
 const KEYWORDS: Record<string, string[]> = {
+  drop: [
+    'send files from phone to laptop',
+    'share files between android and iphone',
+    'transfer files without internet',
+    'send files over wifi without app',
+    'airdrop alternative for windows and android'
+  ],
   'merge-pdf': [
     'combine PDF files into one',
     'merge PDF without uploading',
