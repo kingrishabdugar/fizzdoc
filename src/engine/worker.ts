@@ -2,6 +2,7 @@
 // which also discards the files, passwords and engine memory it held.
 import createQpdf from '@neslinesli93/qpdf-wasm';
 import wasmUrl from '@neslinesli93/qpdf-wasm/dist/qpdf.wasm?url';
+import { zipSync } from 'fflate';
 import { PdfError, countPages, runJob, type ErrorCode, type Job, type Qpdf, type Warning } from './pdf';
 
 export type ToWorker =
@@ -12,7 +13,7 @@ export type ToWorker =
 export type FromWorker =
   | { type: 'password'; file: number; attempt: number }
   | { type: 'progress'; fraction: number }
-  | { type: 'done'; output: Blob; pageCount: number; warnings: Warning[] }
+  | { type: 'done'; output: Blob; pageCount: number; warnings: Warning[]; fileCount?: number }
   | { type: 'count'; pages: number | null }
   | { type: 'error'; code: ErrorCode; pages?: number };
 
@@ -96,6 +97,13 @@ self.onmessage = async ({ data }: MessageEvent<ToWorker>) => {
         }),
       { progress: true },
     );
+    if (result.parts) {
+      // Split every N pages: one ZIP, parts named after the file, like "scan-1-10.pdf".
+      const base = files[0].name.replace(/\.pdf$/i, '');
+      const entries = Object.fromEntries(result.parts.map((part) => [`${base}-${part.name}`, part.bytes]));
+      const output = new Blob([zipSync(entries) as Uint8Array<ArrayBuffer>], { type: 'application/zip' });
+      return post({ type: 'done', output, pageCount: result.pageCount, warnings: result.warnings, fileCount: result.parts.length });
+    }
     const output = new Blob([result.output as Uint8Array<ArrayBuffer>], { type: 'application/pdf' });
     post({ type: 'done', output, pageCount: result.pageCount, warnings: result.warnings });
   } catch (error) {

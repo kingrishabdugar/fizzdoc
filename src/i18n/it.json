@@ -850,7 +850,9 @@
     "drop.save": "Salva",
     "drop.copy": "Copia",
     "drop.closed": "L’altro dispositivo si è disconnesso.",
-    "drop.qrLabel": "Codice di connessione FizzDrop"
+    "drop.qrLabel": "Codice di connessione FizzDrop",
+    "ws.everyPages": "Pagine per file",
+    "error.BAD_EVERY": "Digita quante pagine deve avere ogni file, per esempio 10."
   },
   "home": {
     "title": "Fizzdoc — Strumenti PDF, editor foto e rimozione sfondo gratis",
@@ -4398,6 +4400,45 @@
         "trasferire file senza internet",
         "inviare file via wifi senza app",
         "alternativa ad airdrop per windows e android"
+      ]
+    },
+    "split-pdf-every-n-pages": {
+      "name": "Dividi PDF ogni N pagine",
+      "summary": "Taglia un PDF in file da 10 pagine ciascuno, o dal numero che scegli.",
+      "action": "Dividi PDF",
+      "title": "Dividere PDF ogni N Pagine Gratis: In Parti, Senza Upload | Fizzdoc",
+      "description": "Dividi un PDF in file da 10 pagine ciascuno, o dal numero che scegli, nel browser. Scarica un solo ZIP. Non viene caricato nulla. Gratis, senza registrazione.",
+      "h1": "Dividi un PDF in file da N pagine",
+      "lede": "Trasforma una scansione lunga in parti ordinate: un PDF di 60 pagine diviso ogni 10 pagine dà sei file, nominati con il loro intervallo di pagine, in un unico ZIP.",
+      "steps": [
+        "Aggiungi un file PDF.",
+        "Digita quante pagine deve avere ogni file, per esempio 10.",
+        "Clicca su “Dividi PDF” e scarica lo ZIP."
+      ],
+      "faq": [
+        [
+          "I miei file vengono caricati da qualche parte?",
+          "No. Fizzdoc esegue il lavoro direttamente nella scheda del browser, usando motori open source compilati in WebAssembly e JavaScript. Il file viene letto dal tuo dispositivo, elaborato in locale, e il risultato viene salvato di nuovo sul tuo dispositivo. Puoi verificarlo tu stesso: apri gli strumenti per sviluppatori del browser, vai alla scheda Rete ed esegui un'operazione — nessuna richiesta trasporta il tuo file."
+        ],
+        [
+          "Come si chiamano i file?",
+          "Ogni file prende il nome dell'originale con il suo intervallo di pagine, quindi “scan.pdf” diviso ogni 10 pagine dà “scan-1-10.pdf”, “scan-11-20.pdf” e così via, tutti dentro un unico ZIP."
+        ],
+        [
+          "E se l'ultimo file ha meno pagine?",
+          "Nessun problema: un PDF di 25 pagine diviso ogni 10 pagine dà file da 10, 10 e 5 pagine. Nulla viene ridisegnato, quindi la qualità resta intatta."
+        ],
+        [
+          "Fizzdoc è gratuito?",
+          "Sì, e resterà gratuito: niente registrazione, niente filigrana, nessun limite giornaliero e nessun piano premium. Fizzdoc è open source con licenza Apache-2.0, quindi chiunque può eseguire la propria copia."
+        ]
+      ],
+      "keywords": [
+        "dividere pdf ogni 10 pagine",
+        "dividere pdf in parti uguali",
+        "dividere un pdf grande in file più piccoli",
+        "separare pdf per numero di pagine",
+        "dividere pdf per numero di pagine gratis"
       ]
     }
   }

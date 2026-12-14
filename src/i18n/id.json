@@ -850,7 +850,9 @@
     "drop.save": "Simpan",
     "drop.copy": "Salin",
     "drop.closed": "Perangkat lain terputus.",
-    "drop.qrLabel": "Kode koneksi FizzDrop"
+    "drop.qrLabel": "Kode koneksi FizzDrop",
+    "ws.everyPages": "Halaman per file",
+    "error.BAD_EVERY": "Ketik jumlah halaman untuk setiap file, misalnya 10."
   },
   "home": {
     "title": "Fizzdoc — Alat PDF, Editor Foto & Hapus Background Gratis",
@@ -4398,6 +4400,45 @@
         "kirim file tanpa internet",
         "kirim file lewat wifi tanpa aplikasi",
         "alternatif airdrop untuk windows dan android"
+      ]
+    },
+    "split-pdf-every-n-pages": {
+      "name": "Pisah PDF setiap N halaman",
+      "summary": "Potong PDF menjadi file berisi 10 halaman, atau jumlah berapa pun yang Anda pilih.",
+      "action": "Pisah PDF",
+      "title": "Pisah PDF Setiap N Halaman Gratis: Tanpa Upload | Fizzdoc",
+      "description": "Pisahkan PDF menjadi file berisi 10 halaman, atau jumlah yang Anda pilih, di browser. Unduh satu ZIP. Tidak ada yang diunggah. Gratis, tanpa daftar.",
+      "h1": "Pisah PDF menjadi file berisi N halaman",
+      "lede": "Ubah hasil pindai yang panjang menjadi potongan rapi: PDF 60 halaman yang dipisah setiap 10 halaman menghasilkan enam file, dinamai sesuai rentang halamannya, dalam satu ZIP.",
+      "steps": [
+        "Tambahkan satu file PDF.",
+        "Ketik jumlah halaman untuk setiap file, misalnya 10.",
+        "Klik “Pisah PDF” dan unduh ZIP-nya."
+      ],
+      "faq": [
+        [
+          "Apakah file saya diunggah ke suatu tempat?",
+          "Tidak. Fizzdoc melakukan semua proses di dalam tab browser Anda, menggunakan mesin open source yang dikompilasi ke WebAssembly dan JavaScript. File Anda dibaca dari perangkat Anda, diproses secara lokal, dan hasilnya langsung disimpan kembali ke perangkat Anda. Anda bisa membuktikannya sendiri: buka developer tools browser Anda, lihat tab Network, lalu jalankan sebuah proses — tidak ada request yang membawa file Anda."
+        ],
+        [
+          "Apa nama file-filenya?",
+          "Setiap file dinamai sesuai file asli beserta rentang halamannya, jadi “scan.pdf” yang dipisah setiap 10 halaman menjadi “scan-1-10.pdf”, “scan-11-20.pdf” dan seterusnya, semuanya di dalam satu ZIP."
+        ],
+        [
+          "Bagaimana jika file terakhir halamannya lebih sedikit?",
+          "Tidak masalah: PDF 25 halaman yang dipisah setiap 10 halaman menghasilkan file berisi 10, 10, dan 5 halaman. Tidak ada yang dirender ulang, jadi kualitas tetap sama."
+        ],
+        [
+          "Apakah Fizzdoc gratis?",
+          "Ya, dan akan tetap gratis: tanpa daftar, tanpa watermark, tanpa batas harian, dan tanpa paket berbayar. Fizzdoc adalah open source di bawah lisensi Apache-2.0, jadi siapa pun bisa menjalankan salinannya sendiri."
+        ]
+      ],
+      "keywords": [
+        "pisah pdf setiap 10 halaman",
+        "pisah pdf jadi bagian sama besar",
+        "pisah pdf besar jadi file lebih kecil",
+        "pisah pdf berdasarkan jumlah halaman",
+        "pisah pdf per jumlah halaman gratis"
       ]
     }
   }

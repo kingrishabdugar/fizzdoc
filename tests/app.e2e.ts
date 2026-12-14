@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { devices, expect, test, type Page } from '@playwright/test';
+import { unzipSync } from 'fflate';
 import { PDFDocument, PDFName, PDFRawStream } from 'pdf-lib';
 import { PAGES, SITE_LANGS } from '../src/seo';
 import { SITE, TOOLS } from '../src/site';
@@ -256,6 +257,17 @@ test('shows real progress and a prefilled problem report without the file name',
   expect(url.searchParams.get('extra')).toMatch(/Files: 1, .*3 pages/);
   expect(url.searchParams.get('extra')).toContain('Time:');
   expect(url.toString()).not.toContain('mixed');
+});
+
+test('splits a PDF every N pages into a ZIP named by page range', async ({ page }) => {
+  await page.goto('/split-pdf-every-n-pages/');
+  await page.locator('#file-input').setInputFiles(fixture('mixed'));
+  await page.locator('input[name="every"]').fill('2');
+  await page.getByRole('button', { name: 'Split PDF' }).click();
+  await expect(page.locator('#status')).toContainText('Done — 2 files');
+  const download = await downloadBytes(page);
+  expect(download.name).toBe('mixed-split.zip');
+  expect(Object.keys(unzipSync(new Uint8Array(download.bytes))).sort()).toEqual(['mixed-1-2.pdf', 'mixed-3-3.pdf']);
 });
 
 test('alternative pages describe only Fizzdoc, link to the matching tools and say they are not affiliated', async ({ page }) => {

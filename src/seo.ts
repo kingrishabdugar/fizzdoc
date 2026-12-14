@@ -380,6 +380,8 @@ function optionsHtml(c: Copy, tool: Tool) {
     <label>${esc(c.t('ws.saveAs'))}<select name="format">${option('txt', c.t('ws.fmtTxt'))}${option('srt', c.t('ws.fmtSrt'), tool.preset?.format === 'srt')}${option('vtt', c.t('ws.fmtVtt'))}</select></label>
     <p class="note">${esc(c.t('ws.speechEnglish'))}</p>
     <p class="note">${esc(c.t('ws.speechModel', { mb: SPEECH_MODEL_MB }))}</p>`;
+  if (tool.slug === 'split-pdf-every-n-pages')
+    return `<label>${esc(c.t('ws.everyPages'))}<input name="every" type="number" min="1" step="1" value="10" inputmode="numeric"></label>`;
   if (tool.op === 'pdf-to-jpg')
     return `<label>${esc(c.t('ws.quality'))}<select name="dpi">${option('72', c.t('ws.dpiLow'))}${option('150', c.t('ws.dpiStandard'), true)}${option('300', c.t('ws.dpiHigh'))}</select></label>`;
   if (tool.op === 'excel-to-json') return `<label class="check"><input name="header" type="checkbox" checked> ${esc(c.t('ws.header'))}</label>`;
@@ -420,7 +422,7 @@ function workspaceHtml(c: Copy, tool: Tool) {
       ? pages('ws.pagesOrder', '3, 1-2, 4-')
       : tool.slug === 'extract-pdf-pages'
         ? pages('ws.pagesExtract', '2, 5-7')
-        : tool.op === 'split'
+        : tool.op === 'split' && tool.slug !== 'split-pdf-every-n-pages'
           ? pages('ws.pagesKeep', '1-3, 8')
           : tool.op === 'delete'
             ? pages('ws.pagesDelete', '2, 7-9')
