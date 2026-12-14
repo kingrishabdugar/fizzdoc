@@ -802,7 +802,55 @@
     "vf.robot": "Rô-bốt",
     "vf.echo": "Tiếng vang",
     "vf.muteOriginal": "Xóa âm thanh gốc của video",
-    "vm.meta": "Clip: {n} · tổng {s} giây · {mb} MB"
+    "vm.meta": "Clip: {n} · tổng {s} giây · {mb} MB",
+    "drop.how": "Gửi tệp và văn bản giữa hai thiết bị trong cùng một mạng Wi-Fi hoặc điểm phát sóng. Hai thiết bị kết nối trực tiếp: không có gì được tải lên và không có máy chủ ở giữa.",
+    "drop.start": "Gửi từ thiết bị này",
+    "drop.join": "Quét mã FizzDrop",
+    "drop.sameWifi": "Cả hai thiết bị phải dùng chung một mạng Wi-Fi, hoặc một thiết bị bật điểm phát sóng cho thiết bị kia. Không cần ứng dụng hay tài khoản.",
+    "drop.preparing": "Đang chuẩn bị…",
+    "drop.noNetwork": "Thiết bị này chưa kết nối mạng. Hãy kết nối Wi-Fi hoặc điểm phát sóng rồi thử lại.",
+    "drop.step1": "1. Trên thiết bị kia, quét mã này bằng camera.",
+    "drop.step2": "2. Sau đó quét lại mã mà thiết bị đó hiển thị.",
+    "drop.scanBack": "Quét mã của họ",
+    "drop.scanFirst": "Hướng camera vào mã FizzDrop trên thiết bị kia.",
+    "drop.showBack": "Giờ hãy cho thiết bị đầu tiên xem mã này.",
+    "drop.copyCode": "Sao chép mã",
+    "drop.pasteLabel": "Hoặc dán một mã",
+    "drop.connect": "Kết nối",
+    "drop.cancel": "Hủy",
+    "drop.badCode": "Đây không phải mã FizzDrop của bước này. Hãy bắt đầu lại trên cả hai thiết bị.",
+    "drop.connecting": "Đang kết nối…",
+    "drop.noLink": "Hai thiết bị không thể kết nối với nhau. Hãy kiểm tra cả hai cùng một mạng Wi-Fi; một số mạng văn phòng và khách sạn chặn việc này, nên điểm phát sóng từ điện thoại là tốt nhất.",
+    "drop.connected": "Đã kết nối.",
+    "drop.safety": "Mã an toàn:",
+    "drop.compare": "Kiểm tra xem cả hai màn hình có hiện cùng một mã an toàn không.",
+    "drop.compareHint": "Nếu hai mã khớp nhau, hai thiết bị chỉ đang trao đổi với nhau. Nếu không, có thể ai đó đã quét hoặc đánh tráo mã: hãy hủy và bắt đầu lại.",
+    "drop.match": "Mã khớp nhau",
+    "drop.differ": "Không khớp",
+    "drop.waitOther": "Đang chờ thiết bị kia xác nhận mã…",
+    "drop.linkAsk": "Kết nối với thiết bị đã hiển thị mã FizzDrop này?",
+    "drop.linkWarn": "Chỉ tiếp tục nếu bạn vừa quét mã trên một thiết bị ngay trước mặt. Đừng bao giờ kết nối với mã do người khác gửi cho bạn.",
+    "drop.accept": "Kết nối",
+    "drop.sent": "Đã gửi",
+    "drop.received": "Đã nhận",
+    "drop.waiting": "Đang chờ thiết bị kia chấp nhận…",
+    "drop.declined": "Không được chấp nhận",
+    "drop.acceptFile": "Chấp nhận",
+    "drop.decline": "Từ chối",
+    "drop.incoming": "Thiết bị kia muốn gửi “{name}”.",
+    "drop.gotFile": "Đã nhận “{name}”.",
+    "drop.gotText": "Đã nhận một tin nhắn.",
+    "drop.tooBig": "Quá lớn để nhận trên thiết bị này (giới hạn là {max}).",
+    "drop.protocol": "Thiết bị kia gửi một thứ bất thường, nên FizzDrop đã ngắt kết nối để bảo vệ bạn.",
+    "drop.chooseFiles": "Gửi tệp",
+    "drop.textLabel": "Nhập hoặc dán văn bản hay liên kết để gửi",
+    "drop.sendText": "Gửi văn bản",
+    "drop.disconnect": "Ngắt kết nối",
+    "drop.transfers": "Đã gửi và đã nhận",
+    "drop.save": "Lưu",
+    "drop.copy": "Sao chép",
+    "drop.closed": "Thiết bị kia đã ngắt kết nối.",
+    "drop.qrLabel": "Mã kết nối FizzDrop"
   },
   "home": {
     "title": "Fizzdoc — Công cụ PDF, chỉnh sửa ảnh và xóa phông miễn phí",
@@ -4303,6 +4351,53 @@
         "sổ ghi chú tự động lưu",
         "soạn thảo văn bản online không cần đăng ký",
         "viết ghi chú và lưu thành PDF"
+      ]
+    },
+    "drop": {
+      "name": "FizzDrop: Gửi tệp đến thiết bị ở gần",
+      "summary": "Gửi tệp và văn bản thẳng đến điện thoại hoặc máy tính khác trong cùng Wi-Fi. Không cần ứng dụng, không tải lên.",
+      "action": "Gửi",
+      "title": "FizzDrop: Gửi Tệp Giữa Các Thiết Bị Miễn Phí, Không Cần App | Fizzdoc",
+      "description": "Gửi tệp và văn bản từ điện thoại sang laptop, Android sang iPhone ngay trên trình duyệt. Thiết bị kết nối trực tiếp qua Wi-Fi. Miễn phí, không cần app.",
+      "h1": "FizzDrop: gửi tệp giữa hai thiết bị bất kỳ",
+      "lede": "Điện thoại sang laptop, Android sang iPhone, Windows sang Mac. Mỗi bên quét một mã QR, rồi hai thiết bị kết nối trực tiếp qua Wi-Fi hoặc điểm phát sóng của bạn, được mã hóa, không có máy chủ ở giữa và không cần cài ứng dụng.",
+      "steps": [
+        "Mở trang này trên cả hai thiết bị và bấm “Gửi từ thiết bị này” trên một trong hai.",
+        "Quét mã của nó bằng thiết bị kia, rồi quét mã mà thiết bị đó hiển thị lại.",
+        "Chọn tệp hoặc nhập văn bản trên thiết bị nào cũng được: nó đi thẳng sang thiết bị còn lại."
+      ],
+      "faq": [
+        [
+          "Có thật sự gửi mà không qua máy chủ không?",
+          "Có. Hai mã QR chứa thông tin kết nối của từng thiết bị, nên hai trình duyệt kết nối trực tiếp với nhau qua mạng của bạn. Tệp không bao giờ đi qua Fizzdoc hay bất kỳ máy chủ nào, và không có gì để đăng nhập."
+        ],
+        [
+          "Có được mã hóa không?",
+          "Có. Các trình duyệt tự mã hóa đường truyền (WebRTC với DTLS). Dấu vân tay của khóa được truyền trong các mã QR, qua camera, nên không ai chen vào giữa được; cả hai màn hình hiện cùng một mã an toàn để xác nhận điều đó."
+        ],
+        [
+          "Hai thiết bị có cần cùng một mạng Wi-Fi không?",
+          "Có, hoặc cùng điểm phát sóng của một thiết bị. Một số mạng Wi-Fi văn phòng, trường học và khách sạn không cho các thiết bị thấy nhau; điểm phát sóng từ điện thoại luôn dùng được, kể cả khi không có internet."
+        ],
+        [
+          "Dùng được trên những thiết bị nào?",
+          "Mọi điện thoại, máy tính bảng hay máy tính có trình duyệt hiện đại: Android, iPhone, iPad, Windows, Mac và Linux, kết hợp thế nào cũng được. Không cần cài gì."
+        ],
+        [
+          "Có giới hạn dung lượng không?",
+          "Tệp được truyền theo từng phần nên tệp lớn vẫn gửi được; thiết bị nhận giữ tệp trong bộ nhớ cho đến khi bạn lưu, nên video rất lớn còn tùy vào bộ nhớ của thiết bị đó."
+        ],
+        [
+          "Fizzdoc có miễn phí không?",
+          "Có, và sẽ luôn miễn phí: không cần đăng ký, không watermark, không giới hạn hằng ngày và không có gói trả phí. Fizzdoc là mã nguồn mở theo giấy phép Apache-2.0, nên ai cũng có thể tự chạy một bản sao của riêng mình."
+        ]
+      ],
+      "keywords": [
+        "gửi file từ điện thoại sang laptop",
+        "chuyển file android sang iphone",
+        "gửi file không cần internet",
+        "gửi file qua wifi không cần app",
+        "thay thế airdrop cho windows và android"
       ]
     }
   }
