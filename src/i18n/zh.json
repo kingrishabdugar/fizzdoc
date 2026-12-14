@@ -804,7 +804,9 @@
     "np.diagram": "图示",
     "np.divider": "分隔线",
     "np.linkAddress": "链接地址",
-    "np.done": "完成"
+    "np.done": "完成",
+    "ws.everyPages": "每个文件的页数",
+    "error.BAD_EVERY": "输入每个文件要有多少页，例如 10。"
   },
   "home": {
     "title": "Fizzdoc：免费PDF工具、照片编辑、抠图，无需上传",
@@ -923,14 +925,42 @@
       ]
     },
     "split-pdf-every-n-pages": {
-      "title": "Split PDF Every N Pages Free — Into Chunks, No Upload | Fizzdoc",
-      "description": "Split a PDF into files of 10 pages each, or any number you choose, in your browser. Download one ZIP. Nothing is uploaded. Free, no sign-up.",
+      "name": "每 N 页拆分 PDF",
+      "summary": "把 PDF 按每 10 页，或你选定的页数，切成多个文件。",
+      "action": "拆分 PDF",
+      "title": "每 N 页拆分 PDF 免费：均分成多个文件，无需上传 | Fizzdoc",
+      "description": "在浏览器里把 PDF 按每 10 页，或你选定的页数，拆成多个文件，并打包成一个 ZIP 下载。文件不会上传。免费使用，无需注册，开源透明，没有水印。手机和电脑上都能直接使用。",
+      "h1": "把 PDF 按每 N 页拆成多个文件",
+      "lede": "把很长的扫描件整理成小份：一份 60 页的 PDF 每 10 页拆分一次，会得到六个文件，按页码范围命名，全部放在一个 ZIP 里。",
+      "steps": [
+        "添加一个 PDF 文件。",
+        "输入每个文件要有多少页，例如 10。",
+        "点击“拆分 PDF”，然后下载 ZIP。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "这些文件叫什么名字？",
+          "每个文件都以原文件名加页码范围命名。所以把“scan.pdf”每 10 页拆分一次，会得到“scan-1-10.pdf”“scan-11-20.pdf”等，全部放在一个 ZIP 里。"
+        ],
+        [
+          "如果最后一个文件页数不够怎么办？",
+          "没问题：把 25 页的 PDF 每 10 页拆分一次，会得到 10 页、10 页和 5 页的文件。页面不会被重新渲染，所以质量不受影响。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
       "keywords": [
-        "split PDF every 10 pages",
-        "split PDF into chunks",
-        "split large PDF into smaller files",
-        "divide PDF into parts of equal pages",
-        "split PDF by page count free"
+        "PDF每10页拆分",
+        "PDF按页数平均拆分",
+        "大PDF拆成小文件",
+        "PDF按固定页数分割",
+        "按页数拆分PDF免费"
       ]
     },
     "rotate-pdf": {

@@ -802,7 +802,9 @@
     "vf.robot": "Robot",
     "vf.echo": "Yankı",
     "vf.muteOriginal": "Videonun kendi sesini kaldır",
-    "vm.meta": "Klipler: {n} · toplam {s} sn · {mb} MB"
+    "vm.meta": "Klipler: {n} · toplam {s} sn · {mb} MB",
+    "ws.everyPages": "Dosya başına sayfa",
+    "error.BAD_EVERY": "Her dosyada kaç sayfa olacağını yazın, örneğin 10."
   },
   "home": {
     "title": "Fizzdoc — Ücretsiz PDF Araçları, Fotoğraf Düzenleyici, Arka Plan Silme",
@@ -921,14 +923,42 @@
       ]
     },
     "split-pdf-every-n-pages": {
-      "title": "Split PDF Every N Pages Free — Into Chunks, No Upload | Fizzdoc",
-      "description": "Split a PDF into files of 10 pages each, or any number you choose, in your browser. Download one ZIP. Nothing is uploaded. Free, no sign-up.",
+      "name": "Her N sayfada bir PDF Böl",
+      "summary": "Bir PDF'i her biri 10 sayfalık dosyalara ya da seçtiğiniz sayıda sayfalık dosyalara bölün.",
+      "action": "PDF Böl",
+      "title": "Her N Sayfada Bir PDF Böl Ücretsiz: Parçalara, Yüklemesiz | Fizzdoc",
+      "description": "Tarayıcınızda bir PDF'i her biri 10 sayfalık dosyalara ya da seçtiğiniz sayıda sayfalık dosyalara bölün. Tek bir ZIP indirin. Yükleme yok. Ücretsiz.",
+      "h1": "PDF'i N sayfalık dosyalara bölün",
+      "lede": "Uzun bir taramayı derli toplu parçalara ayırın: 60 sayfalık bir PDF her 10 sayfada bölününce sayfa aralıklarıyla adlandırılmış altı dosya çıkar, hepsi tek bir ZIP içinde.",
+      "steps": [
+        "Bir PDF dosyası ekleyin.",
+        "Her dosyada kaç sayfa olacağını yazın, örneğin 10.",
+        "“PDF Böl”e tıklayın ve ZIP dosyasını indirin."
+      ],
+      "faq": [
+        [
+          "Dosyalarım herhangi bir yere yükleniyor mu?",
+          "Hayır. Fizzdoc, WebAssembly ve JavaScript'e derlenmiş açık kaynaklı motorları kullanarak işlemi tarayıcı sekmenizin içinde yapar. Dosyanız cihazınızdan okunur, yerel olarak işlenir ve sonuç doğrudan cihazınıza kaydedilir. Bunu kendiniz de kontrol edebilirsiniz: tarayıcınızın geliştirici araçlarını açın, Ağ (Network) sekmesine gidin ve bir işlem çalıştırın — hiçbir istek dosyanızı taşımaz."
+        ],
+        [
+          "Dosyaların adı ne olur?",
+          "Her dosya, orijinalin adı ve sayfa aralığıyla adlandırılır. Yani “scan.pdf” her 10 sayfada bölünürse “scan-1-10.pdf”, “scan-11-20.pdf” gibi adlar çıkar, hepsi tek bir ZIP içinde."
+        ],
+        [
+          "Son dosyada daha az sayfa olursa ne olur?",
+          "Sorun değil: 25 sayfalık bir PDF her 10 sayfada bölününce 10, 10 ve 5 sayfalık dosyalar çıkar. Hiçbir şey yeniden işlenmez, bu yüzden kalite aynı kalır."
+        ],
+        [
+          "Fizzdoc ücretsiz mi?",
+          "Evet, ve ücretsiz kalacak: kayıt yok, filigran yok, günlük limit yok, ücretli katman yok. Fizzdoc, Apache-2.0 lisansıyla açık kaynaktır, bu yüzden herkes kendi kopyasını çalıştırabilir."
+        ]
+      ],
       "keywords": [
-        "split PDF every 10 pages",
-        "split PDF into chunks",
-        "split large PDF into smaller files",
-        "divide PDF into parts of equal pages",
-        "split PDF by page count free"
+        "pdf her 10 sayfada bölme",
+        "pdf eşit parçalara bölme",
+        "büyük pdf'i küçük dosyalara bölme",
+        "pdf sayfa sayısına göre bölme",
+        "sayfa sayısına göre pdf bölme ücretsiz"
       ]
     },
     "rotate-pdf": {

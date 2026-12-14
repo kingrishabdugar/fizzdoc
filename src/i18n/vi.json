@@ -802,7 +802,9 @@
     "vf.robot": "Rô-bốt",
     "vf.echo": "Tiếng vang",
     "vf.muteOriginal": "Xóa âm thanh gốc của video",
-    "vm.meta": "Clip: {n} · tổng {s} giây · {mb} MB"
+    "vm.meta": "Clip: {n} · tổng {s} giây · {mb} MB",
+    "ws.everyPages": "Số trang mỗi tệp",
+    "error.BAD_EVERY": "Nhập số trang cho mỗi tệp, ví dụ 10."
   },
   "home": {
     "title": "Fizzdoc — Công cụ PDF, chỉnh sửa ảnh và xóa phông miễn phí",
@@ -921,14 +923,42 @@
       ]
     },
     "split-pdf-every-n-pages": {
-      "title": "Split PDF Every N Pages Free — Into Chunks, No Upload | Fizzdoc",
-      "description": "Split a PDF into files of 10 pages each, or any number you choose, in your browser. Download one ZIP. Nothing is uploaded. Free, no sign-up.",
+      "name": "Tách PDF mỗi N trang",
+      "summary": "Cắt một PDF thành các tệp 10 trang mỗi tệp, hoặc số trang tùy bạn chọn.",
+      "action": "Tách PDF",
+      "title": "Tách PDF Mỗi N Trang Miễn Phí: Chia Nhiều Phần | Fizzdoc",
+      "description": "Tách PDF thành các tệp 10 trang mỗi tệp, hoặc số trang tùy bạn chọn, ngay trong trình duyệt. Tải xuống một ZIP. Không tải lên gì cả. Miễn phí.",
+      "h1": "Tách PDF thành các tệp N trang",
+      "lede": "Biến một bản scan dài thành các phần gọn gàng: PDF 60 trang tách mỗi 10 trang cho ra sáu tệp, đặt tên theo khoảng trang, gói trong một ZIP.",
+      "steps": [
+        "Thêm một tệp PDF.",
+        "Nhập số trang cho mỗi tệp, ví dụ 10.",
+        "Bấm “Tách PDF” và tải xuống ZIP."
+      ],
+      "faq": [
+        [
+          "Tệp của tôi có được tải lên đâu không?",
+          "Không. Fizzdoc xử lý mọi thứ ngay trong tab trình duyệt của bạn, sử dụng các engine mã nguồn mở được biên dịch sang WebAssembly và JavaScript. Tệp của bạn được đọc từ thiết bị, xử lý cục bộ, rồi kết quả được lưu thẳng trở lại thiết bị. Bạn có thể tự kiểm chứng: mở công cụ dành cho nhà phát triển của trình duyệt, vào tab Network và thực hiện một thao tác — sẽ không có yêu cầu nào mang theo tệp của bạn."
+        ],
+        [
+          "Các tệp được đặt tên thế nào?",
+          "Mỗi tệp được đặt theo tên gốc kèm khoảng trang, nên “scan.pdf” tách mỗi 10 trang sẽ cho “scan-1-10.pdf”, “scan-11-20.pdf” và cứ thế, tất cả nằm trong một ZIP."
+        ],
+        [
+          "Nếu tệp cuối có ít trang hơn thì sao?",
+          "Không sao cả: PDF 25 trang tách mỗi 10 trang cho ra các tệp 10, 10 và 5 trang. Không có gì bị kết xuất lại, nên chất lượng không đổi."
+        ],
+        [
+          "Fizzdoc có miễn phí không?",
+          "Có, và sẽ luôn miễn phí: không cần đăng ký, không watermark, không giới hạn hằng ngày và không có gói trả phí. Fizzdoc là mã nguồn mở theo giấy phép Apache-2.0, nên ai cũng có thể tự chạy một bản sao của riêng mình."
+        ]
+      ],
       "keywords": [
-        "split PDF every 10 pages",
-        "split PDF into chunks",
-        "split large PDF into smaller files",
-        "divide PDF into parts of equal pages",
-        "split PDF by page count free"
+        "tách pdf mỗi 10 trang",
+        "chia pdf thành các phần bằng nhau",
+        "chia file pdf lớn thành nhiều file nhỏ",
+        "tách pdf theo số trang",
+        "tách pdf theo số trang miễn phí"
       ]
     },
     "rotate-pdf": {
