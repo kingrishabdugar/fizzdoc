@@ -14,11 +14,11 @@ test('FizzDrop connects two devices directly and sends a file and text', async (
   const offer = await a.locator('.drop-code-text').getAttribute('data-code');
   expect(offer).toMatch(/^[\w-]{100,300}$/);
 
-  // The second device opens the link from the QR code; the code leaves the address bar at once.
+  // The second device opens the link from the QR code. A link never connects by itself, and the
+  // code leaves the address bar as soon as the page reads it.
   await b.goto(`/drop/#j=${offer}`);
-  // A link never connects by itself, and the code leaves the address bar at once.
-  expect(new URL(b.url()).hash).toBe('');
   await expect(b.getByText('Connect to the device that showed this FizzDrop code?')).toBeVisible();
+  expect(new URL(b.url()).hash).toBe('');
   await b.getByRole('button', { name: 'Connect' }).click();
   await expect(b.getByText('Now show this code to the first device.')).toBeVisible();
   const answer = await b.locator('.drop-code-text').getAttribute('data-code');
