@@ -804,7 +804,56 @@
     "vf.muteOriginal": "Hapus suara asli video",
     "vm.meta": "Klip: {n} · total {s} dtk · {mb} MB",
     "ws.everyPages": "Halaman per file",
-    "error.BAD_EVERY": "Ketik jumlah halaman untuk setiap file, misalnya 10."
+    "error.BAD_EVERY": "Ketik jumlah halaman untuk setiap file, misalnya 10.",
+    "drop.how": "Kirim berkas dan teks antara dua perangkat di Wi-Fi atau hotspot yang sama. Keduanya terhubung langsung: tidak ada yang diunggah, dan tidak ada server di antaranya.",
+    "drop.start": "Kirim dari perangkat ini",
+    "drop.join": "Pindai kode FizzDrop",
+    "drop.sameWifi": "Kedua perangkat harus berada di Wi-Fi yang sama, atau salah satunya bisa menyalakan hotspot untuk yang lain. Tidak perlu aplikasi atau akun.",
+    "drop.preparing": "Menyiapkan…",
+    "drop.noNetwork": "Perangkat ini tidak terhubung ke jaringan. Sambungkan ke Wi-Fi atau hotspot lalu coba lagi.",
+    "drop.step1": "1. Di perangkat lain, pindai kode ini dengan kamera.",
+    "drop.step2": "2. Lalu pindai balik kode yang ditampilkannya.",
+    "drop.scanBack": "Pindai kode mereka",
+    "drop.scanFirst": "Arahkan kamera ke kode FizzDrop di perangkat lain.",
+    "drop.showBack": "Sekarang tunjukkan kode ini ke perangkat pertama.",
+    "drop.copyCode": "Salin kode",
+    "drop.pasteLabel": "Atau tempel kode",
+    "drop.connect": "Hubungkan",
+    "drop.cancel": "Batal",
+    "drop.badCode": "Itu bukan kode FizzDrop dari langkah ini. Mulai lagi di kedua perangkat.",
+    "drop.connecting": "Menghubungkan…",
+    "drop.noLink": "Perangkat tidak bisa saling terjangkau. Pastikan keduanya di Wi-Fi yang sama; beberapa jaringan kantor dan hotel memblokir ini, jadi hotspot ponsel paling andal.",
+    "drop.connected": "Terhubung.",
+    "drop.safety": "Kode keamanan:",
+    "drop.compare": "Pastikan kedua layar menampilkan kode keamanan yang sama.",
+    "drop.compareHint": "Jika kodenya cocok, kedua perangkat hanya berbicara satu sama lain. Jika tidak, mungkin ada orang lain yang memindai atau menukar kode: batalkan dan mulai lagi.",
+    "drop.match": "Kode cocok",
+    "drop.differ": "Tidak cocok",
+    "drop.waitOther": "Menunggu perangkat lain mengonfirmasi kode…",
+    "drop.linkAsk": "Hubungkan ke perangkat yang menampilkan kode FizzDrop ini?",
+    "drop.linkWarn": "Lanjutkan hanya jika Anda baru saja memindai kode di perangkat yang ada di depan Anda. Jangan pernah terhubung ke kode yang dikirim orang lain.",
+    "drop.accept": "Hubungkan",
+    "drop.sent": "Terkirim",
+    "drop.received": "Diterima",
+    "drop.waiting": "Menunggu perangkat lain menerima…",
+    "drop.declined": "Tidak diterima",
+    "drop.acceptFile": "Terima",
+    "drop.decline": "Tolak",
+    "drop.incoming": "Perangkat lain ingin mengirim “{name}”.",
+    "drop.gotFile": "Menerima “{name}”.",
+    "drop.gotText": "Menerima sebuah pesan.",
+    "drop.tooBig": "Terlalu besar untuk diterima di perangkat ini (batasnya {max}).",
+    "drop.protocol": "Perangkat lain mengirim sesuatu yang tidak terduga, jadi FizzDrop memutus koneksi demi keamanan Anda.",
+    "drop.chooseFiles": "Kirim berkas",
+    "drop.textLabel": "Ketik atau tempel teks atau tautan untuk dikirim",
+    "drop.sendText": "Kirim teks",
+    "drop.disconnect": "Putuskan",
+    "drop.transfers": "Terkirim dan diterima",
+    "drop.save": "Simpan",
+    "drop.copy": "Salin",
+    "drop.closed": "Perangkat lain terputus.",
+    "drop.qrLabel": "Kode koneksi FizzDrop",
+    "drop.beta": "Beta: FizzDrop masih dalam pengembangan, jadi mungkin belum berfungsi di beberapa perangkat atau jaringan."
   },
   "home": {
     "title": "Fizzdoc — Alat PDF, Editor Foto & Hapus Background Gratis",
@@ -4344,6 +4393,53 @@
         "notepad yang menyimpan otomatis",
         "editor teks online tanpa daftar",
         "tulis catatan dan simpan ke PDF"
+      ]
+    },
+    "drop": {
+      "name": "FizzDrop: Kirim Berkas ke Perangkat Terdekat",
+      "summary": "Kirim berkas dan teks langsung ke ponsel atau komputer lain di Wi-Fi yang sama. Tanpa aplikasi, tanpa unggahan.",
+      "action": "Kirim",
+      "title": "FizzDrop: Kirim Berkas Antar Perangkat, Tanpa Aplikasi | Fizzdoc",
+      "description": "Kirim berkas dan teks dari ponsel ke laptop, Android ke iPhone, lewat browser. Perangkat terhubung langsung via Wi-Fi. Gratis, tanpa aplikasi, tanpa unggahan.",
+      "h1": "FizzDrop: kirim berkas antara dua perangkat apa pun",
+      "lede": "Ponsel ke laptop, Android ke iPhone, Windows ke Mac. Pindai satu kode QR di setiap arah, lalu kedua perangkat terhubung langsung lewat Wi-Fi atau hotspot Anda, terenkripsi, tanpa server di antaranya dan tanpa aplikasi yang perlu dipasang.",
+      "steps": [
+        "Buka halaman ini di kedua perangkat, lalu klik “Kirim dari perangkat ini” di salah satunya.",
+        "Pindai kodenya dengan perangkat lain, lalu pindai kode yang ditampilkan perangkat itu.",
+        "Pilih berkas atau ketik teks di perangkat mana pun: langsung terkirim ke perangkat satunya."
+      ],
+      "faq": [
+        [
+          "Benarkah dikirim tanpa server?",
+          "Ya. Kedua kode QR membawa detail koneksi tiap perangkat, sehingga browser terhubung satu sama lain secara langsung lewat jaringan Anda. Berkas tidak pernah melewati Fizzdoc atau server mana pun, dan tidak ada yang perlu dimasuki dengan akun."
+        ],
+        [
+          "Apakah terenkripsi?",
+          "Ya. Browser mengenkripsi koneksi sendiri (WebRTC dengan DTLS). Sidik jari kuncinya dibawa di dalam kode QR, lewat kamera, sehingga tidak ada yang bisa menyelip di tengah; kedua layar menampilkan kode keamanan yang sama untuk memastikannya."
+        ],
+        [
+          "Apakah kedua perangkat harus di Wi-Fi yang sama?",
+          "Ya, atau di hotspot salah satu perangkat. Beberapa jaringan Wi-Fi kantor, sekolah, dan hotel mencegah perangkat saling melihat; hotspot ponsel selalu berfungsi, bahkan tanpa internet."
+        ],
+        [
+          "Perangkat apa saja yang didukung?",
+          "Ponsel, tablet, atau komputer apa pun dengan browser modern: Android, iPhone, iPad, Windows, Mac, dan Linux, dalam kombinasi apa pun. Tidak ada yang perlu dipasang."
+        ],
+        [
+          "Apakah ada batas ukuran?",
+          "Berkas dikirim per potongan, jadi berkas besar bisa dikirim; perangkat penerima menyimpan berkas di memori sampai Anda menyimpannya, jadi video yang sangat besar bergantung pada memori perangkat itu."
+        ],
+        [
+          "Apakah Fizzdoc gratis?",
+          "Ya, dan akan tetap gratis: tanpa daftar, tanpa watermark, tanpa batas harian, dan tanpa paket berbayar. Fizzdoc adalah open source di bawah lisensi Apache-2.0, jadi siapa pun bisa menjalankan salinannya sendiri."
+        ]
+      ],
+      "keywords": [
+        "kirim file dari hp ke laptop",
+        "transfer file android ke iphone",
+        "kirim file tanpa internet",
+        "kirim file lewat wifi tanpa aplikasi",
+        "alternatif airdrop untuk windows dan android"
       ]
     }
   }

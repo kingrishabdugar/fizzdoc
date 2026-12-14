@@ -210,7 +210,7 @@ On Windows, use `claude mcp add fizzdoc -- cmd /c npx -y fizzdoc-mcp`. Setup for
 Safe for bank statements, ID cards, payslips, medical records and client files, because:
 
 - **No uploads, ever.** There is no upload endpoint and no backend that could receive a file.
-- **The browser enforces it.** Every page ships a Content Security Policy (`connect-src 'self'`) that blocks connections to any other site.
+- **The browser enforces it.** Every page ships a Content Security Policy (`connect-src 'self'`) that blocks connections to any other site. The one deliberate exception is [FizzDrop](https://fizzdoc.com/drop/): when you pair two devices, it sends what you choose directly between them over your own network (WebRTC, encrypted), with no server in between.
 - **No account, no cookies, no analytics, no ads, no trackers.** The only things stored are your theme and whether you've seen the language tip.
 - **Nothing is kept.** Close the tab and your file, passwords and results are gone.
 

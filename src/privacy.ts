@@ -11,7 +11,7 @@ export const PRIVACY = {
   faq: [
     [
       'Are my files uploaded?',
-      'No. Every tool runs inside your browser tab, using engines compiled to WebAssembly and AI models that run on your device. Your file is read from your device, processed there and saved back to it. The page’s security policy (connect-src \'self\') only lets it talk to fizzdoc.com, which serves nothing but the website itself.',
+      'No. Every tool runs inside your browser tab, using engines compiled to WebAssembly and AI models that run on your device. Your file is read from your device, processed there and saved back to it. The page’s security policy (connect-src \'self\') only lets it talk to fizzdoc.com, which serves nothing but the website itself. The one exception is FizzDrop, and only when you use it: it sends what you choose straight to your other device over your own network, encrypted, with no server in between.',
     ],
     [
       'What does Fizzdoc collect about me?',

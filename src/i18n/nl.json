@@ -804,7 +804,56 @@
     "vf.muteOriginal": "Het eigen geluid van de video verwijderen",
     "vm.meta": "Clips: {n} · {s} s in totaal · {mb} MB",
     "ws.everyPages": "Pagina's per bestand",
-    "error.BAD_EVERY": "Typ hoeveel pagina's elk bestand moet hebben, bijvoorbeeld 10."
+    "error.BAD_EVERY": "Typ hoeveel pagina's elk bestand moet hebben, bijvoorbeeld 10.",
+    "drop.how": "Stuur bestanden en tekst tussen twee apparaten op hetzelfde wifi-netwerk of dezelfde hotspot. Ze verbinden direct: er wordt niets geüpload en er zit geen server tussen.",
+    "drop.start": "Verzenden vanaf dit apparaat",
+    "drop.join": "Een FizzDrop-code scannen",
+    "drop.sameWifi": "Beide apparaten moeten op hetzelfde wifi-netwerk zitten, of een van de twee zet een hotspot aan voor de ander. Geen app of account nodig.",
+    "drop.preparing": "Even voorbereiden…",
+    "drop.noNetwork": "Dit apparaat is niet verbonden met een netwerk. Maak verbinding met wifi of een hotspot en probeer het opnieuw.",
+    "drop.step1": "1. Scan op het andere apparaat deze code met de camera.",
+    "drop.step2": "2. Scan daarna de code die dat apparaat terugtoont.",
+    "drop.scanBack": "Code van het andere apparaat scannen",
+    "drop.scanFirst": "Richt de camera op de FizzDrop-code op het andere apparaat.",
+    "drop.showBack": "Laat nu deze code aan het eerste apparaat zien.",
+    "drop.copyCode": "Code kopiëren",
+    "drop.pasteLabel": "Of plak een code",
+    "drop.connect": "Verbinden",
+    "drop.cancel": "Annuleren",
+    "drop.badCode": "Dat is geen FizzDrop-code uit deze stap. Begin opnieuw op beide apparaten.",
+    "drop.connecting": "Verbinden…",
+    "drop.noLink": "De apparaten kunnen elkaar niet bereiken. Controleer of beide op hetzelfde wifi-netwerk zitten; sommige kantoor- en hotelnetwerken blokkeren dit, dus een hotspot van je telefoon werkt het best.",
+    "drop.connected": "Verbonden.",
+    "drop.safety": "Veiligheidscode:",
+    "drop.compare": "Controleer of beide schermen dezelfde veiligheidscode tonen.",
+    "drop.compareHint": "Als de codes overeenkomen, praten de twee apparaten alleen met elkaar. Zo niet, dan heeft iemand anders mogelijk een code gescand of verwisseld: annuleer en begin opnieuw.",
+    "drop.match": "Codes komen overeen",
+    "drop.differ": "Ze komen niet overeen",
+    "drop.waitOther": "Wachten tot het andere apparaat de codes bevestigt…",
+    "drop.linkAsk": "Verbinden met het apparaat dat deze FizzDrop-code liet zien?",
+    "drop.linkWarn": "Ga alleen verder als je de code net hebt gescand op een apparaat dat voor je ligt. Maak nooit verbinding met een code die iemand je heeft gestuurd.",
+    "drop.accept": "Verbinden",
+    "drop.sent": "Verzonden",
+    "drop.received": "Ontvangen",
+    "drop.waiting": "Wachten tot het andere apparaat het accepteert…",
+    "drop.declined": "Niet geaccepteerd",
+    "drop.acceptFile": "Accepteren",
+    "drop.decline": "Weigeren",
+    "drop.incoming": "Het andere apparaat wil “{name}” sturen.",
+    "drop.gotFile": "“{name}” ontvangen.",
+    "drop.gotText": "Bericht ontvangen.",
+    "drop.tooBig": "Te groot om op dit apparaat te ontvangen (de limiet is {max}).",
+    "drop.protocol": "Het andere apparaat stuurde iets onverwachts, dus FizzDrop heeft de verbinding verbroken om je te beschermen.",
+    "drop.chooseFiles": "Bestanden sturen",
+    "drop.textLabel": "Typ of plak tekst of een link om te sturen",
+    "drop.sendText": "Tekst sturen",
+    "drop.disconnect": "Verbinding verbreken",
+    "drop.transfers": "Verzonden en ontvangen",
+    "drop.save": "Opslaan",
+    "drop.copy": "Kopiëren",
+    "drop.closed": "Het andere apparaat heeft de verbinding verbroken.",
+    "drop.qrLabel": "FizzDrop-verbindingscode",
+    "drop.beta": "Bèta: FizzDrop is nog in ontwikkeling, dus op sommige apparaten of netwerken werkt het misschien nog niet."
   },
   "home": {
     "title": "Fizzdoc — Gratis PDF-tools, foto-editor en achtergrond verwijderen",
@@ -4344,6 +4393,53 @@
         "notitieblok dat automatisch opslaat",
         "online teksteditor zonder account",
         "notities schrijven en opslaan als PDF"
+      ]
+    },
+    "drop": {
+      "name": "FizzDrop: bestanden naar apparaten in de buurt sturen",
+      "summary": "Stuur bestanden en tekst direct naar een andere telefoon of computer op hetzelfde wifi-netwerk. Geen app, geen upload.",
+      "action": "Sturen",
+      "title": "FizzDrop: bestanden tussen apparaten sturen, gratis | Fizzdoc",
+      "description": "Stuur bestanden en tekst van telefoon naar laptop, van Android naar iPhone, in je browser. Directe verbinding via wifi. Gratis, zonder app of upload.",
+      "h1": "FizzDrop: stuur bestanden tussen twee willekeurige apparaten",
+      "lede": "Van telefoon naar laptop, van Android naar iPhone, van Windows naar Mac. Scan in elke richting één QR-code en de twee apparaten verbinden direct via je wifi of hotspot, versleuteld, zonder server ertussen en zonder app om te installeren.",
+      "steps": [
+        "Open deze pagina op beide apparaten en klik op een van de twee op “Verzenden vanaf dit apparaat”.",
+        "Scan de code ervan met het andere apparaat en scan daarna de code die dat apparaat terugtoont.",
+        "Kies bestanden of typ tekst op een van de twee: het gaat direct naar het andere."
+      ],
+      "faq": [
+        [
+          "Wordt het echt zonder server verzonden?",
+          "Ja. De twee QR-codes bevatten de verbindingsgegevens van elk apparaat, dus de browsers verbinden direct met elkaar via je netwerk. De bestanden komen nooit langs Fizzdoc of een andere server, en je hoeft nergens in te loggen."
+        ],
+        [
+          "Is het versleuteld?",
+          "Ja. De browsers versleutelen de verbinding zelf (WebRTC met DTLS). De vingerafdrukken van de sleutels reizen mee in de QR-codes, via de camera, zodat niemand ertussen kan komen; beide schermen tonen dezelfde veiligheidscode ter bevestiging."
+        ],
+        [
+          "Moeten beide apparaten op hetzelfde wifi-netwerk zitten?",
+          "Ja, of op de hotspot van een van de twee. Op sommige wifi-netwerken van kantoren, scholen en hotels kunnen apparaten elkaar niet zien; een telefoonhotspot werkt altijd, zelfs zonder internet."
+        ],
+        [
+          "Op welke apparaten werkt het?",
+          "Op elke telefoon, tablet of computer met een moderne browser: Android, iPhone, iPad, Windows, Mac en Linux, in elke combinatie. Niets om te installeren."
+        ],
+        [
+          "Is er een groottelimiet?",
+          "Bestanden gaan in stukken over, dus grote bestanden werken; het ontvangende apparaat houdt een bestand in het geheugen tot je het opslaat, dus zeer grote video’s hangen af van het geheugen van dat apparaat."
+        ],
+        [
+          "Is Fizzdoc gratis?",
+          "Ja, en het blijft gratis: geen account, geen watermerk, geen dagelijkse limiet en geen premium-abonnement. Fizzdoc is open source onder de Apache-2.0-licentie, dus iedereen kan zijn eigen versie draaien."
+        ]
+      ],
+      "keywords": [
+        "bestanden van telefoon naar laptop sturen",
+        "bestanden delen tussen android en iphone",
+        "bestanden versturen zonder internet",
+        "bestanden sturen via wifi zonder app",
+        "airdrop alternatief voor windows en android"
       ]
     }
   }

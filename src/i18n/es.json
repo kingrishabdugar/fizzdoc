@@ -804,7 +804,56 @@
     "vf.muteOriginal": "Quitar el sonido propio del video",
     "vm.meta": "Clips: {n} · {s} s en total · {mb} MB",
     "ws.everyPages": "Páginas por archivo",
-    "error.BAD_EVERY": "Escribe cuántas páginas debe tener cada archivo, por ejemplo 10."
+    "error.BAD_EVERY": "Escribe cuántas páginas debe tener cada archivo, por ejemplo 10.",
+    "drop.how": "Envía archivos y texto entre dos dispositivos con el mismo Wi-Fi o punto de acceso. Se conectan directamente: no se sube nada y no hay ningún servidor en medio.",
+    "drop.start": "Enviar desde este dispositivo",
+    "drop.join": "Escanear un código FizzDrop",
+    "drop.sameWifi": "Los dos dispositivos deben estar en el mismo Wi-Fi, o uno puede activar un punto de acceso para el otro. Sin app ni cuenta.",
+    "drop.preparing": "Preparando…",
+    "drop.noNetwork": "Este dispositivo no está conectado a ninguna red. Conéctate a un Wi-Fi o a un punto de acceso e inténtalo de nuevo.",
+    "drop.step1": "1. En el otro dispositivo, escanea este código con la cámara.",
+    "drop.step2": "2. Después escanea el código que te muestre.",
+    "drop.scanBack": "Escanear su código",
+    "drop.scanFirst": "Apunta la cámara al código FizzDrop del otro dispositivo.",
+    "drop.showBack": "Ahora muestra este código al primer dispositivo.",
+    "drop.copyCode": "Copiar código",
+    "drop.pasteLabel": "O pega un código",
+    "drop.connect": "Conectar",
+    "drop.cancel": "Cancelar",
+    "drop.badCode": "Ese no es un código FizzDrop de este paso. Empieza de nuevo en los dos dispositivos.",
+    "drop.connecting": "Conectando…",
+    "drop.noLink": "Los dispositivos no pueden verse entre sí. Comprueba que los dos estén en el mismo Wi-Fi; algunas redes de oficinas y hoteles lo bloquean, así que un punto de acceso del móvil funciona mejor.",
+    "drop.connected": "Conectado.",
+    "drop.safety": "Código de seguridad:",
+    "drop.compare": "Comprueba que las dos pantallas muestren el mismo código de seguridad.",
+    "drop.compareHint": "Si los códigos coinciden, los dos dispositivos hablan solo entre sí. Si no, puede que otra persona haya escaneado o cambiado un código: cancela y empieza de nuevo.",
+    "drop.match": "Los códigos coinciden",
+    "drop.differ": "No coinciden",
+    "drop.waitOther": "Esperando a que el otro dispositivo confirme los códigos…",
+    "drop.linkAsk": "¿Conectar con el dispositivo que mostró este código FizzDrop?",
+    "drop.linkWarn": "Continúa solo si acabas de escanear el código en un dispositivo que tienes delante. Nunca te conectes a un código que alguien te haya enviado.",
+    "drop.accept": "Conectar",
+    "drop.sent": "Enviado",
+    "drop.received": "Recibido",
+    "drop.waiting": "Esperando a que el otro dispositivo acepte…",
+    "drop.declined": "No aceptado",
+    "drop.acceptFile": "Aceptar",
+    "drop.decline": "Rechazar",
+    "drop.incoming": "El otro dispositivo quiere enviar “{name}”.",
+    "drop.gotFile": "Recibido “{name}”.",
+    "drop.gotText": "Mensaje recibido.",
+    "drop.tooBig": "Demasiado grande para recibirlo en este dispositivo (el límite es {max}).",
+    "drop.protocol": "El otro dispositivo envió algo inesperado, así que FizzDrop se desconectó para protegerte.",
+    "drop.chooseFiles": "Enviar archivos",
+    "drop.textLabel": "Escribe o pega un texto o un enlace para enviar",
+    "drop.sendText": "Enviar texto",
+    "drop.disconnect": "Desconectar",
+    "drop.transfers": "Enviados y recibidos",
+    "drop.save": "Guardar",
+    "drop.copy": "Copiar",
+    "drop.closed": "El otro dispositivo se desconectó.",
+    "drop.qrLabel": "Código de conexión de FizzDrop",
+    "drop.beta": "Beta: FizzDrop sigue en desarrollo, así que puede que aún no funcione en algunos dispositivos o redes."
   },
   "home": {
     "title": "Fizzdoc — Herramientas PDF, editor de fotos y quitar fondo gratis",
@@ -4344,6 +4393,53 @@
         "bloc de notas que se guarda solo",
         "editor de texto online sin registro",
         "escribir notas y guardar en PDF"
+      ]
+    },
+    "drop": {
+      "name": "FizzDrop: enviar archivos a dispositivos cercanos",
+      "summary": "Envía archivos y texto directamente a otro móvil u ordenador en el mismo Wi-Fi. Sin app, sin subidas.",
+      "action": "Enviar",
+      "title": "FizzDrop: envía archivos entre dispositivos gratis | Fizzdoc",
+      "description": "Envía archivos y texto del móvil al portátil, de Android a iPhone, desde el navegador. Conexión directa por Wi-Fi. Gratis, sin app y sin subir nada.",
+      "h1": "FizzDrop: envía archivos entre dos dispositivos cualesquiera",
+      "lede": "Del móvil al portátil, de Android a iPhone, de Windows a Mac. Escanea un código QR en cada sentido y los dos dispositivos se conectan directamente por tu Wi-Fi o punto de acceso, con cifrado, sin servidor en medio y sin instalar ninguna app.",
+      "steps": [
+        "Abre esta página en los dos dispositivos y haz clic en «Enviar desde este dispositivo» en uno de ellos.",
+        "Escanea su código con el otro dispositivo y después escanea el código que este te muestre.",
+        "Elige archivos o escribe texto en cualquiera de los dos: llega directamente al otro."
+      ],
+      "faq": [
+        [
+          "¿De verdad se envía sin servidor?",
+          "Sí. Los dos códigos QR llevan los datos de conexión de cada dispositivo, así que los navegadores se conectan directamente entre sí por tu red. Los archivos nunca pasan por Fizzdoc ni por ningún otro servidor, y no hay nada en lo que iniciar sesión."
+        ],
+        [
+          "¿Va cifrado?",
+          "Sí. Los navegadores cifran el enlace por sí mismos (WebRTC con DTLS). Las huellas de las claves viajan dentro de los códigos QR, por cámara, así que nadie puede colarse en medio; las dos pantallas muestran el mismo código de seguridad para confirmarlo."
+        ],
+        [
+          "¿Los dos dispositivos tienen que estar en el mismo Wi-Fi?",
+          "Sí, o en el punto de acceso de uno de ellos. Algunas redes Wi-Fi de oficinas, colegios y hoteles impiden que los dispositivos se vean; el punto de acceso del móvil siempre funciona, incluso sin internet."
+        ],
+        [
+          "¿En qué dispositivos funciona?",
+          "En cualquier móvil, tableta u ordenador con un navegador moderno: Android, iPhone, iPad, Windows, Mac y Linux, en cualquier combinación. No hay nada que instalar."
+        ],
+        [
+          "¿Hay un límite de tamaño?",
+          "Los archivos se envían en trozos, así que los grandes funcionan; el dispositivo receptor guarda el archivo en memoria hasta que lo guardas, por lo que los vídeos muy grandes dependen de la memoria de ese dispositivo."
+        ],
+        [
+          "¿Es gratis Fizzdoc?",
+          "Sí, y seguirá siendo gratis: sin registro, sin marca de agua, sin límite diario y sin plan premium. Fizzdoc es de código abierto bajo la licencia Apache-2.0, así que cualquiera puede ejecutar su propia copia."
+        ]
+      ],
+      "keywords": [
+        "enviar archivos del móvil al ordenador",
+        "pasar archivos de android a iphone",
+        "enviar archivos sin internet",
+        "enviar archivos por wifi sin app",
+        "alternativa a airdrop para windows y android"
       ]
     }
   }

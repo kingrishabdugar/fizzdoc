@@ -806,7 +806,56 @@
     "np.linkAddress": "链接地址",
     "np.done": "完成",
     "ws.everyPages": "每个文件的页数",
-    "error.BAD_EVERY": "输入每个文件要有多少页，例如 10。"
+    "error.BAD_EVERY": "输入每个文件要有多少页，例如 10。",
+    "drop.how": "在同一个 Wi-Fi 或热点下的两台设备之间发送文件和文字。两台设备直接相连：不上传任何内容，中间也没有服务器。",
+    "drop.start": "从这台设备发送",
+    "drop.join": "扫描 FizzDrop 码",
+    "drop.sameWifi": "两台设备要连接同一个 Wi-Fi，或者其中一台为另一台开启热点。不需要应用，也不需要账号。",
+    "drop.preparing": "正在准备…",
+    "drop.noNetwork": "这台设备没有连接网络。请连上 Wi-Fi 或热点后再试。",
+    "drop.step1": "1. 在另一台设备上，用摄像头扫描这个码。",
+    "drop.step2": "2. 然后扫描它显示出来的码。",
+    "drop.scanBack": "扫描对方的码",
+    "drop.scanFirst": "把摄像头对准另一台设备上的 FizzDrop 码。",
+    "drop.showBack": "现在把这个码给第一台设备看。",
+    "drop.copyCode": "复制码",
+    "drop.pasteLabel": "或者粘贴一个码",
+    "drop.connect": "连接",
+    "drop.cancel": "取消",
+    "drop.badCode": "这不是这一步的 FizzDrop 码。请在两台设备上重新开始。",
+    "drop.connecting": "正在连接…",
+    "drop.noLink": "两台设备无法互相找到。请检查两台是否连接同一个 Wi-Fi；有些办公室和酒店的网络会拦截这种连接，用手机热点最稳妥。",
+    "drop.connected": "已连接。",
+    "drop.safety": "安全码：",
+    "drop.compare": "请确认两个屏幕显示的安全码相同。",
+    "drop.compareHint": "如果两个码一致，说明这两台设备只在彼此通信。如果不一致，可能有人扫描或调换了码：请取消并重新开始。",
+    "drop.match": "码一致",
+    "drop.differ": "不一致",
+    "drop.waitOther": "正在等待另一台设备确认安全码…",
+    "drop.linkAsk": "要连接到显示这个 FizzDrop 码的设备吗？",
+    "drop.linkWarn": "只有在你刚刚扫描了眼前这台设备上的码时才继续。千万不要连接别人发给你的码。",
+    "drop.accept": "连接",
+    "drop.sent": "已发送",
+    "drop.received": "已接收",
+    "drop.waiting": "正在等待另一台设备接受…",
+    "drop.declined": "未被接受",
+    "drop.acceptFile": "接受",
+    "drop.decline": "拒绝",
+    "drop.incoming": "另一台设备想发送“{name}”。",
+    "drop.gotFile": "已收到“{name}”。",
+    "drop.gotText": "收到一条消息。",
+    "drop.tooBig": "文件太大，这台设备无法接收（上限为 {max}）。",
+    "drop.protocol": "另一台设备发来了异常内容，为了你的安全，FizzDrop 已断开连接。",
+    "drop.chooseFiles": "发送文件",
+    "drop.textLabel": "输入或粘贴要发送的文字或链接",
+    "drop.sendText": "发送文字",
+    "drop.disconnect": "断开连接",
+    "drop.transfers": "已发送和已接收",
+    "drop.save": "保存",
+    "drop.copy": "复制",
+    "drop.closed": "另一台设备已断开连接。",
+    "drop.qrLabel": "FizzDrop 连接码",
+    "drop.beta": "测试版：FizzDrop 仍在开发中，部分设备或网络可能暂时无法使用。"
   },
   "home": {
     "title": "Fizzdoc：免费PDF工具、照片编辑、抠图，无需上传",
@@ -4346,6 +4395,53 @@
         "自动保存的记事本",
         "免注册在线文本编辑器",
         "写笔记并保存为PDF"
+      ]
+    },
+    "drop": {
+      "name": "FizzDrop：向附近设备发送文件",
+      "summary": "在同一个 Wi-Fi 下，把文件和文字直接发到另一部手机或电脑。不用装应用，不用上传。",
+      "action": "发送",
+      "title": "FizzDrop：设备之间免费传文件，无需安装应用 | Fizzdoc",
+      "description": "在浏览器里把文件和文字从手机传到电脑，安卓传到 iPhone。两台设备通过 Wi-Fi 或热点直接相连，数据加密传输。免费，不用装应用，不用注册，也不会上传到任何服务器。",
+      "h1": "FizzDrop：在任意两台设备之间传文件",
+      "lede": "手机传电脑，安卓传 iPhone，Windows 传 Mac。双方各扫一次二维码，两台设备就会通过你的 Wi-Fi 或热点直接连接，全程加密，中间没有服务器，也不用安装应用。",
+      "steps": [
+        "在两台设备上都打开这个页面，并在其中一台上点击“从这台设备发送”。",
+        "用另一台设备扫描它的码，然后扫描那台设备显示出来的码。",
+        "在任意一台设备上选择文件或输入文字：内容会直接发到另一台。"
+      ],
+      "faq": [
+        [
+          "真的不经过服务器吗？",
+          "是的。两个二维码里带着各自设备的连接信息，所以浏览器会通过你的网络直接互相连接。文件不会经过 Fizzdoc 或任何其他服务器，也不需要登录。"
+        ],
+        [
+          "传输加密吗？",
+          "加密。浏览器自己对连接加密（WebRTC 搭配 DTLS）。密钥指纹放在二维码里，通过摄像头传递，所以没有人能插进来；两个屏幕会显示相同的安全码来确认这一点。"
+        ],
+        [
+          "两台设备必须连接同一个 Wi-Fi 吗？",
+          "是的，或者连接其中一台的热点。有些办公室、学校和酒店的 Wi-Fi 会让设备互相看不到；手机热点则始终可用，哪怕没有网络。"
+        ],
+        [
+          "哪些设备可以用？",
+          "任何带现代浏览器的手机、平板或电脑：Android、iPhone、iPad、Windows、Mac 和 Linux，任意搭配。不用安装任何东西。"
+        ],
+        [
+          "有大小限制吗？",
+          "文件是分块传输的，所以大文件也能传；接收设备在你保存之前会把文件放在内存里，因此特别大的视频要看那台设备有多少内存。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "手机传文件到电脑",
+        "安卓和苹果互传文件",
+        "没有网络传文件",
+        "不用软件通过wifi传文件",
+        "windows和安卓的airdrop替代"
       ]
     }
   }

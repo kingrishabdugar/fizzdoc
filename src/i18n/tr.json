@@ -804,7 +804,56 @@
     "vf.muteOriginal": "Videonun kendi sesini kaldır",
     "vm.meta": "Klipler: {n} · toplam {s} sn · {mb} MB",
     "ws.everyPages": "Dosya başına sayfa",
-    "error.BAD_EVERY": "Her dosyada kaç sayfa olacağını yazın, örneğin 10."
+    "error.BAD_EVERY": "Her dosyada kaç sayfa olacağını yazın, örneğin 10.",
+    "drop.how": "Aynı Wi-Fi veya hotspot üzerindeki iki cihaz arasında dosya ve metin gönderin. Doğrudan bağlanırlar: hiçbir şey yüklenmez ve aradaki bir sunucu yoktur.",
+    "drop.start": "Bu cihazdan gönder",
+    "drop.join": "FizzDrop kodunu tara",
+    "drop.sameWifi": "İki cihazın da aynı Wi-Fi’de olması gerekir ya da biri diğeri için hotspot açabilir. Uygulama veya hesap gerekmez.",
+    "drop.preparing": "Hazırlanıyor…",
+    "drop.noNetwork": "Bu cihaz bir ağa bağlı değil. Bir Wi-Fi veya hotspot’a bağlanıp tekrar deneyin.",
+    "drop.step1": "1. Diğer cihazda bu kodu kamerayla tarayın.",
+    "drop.step2": "2. Sonra onun gösterdiği kodu geri tarayın.",
+    "drop.scanBack": "Onların kodunu tara",
+    "drop.scanFirst": "Kamerayı diğer cihazdaki FizzDrop koduna tutun.",
+    "drop.showBack": "Şimdi bu kodu ilk cihaza gösterin.",
+    "drop.copyCode": "Kodu kopyala",
+    "drop.pasteLabel": "Ya da bir kod yapıştırın",
+    "drop.connect": "Bağlan",
+    "drop.cancel": "İptal",
+    "drop.badCode": "Bu, bu adımdan bir FizzDrop kodu değil. Her iki cihazda baştan başlayın.",
+    "drop.connecting": "Bağlanıyor…",
+    "drop.noLink": "Cihazlar birbirine ulaşamıyor. İkisinin de aynı Wi-Fi’de olduğunu kontrol edin; bazı ofis ve otel ağları bunu engeller, bu yüzden telefon hotspot’u en iyi sonucu verir.",
+    "drop.connected": "Bağlandı.",
+    "drop.safety": "Güvenlik kodu:",
+    "drop.compare": "İki ekranın da aynı güvenlik kodunu gösterdiğini kontrol edin.",
+    "drop.compareHint": "Kodlar eşleşiyorsa iki cihaz yalnızca birbiriyle konuşuyordur. Eşleşmiyorsa başka biri bir kodu taramış veya değiştirmiş olabilir: iptal edip baştan başlayın.",
+    "drop.match": "Kodlar eşleşiyor",
+    "drop.differ": "Eşleşmiyorlar",
+    "drop.waitOther": "Diğer cihazın kodları onaylaması bekleniyor…",
+    "drop.linkAsk": "Bu FizzDrop kodunu gösteren cihaza bağlanılsın mı?",
+    "drop.linkWarn": "Yalnızca kodu önünüzdeki bir cihazda az önce taradıysanız devam edin. Birinin size gönderdiği bir koda asla bağlanmayın.",
+    "drop.accept": "Bağlan",
+    "drop.sent": "Gönderildi",
+    "drop.received": "Alındı",
+    "drop.waiting": "Diğer cihazın kabul etmesi bekleniyor…",
+    "drop.declined": "Kabul edilmedi",
+    "drop.acceptFile": "Kabul et",
+    "drop.decline": "Reddet",
+    "drop.incoming": "Diğer cihaz “{name}” dosyasını göndermek istiyor.",
+    "drop.gotFile": "“{name}” alındı.",
+    "drop.gotText": "Bir mesaj alındı.",
+    "drop.tooBig": "Bu cihazda almak için çok büyük (sınır {max}).",
+    "drop.protocol": "Diğer cihaz beklenmedik bir şey gönderdi, bu yüzden FizzDrop güvenliğiniz için bağlantıyı kesti.",
+    "drop.chooseFiles": "Dosya gönder",
+    "drop.textLabel": "Göndermek için metin ya da bağlantı yazın veya yapıştırın",
+    "drop.sendText": "Metin gönder",
+    "drop.disconnect": "Bağlantıyı kes",
+    "drop.transfers": "Gönderilenler ve alınanlar",
+    "drop.save": "Kaydet",
+    "drop.copy": "Kopyala",
+    "drop.closed": "Diğer cihazın bağlantısı kesildi.",
+    "drop.qrLabel": "FizzDrop bağlantı kodu",
+    "drop.beta": "Beta: FizzDrop hâlâ geliştiriliyor, bu yüzden bazı cihazlarda veya ağlarda henüz çalışmayabilir."
   },
   "home": {
     "title": "Fizzdoc — Ücretsiz PDF Araçları, Fotoğraf Düzenleyici, Arka Plan Silme",
@@ -4344,6 +4393,53 @@
         "otomatik kaydeden not defteri",
         "üyeliksiz online metin editörü",
         "not yazıp PDF olarak kaydet"
+      ]
+    },
+    "drop": {
+      "name": "FizzDrop: Yakındaki Cihazlara Dosya Gönderin",
+      "summary": "Aynı Wi-Fi’deki başka bir telefona veya bilgisayara doğrudan dosya ve metin gönderin. Uygulama yok, yükleme yok.",
+      "action": "Gönder",
+      "title": "FizzDrop: Cihazlar Arası Dosya Gönderin, Uygulamasız | Fizzdoc",
+      "description": "Telefondan laptopa, Android’den iPhone’a dosya ve metni tarayıcıda gönderin. Cihazlar Wi-Fi üzerinden doğrudan bağlanır. Ücretsiz, uygulamasız, yükleme yok.",
+      "h1": "FizzDrop: iki cihaz arasında dosya gönderin",
+      "lede": "Telefondan laptopa, Android’den iPhone’a, Windows’tan Mac’e. Her yönde bir QR kod tarayın; iki cihaz Wi-Fi veya hotspot’unuz üzerinden doğrudan, şifreli olarak bağlanır. Arada sunucu yok, kurulacak uygulama yok.",
+      "steps": [
+        "Bu sayfayı iki cihazda da açın ve birinde “Bu cihazdan gönder”e tıklayın.",
+        "Kodunu diğer cihazla tarayın, sonra o cihazın geri gösterdiği kodu tarayın.",
+        "İki cihazdan birinde dosya seçin ya da metin yazın: doğrudan diğerine gider."
+      ],
+      "faq": [
+        [
+          "Gerçekten sunucusuz mu gönderiliyor?",
+          "Evet. İki QR kod her cihazın bağlantı bilgilerini taşır, böylece tarayıcılar ağınız üzerinden birbirine doğrudan bağlanır. Dosyalar Fizzdoc’a veya başka bir sunucuya hiç uğramaz ve giriş yapılacak bir şey yoktur."
+        ],
+        [
+          "Şifreli mi?",
+          "Evet. Tarayıcılar bağlantıyı kendileri şifreler (DTLS ile WebRTC). Anahtar parmak izleri QR kodların içinde, kamerayla taşınır; böylece kimse araya giremez. Her iki ekran da bunu doğrulayan aynı güvenlik kodunu gösterir."
+        ],
+        [
+          "İki cihaz da aynı Wi-Fi’de mi olmalı?",
+          "Evet, ya da cihazlardan birinin hotspot’unda. Bazı ofis, okul ve otel Wi-Fi ağları cihazların birbirini görmesini engeller; telefon hotspot’u internet olmasa bile her zaman çalışır."
+        ],
+        [
+          "Hangi cihazlarda çalışır?",
+          "Modern bir tarayıcısı olan her telefon, tablet veya bilgisayarda: Android, iPhone, iPad, Windows, Mac ve Linux, herhangi bir karışımda. Kurulacak bir şey yok."
+        ],
+        [
+          "Boyut sınırı var mı?",
+          "Dosyalar parçalar halinde aktarılır, bu yüzden büyük dosyalar çalışır; alıcı cihaz dosyayı siz kaydedene kadar bellekte tutar, bu nedenle çok büyük videolar o cihazın belleğine bağlıdır."
+        ],
+        [
+          "Fizzdoc ücretsiz mi?",
+          "Evet, ve ücretsiz kalacak: kayıt yok, filigran yok, günlük limit yok, ücretli katman yok. Fizzdoc, Apache-2.0 lisansıyla açık kaynaktır, bu yüzden herkes kendi kopyasını çalıştırabilir."
+        ]
+      ],
+      "keywords": [
+        "telefondan bilgisayara dosya gönderme",
+        "android iphone arası dosya aktarma",
+        "internetsiz dosya gönderme",
+        "uygulamasız wifi ile dosya gönderme",
+        "windows ve android için airdrop alternatifi"
       ]
     }
   }

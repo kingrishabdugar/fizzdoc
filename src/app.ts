@@ -5,6 +5,7 @@ import { setUpMine } from './mine';
 import { setUpSearch } from './search';
 import type { ErrorCode, Job, Op } from './engine/pdf';
 import type { LocalError, Output } from './engine/local';
+import { inputBudget } from './budget';
 import type { Theme } from './engine/mermaid';
 import type { FromWorker, ToWorker } from './engine/worker';
 import type { ToolOp } from './site';
@@ -36,14 +37,6 @@ const SUFFIX: Record<Op, string> = {
 
 const MiB = 1024 * 1024;
 
-/**
- * Largest combined input we start a job for. A policy, not a measurement: 128 MiB per GiB of
- * reported device memory, capped at 1 GiB (the engine's WASM heap tops out at 2 GiB).
- */
-function inputBudget() {
-  const gib = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
-  return gib ? Math.min(gib * 128, 1024) * MiB : 512 * MiB;
-}
 
 const formatSize = (bytes: number) =>
   bytes < MiB ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / MiB).toFixed(1)} MB`;
@@ -731,10 +724,12 @@ const op = document.body.dataset.tool as ToolOp | '';
 // The QR tools and Notepad start from typing or the camera, not a file, so they build their own page.
 const qr = document.getElementById('qr');
 const scanner = document.getElementById('qr-scan');
+const fizzdrop = document.getElementById('fizzdrop');
 const docScanner = document.getElementById('doc-scanner');
 const notepad = document.getElementById('notepad');
 if (qr) void import('./tools/qr').then(({ openQr }) => openQr(qr, { kind: qr.dataset.kind ?? '' }));
 else if (scanner) void import('./tools/qr-scan').then(({ openScanner }) => openScanner(scanner));
+else if (fizzdrop) void import('./tools/drop').then(({ openDrop }) => openDrop(fizzdrop));
 else if (docScanner) void import('./tools/doc-scanner').then(({ openDocScanner }) => openDocScanner(docScanner));
 else if (notepad) void import('./tools/notepad').then(({ openNotepad }) => openNotepad(notepad));
 else if (op) setUp(op);
