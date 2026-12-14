@@ -805,7 +805,6 @@
     "vm.meta": "Clips : {n} · {s} s au total · {mb} Mo",
     "ws.everyPages": "Pages par fichier",
     "error.BAD_EVERY": "Saisissez le nombre de pages que chaque fichier doit contenir, par exemple 10.",
-    "drop.how": "Envoyez des fichiers et du texte entre deux appareils connectés au même Wi-Fi ou partage de connexion. Ils se connectent directement : rien n’est téléversé et il n’y a aucun serveur entre les deux.",
     "drop.start": "Envoyer depuis cet appareil",
     "drop.join": "Scanner un code FizzDrop",
     "drop.sameWifi": "Les deux appareils doivent être sur le même Wi-Fi, ou l’un peut activer un partage de connexion pour l’autre. Aucune appli ni compte nécessaire.",

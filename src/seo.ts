@@ -6,6 +6,8 @@ import { LANGS, UI, fill, type Lang, type Strings, type UiKey } from './i18n.ts'
 import { ALTERNATIVES, ALTERNATIVES_HUB, type Alternative } from './alternatives.ts';
 import { PRIVACY } from './privacy.ts';
 import { FORMATS, HOME, SITE, TOOLS, type Format, type Tool, type ToolOp } from './site.ts';
+import { DROP_MARK } from './tools/drop-mark.ts';
+
 
 type ToolCopy = Pick<Tool, 'name' | 'summary' | 'action' | 'title' | 'description' | 'h1' | 'lede' | 'steps' | 'faq'>;
 type HomeCopy = Omit<typeof HOME, never>;
@@ -113,7 +115,7 @@ const ICON_PATHS: Record<ToolOp, string> = {
   'remove-bg': '<path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><circle cx="12" cy="9.5" r="2.8"/><path d="M7 18a5 5 0 0 1 10 0"/>',
   'photo-edit': '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
   qr: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/>',
-  fizzdrop: '<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/><circle cx="5" cy="5" r="1.5"/><circle cx="19" cy="5" r="1.5"/>',
+  fizzdrop: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
   'qr-scan': '<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/>',
   notepad: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/>',
   view: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',
@@ -556,7 +558,7 @@ ${faqHtml(c, home.faq)}`;
   return `
 <nav class="crumbs" aria-label="${esc(c.t('crumbs.label'))}"><a href="${c.link()}">${SITE.name}</a><span aria-hidden="true">/</span><a href="${c.link()}#${tool.format}">${esc(c.t('group.title', { format: c.t(`format.${tool.format}`) }))}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(tool.name)}</span></nav>
 <section class="hero hero-tool">
-  <span class="tool-mark" aria-hidden="true">${icon(tool.op)}</span>
+  ${tool.op === 'fizzdrop' ? `<p class="drop-brand" aria-hidden="true">${DROP_MARK}<span class="drop-word"><span>Fizz</span>Drop</span><span class="drop-beta-pill">Beta</span></p>` : `<span class="tool-mark" aria-hidden="true">${icon(tool.op)}</span>`}
   <h1>${esc(tool.h1)}</h1>
   <p class="lede">${esc(tool.lede)}</p>
   <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>${esc(c.t('tool.eyebrow'))}<span id="offline-badge" class="offline-badge" hidden> · ✓ ${esc(c.t('offline.badge'))}</span></p>

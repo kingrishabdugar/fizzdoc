@@ -1,45 +1,143 @@
-/* FizzDrop: one centred column, big QR codes, a list of what went each way. */
+/* FizzDrop: one centred column that feels like an app: radar, big Send and Receive, framed QR codes. */
 .drop-stage {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
-  gap: 14px;
+  gap: 16px;
   max-width: 560px;
   margin: 0 auto;
   text-align: center;
 }
 .drop-beta {
   margin: 0;
-  font-size: 0.9rem;
   color: var(--muted);
 }
-.drop-pill {
-  display: inline-block;
-  padding: 1px 8px;
-  border: 1px solid currentColor;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-.drop-lede {
-  margin: 0;
-  color: var(--muted);
+.drop-beta {
+  font-size: 0.85rem;
 }
 .drop-step {
-  margin: 8px 0 0;
-  font-weight: 600;
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
 }
+
+/* Focus moves to each new screen for screen readers; no ring for that, only for keyboard moves. */
+.drop-stage > [tabindex='-1']:focus { outline: none; }
+
+/* Home: the mark in the middle of expanding rings, then two big buttons. */
+.drop-radar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 220px;
+  height: 220px;
+}
+.drop-ring {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--fire);
+  border-radius: 50%;
+  opacity: 0;
+  animation: drop-ping 3s ease-out infinite;
+}
+.drop-ring:nth-child(2) { animation-delay: 1s; }
+.drop-ring:nth-child(3) { animation-delay: 2s; }
+.drop-core {
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+  border-radius: 32px;
+  background: radial-gradient(circle at 70% 25%, #3a1406, #0c0705 70%);
+  box-shadow: 0 16px 40px -12px rgb(234 88 12 / 0.55);
+}
+.drop-core .drop-mark {
+  width: 78px;
+  height: 78px;
+}
+@keyframes drop-ping {
+  from { transform: scale(0.4); opacity: 0.8; }
+  to { transform: scale(1); opacity: 0; }
+}
+.drop-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  width: 100%;
+}
+.drop-big {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 22px 12px 18px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.drop-big:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.drop-big.send {
+  border-color: transparent;
+  background: linear-gradient(135deg, #f97316, #c2410c);
+  color: #fff;
+}
+.drop-big-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--fire) 18%, transparent);
+  color: var(--fire);
+}
+.drop-big.send .drop-big-icon { background: rgb(255 255 255 / 0.2); color: #fff; }
+.drop-big-icon svg,
+.drop-zone-icon svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Progress bars across the top: pair, check, send. */
+.drop-steps { display: flex; gap: 6px; }
+.drop-steps i { width: 32px; height: 5px; border-radius: 5px; background: var(--line); }
+.drop-steps i.on { background: var(--fire); }
+
+/* QR codes sit on white with two orange corner brackets, like a viewfinder. */
+.drop-qr-frame {
+  position: relative;
+  padding: 16px;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: var(--shadow-md);
+}
+.drop-qr-frame::before,
+.drop-qr-frame::after {
+  content: '';
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border: 4px solid #f97316;
+}
+.drop-qr-frame::before { top: -7px; left: -7px; border-right: 0; border-bottom: 0; border-radius: 14px 0 0 0; }
+.drop-qr-frame::after { bottom: -7px; right: -7px; border-left: 0; border-top: 0; border-radius: 0 0 14px 0; }
 .drop-qr {
-  width: min(320px, 80vw);
+  display: block;
+  width: min(280px, 70vw);
   height: auto;
   image-rendering: pixelated;
-  border-radius: 12px;
-  box-shadow: var(--shadow-sm);
 }
 .drop-camera {
   width: min(420px, 90vw);
-  border-radius: 12px;
+  border-radius: 18px;
   background: #000;
 }
 .drop-code,
@@ -50,49 +148,86 @@
 }
 .drop-code-text {
   flex: 1;
+  min-width: 0;
   overflow: hidden;
   padding: 10px 12px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 12px;
   color: var(--faint);
   font: 0.75rem/1.4 ui-monospace, monospace;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.drop-paste input {
+.drop-paste input,
+.drop-text {
   flex: 1;
   min-width: 0;
-  padding: 10px 12px;
+  padding: 12px 14px;
   border: 1px solid var(--line-strong);
-  border-radius: 10px;
+  border-radius: 14px;
   background: var(--surface);
   color: var(--text);
   font: inherit;
 }
+.drop-text { width: 100%; resize: vertical; }
+
+/* The safety code: four big tiles. */
+.drop-safety-box { display: grid; gap: 10px; width: 100%; color: var(--muted); }
+.drop-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; background: none; padding: 0; }
+.drop-tiles span {
+  padding: 16px 0;
+  border-radius: 14px;
+  background: var(--surface-2);
+  color: var(--text);
+  font: 700 clamp(1.4rem, 5vw, 1.8rem) / 1 ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  letter-spacing: 0.04em;
+}
+
+/* Connected: a live dot, a big drop zone, then the list of what went each way. */
 .drop-linked {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
   margin: 0;
-  font-size: 1.05rem;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--surface-2);
+}
+.drop-live {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 4px rgb(34 197 94 / 0.25);
 }
 .drop-safety {
   padding: 2px 8px;
   border-radius: 6px;
   background: var(--surface);
-  font-size: 1.1rem;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.12em;
 }
-.drop-text {
+.drop-zone {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
   width: 100%;
-  padding: 10px 12px;
-  border: 1px solid var(--line-strong);
-  border-radius: 10px;
-  background: var(--surface);
+  padding: 28px 12px;
+  border: 2px dashed color-mix(in srgb, var(--fire) 60%, transparent);
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--fire) 8%, transparent);
   color: var(--text);
   font: inherit;
-  resize: vertical;
+  font-size: 1.05rem;
+  cursor: pointer;
 }
+.drop-zone:hover { background: color-mix(in srgb, var(--fire) 14%, transparent); }
+.drop-zone-icon { color: var(--fire); }
 .drop-list {
   display: grid;
-  gap: 8px;
+  gap: 10px;
   width: 100%;
   margin: 0;
   padding: 0;
@@ -106,16 +241,84 @@
   gap: 8px 12px;
   padding: 10px 12px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 16px;
 }
+.drop-type {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #71717a;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+.drop-type[data-kind='pdf'] { background: #e5322d; }
+.drop-type[data-kind='word'] { background: #2f6fdb; }
+.drop-type[data-kind='excel'] { background: #1d9a5b; }
+.drop-type[data-kind='powerpoint'] { background: #d24726; }
+.drop-type[data-kind='image'] { background: #7c3aed; }
+.drop-type[data-kind='audio'] { background: #db2777; }
+.drop-type[data-kind='video'] { background: #0f766e; }
 .drop-name {
-  flex: 1 1 200px;
+  flex: 1 1 160px;
+  font-weight: 600;
   overflow-wrap: anywhere;
 }
+.drop-meter { color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
 .drop-item progress {
   flex: 1 1 100%;
   height: 6px;
+  accent-color: #f97316;
 }
-.drop-item.done progress {
+.drop-item.done progress { display: none; }
+/* Text messages look like chat bubbles: yours on the right in fire orange. */
+.drop-message { max-width: 85%; border: 0; border-radius: 18px; background: var(--surface-2); }
+.drop-message .drop-name { font-weight: 400; }
+.drop-message.sent { justify-self: end; border-radius: 18px 18px 4px 18px; background: linear-gradient(135deg, #f97316, #c2410c); color: #fff; }
+.drop-message.received { justify-self: start; border-radius: 18px 18px 18px 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .drop-ring { animation: none; opacity: 0.3; }
+}
+
+/* While anything moves: sparks fly between the two devices, bars stripe, finished files pop. */
+.drop-beam {
+  position: relative;
   display: none;
+  width: 100%;
+  height: 26px;
+  overflow: hidden;
+}
+.drop-stage.busy .drop-beam { display: block; }
+.drop-beam i {
+  position: absolute;
+  top: 50%;
+  left: -20%;
+  width: 18%;
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, transparent, #fb923c, #fde047);
+  animation: drop-spark 1s linear infinite;
+}
+.drop-beam i:nth-child(2) { top: 25%; animation-delay: 0.33s; width: 12%; }
+.drop-beam i:nth-child(3) { top: 75%; animation-delay: 0.66s; width: 14%; }
+.drop-stage.incoming .drop-beam { transform: scaleX(-1); }
+@keyframes drop-spark { to { left: 110%; } }
+.drop-stage.busy .drop-live { animation: drop-blink 0.6s ease-in-out infinite; }
+@keyframes drop-blink { 50% { box-shadow: 0 0 0 7px rgb(34 197 94 / 0.15); } }
+.drop-item { animation: drop-in 0.35s ease-out; }
+@keyframes drop-in { from { opacity: 0; transform: translateY(-8px) scale(0.98); } }
+.drop-item progress::-webkit-progress-bar { border-radius: 6px; background: var(--line); }
+.drop-item progress::-webkit-progress-value {
+  border-radius: 6px;
+  background: repeating-linear-gradient(-45deg, #f97316 0 10px, #fb923c 10px 20px) 0 0 / 28px 100%;
+  animation: drop-stripes 0.6s linear infinite;
+}
+.drop-item progress::-moz-progress-bar { border-radius: 6px; background: #f97316; }
+@keyframes drop-stripes { to { background-position: 28px 0; } }
+.drop-item.done:not(.failed) .drop-type { animation: drop-pop 0.5s ease-out; }
+@keyframes drop-pop { 40% { transform: scale(1.25) rotate(-6deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .drop-beam i, .drop-item, .drop-item progress::-webkit-progress-value, .drop-type, .drop-live { animation: none !important; }
 }

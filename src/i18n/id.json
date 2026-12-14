@@ -805,7 +805,6 @@
     "vm.meta": "Klip: {n} · total {s} dtk · {mb} MB",
     "ws.everyPages": "Halaman per file",
     "error.BAD_EVERY": "Ketik jumlah halaman untuk setiap file, misalnya 10.",
-    "drop.how": "Kirim berkas dan teks antara dua perangkat di Wi-Fi atau hotspot yang sama. Keduanya terhubung langsung: tidak ada yang diunggah, dan tidak ada server di antaranya.",
     "drop.start": "Kirim dari perangkat ini",
     "drop.join": "Pindai kode FizzDrop",
     "drop.sameWifi": "Kedua perangkat harus berada di Wi-Fi yang sama, atau salah satunya bisa menyalakan hotspot untuk yang lain. Tidak perlu aplikasi atau akun.",

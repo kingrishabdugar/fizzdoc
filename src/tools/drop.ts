@@ -10,6 +10,7 @@ import { encode } from 'uqr';
 import { inputBudget } from '../budget';
 import { acceptAnswer, answerOffer, safetyCode, startOffer, type Ticket } from '../engine/p2p';
 import { t } from '../i18n';
+import { DROP_MARK } from './drop-mark';
 import './drop.css';
 
 const element = <K extends keyof HTMLElementTagNameMap>(tag: K, className = '', text = '') => {
@@ -20,7 +21,62 @@ const element = <K extends keyof HTMLElementTagNameMap>(tag: K, className = '', 
 };
 const button = (text: string, className = 'button') => Object.assign(element('button', className, text), { type: 'button' as const });
 
+/** Static markup from this file only (never from the other device). */
+const html = (className: string, markup: string) => Object.assign(element('span', className), { innerHTML: markup });
+const ARROW_UP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+const ARROW_DOWN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>';
+/** Three bars at the top: pair, check the code, send. */
+const steps = (done: number) => {
+  const bar = element('div', 'drop-steps');
+  bar.setAttribute('aria-hidden', 'true');
+  for (let i = 1; i <= 3; i++) bar.append(element('i', i <= done ? 'on' : ''));
+  return bar;
+};
+/** A coloured badge with the file's extension, in Fizzdoc's format colours. */
+const KINDS: [RegExp, string][] = [
+  [/^pdf$/, 'pdf'],
+  [/^(docx?|odt|rtf|txt|md)$/, 'word'],
+  [/^(xlsx?|ods|csv)$/, 'excel'],
+  [/^(pptx?|odp|key)$/, 'powerpoint'],
+  [/^(jpe?g|png|gif|webp|heic|avif|svg|bmp)$/, 'image'],
+  [/^(mp3|m4a|wav|ogg|opus|flac|aac)$/, 'audio'],
+  [/^(mp4|mov|webm|mkv|avi)$/, 'video'],
+];
+const badge = (name: string) => {
+  const ext = (/\.([a-z0-9]{1,5})$/i.exec(name)?.[1] ?? '').toLowerCase();
+  const node = element('span', 'drop-type', ext.slice(0, 4).toUpperCase() || '•');
+  node.dataset.kind = KINDS.find(([test]) => test.test(ext))?.[1] ?? 'other';
+  node.setAttribute('aria-hidden', 'true');
+  return node;
+};
+/** Network speed the way Wi-Fi is sold: megabits or gigabits per second. */
+const rate = (bytesPerSecond: number) => {
+  const bits = bytesPerSecond * 8;
+  return bits >= 1e9 ? `${(bits / 1e9).toFixed(2)} Gbps` : `${(bits / 1e6).toFixed(bits < 1e7 ? 1 : 0)} Mbps`;
+};
+/** "12.4 MB / 48 MB · 168 Mbps", updated at most a few times a second. */
+const meter = (total: number) => {
+  const node = element('span', 'drop-meter', size(total));
+  let last = 0; // when the text last changed
+  let lastDone = 0;
+  let speed = 0; // bytes a second, smoothed so the number doesn't jump around
+  return {
+    node,
+    update(done: number) {
+      const now = performance.now();
+      if (!last) return void ((last = now), (lastDone = done)); // the clock starts with the first bytes, not while waiting for Accept
+      if (done < total && now - last < 500) return;
+      const live = ((done - lastDone) * 1000) / (now - last);
+      speed = speed ? speed * 0.6 + live * 0.4 : live;
+      last = now;
+      lastDone = done;
+      node.textContent = done < total ? `${size(done)} / ${size(total)} · ${rate(speed)}` : size(total);
+    },
+  };
+};
+
 const CHUNK = 64 * 1024;
+const BLOCK = 4 * 1024 * 1024;
 const HIGH_WATER = 4 * 1024 * 1024;
 const MAX_TEXT = 100_000;
 const MAX_ROWS = 200;
@@ -57,7 +113,9 @@ function qrCanvas(text: string) {
   for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (data[y][x]) context.fillRect(x * scale, y * scale, scale, scale);
   canvas.setAttribute('role', 'img');
   canvas.setAttribute('aria-label', t('drop.qrLabel'));
-  return canvas;
+  const frame = element('div', 'drop-qr-frame');
+  frame.append(canvas);
+  return frame;
 }
 
 /** Reads QR codes from the camera until one is found or it is stopped. */
@@ -114,6 +172,7 @@ interface Incoming {
   received: number;
   row: HTMLLIElement;
   bar: HTMLProgressElement;
+  meter: ReturnType<typeof meter>;
 }
 
 export function openDrop(root: HTMLElement) {
@@ -197,13 +256,19 @@ export function openDrop(root: HTMLElement) {
   const cancelButton = () => Object.assign(button(t('drop.cancel')), { onclick: reset });
 
   function home() {
-    const start = button(t('drop.start'), 'button primary');
-    const join = button(t('drop.join'));
-    const actions = element('div', 'actions');
-    actions.append(start, join);
-    const beta = element('p', 'drop-beta', t('drop.beta'));
-    beta.prepend(element('span', 'drop-pill', 'Beta'), ' ');
-    show(beta, element('p', 'drop-lede', t('drop.how')), actions, element('p', 'note', t('drop.sameWifi')));
+    const big = (label: string, arrow: string, className: string) => {
+      const node = button('', `drop-big ${className}`);
+      node.append(html('drop-big-icon', arrow), element('span', '', label));
+      return node;
+    };
+    const start = big(t('drop.start'), ARROW_UP, 'send');
+    const join = big(t('drop.join'), ARROW_DOWN, 'receive');
+    const radar = element('div', 'drop-radar');
+    radar.setAttribute('aria-hidden', 'true');
+    radar.append(element('span', 'drop-ring'), element('span', 'drop-ring'), element('span', 'drop-ring'), html('drop-core', DROP_MARK));
+    const choices = element('div', 'drop-choices');
+    choices.append(start, join);
+    show(radar, choices, element('p', 'note', t('drop.sameWifi')), element('p', 'drop-beta', t('drop.beta')));
     say('');
     start.onclick = () => void host();
     join.onclick = joinByCamera;
@@ -232,6 +297,7 @@ export function openDrop(root: HTMLElement) {
     const actions = element('div', 'actions');
     actions.append(scan, cancelButton());
     show(
+      steps(1),
       element('p', 'drop-step', t('drop.step1')),
       qrCanvas(link),
       codeBox(started.code),
@@ -259,7 +325,7 @@ export function openDrop(root: HTMLElement) {
   function joinByCamera() {
     const cam = camera((text) => void join(codeFrom(text)));
     stopCamera = cam.stop;
-    show(element('p', 'drop-step', t('drop.scanFirst')), cam.video, pasteBox((code) => void join(code)), cancelButton());
+    show(steps(1), element('p', 'drop-step', t('drop.scanFirst')), cam.video, pasteBox((code) => void join(code)), cancelButton());
     void cam.start().then((ok) => ok || say(t('scan.noCamera')));
   }
 
@@ -269,7 +335,7 @@ export function openDrop(root: HTMLElement) {
     go.onclick = () => void join(code);
     const actions = element('div', 'actions');
     actions.append(go, cancelButton());
-    show(element('p', 'drop-step', t('drop.linkAsk')), element('p', 'note', t('drop.linkWarn')), actions);
+    show(steps(1), element('p', 'drop-step', t('drop.linkAsk')), element('p', 'note', t('drop.linkWarn')), actions);
   }
 
   async function join(code: string) {
@@ -284,7 +350,7 @@ export function openDrop(root: HTMLElement) {
     }
     if (mine !== session) return joined.pc.close();
     pc = joined.pc;
-    show(element('p', 'drop-step', t('drop.showBack')), qrCanvas(joined.code), codeBox(joined.code), cancelButton());
+    show(steps(1), element('p', 'drop-step', t('drop.showBack')), qrCanvas(joined.code), codeBox(joined.code), cancelButton());
     say('');
     watch(joined.pc, mine);
     const open = await joined.channel;
@@ -305,14 +371,16 @@ export function openDrop(root: HTMLElement) {
     // ---- Step 1: both people confirm the codes match; until then nothing else is accepted ----
     let iConfirmed = false;
     let theyConfirmed = false;
-    const shown = element('p', 'drop-safety-box');
-    shown.append(element('span', '', t('drop.safety')), element('code', 'drop-safety', code));
+    const shown = element('div', 'drop-safety-box');
+    const tiles = element('code', 'drop-safety drop-tiles');
+    code.split(' ').forEach((part, i) => tiles.append(...(i ? [' '] : []), element('span', '', part)));
+    shown.append(element('span', '', t('drop.safety')), tiles);
     const match = button(t('drop.match'), 'button primary');
     const differ = button(t('drop.differ'));
     differ.onclick = reset;
     const actions = element('div', 'actions');
     actions.append(match, differ);
-    show(element('p', 'drop-step', t('drop.compare')), shown, element('p', 'note', t('drop.compareHint')), actions);
+    show(steps(2), element('p', 'drop-step', t('drop.compare')), shown, element('p', 'note', t('drop.compareHint')), actions);
     say('');
     const ready = () => {
       if (iConfirmed && theyConfirmed) transfers();
@@ -335,7 +403,8 @@ export function openDrop(root: HTMLElement) {
     function transfers() {
       const files = Object.assign(element('input'), { type: 'file', multiple: true, hidden: true });
       files.setAttribute('aria-label', t('drop.chooseFiles'));
-      const choose = button(t('drop.chooseFiles'), 'button primary');
+      const choose = button('', 'drop-zone');
+      choose.append(html('drop-zone-icon', ARROW_UP), element('strong', '', t('drop.chooseFiles')));
       choose.onclick = () => files.click();
       const text = element('textarea', 'drop-text');
       text.rows = 2;
@@ -345,17 +414,28 @@ export function openDrop(root: HTMLElement) {
       const end = button(t('drop.disconnect'));
       end.onclick = reset;
       const buttons = element('div', 'actions');
-      buttons.append(choose, files, sendText, end);
+      buttons.append(sendText, end);
       const list = element('ol', 'drop-list');
       list.setAttribute('aria-label', t('drop.transfers'));
       list.setAttribute('aria-live', 'polite');
+      const beam = element('div', 'drop-beam');
+      beam.setAttribute('aria-hidden', 'true');
+      beam.append(element('i'), element('i'), element('i'));
+      let moving = 0;
+      /** Counts transfers in flight; the sparks fly while any are, in the direction of the last one. */
+      const busy = (step: 1 | -1, direction?: 'sent' | 'received') => {
+        moving = Math.max(0, moving + step);
+        stage.classList.toggle('busy', moving > 0);
+        if (direction) stage.classList.toggle('incoming', direction === 'received');
+      };
       const linked = element('p', 'drop-linked');
-      linked.append(element('strong', '', t('drop.connected')), document.createTextNode(` ${t('drop.safety')} `), element('code', 'drop-safety', code));
-      show(linked, text, buttons, list);
+      linked.append(element('span', 'drop-live'), element('strong', '', t('drop.connected')), document.createTextNode(` ${t('drop.safety')} `), element('code', 'drop-safety', code));
+      show(steps(3), linked, beam, choose, files, text, buttons, list);
       say('');
 
-      const row = (direction: 'sent' | 'received', label: string, total?: number) => {
-        const li = element('li', `drop-item ${direction}`);
+      const row = (direction: 'sent' | 'received', label: string, total?: number, file?: string) => {
+        const li = element('li', `drop-item ${direction}${file === undefined ? ' drop-message' : ''}`);
+        if (file !== undefined) li.append(badge(file));
         const name = element('span', 'drop-name');
         name.append(element('span', 'visually-hidden', `${t(direction === 'sent' ? 'drop.sent' : 'drop.received')}: `), document.createTextNode(label));
         name.id = `drop-${Math.random().toString(36).slice(2)}`;
@@ -390,7 +470,9 @@ export function openDrop(root: HTMLElement) {
       let queue = Promise.resolve();
       const sendFile = async (file: File) => {
         const id = nextId++;
-        const { li, bar } = row('sent', `${file.name} (${size(file.size)})`, file.size);
+        const { li, bar } = row('sent', file.name, file.size, file.name);
+        const sent = meter(file.size);
+        li.append(sent.node);
         li.append(element('span', 'drop-note', t('drop.waiting')));
         const yes = await new Promise<boolean>((resolve) => {
           answers.set(id, resolve);
@@ -398,12 +480,23 @@ export function openDrop(root: HTMLElement) {
         });
         li.querySelector('.drop-note')?.remove();
         if (!yes) return fail(li, t('drop.declined'));
-        for (let offset = 0; offset < file.size; offset += CHUNK) {
-          await drained();
-          if (link.readyState !== 'open') return fail(li, t('drop.closed'));
-          link.send(await file.slice(offset, offset + CHUNK).arrayBuffer());
-          bar.value = Math.min(file.size, offset + CHUNK);
+        busy(1, 'sent');
+        try {
+          // Read the file in big blocks (fewer disk round trips), send it in message-sized pieces.
+          for (let offset = 0; offset < file.size; offset += BLOCK) {
+            const block = new Uint8Array(await file.slice(offset, offset + BLOCK).arrayBuffer());
+            for (let at = 0; at < block.length; at += CHUNK) {
+              await drained();
+              if (link.readyState !== 'open') return fail(li, t('drop.closed'));
+              link.send(block.subarray(at, at + CHUNK));
+              bar.value = offset + Math.min(block.length, at + CHUNK);
+              sent.update(bar.value);
+            }
+          }
+        } finally {
+          busy(-1);
         }
+        sent.update(file.size);
         li.classList.add('done');
       };
       const enqueue = (list: Iterable<File>) => {
@@ -439,6 +532,7 @@ export function openDrop(root: HTMLElement) {
           incoming.parts.push(data);
           incoming.received += data.byteLength;
           incoming.bar.value = incoming.received;
+          incoming.meter.update(incoming.received);
           if (incoming.received === incoming.size) finished(incoming);
           return;
         }
@@ -467,7 +561,9 @@ export function openDrop(root: HTMLElement) {
       };
       /** An incoming file waits for Accept, and only fits if this device has the memory for it. */
       const offer = (id: number, name: string, total: number) => {
-        const { li, bar } = row('received', `${name} (${size(total)})`, total);
+        const { li, bar } = row('received', name, total, name);
+        const got = meter(total);
+        li.append(got.node);
         if (held + total > inputBudget()) {
           send({ t: 'no', id });
           return fail(li, t('drop.tooBig', { max: size(inputBudget()) }));
@@ -480,7 +576,8 @@ export function openDrop(root: HTMLElement) {
           yes.remove();
           no.remove();
           held += total;
-          incoming = { id, name, size: total, parts: [], received: 0, row: li, bar };
+          incoming = { id, name, size: total, parts: [], received: 0, row: li, bar, meter: got };
+          busy(1, 'received');
           send({ t: 'yes', id });
           if (total === 0) finished(incoming);
         };
@@ -493,6 +590,7 @@ export function openDrop(root: HTMLElement) {
       };
       function finished(file: Incoming) {
         incoming = undefined;
+        busy(-1);
         // Always a plain download: the other device can't make it open as a web page here.
         const url = URL.createObjectURL(new Blob(file.parts, { type: 'application/octet-stream' }));
         urls.push(url);
@@ -504,7 +602,10 @@ export function openDrop(root: HTMLElement) {
       }
       link.onclose = () => {
         if (own !== session) return;
-        if (incoming) fail(incoming.row, t('drop.closed'));
+        if (incoming) {
+          fail(incoming.row, t('drop.closed'));
+          busy(-1);
+        }
         incoming = undefined;
         say(t('drop.closed'));
       };

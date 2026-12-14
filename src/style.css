@@ -2510,3 +2510,69 @@ dialog p {
 .office-groups.single .tool-grid {
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
 }
+
+/* FizzDrop: its own fire colours and an animated logo instead of the usual tool icon. */
+[data-page='drop'] {
+  --accent: #ea580c;
+  --accent-2: #c2410c; /* darker end, so white button text stays readable (AA) */
+  --fire: light-dark(#c2410c, #fb923c);
+}
+.drop-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 8px;
+}
+.drop-brand .drop-mark {
+  width: 64px;
+  height: 64px;
+  filter: drop-shadow(0 0 14px rgb(251 146 60 / 0.55));
+  animation: drop-glow 2s ease-in-out infinite;
+}
+.drop-word {
+  font-size: clamp(2.6rem, 7vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+.drop-word span {
+  background: linear-gradient(90deg, #f43f5e, #fb923c, #fde047, #f43f5e) 0 0 / 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: drop-flow 4s linear infinite;
+}
+.drop-beta-pill {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #fde047, #fb923c);
+  color: #2a0d03;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  animation: drop-pulse 2.4s ease-in-out infinite;
+}
+[data-page='drop'] .hero-tool h1 {
+  font-size: clamp(1.5rem, 3.6vw, 2.2rem);
+  /* A fire-red streak races through the heading, letter by letter. */
+  background: linear-gradient(100deg, var(--text) 0 38%, #f43f5e 44%, #fb923c 48%, #fde047 50%, var(--text) 56%) 100% 0 / 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: drop-streak 2.2s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+}
+@keyframes drop-streak { to { background-position: 0 0; } }
+.drop-flame {
+  transform-box: fill-box;
+  transform-origin: 100% 0;
+  animation: drop-lick 0.45s ease-in-out infinite alternate;
+}
+@keyframes drop-glow { 50% { filter: drop-shadow(0 0 22px rgb(251 146 60 / 0.8)); } }
+@keyframes drop-flow { to { background-position: -200% 0; } }
+@keyframes drop-pulse { 50% { transform: scale(1.07); } }
+@keyframes drop-lick { to { transform: scale(1.12, 1.04); } }
+@media (prefers-reduced-motion: reduce) {
+  .drop-brand .drop-mark, .drop-word span, .drop-beta-pill, .drop-flame, [data-page='drop'] .hero-tool h1 { animation: none; }
+}

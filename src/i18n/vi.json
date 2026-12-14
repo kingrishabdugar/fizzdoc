@@ -805,7 +805,6 @@
     "vm.meta": "Clip: {n} · tổng {s} giây · {mb} MB",
     "ws.everyPages": "Số trang mỗi tệp",
     "error.BAD_EVERY": "Nhập số trang cho mỗi tệp, ví dụ 10.",
-    "drop.how": "Gửi tệp và văn bản giữa hai thiết bị trong cùng một mạng Wi-Fi hoặc điểm phát sóng. Hai thiết bị kết nối trực tiếp: không có gì được tải lên và không có máy chủ ở giữa.",
     "drop.start": "Gửi từ thiết bị này",
     "drop.join": "Quét mã FizzDrop",
     "drop.sameWifi": "Cả hai thiết bị phải dùng chung một mạng Wi-Fi, hoặc một thiết bị bật điểm phát sóng cho thiết bị kia. Không cần ứng dụng hay tài khoản.",
