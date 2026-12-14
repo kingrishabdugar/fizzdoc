@@ -852,7 +852,8 @@
     "drop.save": "Speichern",
     "drop.copy": "Kopieren",
     "drop.closed": "Das andere Gerät hat die Verbindung getrennt.",
-    "drop.qrLabel": "FizzDrop-Verbindungscode"
+    "drop.qrLabel": "FizzDrop-Verbindungscode",
+    "drop.beta": "Beta: FizzDrop ist noch in Entwicklung und funktioniert auf manchen Geräten oder in manchen Netzwerken eventuell noch nicht."
   },
   "home": {
     "title": "Fizzdoc — Kostenlose PDF-Tools, Fotoeditor & Hintergrund entfernen",

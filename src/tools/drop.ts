@@ -201,7 +201,9 @@ export function openDrop(root: HTMLElement) {
     const join = button(t('drop.join'));
     const actions = element('div', 'actions');
     actions.append(start, join);
-    show(element('p', 'drop-lede', t('drop.how')), actions, element('p', 'note', t('drop.sameWifi')));
+    const beta = element('p', 'drop-beta', t('drop.beta'));
+    beta.prepend(element('span', 'drop-pill', 'Beta'), ' ');
+    show(beta, element('p', 'drop-lede', t('drop.how')), actions, element('p', 'note', t('drop.sameWifi')));
     say('');
     start.onclick = () => void host();
     join.onclick = joinByCamera;

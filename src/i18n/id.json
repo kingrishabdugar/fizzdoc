@@ -852,7 +852,8 @@
     "drop.save": "Simpan",
     "drop.copy": "Salin",
     "drop.closed": "Perangkat lain terputus.",
-    "drop.qrLabel": "Kode koneksi FizzDrop"
+    "drop.qrLabel": "Kode koneksi FizzDrop",
+    "drop.beta": "Beta: FizzDrop masih dalam pengembangan, jadi mungkin belum berfungsi di beberapa perangkat atau jaringan."
   },
   "home": {
     "title": "Fizzdoc — Alat PDF, Editor Foto & Hapus Background Gratis",

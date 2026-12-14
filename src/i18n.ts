@@ -487,6 +487,7 @@ export const UI = {
   'drop.how': 'Send files and text between two devices on the same Wi-Fi or hotspot. They connect directly: nothing is uploaded, and there is no server in between.',
   'drop.start': 'Send from this device',
   'drop.join': 'Scan a FizzDrop code',
+  'drop.beta': 'Beta: FizzDrop is still in development, so some devices or networks may not work yet.',
   'drop.sameWifi': 'Both devices need to be on the same Wi-Fi, or one can turn on a hotspot for the other. No app or account needed.',
   'drop.preparing': 'Getting ready…',
   'drop.noNetwork': 'This device isn’t connected to a network. Join a Wi-Fi or hotspot and try again.',

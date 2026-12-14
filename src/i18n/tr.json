@@ -852,7 +852,8 @@
     "drop.save": "Kaydet",
     "drop.copy": "Kopyala",
     "drop.closed": "Diğer cihazın bağlantısı kesildi.",
-    "drop.qrLabel": "FizzDrop bağlantı kodu"
+    "drop.qrLabel": "FizzDrop bağlantı kodu",
+    "drop.beta": "Beta: FizzDrop hâlâ geliştiriliyor, bu yüzden bazı cihazlarda veya ağlarda henüz çalışmayabilir."
   },
   "home": {
     "title": "Fizzdoc — Ücretsiz PDF Araçları, Fotoğraf Düzenleyici, Arka Plan Silme",

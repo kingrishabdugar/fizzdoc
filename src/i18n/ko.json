@@ -854,7 +854,8 @@
     "drop.save": "저장",
     "drop.copy": "복사",
     "drop.closed": "다른 기기의 연결이 끊어졌어요.",
-    "drop.qrLabel": "FizzDrop 연결 코드"
+    "drop.qrLabel": "FizzDrop 연결 코드",
+    "drop.beta": "베타: FizzDrop은 아직 개발 중이라 일부 기기나 네트워크에서는 작동하지 않을 수 있어요."
   },
   "home": {
     "title": "Fizzdoc: 무료 PDF 도구, 사진 편집, 배경 제거. 업로드 없음",

@@ -852,7 +852,8 @@
     "drop.save": "Lưu",
     "drop.copy": "Sao chép",
     "drop.closed": "Thiết bị kia đã ngắt kết nối.",
-    "drop.qrLabel": "Mã kết nối FizzDrop"
+    "drop.qrLabel": "Mã kết nối FizzDrop",
+    "drop.beta": "Beta: FizzDrop vẫn đang được phát triển, nên có thể chưa hoạt động trên một số thiết bị hoặc mạng."
   },
   "home": {
     "title": "Fizzdoc — Công cụ PDF, chỉnh sửa ảnh và xóa phông miễn phí",

@@ -852,7 +852,8 @@
     "drop.save": "Zapisz",
     "drop.copy": "Kopiuj",
     "drop.closed": "Drugie urządzenie się rozłączyło.",
-    "drop.qrLabel": "Kod połączenia FizzDrop"
+    "drop.qrLabel": "Kod połączenia FizzDrop",
+    "drop.beta": "Beta: FizzDrop jest wciąż rozwijany, więc na niektórych urządzeniach lub w niektórych sieciach może jeszcze nie działać."
   },
   "home": {
     "title": "Fizzdoc — Darmowe narzędzia PDF, edytor zdjęć i usuwanie tła",

@@ -854,7 +854,8 @@
     "drop.save": "保存",
     "drop.copy": "复制",
     "drop.closed": "另一台设备已断开连接。",
-    "drop.qrLabel": "FizzDrop 连接码"
+    "drop.qrLabel": "FizzDrop 连接码",
+    "drop.beta": "测试版：FizzDrop 仍在开发中，部分设备或网络可能暂时无法使用。"
   },
   "home": {
     "title": "Fizzdoc：免费PDF工具、照片编辑、抠图，无需上传",

@@ -7,6 +7,21 @@
   margin: 0 auto;
   text-align: center;
 }
+.drop-beta {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.drop-pill {
+  display: inline-block;
+  padding: 1px 8px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
 .drop-lede {
   margin: 0;
   color: var(--muted);

@@ -852,7 +852,8 @@
     "drop.save": "Opslaan",
     "drop.copy": "Kopiëren",
     "drop.closed": "Het andere apparaat heeft de verbinding verbroken.",
-    "drop.qrLabel": "FizzDrop-verbindingscode"
+    "drop.qrLabel": "FizzDrop-verbindingscode",
+    "drop.beta": "Bèta: FizzDrop is nog in ontwikkeling, dus op sommige apparaten of netwerken werkt het misschien nog niet."
   },
   "home": {
     "title": "Fizzdoc — Gratis PDF-tools, foto-editor en achtergrond verwijderen",

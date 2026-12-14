@@ -852,7 +852,8 @@
     "drop.save": "Enregistrer",
     "drop.copy": "Copier",
     "drop.closed": "L’autre appareil s’est déconnecté.",
-    "drop.qrLabel": "Code de connexion FizzDrop"
+    "drop.qrLabel": "Code de connexion FizzDrop",
+    "drop.beta": "Bêta : FizzDrop est encore en développement, il peut donc ne pas fonctionner sur certains appareils ou réseaux."
   },
   "home": {
     "title": "Fizzdoc — Outils PDF, éditeur photo et suppression de fond gratuits",
