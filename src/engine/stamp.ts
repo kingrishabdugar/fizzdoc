@@ -127,3 +127,31 @@ export async function watermarkPdf(file: File, options: { text: string; opacity?
   }
   return save(pdf, `${baseName(file)}-watermarked.pdf`, `${pages.length} ${pages.length === 1 ? 'page' : 'pages'} watermarked`);
 }
+
+/** One stamp placement: page index (0-based) and box in displayed page points, top-left origin. */
+export interface StampPlacement { page: number; x: number; y: number; width: number; height: number }
+
+/** Adds a PNG/JPG image (logo, seal, signature) onto the given pages at fixed positions. */
+export async function addImageStamp(file: File, image: File, placements: StampPlacement[]): Promise<Output> {
+  if (!placements.length) throw new LocalError('NO_STAMP');
+  const bytes = new Uint8Array(await image.arrayBuffer());
+  const isPng = bytes[0] === 0x89 && bytes[1] === 0x50;
+  const isJpg = bytes[0] === 0xff && bytes[1] === 0xd8;
+  if (!isPng && !isJpg) throw new LocalError('BAD_IMAGE');
+  const pdf = await load(file);
+  const { degrees } = await import('pdf-lib');
+  const embedded = isPng ? await pdf.embedPng(bytes) : await pdf.embedJpg(bytes);
+  const pages = pdf.getPages();
+  for (const at of placements) {
+    const page = pages[at.page];
+    if (!page) continue;
+    const box = page.getCropBox();
+    const rotation = ((page.getRotation().angle % 360) + 360) % 360;
+    const sideways = rotation === 90 || rotation === 270;
+    const shownHeight = sideways ? box.width : box.height;
+    // Displayed top-left box -> displayed bottom-left point, then back into page coordinates.
+    const { x, y } = fromDisplayed(rotation, box, at.x, shownHeight - at.y - at.height);
+    page.drawImage(embedded, { x, y, width: at.width, height: at.height, rotate: degrees(rotation) });
+  }
+  return save(pdf, `${baseName(file)}-stamped.pdf`, `Stamp added to ${placements.length} ${placements.length === 1 ? 'page' : 'pages'}`);
+}
