@@ -1986,6 +1986,36 @@ TOOLS.push(
     ],
   },
   {
+    op: 'split',
+    format: 'pdf',
+    slug: 'split-pdf-every-n-pages',
+    name: 'Split PDF Every N Pages',
+    summary: 'Cut a PDF into files of 10 pages each, or any number you choose.',
+    action: 'Split PDF',
+    title: 'Split PDF Every N Pages Free — Into Chunks, No Upload | Fizzdoc',
+    description:
+      'Split a PDF into files of 10 pages each, or any number you choose, in your browser. Download one ZIP. Nothing is uploaded. Free, no sign-up.',
+    h1: 'Split a PDF into files of N pages',
+    lede: 'Turn a long scan into tidy chunks: a 60-page PDF split every 10 pages gives six files, named by their page ranges, in one ZIP.',
+    steps: [
+      'Add one PDF file.',
+      'Type how many pages each file should have, for example 10.',
+      'Click “Split PDF” and download the ZIP.',
+    ],
+    faq: [
+      PRIVACY_FAQ[0],
+      [
+        'What are the files called?',
+        'Each file is named after the original with its page range, so “scan.pdf” split every 10 pages gives “scan-1-10.pdf”, “scan-11-20.pdf” and so on, all inside one ZIP.',
+      ],
+      [
+        'What if the last file has fewer pages?',
+        'That is fine: a 25-page PDF split every 10 pages gives files of 10, 10 and 5 pages. Nothing is re-rendered, so quality is untouched.',
+      ],
+      PRIVACY_FAQ[1],
+    ],
+  },
+  {
     op: 'jpg-to-pdf',
     format: 'pdf',
     slug: 'png-to-pdf',
@@ -2444,6 +2474,13 @@ const KEYWORDS: Record<string, string[]> = {
     'split a large PDF into parts',
     'cut PDF pages online free',
     'split PDF without software'
+  ],
+  'split-pdf-every-n-pages': [
+    'split PDF every 10 pages',
+    'split PDF into chunks',
+    'split large PDF into smaller files',
+    'divide PDF into parts of equal pages',
+    'split PDF by page count free'
   ],
   'rotate-pdf': [
     'rotate PDF and save',

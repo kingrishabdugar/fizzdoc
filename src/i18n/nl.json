@@ -802,7 +802,9 @@
     "vf.robot": "Robot",
     "vf.echo": "Echo",
     "vf.muteOriginal": "Het eigen geluid van de video verwijderen",
-    "vm.meta": "Clips: {n} · {s} s in totaal · {mb} MB"
+    "vm.meta": "Clips: {n} · {s} s in totaal · {mb} MB",
+    "ws.everyPages": "Pagina's per bestand",
+    "error.BAD_EVERY": "Typ hoeveel pagina's elk bestand moet hebben, bijvoorbeeld 10."
   },
   "home": {
     "title": "Fizzdoc — Gratis PDF-tools, foto-editor en achtergrond verwijderen",
@@ -918,6 +920,45 @@
         "grote pdf opsplitsen",
         "pdf pagina's knippen gratis",
         "pdf splitsen zonder adobe"
+      ]
+    },
+    "split-pdf-every-n-pages": {
+      "name": "PDF splitsen om de N pagina’s",
+      "summary": "Knip een PDF in bestanden van 10 pagina's elk, of het aantal dat je kiest.",
+      "action": "PDF splitsen",
+      "title": "PDF Splitsen om de N Pagina's Gratis: In Delen, Geen Upload | Fizzdoc",
+      "description": "Splits een PDF in je browser in bestanden van 10 pagina's elk, of het aantal dat je kiest. Download één ZIP. Er wordt niets geüpload. Gratis.",
+      "h1": "Een PDF splitsen in bestanden van N pagina's",
+      "lede": "Maak van een lange scan nette delen: een PDF van 60 pagina's, gesplitst om de 10 pagina's, levert zes bestanden op, benoemd naar hun paginabereik, in één ZIP.",
+      "steps": [
+        "Voeg één PDF-bestand toe.",
+        "Typ hoeveel pagina's elk bestand moet hebben, bijvoorbeeld 10.",
+        "Klik op “PDF splitsen” en download de ZIP."
+      ],
+      "faq": [
+        [
+          "Worden mijn bestanden ergens geüpload?",
+          "Nee. Fizzdoc doet het werk in je browsertab, met opensource-engines die zijn gecompileerd naar WebAssembly en JavaScript. Je bestand wordt van je apparaat gelezen, lokaal verwerkt, en het resultaat wordt direct weer op je apparaat opgeslagen. Je kunt dit zelf controleren: open de ontwikkelaarstools van je browser, ga naar het tabblad Netwerk en voer een taak uit — er wordt geen enkel verzoek met je bestand verstuurd."
+        ],
+        [
+          "Hoe heten de bestanden?",
+          "Elk bestand krijgt de naam van het origineel met zijn paginabereik. “scan.pdf” gesplitst om de 10 pagina’s geeft dus “scan-1-10.pdf”, “scan-11-20.pdf” enzovoort, allemaal in één ZIP."
+        ],
+        [
+          "Wat als het laatste bestand minder pagina's heeft?",
+          "Dat is prima: een PDF van 25 pagina's, gesplitst om de 10 pagina's, geeft bestanden van 10, 10 en 5 pagina's. Er wordt niets opnieuw gerenderd, dus de kwaliteit blijft gelijk."
+        ],
+        [
+          "Is Fizzdoc gratis?",
+          "Ja, en het blijft gratis: geen account, geen watermerk, geen dagelijkse limiet en geen premium-abonnement. Fizzdoc is open source onder de Apache-2.0-licentie, dus iedereen kan zijn eigen versie draaien."
+        ]
+      ],
+      "keywords": [
+        "pdf splitsen om de 10 pagina's",
+        "pdf in gelijke delen splitsen",
+        "grote pdf opsplitsen in kleinere bestanden",
+        "pdf splitsen op aantal pagina's",
+        "pdf splitsen per aantal pagina's gratis"
       ]
     },
     "rotate-pdf": {

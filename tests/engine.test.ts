@@ -125,6 +125,21 @@ describe('split and delete', () => {
     const result = await run(['mixed'], { op: 'split', pages: '2-10' });
     expect(result.pageCount).toBe(2);
   });
+
+  it('splits every N pages into parts named by their range', async () => {
+    const doc = await PDFDocument.create();
+    for (let i = 0; i < 7; i++) doc.addPage();
+    const result = await run([await doc.save()], { op: 'split', every: 3 });
+    expect(result.parts?.map((part) => part.name)).toEqual(['1-3.pdf', '4-6.pdf', '7-7.pdf']);
+    const counts = await Promise.all(result.parts!.map(async (part) => (await inspect(part.bytes)).pages));
+    expect(counts).toEqual([3, 3, 1]);
+    const whole = await run(['mixed'], { op: 'split', every: 10 });
+    expect(whole.parts?.map((part) => part.name)).toEqual(['1-3.pdf']);
+  });
+
+  it('rejects a pages-per-file count below one', async () => {
+    expect(await code(run(['mixed'], { op: 'split', every: 0 }))).toBe('BAD_EVERY');
+  });
 });
 
 describe('rotate', () => {

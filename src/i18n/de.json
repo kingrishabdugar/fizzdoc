@@ -802,7 +802,9 @@
     "vf.robot": "Roboter",
     "vf.echo": "Echo",
     "vf.muteOriginal": "Originalton des Videos entfernen",
-    "vm.meta": "Clips: {n} · insgesamt {s} s · {mb} MB"
+    "vm.meta": "Clips: {n} · insgesamt {s} s · {mb} MB",
+    "ws.everyPages": "Seiten pro Datei",
+    "error.BAD_EVERY": "Eingeben, wie viele Seiten jede Datei haben soll, zum Beispiel 10."
   },
   "home": {
     "title": "Fizzdoc — Kostenlose PDF-Tools, Fotoeditor & Hintergrund entfernen",
@@ -918,6 +920,45 @@
         "großes pdf in mehrere teile aufteilen",
         "pdf seiten online kostenlos trennen",
         "pdf teilen ohne Adobe"
+      ]
+    },
+    "split-pdf-every-n-pages": {
+      "name": "PDF alle N Seiten teilen",
+      "summary": "Teilen Sie ein PDF in Dateien mit je 10 Seiten oder einer Zahl Ihrer Wahl.",
+      "action": "PDF teilen",
+      "title": "PDF Alle N Seiten Teilen Kostenlos: In Teile, Ohne Upload | Fizzdoc",
+      "description": "Teilen Sie ein PDF im Browser in Dateien mit je 10 Seiten oder einer Zahl Ihrer Wahl. Eine ZIP-Datei zum Download. Nichts wird hochgeladen. Kostenlos.",
+      "h1": "Ein PDF in Dateien mit je N Seiten teilen",
+      "lede": "Machen Sie aus einem langen Scan übersichtliche Teile: Ein PDF mit 60 Seiten, alle 10 Seiten geteilt, ergibt sechs Dateien, benannt nach ihrem Seitenbereich, in einer ZIP-Datei.",
+      "steps": [
+        "Eine PDF-Datei hinzufügen.",
+        "Eingeben, wie viele Seiten jede Datei haben soll, zum Beispiel 10.",
+        "Auf „PDF teilen“ klicken und die ZIP-Datei herunterladen."
+      ],
+      "faq": [
+        [
+          "Werden meine Dateien irgendwohin hochgeladen?",
+          "Nein. Fizzdoc erledigt die Arbeit direkt in Ihrem Browser-Tab, mit Open-Source-Engines, die zu WebAssembly und JavaScript kompiliert sind. Ihre Datei wird von Ihrem Gerät gelesen, lokal verarbeitet, und das Ergebnis wird direkt wieder auf Ihrem Gerät gespeichert. Sie können das selbst überprüfen: Öffnen Sie die Entwicklertools Ihres Browsers, wechseln Sie zum Netzwerk-Tab und führen Sie einen Vorgang aus — keine Anfrage enthält Ihre Datei."
+        ],
+        [
+          "Wie heißen die Dateien?",
+          "Jede Datei trägt den Namen des Originals mit ihrem Seitenbereich. „scan.pdf“, alle 10 Seiten geteilt, ergibt also „scan-1-10.pdf“, „scan-11-20.pdf“ und so weiter, alle in einer ZIP-Datei."
+        ],
+        [
+          "Was, wenn die letzte Datei weniger Seiten hat?",
+          "Das ist in Ordnung: Ein PDF mit 25 Seiten, alle 10 Seiten geteilt, ergibt Dateien mit 10, 10 und 5 Seiten. Es wird nichts neu gerendert, die Qualität bleibt also unverändert."
+        ],
+        [
+          "Ist Fizzdoc kostenlos?",
+          "Ja, und das bleibt so: keine Anmeldung, kein Wasserzeichen, kein Tageslimit und keine Premium-Stufe. Fizzdoc ist Open Source unter der Apache-2.0-Lizenz, sodass jeder seine eigene Kopie betreiben kann."
+        ]
+      ],
+      "keywords": [
+        "pdf alle 10 seiten teilen",
+        "pdf in gleich große teile aufteilen",
+        "großes pdf in kleinere dateien teilen",
+        "pdf nach seitenzahl aufteilen",
+        "pdf nach seitenanzahl teilen kostenlos"
       ]
     },
     "rotate-pdf": {

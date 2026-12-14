@@ -482,8 +482,9 @@ function setUp(op: ToolOp) {
       return;
     }
     if (message.type !== 'done') return;
-    const pageLabel = message.pageCount === 1 ? 'page' : 'pages';
-    show(message.output, `${files[0].name.replace(/\.pdf$/i, '')}-${SUFFIX[op as Op]}.pdf`, `${message.pageCount} ${pageLabel}`);
+    const base = files[0].name.replace(/\.pdf$/i, '');
+    if (message.fileCount) show(message.output, `${base}-split.zip`, `${message.fileCount} ${message.fileCount === 1 ? 'file' : 'files'}`);
+    else show(message.output, `${base}-${SUFFIX[op as Op]}.pdf`, `${message.pageCount} ${message.pageCount === 1 ? 'page' : 'pages'}`);
     warnings.replaceChildren(
       ...message.warnings.map((code) => {
         const item = document.createElement('li');
@@ -652,6 +653,7 @@ function setUp(op: ToolOp) {
     const job: Job = {
       op: op as Op,
       pages: pages?.value,
+      every: options().every === undefined ? undefined : Number(options().every),
       angle: angle ? (Number(angle.value) as Job['angle']) : undefined,
       password: newPassword?.value,
     };

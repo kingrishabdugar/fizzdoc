@@ -802,7 +802,9 @@
     "vf.robot": "Robot",
     "vf.echo": "Echo",
     "vf.muteOriginal": "Usuń oryginalny dźwięk wideo",
-    "vm.meta": "Klipy: {n} · razem {s} s · {mb} MB"
+    "vm.meta": "Klipy: {n} · razem {s} s · {mb} MB",
+    "ws.everyPages": "Stron na plik",
+    "error.BAD_EVERY": "Wpisz, ile stron ma mieć każdy plik, na przykład 10."
   },
   "home": {
     "title": "Fizzdoc — Darmowe narzędzia PDF, edytor zdjęć i usuwanie tła",
@@ -918,6 +920,45 @@
         "podziel duży pdf na części",
         "wytnij strony pdf online za darmo",
         "podziel pdf bez adobe"
+      ]
+    },
+    "split-pdf-every-n-pages": {
+      "name": "Podziel PDF co N stron",
+      "summary": "Potnij PDF na pliki po 10 stron każdy albo po dowolnej liczbie stron.",
+      "action": "Podziel PDF",
+      "title": "Podziel PDF co N Stron za Darmo: Na Części, Bez Wysyłania | Fizzdoc",
+      "description": "Podziel PDF w przeglądarce na pliki po 10 stron albo po dowolnej liczbie stron. Pobierz jeden ZIP. Nic nie jest wysyłane. Za darmo, bez rejestracji.",
+      "h1": "Podziel PDF na pliki po N stron",
+      "lede": "Zamień długi skan w uporządkowane części: PDF z 60 stronami podzielony co 10 stron daje sześć plików, nazwanych według zakresu stron, w jednym ZIP.",
+      "steps": [
+        "Dodaj jeden plik PDF.",
+        "Wpisz, ile stron ma mieć każdy plik, na przykład 10.",
+        "Kliknij „Podziel PDF” i pobierz ZIP."
+      ],
+      "faq": [
+        [
+          "Czy moje pliki są gdzieś przesyłane?",
+          "Nie. Fizzdoc wykonuje całą pracę w karcie przeglądarki, korzystając z otwartoźródłowych silników skompilowanych do WebAssembly i JavaScript. Twój plik jest odczytywany z urządzenia, przetwarzany lokalnie, a wynik trafia od razu z powrotem na Twoje urządzenie. Możesz to sam sprawdzić: otwórz narzędzia deweloperskie przeglądarki, przejdź do zakładki Sieć i uruchom zadanie — żadne żądanie nie przenosi Twojego pliku."
+        ],
+        [
+          "Jak nazywają się pliki?",
+          "Każdy plik dostaje nazwę oryginału z zakresem stron, więc „scan.pdf” podzielony co 10 stron daje „scan-1-10.pdf”, „scan-11-20.pdf” i tak dalej, wszystko w jednym ZIP."
+        ],
+        [
+          "Co jeśli ostatni plik ma mniej stron?",
+          "To nie problem: PDF z 25 stronami podzielony co 10 stron daje pliki po 10, 10 i 5 stron. Nic nie jest renderowane ponownie, więc jakość pozostaje bez zmian."
+        ],
+        [
+          "Czy Fizzdoc jest darmowy?",
+          "Tak, i zawsze będzie za darmo: bez rejestracji, bez znaku wodnego, bez dziennego limitu i bez płatnej wersji. Fizzdoc jest open source na licencji Apache-2.0, więc każdy może uruchomić własną kopię."
+        ]
+      ],
+      "keywords": [
+        "podziel pdf co 10 stron",
+        "podziel pdf na równe części",
+        "podziel duży pdf na mniejsze pliki",
+        "podziel pdf według liczby stron",
+        "dzielenie pdf po liczbie stron za darmo"
       ]
     },
     "rotate-pdf": {

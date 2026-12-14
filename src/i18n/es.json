@@ -802,7 +802,9 @@
     "vf.robot": "Robot",
     "vf.echo": "Eco",
     "vf.muteOriginal": "Quitar el sonido propio del video",
-    "vm.meta": "Clips: {n} · {s} s en total · {mb} MB"
+    "vm.meta": "Clips: {n} · {s} s en total · {mb} MB",
+    "ws.everyPages": "Páginas por archivo",
+    "error.BAD_EVERY": "Escribe cuántas páginas debe tener cada archivo, por ejemplo 10."
   },
   "home": {
     "title": "Fizzdoc — Herramientas PDF, editor de fotos y quitar fondo gratis",
@@ -918,6 +920,45 @@
         "dividir pdf en partes",
         "cortar páginas de pdf online",
         "dividir pdf sin programas"
+      ]
+    },
+    "split-pdf-every-n-pages": {
+      "name": "Dividir PDF cada N páginas",
+      "summary": "Corta un PDF en archivos de 10 páginas cada uno, o del número que elijas.",
+      "action": "Dividir PDF",
+      "title": "Dividir PDF cada N Páginas Gratis: En Partes, Sin Subir | Fizzdoc",
+      "description": "Divide un PDF en archivos de 10 páginas cada uno, o del número que elijas, en tu navegador. Descarga un solo ZIP. No se sube nada. Gratis, sin registro.",
+      "h1": "Divide un PDF en archivos de N páginas",
+      "lede": "Convierte un escaneo largo en partes ordenadas: un PDF de 60 páginas dividido cada 10 páginas da seis archivos, con el nombre de su rango de páginas, en un solo ZIP.",
+      "steps": [
+        "Añade un archivo PDF.",
+        "Escribe cuántas páginas debe tener cada archivo, por ejemplo 10.",
+        "Haz clic en «Dividir PDF» y descarga el ZIP."
+      ],
+      "faq": [
+        [
+          "¿Se suben mis archivos a algún sitio?",
+          "No. Fizzdoc hace todo el trabajo dentro de la pestaña de tu navegador, con motores de código abierto compilados a WebAssembly y JavaScript. Tu archivo se lee desde tu dispositivo, se procesa localmente y el resultado se guarda directamente en tu dispositivo. Puedes comprobarlo tú mismo: abre las herramientas de desarrollador de tu navegador, ve a la pestaña Red y ejecuta una tarea — ninguna solicitud lleva tu archivo."
+        ],
+        [
+          "¿Cómo se llaman los archivos?",
+          "Cada archivo se nombra como el original más su rango de páginas, así que «scan.pdf» dividido cada 10 páginas da «scan-1-10.pdf», «scan-11-20.pdf» y así sucesivamente, todos dentro de un solo ZIP."
+        ],
+        [
+          "¿Y si el último archivo tiene menos páginas?",
+          "No pasa nada: un PDF de 25 páginas dividido cada 10 páginas da archivos de 10, 10 y 5 páginas. No se vuelve a renderizar nada, así que la calidad no cambia."
+        ],
+        [
+          "¿Es gratis Fizzdoc?",
+          "Sí, y seguirá siendo gratis: sin registro, sin marca de agua, sin límite diario y sin plan premium. Fizzdoc es de código abierto bajo la licencia Apache-2.0, así que cualquiera puede ejecutar su propia copia."
+        ]
+      ],
+      "keywords": [
+        "dividir pdf cada 10 páginas",
+        "dividir pdf en partes iguales",
+        "dividir un pdf grande en archivos más pequeños",
+        "separar pdf por número de páginas",
+        "dividir pdf por cantidad de páginas gratis"
       ]
     },
     "rotate-pdf": {
