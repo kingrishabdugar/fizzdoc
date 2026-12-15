@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { PDFDocument } from 'pdf-lib';
 import { describe, expect, it } from 'vitest';
-import { PDFDocument as Doc, degrees } from 'pdf-lib';
-import { addImageStamp, addPageNumbers, fromDisplayed, numberAt, watermarkPdf, winAnsiSafe } from '../src/engine/stamp';
+import { PDFArray, PDFDocument as Doc, decodePDFRawStream, degrees } from 'pdf-lib';
+import { addImageStamp, addPageNumbers, fromDisplayed, numberAt, stampBox, watermarkPdf, winAnsiSafe } from '../src/engine/stamp';
 
 const file = (name: string) => new File([readFileSync(new URL(`./fixtures/${name}`, import.meta.url))], name, { type: 'application/pdf' });
 const contents = async (blob: Blob) => {
@@ -73,6 +73,17 @@ describe('watermarkPdf', () => {
 describe('addImageStamp', () => {
   // 1x1 transparent PNG.
   const png = () => new File([Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8Xw8AAwMCAO+ip1sAAAAASUVORK5CYII=', 'base64')], 'seal.png', { type: 'image/png' });
+  // The cm lines pdf-lib wrote for a page: where the image was put, and how big.
+  const drawn = async (blob: Blob, index: number) => {
+    const pdf = await PDFDocument.load(new Uint8Array(await blob.arrayBuffer()));
+    const page = pdf.getPages()[index];
+    let text = '';
+    const contents = page.node.Contents()!;
+    const refs = contents instanceof PDFArray ? contents.asArray() : [contents];
+    for (const ref of refs)
+      text += Buffer.from(decodePDFRawStream(pdf.context.lookup(ref) as never).decode()).toString();
+    return text;
+  };
   it('stamps fixed coordinates on chosen pages only', async () => {
     const out = await addImageStamp(file('mixed.pdf'), png(), [
       { page: 0, x: 40, y: 50, width: 120, height: 60 },
@@ -82,6 +93,38 @@ describe('addImageStamp', () => {
     expect(out.summary).toBe('Stamp added to 2 pages');
     const pdf = await PDFDocument.load(new Uint8Array(await out.blob.arrayBuffer()));
     expect(pdf.getPages().length).toBe(3);
+  });
+  it('keeps the image ratio on a page of a different shape', async () => {
+    // Placed on mixed.pdf page 1 (420x595), applied to page 2 (595x420) as well.
+    // A square logo a quarter of the page wide stays square on both.
+    const at = { x: 0.1, y: 0.1, width: 0.25 };
+    expect(stampBox(at, { width: 420, height: 595 }, 1)).toEqual({ x: 42, y: 59.5, width: 105, height: 105 });
+    const second = stampBox(at, { width: 595, height: 420 }, 1);
+    expect(second).toEqual({ x: 59.5, y: 42, width: 148.75, height: 148.75 });
+    const out = await addImageStamp(file('mixed.pdf'), png(), [{ page: 1, ...second }]);
+    // Drawn at that spot and size, measured from the bottom of the page.
+    const text = await drawn(out.blob, 1);
+    expect(text).toContain('1 0 0 1 59.5 229.25 cm');
+    expect(text).toContain('148.75 0 0 148.75 0 0 cm');
+  });
+  it('keeps a tall image inside the page', () => {
+    // Half the page wide at ratio 1:2 would be taller than the page, so it shrinks to fit.
+    expect(stampBox({ x: 0.9, y: 0.9, width: 0.5 }, { width: 595, height: 420 }, 0.5)).toEqual({
+      x: 385,
+      y: 0,
+      width: 210,
+      height: 420,
+    });
+  });
+  it('puts the image at the right spot on a rotated page', async () => {
+    const pdf = await Doc.create();
+    pdf.addPage([600, 800]).setRotation(degrees(90));
+    const input = new File([Buffer.from(await pdf.save())], 'rotated.pdf', { type: 'application/pdf' });
+    // Displayed page is 800x600. Top-left box at 40,50, size 120x60.
+    const out = await addImageStamp(input, png(), [{ page: 0, x: 40, y: 50, width: 120, height: 60 }]);
+    const text = await drawn(out.blob, 0);
+    expect(text).toContain('1 0 0 1 110 40 cm');
+    expect(text).toContain('120 0 0 60 0 0 cm');
   });
   it('refuses no placement and non-image files', async () => {
     await expect(addImageStamp(file('mixed.pdf'), png(), [])).rejects.toMatchObject({ code: 'NO_STAMP' });
