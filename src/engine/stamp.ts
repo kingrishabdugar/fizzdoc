@@ -43,6 +43,17 @@ export function fromDisplayed(rotation: number, box: { x: number; y: number; wid
   }
 }
 
+/** The part of the page a viewer shows: CropBox clipped to MediaBox, as pdf.js does. */
+function visibleBox(page: { getCropBox(): { x: number; y: number; width: number; height: number }; getMediaBox(): { x: number; y: number; width: number; height: number } }) {
+  const crop = page.getCropBox();
+  const media = page.getMediaBox();
+  const x = Math.max(crop.x, media.x);
+  const y = Math.max(crop.y, media.y);
+  const width = Math.min(crop.x + crop.width, media.x + media.width) - x;
+  const height = Math.min(crop.y + crop.height, media.y + media.height) - y;
+  return width > 0 && height > 0 ? { x, y, width, height } : crop;
+}
+
 export async function addPageNumbers(
   file: File,
   options: { position?: NumberPosition; start?: number; style?: 'number' | 'page-of' } = {},
@@ -55,7 +66,7 @@ export async function addPageNumbers(
   const total = start + pages.length - 1;
   pages.forEach((page, i) => {
     const label = options.style === 'page-of' ? `Page ${start + i} of ${total}` : String(start + i);
-    const box = page.getCropBox();
+    const box = visibleBox(page);
     const size = Math.max(8, Math.min(box.width, box.height) * 0.018);
     // Place the number on the page as it is displayed, then map it back into the page's own
     // coordinates and turn the text with the page, so /Rotate'd pages read upright too.
@@ -103,7 +114,7 @@ export async function watermarkPdf(file: File, options: { text: string; opacity?
   const image = picture && (await pdf.embedPng(picture.bytes));
   const pages = pdf.getPages();
   for (const page of pages) {
-    const box = page.getCropBox();
+    const box = visibleBox(page);
     // Diagonal across the page, as wide as ~70% of the diagonal.
     const angle = Math.atan2(box.height, box.width);
     const diagonal = Math.hypot(box.width, box.height);
@@ -239,7 +250,7 @@ export function stampImageInfo(bytes: Uint8Array): StampImageInfo | undefined {
         height = view.getUint32(pos + 12);
       } else if (type === 'acTL') animated = true;
       else if (type === 'IDAT') sawData = true;
-      else if (type === 'eXIf') orientation = tiffOrientation(bytes, pos + 8, pos + 8 + length);
+      else if (type === 'eXIf' && !sawData) orientation = tiffOrientation(bytes, pos + 8, pos + 8 + length); // eXIf after IDAT is out of spec and browsers ignore it; reading it here would swap the ratio against the preview
       else if (type === 'IEND')
         return sawData && width > 0 && height > 0 ? { kind: 'png', width, height, orientation, animated } : undefined;
       pos = end;
@@ -369,6 +380,22 @@ async function embedStamp(pdf: Awaited<ReturnType<typeof load>>, bytes: Uint8Arr
   if (info.kind === 'png') bytes = withFixedPngCrc(bytes);
   const turned = info.orientation !== undefined && info.orientation > 1 && info.orientation <= 8;
   const huge = Math.max(info.width, info.height) > MAX_STAMP_SIDE;
+  if (!turned && !huge && !info.animated && typeof createImageBitmap === 'function') {
+    // Structure alone is not proof: a PNG with corrupt IDAT or a JPEG with garbage
+    // scan data embeds happily and renders as a black box. Decode a small copy
+    // first, like the editor does when the image is chosen.
+    try {
+      const type = info.kind === 'png' ? 'image/png' : 'image/jpeg';
+      const bitmap = await createImageBitmap(new Blob([bytes as Uint8Array<ArrayBuffer>], { type }), {
+        resizeWidth: 64,
+        resizeHeight: 64,
+        resizeQuality: 'low',
+      });
+      bitmap.close();
+    } catch {
+      throw new LocalError('BAD_IMAGE');
+    }
+  }
   if ((turned || huge || info.animated) && typeof createImageBitmap === 'function' && typeof OffscreenCanvas === 'function') {
     try {
       const type = info.kind === 'png' ? 'image/png' : 'image/jpeg';
@@ -417,7 +444,7 @@ export async function addImageStamp(file: File, image: File, placements: StampPl
   for (const at of placements) {
     const page = pages[at.page];
     if (!page) continue;
-    const box = page.getCropBox();
+    const box = visibleBox(page);
     const rotation = ((page.getRotation().angle % 360) + 360) % 360;
     const sideways = rotation === 90 || rotation === 270;
     const shownHeight = sideways ? box.width : box.height;

@@ -230,4 +230,27 @@ describe('addImageStamp', () => {
     expect(stampImageInfo(new Uint8Array(apng))).toMatchObject({ kind: 'png', animated: true });
     expect(stampImageInfo(new Uint8Array(png))).toMatchObject({ kind: 'png', animated: false });
   });
+  it('ignores a PNG eXIf chunk after IDAT, like browsers do', () => {
+    // 40x20 PNG, eXIf orientation 6. Before IDAT it counts; after IDAT browsers
+    // ignore it, so reading it would swap the stamp ratio against the preview.
+    const before = Buffer.from(
+      'iVBORw0KGgoAAAANSUhEUgAAACgAAAAUCAIAAABwJOjsAAAAGmVYSWZJSSoACAAAAAEAEgEDAAEAAAAGAAAAAAAAALdIESkAAAAqSURBVHicY/zPQD5gZCBfNxMF9lIERi0etXjU4lGLRy0etXjU4lGL6Q8AZjACJxMMYDUAAAAASUVORK5CYII=',
+      'base64',
+    );
+    expect(stampImageInfo(new Uint8Array(before))).toMatchObject({ kind: 'png', orientation: 6 });
+    const exif = before.subarray(33, 33 + 8 + 26 + 4);
+    const after = Buffer.concat([before.subarray(0, 33), before.subarray(33 + exif.length, before.length - 12), exif, before.subarray(before.length - 12)]);
+    expect(stampImageInfo(new Uint8Array(after))?.orientation).toBeUndefined();
+  });
+  it('draws inside the visible page when CropBox is bigger than MediaBox', async () => {
+    // pdf.js clips the CropBox to the MediaBox, so the editor shows 420x595.
+    // The stamp must land in those coordinates, not the raw 620x795 CropBox.
+    const pdf = await Doc.create();
+    const page = pdf.addPage([420, 595]);
+    page.node.set(PDFName.of('CropBox'), pdf.context.obj([-100, -100, 520, 695]));
+    const input = new File([Buffer.from(await pdf.save())], 'crop.pdf', { type: 'application/pdf' });
+    const out = await addImageStamp(input, png(), [{ page: 0, x: 42, y: 59.5, width: 105, height: 105 }]);
+    const text = await drawn(out.blob, 0);
+    expect(text).toContain('1 0 0 1 42 430.5 cm');
+  });
 });
