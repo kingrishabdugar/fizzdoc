@@ -153,4 +153,41 @@ describe('addImageStamp', () => {
     const gif = new File([Buffer.from('R0lGODlhAQABAAAAACw=', 'base64')], 'seal.gif', { type: 'image/gif' });
     await expect(addImageStamp(file('mixed.pdf'), gif, at)).rejects.toMatchObject({ code: 'BAD_IMAGE' });
   });
+  it('embeds a JPEG with fill bytes, which pdf-lib rejects as they are', async () => {
+    const jpg = readFileSync(new URL('./fixtures/photo.jpg', import.meta.url));
+    // Extra 0xFFs before the first marker and before the end marker.
+    const fill = Buffer.concat([
+      jpg.subarray(0, 2),
+      Buffer.from([0xff, 0xff]),
+      jpg.subarray(2, jpg.length - 2),
+      Buffer.from([0xff]),
+      jpg.subarray(jpg.length - 2),
+    ]);
+    expect(stampImageInfo(new Uint8Array(fill))).toMatchObject({ kind: 'jpg', fillBytes: true });
+    const out = await addImageStamp(file('mixed.pdf'), new File([fill], 'seal.jpg', { type: 'image/jpeg' }), [
+      { page: 0, x: 0, y: 0, width: 10, height: 10 },
+    ]);
+    expect(out.summary).toBe('Stamp added to 1 page');
+  });
+  it('never throws on a truncated image, fill bytes included', async () => {
+    const jpg = readFileSync(new URL('./fixtures/photo.jpg', import.meta.url));
+    const fill = Buffer.concat([jpg.subarray(0, 2), Buffer.from([0xff, 0xff]), jpg.subarray(2)]);
+    // Cut at every length: the validator answers, it does not blow up. Cut
+    // inside the fill bytes and the first marker is where it used to throw.
+    for (let n = 0; n < fill.length; n++) expect(() => stampImageInfo(new Uint8Array(fill.subarray(0, n)))).not.toThrow();
+    const cut = new File([fill.subarray(0, 7)], 'seal.jpg', { type: 'image/jpeg' });
+    await expect(
+      addImageStamp(file('mixed.pdf'), cut, [{ page: 0, x: 0, y: 0, width: 10, height: 10 }]),
+    ).rejects.toMatchObject({ code: 'BAD_IMAGE' });
+  });
+  it('spots an animated PNG, so it can be flattened instead of failing at save', () => {
+    const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8Xw8AAwMCAO+ip1sAAAAASUVORK5CYII=', 'base64');
+    const actl = Buffer.alloc(20);
+    actl.writeUInt32BE(8, 0);
+    actl.write('acTL', 4);
+    actl.writeUInt32BE(2, 8); // two frames
+    const apng = Buffer.concat([png.subarray(0, 33), actl, png.subarray(33)]);
+    expect(stampImageInfo(new Uint8Array(apng))).toMatchObject({ kind: 'png', animated: true });
+    expect(stampImageInfo(new Uint8Array(png))).toMatchObject({ kind: 'png', animated: false });
+  });
 });
