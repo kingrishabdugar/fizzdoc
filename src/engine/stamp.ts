@@ -131,6 +131,31 @@ export async function watermarkPdf(file: File, options: { text: string; opacity?
 /** One stamp placement: page index (0-based) and box in displayed page points, top-left origin. */
 export interface StampPlacement { page: number; x: number; y: number; width: number; height: number }
 
+/**
+ * The stamp box on one page, in displayed points. The placement is saved as fractions of the
+ * page it was put on, so the height is worked out again from the width and the image's ratio
+ * (width / height) for each page. Copying the height fraction across would stretch the image
+ * on pages of a different shape. The box is kept inside the page.
+ */
+export function stampBox(
+  at: { x: number; y: number; width: number },
+  size: { width: number; height: number },
+  aspect: number,
+) {
+  let width = Math.min(at.width * size.width, size.width);
+  let height = width / aspect;
+  if (height > size.height) {
+    height = size.height;
+    width = height * aspect;
+  }
+  return {
+    x: Math.min(size.width - width, Math.max(0, at.x * size.width)),
+    y: Math.min(size.height - height, Math.max(0, at.y * size.height)),
+    width,
+    height,
+  };
+}
+
 /** Adds a PNG/JPG image (logo, seal, signature) onto the given pages at fixed positions. */
 export async function addImageStamp(file: File, image: File, placements: StampPlacement[]): Promise<Output> {
   if (!placements.length) throw new LocalError('NO_STAMP');
