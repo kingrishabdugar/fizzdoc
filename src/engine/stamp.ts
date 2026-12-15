@@ -1,6 +1,7 @@
 // Page numbers and text watermarks, drawn onto existing pages with pdf-lib. The original page
 // content is kept as it is; the stamp is added on top.
 import { LocalError, baseName, type Output } from './local';
+import { readExif } from './exif';
 
 export type NumberPosition = 'bottom-center' | 'bottom-right' | 'top-right';
 
@@ -156,6 +157,36 @@ export function stampBox(
   };
 }
 
+/**
+ * Embeds the stamp image. A JPEG with an EXIF orientation (most phone photos) is turned
+ * upright first: the preview shows it upright, but pdf-lib embeds the raw pixels, so
+ * without this the stamp would land sideways and stretched. PNGs are embedded as they are.
+ */
+async function embedStamp(pdf: Awaited<ReturnType<typeof load>>, bytes: Uint8Array, isPng: boolean) {
+  if (!isPng) {
+    const orientation = readExif(bytes).orientation;
+    if (orientation && orientation > 1 && orientation <= 8 && typeof createImageBitmap === 'function' && typeof OffscreenCanvas === 'function') {
+      try {
+        const bitmap = await createImageBitmap(new Blob([bytes as Uint8Array<ArrayBuffer>], { type: 'image/jpeg' }), {
+          imageOrientation: 'from-image',
+        });
+        const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
+        canvas.getContext('2d')!.drawImage(bitmap, 0, 0);
+        bitmap.close();
+        bytes = new Uint8Array(await (await canvas.convertToBlob({ type: 'image/jpeg', quality: 0.92 })).arrayBuffer());
+      } catch {
+        throw new LocalError('BAD_IMAGE');
+      }
+    }
+  }
+  try {
+    return isPng ? await pdf.embedPng(bytes) : await pdf.embedJpg(bytes);
+  } catch {
+    // Magic bytes looked right but the image itself is broken.
+    throw new LocalError('BAD_IMAGE');
+  }
+}
+
 /** Adds a PNG/JPG image (logo, seal, signature) onto the given pages at fixed positions. */
 export async function addImageStamp(file: File, image: File, placements: StampPlacement[]): Promise<Output> {
   if (!placements.length) throw new LocalError('NO_STAMP');
@@ -165,7 +196,7 @@ export async function addImageStamp(file: File, image: File, placements: StampPl
   if (!isPng && !isJpg) throw new LocalError('BAD_IMAGE');
   const pdf = await load(file);
   const { degrees } = await import('pdf-lib');
-  const embedded = isPng ? await pdf.embedPng(bytes) : await pdf.embedJpg(bytes);
+  const embedded = await embedStamp(pdf, bytes, isPng);
   const pages = pdf.getPages();
   for (const at of placements) {
     const page = pages[at.page];
