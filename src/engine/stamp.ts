@@ -169,6 +169,31 @@ export interface StampImageInfo {
 }
 
 
+/**
+ * The same PNG with every chunk CRC recomputed. Plenty of valid PNGs carry a
+ * wrong one (the classic 1x1 transparent PNG does): pdf-lib and an <img> tag
+ * shrug it off, but createImageBitmap refuses to decode the file at all.
+ * Assumes stampImageInfo already accepted the structure.
+ */
+export function withFixedPngCrc(bytes: Uint8Array): Uint8Array {
+  const out = new Uint8Array(bytes);
+  const view = new DataView(out.buffer);
+  const table = new Int32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+    table[n] = c;
+  }
+  for (let pos = 8; pos + 12 <= out.length; ) {
+    const length = view.getUint32(pos);
+    let crc = -1;
+    for (let i = pos + 4; i < pos + 8 + length; i++) crc = table[(crc ^ out[i]) & 0xff] ^ (crc >>> 8);
+    view.setUint32(pos + 8 + length, crc ^ -1);
+    pos += 12 + length;
+  }
+  return out;
+}
+
 /** Orientation tag from a TIFF block (a PNG eXIf chunk holds one directly). */
 function tiffOrientation(bytes: Uint8Array, start: number, end: number): number | undefined {
   if (start + 8 > end) return undefined;
@@ -341,6 +366,7 @@ const MAX_STAMP_SIDE = 2048;
  */
 async function embedStamp(pdf: Awaited<ReturnType<typeof load>>, bytes: Uint8Array, info: StampImageInfo) {
   if (info.fillBytes) bytes = stripJpegFillBytes(bytes);
+  if (info.kind === 'png') bytes = withFixedPngCrc(bytes);
   const turned = info.orientation !== undefined && info.orientation > 1 && info.orientation <= 8;
   const huge = Math.max(info.width, info.height) > MAX_STAMP_SIDE;
   if ((turned || huge || info.animated) && typeof createImageBitmap === 'function' && typeof OffscreenCanvas === 'function') {
