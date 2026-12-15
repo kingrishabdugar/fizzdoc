@@ -27,6 +27,7 @@ export async function openStampEditor(
   let imageReady: Promise<void> = Promise.resolve();
   let imageBad = false;
   let chooseSeq = 0;
+  let generation = 0; // bumped on every edit, so a save can tell it went stale mid-flight
 
   viewer.classList.add('stamp');
   const bar = document.createElement('div');
@@ -82,7 +83,10 @@ export async function openStampEditor(
       height: fitted.height / sizes[page].height,
     };
   };
-  const changed = () => hooks.onChange?.();
+  const changed = () => {
+    generation++;
+    hooks.onChange?.();
+  };
   const positionBoxes = () => {
     overlays.forEach((overlay, page) => {
       const box = overlay.querySelector<HTMLElement>('.stamp-box');
@@ -285,6 +289,9 @@ export async function openStampEditor(
     const chosen = input.files?.[0];
     if (!chosen) return;
     const mine = ++chooseSeq;
+    // The preview is hidden while the new image loads, which removes the box.
+    // If the box had keyboard focus, it is handed back once the box is redrawn.
+    const boxHadFocus = document.activeElement?.classList.contains('stamp-box') ?? false;
     image = chosen;
     imageBad = false;
     changed();
@@ -322,6 +329,10 @@ export async function openStampEditor(
       imageUrl = objectUrl;
       if (placement) placement = { ...fittedOn(placement.page), page: placement.page };
       drawStamp();
+      // Focus was lost to the page body when the box was hidden; give it back,
+      // unless the user has since moved focus somewhere else on purpose.
+      if (boxHadFocus && placement && document.activeElement === document.body)
+        overlays[placement.page].querySelector<HTMLElement>('.stamp-box')?.focus({ preventScroll: true });
       hint.textContent = t('stamp.placed');
     })();
   });
@@ -333,14 +344,24 @@ export async function openStampEditor(
 
   return {
     async save(): Promise<Output> {
-      // Saving before the image finished loading would use a stale ratio.
-      await imageReady;
-      if (imageBad) throw new LocalError('BAD_IMAGE');
-      if (!image || !placement) throw new LocalError('NO_STAMP');
-      const at = placement;
-      const pages = allPages ? sizes.map((_, page) => page) : [at.page];
-      const placements = pages.map((page) => ({ page, ...stampBox(at, sizes[page], aspect) }));
-      return (await import('../engine/stamp')).addImageStamp(file, image, placements);
+      // The editor stays usable while saving. If the stamp or image changes
+      // mid-save, that result no longer matches the preview, so save again
+      // with the latest state instead of handing back a stale download.
+      for (;;) {
+        const atGeneration = generation;
+        // Saving before the image finished loading would use a stale ratio.
+        await imageReady;
+        if (atGeneration !== generation) continue;
+        if (imageBad) throw new LocalError('BAD_IMAGE');
+        if (!image || !placement) throw new LocalError('NO_STAMP');
+        const chosen = image;
+        const at = placement;
+        const ratio = aspect;
+        const pages = allPages ? sizes.map((_, page) => page) : [at.page];
+        const placements = pages.map((page) => ({ page, ...stampBox(at, sizes[page], ratio) }));
+        const output = await (await import('../engine/stamp')).addImageStamp(file, chosen, placements);
+        if (atGeneration === generation) return output;
+      }
     },
     destroy() {
       observer.disconnect();
