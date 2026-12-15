@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { PDFDocument } from 'pdf-lib';
 import { describe, expect, it } from 'vitest';
-import { PDFArray, PDFDocument as Doc, decodePDFRawStream, degrees } from 'pdf-lib';
+import { PDFArray, PDFDocument as Doc, PDFName, PDFNumber, decodePDFRawStream, degrees } from 'pdf-lib';
 import { addImageStamp, addPageNumbers, fromDisplayed, numberAt, stampBox, stampImageInfo, watermarkPdf, winAnsiSafe, withFixedPngCrc } from '../src/engine/stamp';
 
 const file = (name: string) => new File([readFileSync(new URL(`./fixtures/${name}`, import.meta.url))], name, { type: 'application/pdf' });
@@ -125,6 +125,19 @@ describe('addImageStamp', () => {
     const text = await drawn(out.blob, 0);
     expect(text).toContain('1 0 0 1 110 40 cm');
     expect(text).toContain('120 0 0 60 0 0 cm');
+  });
+  it('draws in page points on a /UserUnit page, not viewport units', async () => {
+    // Large-format PDFs carry /UserUnit: pdf.js scales its viewport by it, but
+    // placements are page points. The editor divides it back out; the engine
+    // must draw exactly the points it was given.
+    const pdf = await Doc.create();
+    const page = pdf.addPage([420, 595]);
+    page.node.set(PDFName.of('UserUnit'), PDFNumber.of(2));
+    const input = new File([Buffer.from(await pdf.save())], 'drawing.pdf', { type: 'application/pdf' });
+    const out = await addImageStamp(input, png(), [{ page: 0, x: 42, y: 59.5, width: 105, height: 105 }]);
+    const text = await drawn(out.blob, 0);
+    expect(text).toContain('1 0 0 1 42 430.5 cm');
+    expect(text).toContain('105 0 0 105 0 0 cm');
   });
   it('refuses no placement and non-image files', async () => {
     await expect(addImageStamp(file('mixed.pdf'), png(), [])).rejects.toMatchObject({ code: 'NO_STAMP' });

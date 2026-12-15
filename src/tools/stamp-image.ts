@@ -5,7 +5,7 @@ import { LocalError, openPdf, type Output } from '../engine/local';
 import { stampBox, stampImageInfo, withFixedPngCrc } from '../engine/stamp';
 import { t } from '../i18n';
 
-interface Placement { page: number; x: number; y: number; width: number; height: number } // fractions of the displayed page
+interface PlacementFractions { page: number; x: number; y: number; width: number; height: number } // fractions of the displayed page
 
 export async function openStampEditor(
   file: File,
@@ -15,14 +15,17 @@ export async function openStampEditor(
   const doc = await openPdf(file);
   const sizes: { width: number; height: number }[] = [];
   for (let n = 1; n <= doc.numPages; n++) {
-    const v = (await doc.getPage(n)).getViewport({ scale: 1 });
-    sizes.push({ width: v.width, height: v.height });
+    const page = await doc.getPage(n);
+    const v = page.getViewport({ scale: 1 });
+    // The viewport is scaled by /UserUnit, but placements are saved in the page's
+    // own points, so divide it back out or the stamp lands at the wrong size.
+    sizes.push({ width: v.width / page.userUnit, height: v.height / page.userUnit });
   }
   let image: File | undefined;
   let imageUrl = ''; // set once the image has loaded, so a broken file never shows as a preview
   let objectUrl = '';
   let aspect = 1;
-  let placement: Placement | undefined;
+  let placement: PlacementFractions | undefined;
   let allPages = false;
   let imageReady: Promise<void> = Promise.resolve();
   let imageBad = false;
@@ -73,7 +76,7 @@ export async function openStampEditor(
   // The placement as fractions of one page's displayed size. On pages of a different
   // shape this differs from the saved fractions, and dragging must start from what
   // is on screen, or the box stops short and leaves a dead zone.
-  const fittedOn = (page: number): Placement => {
+  const fittedOn = (page: number): PlacementFractions => {
     const fitted = stampBox(placement!, sizes[page], aspect);
     return {
       page,
@@ -155,6 +158,7 @@ export async function openStampEditor(
       const rect = overlay.getBoundingClientRect();
       const start = { ...fittedOn(page), px: event.clientX, py: event.clientY };
       const move = (e: PointerEvent) => {
+        if (e.pointerId !== event.pointerId) return; // a second finger is not this drag
         const dx = (e.clientX - start.px) / rect.width;
         const dy = (e.clientY - start.py) / rect.height;
         if (resize) {
@@ -181,7 +185,8 @@ export async function openStampEditor(
         changed();
         positionBoxes();
       };
-      const up = () => {
+      const up = (e: PointerEvent) => {
+        if (e.pointerId !== event.pointerId) return;
         el.removeEventListener('pointermove', move);
         el.removeEventListener('pointerup', up);
         el.removeEventListener('pointercancel', up);
@@ -266,6 +271,7 @@ export async function openStampEditor(
       const startX = event.clientX;
       const startY = event.clientY;
       const done = (e: PointerEvent) => {
+        if (e.pointerId !== event.pointerId) return;
         overlay.removeEventListener('pointerup', done);
         overlay.removeEventListener('pointercancel', done);
         if (e.type === 'pointerup' && Math.hypot(e.clientX - startX, e.clientY - startY) < 8) void place(e.clientX, e.clientY);
@@ -287,6 +293,7 @@ export async function openStampEditor(
 
   input.addEventListener('change', () => {
     const chosen = input.files?.[0];
+    input.value = ''; // so choosing the same file again still fires change
     if (!chosen) return;
     const mine = ++chooseSeq;
     // The preview is hidden while the new image loads, which removes the box.
@@ -306,18 +313,20 @@ export async function openStampEditor(
       // other broken images are refused as soon as they are chosen.
       const bytes = new Uint8Array(await chosen.arrayBuffer());
       const info = stampImageInfo(bytes);
+      // Decode only a small copy, to check the image is whole. A huge photo decoded
+      // at full size just to learn its ratio can freeze or crash a phone tab; the
+      // ratio itself comes from the header below.
+      const probe = { imageOrientation: 'from-image', resizeWidth: 64, resizeHeight: 64, resizeQuality: 'low' } as const;
       let bitmap: ImageBitmap | undefined;
       try {
-        if (info) bitmap = await createImageBitmap(chosen, { imageOrientation: 'from-image' });
+        if (info) bitmap = await createImageBitmap(chosen, probe);
       } catch {
         // createImageBitmap refuses PNGs with a wrong chunk CRC, like the
         // classic 1x1 transparent PNG, though the image itself is fine.
         // Repair the CRCs and try once more; genuinely broken data still fails.
         try {
           if (info?.kind === 'png')
-            bitmap = await createImageBitmap(new Blob([withFixedPngCrc(bytes) as Uint8Array<ArrayBuffer>], { type: 'image/png' }), {
-              imageOrientation: 'from-image',
-            });
+            bitmap = await createImageBitmap(new Blob([withFixedPngCrc(bytes) as Uint8Array<ArrayBuffer>], { type: 'image/png' }), probe);
         } catch {
           bitmap = undefined;
         }
@@ -335,8 +344,10 @@ export async function openStampEditor(
         pick.focus({ preventScroll: true });
         return;
       }
-      aspect = bitmap.width / Math.max(1, bitmap.height);
       bitmap.close();
+      // EXIF orientations 5-8 turn the image sideways, so width and height swap.
+      const sideways = info.orientation !== undefined && info.orientation >= 5 && info.orientation <= 8;
+      aspect = (sideways ? info.height : info.width) / Math.max(1, sideways ? info.width : info.height);
       imageUrl = objectUrl;
       if (placement) placement = { ...fittedOn(placement.page), page: placement.page };
       drawStamp();
@@ -344,7 +355,7 @@ export async function openStampEditor(
       // unless the user has since moved focus somewhere else on purpose.
       if (boxHadFocus && placement && document.activeElement === document.body)
         overlays[placement.page].querySelector<HTMLElement>('.stamp-box')?.focus({ preventScroll: true });
-      hint.textContent = t('stamp.placed');
+      hint.textContent = info.animated ? `${t('stamp.placed')} ${t('stamp.animated')}` : t('stamp.placed');
     })();
   });
   allBox.addEventListener('change', () => {
@@ -370,8 +381,14 @@ export async function openStampEditor(
         const ratio = aspect;
         const pages = allPages ? sizes.map((_, page) => page) : [at.page];
         const placements = pages.map((page) => ({ page, ...stampBox(at, sizes[page], ratio) }));
-        const output = await (await import('../engine/stamp')).addImageStamp(file, chosen, placements);
-        if (atGeneration === generation) return output;
+        try {
+          const output = await (await import('../engine/stamp')).addImageStamp(file, chosen, placements);
+          if (atGeneration === generation) return output;
+        } catch (error) {
+          // The image changed mid-save and the old one failed: retry with the new
+          // state instead of showing an error for a file no longer chosen.
+          if (atGeneration === generation) throw error;
+        }
       }
     },
     destroy() {

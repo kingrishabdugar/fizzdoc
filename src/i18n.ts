@@ -132,6 +132,7 @@ export const UI = {
   'ws.everyPages': 'Pages per file',
   'stamp.choose': 'Choose image (PNG or JPG)',
   'stamp.allPages': 'Apply to all pages',
+  'stamp.animated': 'Animated PNGs are saved as a still image.',
   'stamp.hint': 'Choose an image, then click a page to place it.',
   'stamp.placed': 'Click a page to place it, or Tab to a page and press Enter. Drag to move, pull the corner to resize.',
   'stamp.keys': 'Stamp. Arrow keys move it, Shift for bigger steps. Plus and minus resize it.',

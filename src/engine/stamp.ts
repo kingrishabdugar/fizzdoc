@@ -1,5 +1,5 @@
-// Page numbers and text watermarks, drawn onto existing pages with pdf-lib. The original page
-// content is kept as it is; the stamp is added on top.
+// Page numbers, text watermarks and image stamps, drawn onto existing pages with pdf-lib.
+// The original page content is kept as it is; the stamp is added on top.
 import { LocalError, baseName, type Output } from './local';
 import { readExif } from './exif';
 
@@ -373,15 +373,21 @@ async function embedStamp(pdf: Awaited<ReturnType<typeof load>>, bytes: Uint8Arr
     try {
       const type = info.kind === 'png' ? 'image/png' : 'image/jpeg';
       const blob = new Blob([bytes as Uint8Array<ArrayBuffer>], { type });
-      const probe = await createImageBitmap(blob, { imageOrientation: 'from-image' });
-      const scale = Math.min(1, MAX_STAMP_SIDE / Math.max(probe.width, probe.height));
-      const width = Math.max(1, Math.round(probe.width * scale));
-      const height = Math.max(1, Math.round(probe.height * scale));
-      const bitmap =
-        scale < 1
-          ? await createImageBitmap(blob, { imageOrientation: 'from-image', resizeWidth: width, resizeHeight: height, resizeQuality: 'high' })
-          : probe;
-      if (bitmap !== probe) probe.close();
+      // Shrink while decoding, not after: a huge photo decoded at full size first
+      // can freeze or crash a phone tab. EXIF orientations 5-8 swap width/height.
+      const sideways = info.orientation !== undefined && info.orientation >= 5 && info.orientation <= 8;
+      const shown = { width: sideways ? info.height : info.width, height: sideways ? info.width : info.height };
+      const scale = Math.min(1, MAX_STAMP_SIDE / Math.max(shown.width, shown.height));
+      const bitmap = await createImageBitmap(blob, {
+        imageOrientation: 'from-image',
+        ...(scale < 1
+          ? {
+              resizeWidth: Math.max(1, Math.round(shown.width * scale)),
+              resizeHeight: Math.max(1, Math.round(shown.height * scale)),
+              resizeQuality: 'high' as const,
+            }
+          : {}),
+      });
       const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
       canvas.getContext('2d')!.drawImage(bitmap, 0, 0);
       bitmap.close();
