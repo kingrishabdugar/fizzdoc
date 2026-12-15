@@ -2,12 +2,16 @@
 // drag to move, drag the corner to resize. Save draws it with pdf-lib (engine/stamp.ts).
 import './stamp-image.css';
 import { LocalError, openPdf, type Output } from '../engine/local';
-import { stampBox } from '../engine/stamp';
+import { stampBox, stampImageInfo } from '../engine/stamp';
 import { t } from '../i18n';
 
 interface Placement { page: number; x: number; y: number; width: number; height: number } // fractions of the displayed page
 
-export async function openStampEditor(file: File, viewer: HTMLElement) {
+export async function openStampEditor(
+  file: File,
+  viewer: HTMLElement,
+  hooks: { isCurrent?: () => boolean; onChange?: () => void } = {},
+) {
   const doc = await openPdf(file);
   const sizes: { width: number; height: number }[] = [];
   for (let n = 1; n <= doc.numPages; n++) {
@@ -27,14 +31,17 @@ export async function openStampEditor(file: File, viewer: HTMLElement) {
   viewer.classList.add('stamp');
   const bar = document.createElement('div');
   bar.className = 'stamp-bar';
-  const pick = document.createElement('label');
+  const pick = document.createElement('button');
+  pick.type = 'button';
   pick.className = 'button';
   pick.textContent = t('stamp.choose');
   const input = document.createElement('input');
   input.type = 'file';
   input.accept = 'image/png,image/jpeg';
-  input.hidden = true;
-  pick.append(input);
+  input.className = 'visually-hidden';
+  input.tabIndex = -1;
+  input.setAttribute('aria-hidden', 'true');
+  pick.addEventListener('click', () => input.click());
   const all = document.createElement('label');
   all.className = 'check';
   const allBox = document.createElement('input');
@@ -43,7 +50,7 @@ export async function openStampEditor(file: File, viewer: HTMLElement) {
   const hint = document.createElement('span');
   hint.className = 'hint';
   hint.textContent = t('stamp.hint');
-  bar.append(pick, all, hint);
+  bar.append(pick, input, all, hint);
 
   const pagesEl = document.createElement('div');
   pagesEl.className = 'stamp-pages';
@@ -62,6 +69,20 @@ export async function openStampEditor(file: File, viewer: HTMLElement) {
   };
   // Moves the boxes already on screen without rebuilding them. Rebuilding mid-drag
   // would throw away the element holding the pointer, and the drag would stop.
+  // The placement as fractions of one page's displayed size. On pages of a different
+  // shape this differs from the saved fractions, and dragging must start from what
+  // is on screen, or the box stops short and leaves a dead zone.
+  const fittedOn = (page: number): Placement => {
+    const fitted = stampBox(placement!, sizes[page], aspect);
+    return {
+      page,
+      x: fitted.x / sizes[page].width,
+      y: fitted.y / sizes[page].height,
+      width: fitted.width / sizes[page].width,
+      height: fitted.height / sizes[page].height,
+    };
+  };
+  const changed = () => hooks.onChange?.();
   const positionBoxes = () => {
     overlays.forEach((overlay, page) => {
       const box = overlay.querySelector<HTMLElement>('.stamp-box');
@@ -70,12 +91,16 @@ export async function openStampEditor(file: File, viewer: HTMLElement) {
   };
 
   const drawStamp = () => {
+    // Rebuilding the boxes must not drop keyboard focus (it did when the image changed).
+    const active = document.activeElement as HTMLElement | null;
+    const focusedPage = active?.classList.contains('stamp-box') ? overlays.findIndex((o) => o.contains(active)) : -1;
     overlays.forEach((overlay, page) => {
+      overlay.tabIndex = placement ? -1 : 0;
       overlay.replaceChildren();
       if (!placement || !imageUrl || (!allPages && placement.page !== page)) return;
       const box = document.createElement('div');
       box.className = 'stamp-box';
-      box.tabIndex = 0;
+      box.tabIndex = !allPages || page === placement.page ? 0 : -1; // one tab stop when applied to all pages
       box.setAttribute('role', 'group');
       box.setAttribute('aria-label', t('stamp.keys'));
       positionBox(box, page);
@@ -91,26 +116,40 @@ export async function openStampEditor(file: File, viewer: HTMLElement) {
       drag(handle, overlay, page, true);
       // Without a pointer: arrow keys move the box, Shift for bigger steps, like the photo editor.
       box.addEventListener('keydown', (event) => {
+        if (!placement) return;
+        const here = fittedOn(page);
         const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key];
-        if (!step || !placement) return;
-        event.preventDefault();
-        const by = event.shiftKey ? 0.05 : 0.01;
-        placement.x = Math.min(1 - placement.width, Math.max(0, placement.x + step[0] * by));
-        placement.y = Math.min(1 - placement.height, Math.max(0, placement.y + step[1] * by));
+        if (step) {
+          event.preventDefault();
+          const by = event.shiftKey ? 0.05 : 0.01;
+          here.x = Math.min(1 - here.width, Math.max(0, here.x + step[0] * by));
+          here.y = Math.min(1 - here.height, Math.max(0, here.y + step[1] * by));
+        } else if (event.key === '+' || event.key === '=' || event.key === '-' || event.key === '_') {
+          event.preventDefault();
+          const widest = Math.min(1 - here.x, ((1 - here.y) * aspect * sizes[page].height) / sizes[page].width);
+          const by = (event.key === '+' || event.key === '=' ? 1 : -1) * (event.shiftKey ? 0.05 : 0.01);
+          here.width = Math.min(widest, Math.max(Math.min(0.03, widest), here.width + by));
+          here.height = (here.width * sizes[page].width) / aspect / sizes[page].height;
+        } else return;
+        placement = { ...here, page: placement.page };
+        changed();
         drawStamp();
         overlays[page].querySelector<HTMLElement>('.stamp-box')?.focus();
       });
     });
+    if (focusedPage >= 0 && document.activeElement !== overlays[focusedPage].querySelector('.stamp-box'))
+      (overlays[focusedPage].querySelector<HTMLElement>('.stamp-box') ??
+        overlays[placement?.page ?? 0]?.querySelector<HTMLElement>('.stamp-box'))?.focus({ preventScroll: true });
   };
 
   function drag(el: HTMLElement, overlay: HTMLElement, page: number, resize: boolean) {
     el.addEventListener('pointerdown', (event) => {
-      if (!placement) return;
+      if (!placement || event.button !== 0) return; // right/middle click is not a drag
       event.preventDefault();
       event.stopPropagation();
       el.setPointerCapture(event.pointerId);
       const rect = overlay.getBoundingClientRect();
-      const start = { ...placement, px: event.clientX, py: event.clientY };
+      const start = { ...fittedOn(page), px: event.clientX, py: event.clientY };
       const move = (e: PointerEvent) => {
         const dx = (e.clientX - start.px) / rect.width;
         const dy = (e.clientY - start.py) / rect.height;
@@ -120,15 +159,22 @@ export async function openStampEditor(file: File, viewer: HTMLElement) {
           // Pulling the corner down resizes too, not only pulling it sideways:
           // follow whichever way the pointer moved more.
           const widest = Math.min(1 - start.x, ((1 - start.y) * aspect * sizes[page].height) / sizes[page].width);
-          const byWidth = start.width + dx;
-          const byHeight = ((start.height + dy) * aspect * sizes[page].height) / sizes[page].width;
-          const wanted = Math.abs(e.clientY - start.py) > Math.abs(e.clientX - start.px) ? byHeight : byWidth;
+          // Follow the pointer along the box's diagonal, so pulling down, sideways or
+          // diagonally all resize smoothly instead of jumping at 45 degrees.
+          const wPx = start.width * rect.width;
+          const hPx = start.height * rect.height;
+          const along = ((e.clientX - start.px) * wPx + (e.clientY - start.py) * hPx) / (wPx * wPx + hPx * hPx);
+          const wanted = start.width + (along * wPx) / rect.width;
+          placement!.x = start.x;
+          placement!.y = start.y;
           placement!.width = Math.min(widest, Math.max(Math.min(0.03, widest), wanted));
           placement!.height = (placement!.width * sizes[page].width) / aspect / sizes[page].height;
         } else {
           placement!.x = Math.min(1 - start.width, Math.max(0, start.x + dx));
           placement!.y = Math.min(1 - start.height, Math.max(0, start.y + dy));
         }
+        placement!.page = resize || !allPages ? page : placement!.page;
+        changed();
         positionBoxes();
       };
       const up = () => {
@@ -189,12 +235,22 @@ export async function openStampEditor(file: File, viewer: HTMLElement) {
         width,
         height,
       };
+      changed();
       drawStamp();
       // Focus the box so arrow keys work straight after placing.
       overlay.querySelector<HTMLElement>('.stamp-box')?.focus({ preventScroll: true });
     };
+    overlay.tabIndex = 0;
+    overlay.setAttribute('role', 'button');
+    overlay.setAttribute('aria-label', t('stamp.page', { n }));
+    overlay.addEventListener('keydown', (event) => {
+      if (!image || (event.key !== 'Enter' && event.key !== ' ')) return;
+      event.preventDefault();
+      const rect = overlay.getBoundingClientRect();
+      void place(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    });
     overlay.addEventListener('pointerdown', (event) => {
-      if (!image) return;
+      if (!image || event.button !== 0) return; // right/middle click must not place
       if (event.pointerType !== 'touch') {
         // Stop the browser moving focus to the page body, so the box keeps it.
         event.preventDefault();
@@ -218,6 +274,11 @@ export async function openStampEditor(file: File, viewer: HTMLElement) {
     pagesEl.append(wrap);
     observer.observe(canvas);
   }
+  if (hooks.isCurrent && !hooks.isCurrent()) {
+    observer.disconnect();
+    void doc.loadingTask.destroy();
+    return { save: async () => { throw new LocalError('NO_STAMP'); }, destroy() {} };
+  }
   viewer.replaceChildren(bar, pagesEl);
 
   input.addEventListener('change', () => {
@@ -226,45 +287,47 @@ export async function openStampEditor(file: File, viewer: HTMLElement) {
     const mine = ++chooseSeq;
     image = chosen;
     imageBad = false;
+    changed();
     if (objectUrl) URL.revokeObjectURL(objectUrl);
     objectUrl = URL.createObjectURL(chosen);
     // Hide the old preview until this image loads; a broken file must not leave
     // the previous image on screen looking like it was chosen.
     imageUrl = '';
     drawStamp();
-    imageReady = new Promise<void>((resolve) => {
-      const probe = new Image();
-      probe.onload = () => {
-        if (mine === chooseSeq) {
-          aspect = probe.naturalWidth / Math.max(1, probe.naturalHeight);
-          imageUrl = objectUrl;
-          if (placement) {
-            const fitted = stampBox(placement, sizes[placement.page], aspect);
-            placement.width = fitted.width / sizes[placement.page].width;
-            placement.height = fitted.height / sizes[placement.page].height;
-            placement.x = fitted.x / sizes[placement.page].width;
-            placement.y = fitted.y / sizes[placement.page].height;
-          }
-          drawStamp();
-          hint.textContent = t('stamp.placed');
-        }
-        resolve();
-      };
-      probe.onerror = () => {
-        if (mine === chooseSeq) {
-          imageBad = true;
-          imageUrl = '';
-          placement = undefined;
-          drawStamp();
-          hint.textContent = t('error.BAD_IMAGE');
-        }
-        resolve();
-      };
-      probe.src = objectUrl;
-    });
+    imageReady = (async () => {
+      // Check the file here, not at save time: GIF/WebP, a truncated PNG/JPEG and
+      // other broken images are refused as soon as they are chosen.
+      const info = stampImageInfo(new Uint8Array(await chosen.arrayBuffer()));
+      let bitmap: ImageBitmap | undefined;
+      try {
+        if (info) bitmap = await createImageBitmap(chosen, { imageOrientation: 'from-image' });
+      } catch {
+        bitmap = undefined;
+      }
+      if (mine !== chooseSeq) {
+        bitmap?.close();
+        return;
+      }
+      if (!info || !bitmap) {
+        imageBad = true;
+        imageUrl = '';
+        placement = undefined;
+        drawStamp();
+        hint.textContent = t('error.BAD_IMAGE');
+        pick.focus({ preventScroll: true });
+        return;
+      }
+      aspect = bitmap.width / Math.max(1, bitmap.height);
+      bitmap.close();
+      imageUrl = objectUrl;
+      if (placement) placement = { ...fittedOn(placement.page), page: placement.page };
+      drawStamp();
+      hint.textContent = t('stamp.placed');
+    })();
   });
   allBox.addEventListener('change', () => {
     allPages = allBox.checked;
+    changed();
     drawStamp();
   });
 
