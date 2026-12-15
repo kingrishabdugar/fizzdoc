@@ -484,7 +484,6 @@ export const UI = {
   'qr.scanOk': 'Checked: this code scans.',
   'qr.scanBad': 'This code didn’t scan in our check. Try darker dots, a smaller logo or the Classic template.',
   'scan.camera': "Use camera",
-  'drop.how': 'Send files and text between two devices on the same Wi-Fi or hotspot. They connect directly: nothing is uploaded, and there is no server in between.',
   'drop.start': 'Send from this device',
   'drop.join': 'Scan a FizzDrop code',
   'drop.beta': 'Beta: FizzDrop is still in development, so some devices or networks may not work yet.',

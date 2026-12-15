@@ -805,7 +805,6 @@
     "vm.meta": "Klipy: {n} · razem {s} s · {mb} MB",
     "ws.everyPages": "Stron na plik",
     "error.BAD_EVERY": "Wpisz, ile stron ma mieć każdy plik, na przykład 10.",
-    "drop.how": "Wysyłaj pliki i tekst między dwoma urządzeniami w tej samej sieci Wi-Fi lub hotspocie. Łączą się bezpośrednio: nic nie jest przesyłane na serwer i nie ma żadnego pośrednika.",
     "drop.start": "Wyślij z tego urządzenia",
     "drop.join": "Zeskanuj kod FizzDrop",
     "drop.sameWifi": "Oba urządzenia muszą być w tej samej sieci Wi-Fi albo jedno może włączyć hotspot dla drugiego. Nie potrzeba aplikacji ani konta.",

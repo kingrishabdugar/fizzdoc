@@ -805,7 +805,6 @@
     "vm.meta": "Klipler: {n} · toplam {s} sn · {mb} MB",
     "ws.everyPages": "Dosya başına sayfa",
     "error.BAD_EVERY": "Her dosyada kaç sayfa olacağını yazın, örneğin 10.",
-    "drop.how": "Aynı Wi-Fi veya hotspot üzerindeki iki cihaz arasında dosya ve metin gönderin. Doğrudan bağlanırlar: hiçbir şey yüklenmez ve aradaki bir sunucu yoktur.",
     "drop.start": "Bu cihazdan gönder",
     "drop.join": "FizzDrop kodunu tara",
     "drop.sameWifi": "İki cihazın da aynı Wi-Fi’de olması gerekir ya da biri diğeri için hotspot açabilir. Uygulama veya hesap gerekmez.",
