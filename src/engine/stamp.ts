@@ -157,32 +157,128 @@ export function stampBox(
   };
 }
 
+export interface StampImageInfo { kind: 'png' | 'jpg'; width: number; height: number; orientation?: number }
+
+
+/** Orientation tag from a TIFF block (a PNG eXIf chunk holds one directly). */
+function tiffOrientation(bytes: Uint8Array, start: number, end: number): number | undefined {
+  if (start + 8 > end) return undefined;
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const order = String.fromCharCode(bytes[start], bytes[start + 1]);
+  if (order !== 'II' && order !== 'MM') return undefined;
+  const le = order === 'II';
+  if (view.getUint16(start + 2, le) !== 42) return undefined;
+  const ifd = start + view.getUint32(start + 4, le);
+  if (ifd + 2 > end) return undefined;
+  const count = view.getUint16(ifd, le);
+  for (let i = 0; i < count; i++) {
+    const entry = ifd + 2 + i * 12;
+    if (entry + 12 > end) return undefined;
+    if (view.getUint16(entry, le) === 0x0112) return view.getUint16(entry + 8, le);
+  }
+  return undefined;
+}
+
 /**
- * Embeds the stamp image. A JPEG with an EXIF orientation (most phone photos) is turned
- * upright first: the preview shows it upright, but pdf-lib embeds the raw pixels, so
- * without this the stamp would land sideways and stretched. PNGs are embedded as they are.
+ * Checks a stamp image is whole before pdf-lib sees it. A PNG cut short (an interrupted
+ * download) sends pdf-lib into a loop that freezes the tab, and a cut-short JPEG embeds
+ * as a blank stamp, so both are walked chunk by chunk / marker by marker here.
+ * Returns undefined for anything that is not a complete PNG or JPEG.
  */
-async function embedStamp(pdf: Awaited<ReturnType<typeof load>>, bytes: Uint8Array, isPng: boolean) {
-  if (!isPng) {
-    const orientation = readExif(bytes).orientation;
-    if (orientation && orientation > 1 && orientation <= 8 && typeof createImageBitmap === 'function' && typeof OffscreenCanvas === 'function') {
-      try {
-        const bitmap = await createImageBitmap(new Blob([bytes as Uint8Array<ArrayBuffer>], { type: 'image/jpeg' }), {
-          imageOrientation: 'from-image',
-        });
-        const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
-        canvas.getContext('2d')!.drawImage(bitmap, 0, 0);
-        bitmap.close();
-        bytes = new Uint8Array(await (await canvas.convertToBlob({ type: 'image/jpeg', quality: 0.92 })).arrayBuffer());
-      } catch {
-        throw new LocalError('BAD_IMAGE');
+export function stampImageInfo(bytes: Uint8Array): StampImageInfo | undefined {
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  if (bytes.length > 8 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47) {
+    let pos = 8;
+    let width = 0;
+    let height = 0;
+    let orientation: number | undefined;
+    let sawData = false;
+    while (pos + 12 <= bytes.length) {
+      const length = view.getUint32(pos);
+      const type = String.fromCharCode(bytes[pos + 4], bytes[pos + 5], bytes[pos + 6], bytes[pos + 7]);
+      const end = pos + 12 + length;
+      if (end > bytes.length) return undefined; // CRCs are not checked: plenty of valid PNGs carry a wrong one
+      if (pos === 8 && (type !== 'IHDR' || length !== 13)) return undefined;
+      if (type === 'IHDR') {
+        width = view.getUint32(pos + 8);
+        height = view.getUint32(pos + 12);
+      } else if (type === 'IDAT') sawData = true;
+      else if (type === 'eXIf') orientation = tiffOrientation(bytes, pos + 8, pos + 8 + length);
+      else if (type === 'IEND') return sawData && width > 0 && height > 0 ? { kind: 'png', width, height, orientation } : undefined;
+      pos = end;
+    }
+    return undefined;
+  }
+  if (bytes.length > 4 && bytes[0] === 0xff && bytes[1] === 0xd8) {
+    let pos = 2;
+    let width = 0;
+    let height = 0;
+    while (pos + 4 <= bytes.length) {
+      if (bytes[pos] !== 0xff) return undefined;
+      let marker = bytes[pos + 1];
+      while (marker === 0xff && pos + 2 < bytes.length) marker = bytes[++pos + 1]; // fill bytes
+      if (marker === 0xd9) return undefined; // ended before any scan data
+      if (marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) {
+        pos += 2;
+        continue;
       }
+      const length = view.getUint16(pos + 2);
+      if (length < 2 || pos + 2 + length > bytes.length) return undefined;
+      if (marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc) {
+        height = view.getUint16(pos + 5);
+        width = view.getUint16(pos + 7);
+      }
+      if (marker === 0xda) {
+        // Scan data: stuffed FF00 and restart markers only, so the first FFD9 is the end.
+        for (let i = pos + 2 + length; i + 1 < bytes.length; i++) {
+          if (bytes[i] === 0xff && bytes[i + 1] === 0xd9)
+            return width > 0 && height > 0 ? { kind: 'jpg', width, height, orientation: readExif(bytes).orientation } : undefined;
+        }
+        return undefined;
+      }
+      pos += 2 + length;
+    }
+  }
+  return undefined;
+}
+
+/** Longest side kept when embedding; plenty for a stamp printed at page size. */
+const MAX_STAMP_SIDE = 2048;
+
+/**
+ * Embeds the stamp image. A photo with an EXIF orientation (most phone photos, JPEG or
+ * PNG) is turned upright first: the preview shows it upright, but pdf-lib embeds the raw
+ * pixels, so without this the stamp would land sideways and stretched. Very large images
+ * are shrunk first too, so a 48MP photo does not take seconds and bloat the PDF.
+ */
+async function embedStamp(pdf: Awaited<ReturnType<typeof load>>, bytes: Uint8Array, info: StampImageInfo) {
+  const turned = info.orientation !== undefined && info.orientation > 1 && info.orientation <= 8;
+  const huge = Math.max(info.width, info.height) > MAX_STAMP_SIDE;
+  if ((turned || huge) && typeof createImageBitmap === 'function' && typeof OffscreenCanvas === 'function') {
+    try {
+      const type = info.kind === 'png' ? 'image/png' : 'image/jpeg';
+      const blob = new Blob([bytes as Uint8Array<ArrayBuffer>], { type });
+      const probe = await createImageBitmap(blob, { imageOrientation: 'from-image' });
+      const scale = Math.min(1, MAX_STAMP_SIDE / Math.max(probe.width, probe.height));
+      const width = Math.max(1, Math.round(probe.width * scale));
+      const height = Math.max(1, Math.round(probe.height * scale));
+      const bitmap =
+        scale < 1
+          ? await createImageBitmap(blob, { imageOrientation: 'from-image', resizeWidth: width, resizeHeight: height, resizeQuality: 'high' })
+          : probe;
+      if (bitmap !== probe) probe.close();
+      const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
+      canvas.getContext('2d')!.drawImage(bitmap, 0, 0);
+      bitmap.close();
+      bytes = new Uint8Array(await (await canvas.convertToBlob({ type, quality: 0.92 })).arrayBuffer());
+    } catch {
+      throw new LocalError('BAD_IMAGE');
     }
   }
   try {
-    return isPng ? await pdf.embedPng(bytes) : await pdf.embedJpg(bytes);
+    return info.kind === 'png' ? await pdf.embedPng(bytes) : await pdf.embedJpg(bytes);
   } catch {
-    // Magic bytes looked right but the image itself is broken.
+    // Structure looked right but the image itself is broken.
     throw new LocalError('BAD_IMAGE');
   }
 }
@@ -191,12 +287,11 @@ async function embedStamp(pdf: Awaited<ReturnType<typeof load>>, bytes: Uint8Arr
 export async function addImageStamp(file: File, image: File, placements: StampPlacement[]): Promise<Output> {
   if (!placements.length) throw new LocalError('NO_STAMP');
   const bytes = new Uint8Array(await image.arrayBuffer());
-  const isPng = bytes[0] === 0x89 && bytes[1] === 0x50;
-  const isJpg = bytes[0] === 0xff && bytes[1] === 0xd8;
-  if (!isPng && !isJpg) throw new LocalError('BAD_IMAGE');
+  const info = stampImageInfo(bytes);
+  if (!info) throw new LocalError('BAD_IMAGE');
   const pdf = await load(file);
   const { degrees } = await import('pdf-lib');
-  const embedded = await embedStamp(pdf, bytes, isPng);
+  const embedded = await embedStamp(pdf, bytes, info);
   const pages = pdf.getPages();
   for (const at of placements) {
     const page = pages[at.page];
