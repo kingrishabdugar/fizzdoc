@@ -2,7 +2,7 @@
 // drag to move, drag the corner to resize. Save draws it with pdf-lib (engine/stamp.ts).
 import './stamp-image.css';
 import { LocalError, openPdf, type Output } from '../engine/local';
-import { stampBox, stampImageInfo } from '../engine/stamp';
+import { stampBox, stampImageInfo, withFixedPngCrc } from '../engine/stamp';
 import { t } from '../i18n';
 
 interface Placement { page: number; x: number; y: number; width: number; height: number } // fractions of the displayed page
@@ -304,12 +304,23 @@ export async function openStampEditor(
     imageReady = (async () => {
       // Check the file here, not at save time: GIF/WebP, a truncated PNG/JPEG and
       // other broken images are refused as soon as they are chosen.
-      const info = stampImageInfo(new Uint8Array(await chosen.arrayBuffer()));
+      const bytes = new Uint8Array(await chosen.arrayBuffer());
+      const info = stampImageInfo(bytes);
       let bitmap: ImageBitmap | undefined;
       try {
         if (info) bitmap = await createImageBitmap(chosen, { imageOrientation: 'from-image' });
       } catch {
-        bitmap = undefined;
+        // createImageBitmap refuses PNGs with a wrong chunk CRC, like the
+        // classic 1x1 transparent PNG, though the image itself is fine.
+        // Repair the CRCs and try once more; genuinely broken data still fails.
+        try {
+          if (info?.kind === 'png')
+            bitmap = await createImageBitmap(new Blob([withFixedPngCrc(bytes) as Uint8Array<ArrayBuffer>], { type: 'image/png' }), {
+              imageOrientation: 'from-image',
+            });
+        } catch {
+          bitmap = undefined;
+        }
       }
       if (mine !== chooseSeq) {
         bitmap?.close();
