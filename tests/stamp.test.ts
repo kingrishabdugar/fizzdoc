@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { PDFDocument } from 'pdf-lib';
 import { describe, expect, it } from 'vitest';
 import { PDFArray, PDFDocument as Doc, decodePDFRawStream, degrees } from 'pdf-lib';
-import { addImageStamp, addPageNumbers, fromDisplayed, numberAt, stampBox, stampImageInfo, watermarkPdf, winAnsiSafe } from '../src/engine/stamp';
+import { addImageStamp, addPageNumbers, fromDisplayed, numberAt, stampBox, stampImageInfo, watermarkPdf, winAnsiSafe, withFixedPngCrc } from '../src/engine/stamp';
 
 const file = (name: string) => new File([readFileSync(new URL(`./fixtures/${name}`, import.meta.url))], name, { type: 'application/pdf' });
 const contents = async (blob: Blob) => {
@@ -179,6 +179,33 @@ describe('addImageStamp', () => {
     await expect(
       addImageStamp(file('mixed.pdf'), cut, [{ page: 0, x: 0, y: 0, width: 10, height: 10 }]),
     ).rejects.toMatchObject({ code: 'BAD_IMAGE' });
+  });
+  it('accepts tiny valid images, 1x1 included', async () => {
+    // The classic 1x1 transparent PNG (png() above) carries a wrong CRC:
+    // createImageBitmap refuses it in the browser, so the editor repairs the
+    // CRCs and retries. The engine side must keep accepting it and friends.
+    const classic = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8Xw8AAwMCAO+ip1sAAAAASUVORK5CYII=', 'base64');
+    const repaired = withFixedPngCrc(new Uint8Array(classic));
+    expect(repaired).not.toEqual(new Uint8Array(classic)); // IDAT CRC was wrong
+    expect(stampImageInfo(repaired)).toMatchObject({ kind: 'png', width: 1, height: 1 });
+    expect(withFixedPngCrc(repaired)).toEqual(repaired); // already right: untouched
+    const tiny: [string, string, string][] = [
+      ['seal.png', 'image/png', 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8Xw8AAwMCAO+ip1sAAAAASUVORK5CYII='], // 1x1 transparent
+      ['seal.png', 'image/png', 'iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAFElEQVR42mNk+M/QwMDAwMDEAAUAFyYBg9/dvxMAAAAASUVORK5CYII='], // 2x2 RGBA
+      ['seal.png', 'image/png', 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR42mNoAAAAggCB2kUIOwAAAABJRU5ErkJggg=='], // 1x1 grayscale
+      ['seal.png', 'image/png', 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNoYAAAAQMAga3osnQAAAAASUVORK5CYII='], // 1x1 gray+alpha
+      ['seal.jpg', 'image/jpeg', '/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAf/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFAEBAAAAAAAAAAAAAAAAAAAAB//EABQRAQAAAAAAAAAAAAAAAAAAAAD/2gAMAwEAAhEDEQA/ALoAfAr/2Q=='], // 1x1
+      ['seal.jpg', 'image/jpeg', '/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAACAAIDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAX/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFAEBAAAAAAAAAAAAAAAAAAAAB//EABQRAQAAAAAAAAAAAAAAAAAAAAD/2gAMAwEAAhEDEQA/ALoAfAr/2Q=='], // 2x2
+      ['seal.jpg', 'image/jpeg', '/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/wAALCAABAAEBAREA/8QAFAABAAAAAAAAAAAAAAAAAAAAAP/EABQQAQAAAAAAAAAAAAAAAAAAAAD/2gAIAQEAAD8AP//Z'], // 1x1 grayscale
+    ];
+    for (const [name, type, data] of tiny) {
+      const bytes = Buffer.from(data, 'base64');
+      expect(stampImageInfo(new Uint8Array(bytes))).toBeDefined();
+      const out = await addImageStamp(file('mixed.pdf'), new File([bytes], name, { type }), [
+        { page: 0, x: 0, y: 0, width: 10, height: 10 },
+      ]);
+      expect(out.summary).toBe('Stamp added to 1 page');
+    }
   });
   it('spots an animated PNG, so it can be flattened instead of failing at save', () => {
     const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8Xw8AAwMCAO+ip1sAAAAASUVORK5CYII=', 'base64');
