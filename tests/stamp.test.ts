@@ -131,4 +131,12 @@ describe('addImageStamp', () => {
     const bad = new File(['hello'], 'x.txt', { type: 'text/plain' });
     await expect(addImageStamp(file('mixed.pdf'), bad, [{ page: 0, x: 0, y: 0, width: 10, height: 10 }])).rejects.toMatchObject({ code: 'BAD_IMAGE' });
   });
+  it('refuses a corrupt image with a clear code, not a pdf-lib error', async () => {
+    // Right magic bytes, broken body: pdf-lib would throw its own raw error.
+    const corruptPng = new File([Buffer.from([0x89, 0x50, 0x4e, 0x47, 1, 2, 3, 4])], 'seal.png', { type: 'image/png' });
+    const corruptJpg = new File([Buffer.from([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3, 4])], 'seal.jpg', { type: 'image/jpeg' });
+    const at = [{ page: 0, x: 0, y: 0, width: 10, height: 10 }];
+    await expect(addImageStamp(file('mixed.pdf'), corruptPng, at)).rejects.toMatchObject({ code: 'BAD_IMAGE' });
+    await expect(addImageStamp(file('mixed.pdf'), corruptJpg, at)).rejects.toMatchObject({ code: 'BAD_IMAGE' });
+  });
 });
