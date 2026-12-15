@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { PDFDocument } from 'pdf-lib';
 import { describe, expect, it } from 'vitest';
 import { PDFArray, PDFDocument as Doc, decodePDFRawStream, degrees } from 'pdf-lib';
-import { addImageStamp, addPageNumbers, fromDisplayed, numberAt, stampBox, watermarkPdf, winAnsiSafe } from '../src/engine/stamp';
+import { addImageStamp, addPageNumbers, fromDisplayed, numberAt, stampBox, stampImageInfo, watermarkPdf, winAnsiSafe } from '../src/engine/stamp';
 
 const file = (name: string) => new File([readFileSync(new URL(`./fixtures/${name}`, import.meta.url))], name, { type: 'application/pdf' });
 const contents = async (blob: Blob) => {
@@ -138,5 +138,19 @@ describe('addImageStamp', () => {
     const at = [{ page: 0, x: 0, y: 0, width: 10, height: 10 }];
     await expect(addImageStamp(file('mixed.pdf'), corruptPng, at)).rejects.toMatchObject({ code: 'BAD_IMAGE' });
     await expect(addImageStamp(file('mixed.pdf'), corruptJpg, at)).rejects.toMatchObject({ code: 'BAD_IMAGE' });
+  });
+  it('refuses truncated images instead of freezing or stamping blank', async () => {
+    const at = [{ page: 0, x: 0, y: 0, width: 10, height: 10 }];
+    const whole = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8Xw8AAwMCAO+ip1sAAAAASUVORK5CYII=', 'base64');
+    const cutPng = new File([whole.subarray(0, whole.length - 20)], 'seal.png', { type: 'image/png' });
+    const jpg = readFileSync(new URL('./fixtures/exif.jpg', import.meta.url));
+    const cutJpg = new File([jpg.subarray(0, Math.floor(jpg.length / 2))], 'seal.jpg', { type: 'image/jpeg' });
+    expect(stampImageInfo(new Uint8Array(whole))).toMatchObject({ kind: 'png', width: 1, height: 1 });
+    expect(stampImageInfo(new Uint8Array(jpg))).toMatchObject({ kind: 'jpg' });
+    await expect(addImageStamp(file('mixed.pdf'), cutPng, at)).rejects.toMatchObject({ code: 'BAD_IMAGE' });
+    await expect(addImageStamp(file('mixed.pdf'), cutJpg, at)).rejects.toMatchObject({ code: 'BAD_IMAGE' });
+    // GIF/WebP are not stamp formats.
+    const gif = new File([Buffer.from('R0lGODlhAQABAAAAACw=', 'base64')], 'seal.gif', { type: 'image/gif' });
+    await expect(addImageStamp(file('mixed.pdf'), gif, at)).rejects.toMatchObject({ code: 'BAD_IMAGE' });
   });
 });
