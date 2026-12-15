@@ -133,8 +133,9 @@ export const UI = {
   'stamp.choose': 'Choose image (PNG or JPG)',
   'stamp.allPages': 'Apply to all pages',
   'stamp.hint': 'Choose an image, then click a page to place it.',
-  'stamp.placed': 'Click a page to place it. Drag to move, pull the corner to resize.',
-  'stamp.keys': 'Stamp. Arrow keys move it, Shift for bigger steps.',
+  'stamp.placed': 'Click a page to place it, or Tab to a page and press Enter. Drag to move, pull the corner to resize.',
+  'stamp.keys': 'Stamp. Arrow keys move it, Shift for bigger steps. Plus and minus resize it.',
+  'stamp.page': 'Page {n}. Press Enter to place the stamp here.',
   'ws.example': 'e.g. {example}',
   'ws.password': 'Password',
   'ws.repeat': 'Repeat password',
@@ -308,6 +309,7 @@ export const UI = {
   'sum.recognized': 'recognized',
   'sum.numbered': 'numbered',
   'sum.watermarked': 'watermarked',
+  'sum.Stamp added to': 'Stamp added to',
   'sum.smaller': 'smaller',
   'sum.Already optimized': 'Already optimized',
   'sum.Metadata removed': 'Metadata removed',
@@ -924,7 +926,7 @@ export function t(key: UiKey, vars?: Record<string, string | number>) {
 /** Translates an engine summary such as "3 pages · 1,234 words" word by word. */
 export function localizeSummary(summary: string) {
   return summary
-    .split(/(Already optimized|Metadata removed|[A-Za-z]+)/)
+    .split(/(Already optimized|Metadata removed|Stamp added to|[A-Za-z]+)/)
     .map((part) => (`sum.${part}` in UI ? t(`sum.${part}` as UiKey) : part))
     .join('');
 }
