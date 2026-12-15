@@ -134,6 +134,7 @@ export const UI = {
   'stamp.allPages': 'Apply to all pages',
   'stamp.hint': 'Choose an image, then click a page to place it.',
   'stamp.placed': 'Click a page to place it. Drag to move, pull the corner to resize.',
+  'stamp.keys': 'Stamp. Arrow keys move it, Shift for bigger steps.',
   'ws.example': 'e.g. {example}',
   'ws.password': 'Password',
   'ws.repeat': 'Repeat password',
