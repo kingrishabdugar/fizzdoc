@@ -2,6 +2,7 @@
 // drag to move, drag the corner to resize. Save draws it with pdf-lib (engine/stamp.ts).
 import './stamp-image.css';
 import { LocalError, openPdf, type Output } from '../engine/local';
+import { stampBox } from '../engine/stamp';
 import { t } from '../i18n';
 
 interface Placement { page: number; x: number; y: number; width: number; height: number } // fractions of the displayed page
@@ -48,12 +49,18 @@ export async function openStampEditor(file: File, viewer: HTMLElement) {
     overlays.forEach((overlay, page) => {
       overlay.replaceChildren();
       if (!placement || !imageUrl || (!allPages && placement.page !== page)) return;
+      // On other pages the height comes from the image ratio again, same as saving does,
+      // so the preview is not stretched on pages of a different shape.
+      const fitted = stampBox(placement, sizes[page], aspect);
       const box = document.createElement('div');
       box.className = 'stamp-box';
-      box.style.left = `${placement.x * 100}%`;
-      box.style.top = `${placement.y * 100}%`;
-      box.style.width = `${placement.width * 100}%`;
-      box.style.height = `${placement.height * 100}%`;
+      box.tabIndex = 0;
+      box.setAttribute('role', 'group');
+      box.setAttribute('aria-label', t('stamp.keys'));
+      box.style.left = `${(fitted.x / sizes[page].width) * 100}%`;
+      box.style.top = `${(fitted.y / sizes[page].height) * 100}%`;
+      box.style.width = `${(fitted.width / sizes[page].width) * 100}%`;
+      box.style.height = `${(fitted.height / sizes[page].height) * 100}%`;
       const img = document.createElement('img');
       img.src = imageUrl;
       img.alt = '';
@@ -64,6 +71,17 @@ export async function openStampEditor(file: File, viewer: HTMLElement) {
       overlay.append(box);
       drag(box, overlay, page, false);
       drag(handle, overlay, page, true);
+      // Without a pointer: arrow keys move the box, Shift for bigger steps, like the photo editor.
+      box.addEventListener('keydown', (event) => {
+        const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key];
+        if (!step || !placement) return;
+        event.preventDefault();
+        const by = event.shiftKey ? 0.05 : 0.01;
+        placement.x = Math.min(1 - placement.width, Math.max(0, placement.x + step[0] * by));
+        placement.y = Math.min(1 - placement.height, Math.max(0, placement.y + step[1] * by));
+        drawStamp();
+        overlays[page].querySelector<HTMLElement>('.stamp-box')?.focus();
+      });
     });
   };
 
@@ -79,7 +97,10 @@ export async function openStampEditor(file: File, viewer: HTMLElement) {
         const dx = (e.clientX - start.px) / rect.width;
         const dy = (e.clientY - start.py) / rect.height;
         if (resize) {
-          placement!.width = Math.min(1 - start.x, Math.max(0.03, start.width + dx));
+          // Clamp the height as well as the width, so a tall image cannot be pulled
+          // past the bottom of the page. Height follows from the width and the ratio.
+          const widest = Math.min(1 - start.x, ((1 - start.y) * aspect * sizes[page].height) / sizes[page].width);
+          placement!.width = Math.min(widest, Math.max(Math.min(0.03, widest), start.width + dx));
           placement!.height = (placement!.width * sizes[page].width) / aspect / sizes[page].height;
         } else {
           placement!.x = Math.min(1 - start.width, Math.max(0, start.x + dx));
@@ -128,7 +149,8 @@ export async function openStampEditor(file: File, viewer: HTMLElement) {
     overlay.addEventListener('pointerdown', (event) => {
       if (!image) return;
       const rect = overlay.getBoundingClientRect();
-      const width = 0.25;
+      // A tall image starts narrower, so its height still fits the page.
+      const width = Math.min(0.25, (aspect * sizes[n - 1].height) / sizes[n - 1].width);
       const height = (width * sizes[n - 1].width) / aspect / sizes[n - 1].height;
       placement = {
         page: n - 1,
@@ -156,7 +178,11 @@ export async function openStampEditor(file: File, viewer: HTMLElement) {
     probe.onload = () => {
       aspect = probe.naturalWidth / Math.max(1, probe.naturalHeight);
       if (placement) {
-        placement.height = (placement.width * sizes[placement.page].width) / aspect / sizes[placement.page].height;
+        const fitted = stampBox(placement, sizes[placement.page], aspect);
+        placement.width = fitted.width / sizes[placement.page].width;
+        placement.height = fitted.height / sizes[placement.page].height;
+        placement.x = fitted.x / sizes[placement.page].width;
+        placement.y = fitted.y / sizes[placement.page].height;
         drawStamp();
       }
     };
@@ -173,13 +199,7 @@ export async function openStampEditor(file: File, viewer: HTMLElement) {
       if (!image || !placement) throw new LocalError('NO_STAMP');
       const at = placement;
       const pages = allPages ? sizes.map((_, page) => page) : [at.page];
-      const placements = pages.map((page) => ({
-        page,
-        x: at.x * sizes[page].width,
-        y: at.y * sizes[page].height,
-        width: at.width * sizes[page].width,
-        height: at.height * sizes[page].height,
-      }));
+      const placements = pages.map((page) => ({ page, ...stampBox(at, sizes[page], aspect) }));
       return (await import('../engine/stamp')).addImageStamp(file, image, placements);
     },
     destroy() {
