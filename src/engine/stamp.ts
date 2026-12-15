@@ -157,7 +157,16 @@ export function stampBox(
   };
 }
 
-export interface StampImageInfo { kind: 'png' | 'jpg'; width: number; height: number; orientation?: number }
+export interface StampImageInfo {
+  kind: 'png' | 'jpg';
+  width: number;
+  height: number;
+  orientation?: number;
+  /** Animated PNG: pdf-lib cannot embed it, so it is flattened to its first frame. */
+  animated?: boolean;
+  /** JPEG fill bytes (extra 0xFF before a marker): pdf-lib rejects them, so they are stripped. */
+  fillBytes?: boolean;
+}
 
 
 /** Orientation tag from a TIFF block (a PNG eXIf chunk holds one directly). */
@@ -192,6 +201,7 @@ export function stampImageInfo(bytes: Uint8Array): StampImageInfo | undefined {
     let width = 0;
     let height = 0;
     let orientation: number | undefined;
+    let animated = false;
     let sawData = false;
     while (pos + 12 <= bytes.length) {
       const length = view.getUint32(pos);
@@ -202,9 +212,11 @@ export function stampImageInfo(bytes: Uint8Array): StampImageInfo | undefined {
       if (type === 'IHDR') {
         width = view.getUint32(pos + 8);
         height = view.getUint32(pos + 12);
-      } else if (type === 'IDAT') sawData = true;
+      } else if (type === 'acTL') animated = true;
+      else if (type === 'IDAT') sawData = true;
       else if (type === 'eXIf') orientation = tiffOrientation(bytes, pos + 8, pos + 8 + length);
-      else if (type === 'IEND') return sawData && width > 0 && height > 0 ? { kind: 'png', width, height, orientation } : undefined;
+      else if (type === 'IEND')
+        return sawData && width > 0 && height > 0 ? { kind: 'png', width, height, orientation, animated } : undefined;
       pos = end;
     }
     return undefined;
@@ -213,33 +225,108 @@ export function stampImageInfo(bytes: Uint8Array): StampImageInfo | undefined {
     let pos = 2;
     let width = 0;
     let height = 0;
-    while (pos + 4 <= bytes.length) {
+    let fillBytes = false;
+    while (pos + 2 <= bytes.length) {
       if (bytes[pos] !== 0xff) return undefined;
-      let marker = bytes[pos + 1];
-      while (marker === 0xff && pos + 2 < bytes.length) marker = bytes[++pos + 1]; // fill bytes
-      if (marker === 0xd9) return undefined; // ended before any scan data
+      // Fill bytes: extra 0xFFs before the marker byte. They can run right up to
+      // the end of a truncated file, so every read after them is bounds-checked.
+      let markerAt = pos + 1;
+      while (markerAt < bytes.length && bytes[markerAt] === 0xff) {
+        fillBytes = true;
+        markerAt++;
+      }
+      if (markerAt >= bytes.length) return undefined;
+      const marker = bytes[markerAt];
+      pos = markerAt - 1; // the marker is FF xx at pos, pos + 1
+      if (marker === 0x00 || marker === 0xd9) return undefined; // stuffed byte, or ended before any scan data
       if (marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) {
         pos += 2;
         continue;
       }
+      if (pos + 4 > bytes.length) return undefined;
       const length = view.getUint16(pos + 2);
       if (length < 2 || pos + 2 + length > bytes.length) return undefined;
       if (marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc) {
+        if (length < 8) return undefined; // too short to hold the frame size
         height = view.getUint16(pos + 5);
         width = view.getUint16(pos + 7);
       }
-      if (marker === 0xda) {
-        // Scan data: stuffed FF00 and restart markers only, so the first FFD9 is the end.
-        for (let i = pos + 2 + length; i + 1 < bytes.length; i++) {
-          if (bytes[i] === 0xff && bytes[i + 1] === 0xd9)
-            return width > 0 && height > 0 ? { kind: 'jpg', width, height, orientation: readExif(bytes).orientation } : undefined;
-        }
-        return undefined;
+      if (marker !== 0xda) {
+        pos += 2 + length;
+        continue;
       }
-      pos += 2 + length;
+      // Scan data: stuffed FF00 and restart markers are data, fill bytes are extra
+      // FFs before a marker, and any other marker (a progressive JPEG's next scan,
+      // say) goes back through the segment walk above. FFD9 is the end.
+      let i = pos + 2 + length;
+      let resumed = false;
+      for (; i + 1 < bytes.length; i++) {
+        if (bytes[i] !== 0xff) continue;
+        const next = bytes[i + 1];
+        if (next === 0x00 || (next >= 0xd0 && next <= 0xd7)) i++; // stuffed byte / restart: skip both
+        else if (next === 0xff) fillBytes = true; // fill byte: the real marker follows
+        else if (next === 0xd9)
+          return width > 0 && height > 0
+            ? { kind: 'jpg', width, height, orientation: readExif(bytes).orientation, fillBytes }
+            : undefined;
+        else {
+          pos = i;
+          resumed = true;
+          break;
+        }
+      }
+      if (!resumed) return undefined;
     }
   }
   return undefined;
+}
+
+/**
+ * The same JPEG with its fill bytes removed. Segment payloads (EXIF and its
+ * thumbnail included) are copied byte for byte; only the extra 0xFFs before
+ * markers go, which is the part pdf-lib's JPEG parser chokes on.
+ */
+function stripJpegFillBytes(bytes: Uint8Array): Uint8Array {
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const out: number[] = [0xff, 0xd8];
+  const copy = (from: number, to: number) => {
+    for (let i = from; i < to; i++) out.push(bytes[i]);
+  };
+  let pos = 2;
+  while (pos + 2 <= bytes.length) {
+    let markerAt = pos + 1;
+    while (markerAt < bytes.length && bytes[markerAt] === 0xff) markerAt++;
+    if (markerAt >= bytes.length) break;
+    const marker = bytes[markerAt];
+    pos = markerAt - 1;
+    if (marker === 0x01 || (marker >= 0xd0 && marker <= 0xd9)) {
+      copy(pos, pos + 2);
+      pos += 2;
+      if (marker === 0xd9) break;
+      continue;
+    }
+    if (pos + 4 > bytes.length) break;
+    const length = view.getUint16(pos + 2);
+    if (length < 2 || pos + 2 + length > bytes.length) break;
+    copy(pos, pos + 2 + length);
+    pos += 2 + length;
+    if (marker !== 0xda) continue;
+    // Scan data, up to the next real marker.
+    let i = pos;
+    for (; i + 1 < bytes.length; i++) {
+      if (bytes[i] !== 0xff) continue;
+      const next = bytes[i + 1];
+      if (next === 0x00 || (next >= 0xd0 && next <= 0xd7)) i++;
+      else if (next === 0xff) {
+        copy(pos, i); // drop this fill byte, keep scanning from the next FF
+        pos = i + 1;
+      } else break;
+    }
+    copy(pos, i);
+    pos = i;
+  }
+  copy(pos, bytes.length); // anything after the end marker, kept as it was
+  return new Uint8Array(out);
 }
 
 /** Longest side kept when embedding; plenty for a stamp printed at page size. */
@@ -249,12 +336,14 @@ const MAX_STAMP_SIDE = 2048;
  * Embeds the stamp image. A photo with an EXIF orientation (most phone photos, JPEG or
  * PNG) is turned upright first: the preview shows it upright, but pdf-lib embeds the raw
  * pixels, so without this the stamp would land sideways and stretched. Very large images
- * are shrunk first too, so a 48MP photo does not take seconds and bloat the PDF.
+ * are shrunk first too, so a 48MP photo does not take seconds and bloat the PDF, and an
+ * animated PNG is flattened to its first frame, the one the preview shows.
  */
 async function embedStamp(pdf: Awaited<ReturnType<typeof load>>, bytes: Uint8Array, info: StampImageInfo) {
+  if (info.fillBytes) bytes = stripJpegFillBytes(bytes);
   const turned = info.orientation !== undefined && info.orientation > 1 && info.orientation <= 8;
   const huge = Math.max(info.width, info.height) > MAX_STAMP_SIDE;
-  if ((turned || huge) && typeof createImageBitmap === 'function' && typeof OffscreenCanvas === 'function') {
+  if ((turned || huge || info.animated) && typeof createImageBitmap === 'function' && typeof OffscreenCanvas === 'function') {
     try {
       const type = info.kind === 'png' ? 'image/png' : 'image/jpeg';
       const blob = new Blob([bytes as Uint8Array<ArrayBuffer>], { type });
