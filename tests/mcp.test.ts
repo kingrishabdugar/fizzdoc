@@ -269,6 +269,26 @@ describe('fizzdoc MCP server', () => {
     const clean = await call('remove_image_metadata', { file: at('exif.jpg') });
     expect(readExif(new Uint8Array(await readFile(clean.saved[0]))).gps).toBeFalsy();
 
+    // A valid JPEG with an MPF APP2 segment and a payload after EOI must come back with neither.
+    const mpfPayload = Buffer.concat([Buffer.from('MPF\0'), Buffer.from('HIDDEN-MPF')]);
+    const mpfSegment = Buffer.concat([
+      Buffer.from([0xff, 0xe2, ((mpfPayload.length + 2) >> 8) & 0xff, (mpfPayload.length + 2) & 0xff]),
+      mpfPayload,
+    ]);
+    const crafted = Buffer.concat([
+      Buffer.from([0xff, 0xd8]),
+      mpfSegment,
+      Buffer.from([0xff, 0xda, 0x00, 0x04, 0x11, 0x22, 0xff, 0xd9]),
+      Buffer.from('HIDDEN-AFTER-EOI'),
+    ]);
+    await writeFile(at('crafted.jpg'), crafted);
+    const craftedClean = await call('remove_image_metadata', { file: at('crafted.jpg') });
+    const cleanedBytes = await readFile(craftedClean.saved[0]);
+    expect(cleanedBytes.includes('HIDDEN-MPF')).toBe(false);
+    expect(cleanedBytes.includes('HIDDEN-AFTER-EOI')).toBe(false);
+    expect(cleanedBytes.subarray(-2)).toEqual(Buffer.from([0xff, 0xd9]));
+    expect(readExif(new Uint8Array(cleanedBytes)).hasMetadata).toBe(false);
+
     const qr = await call('make_qr_code', { text: 'https://fizzdoc.com', output: at('code.svg') });
     expect(qr.saved).toEqual([at('code.svg')]);
     expect(await readFile(qr.saved[0], 'utf8')).toMatch(/^<svg width="\d+" height="\d+"/);
