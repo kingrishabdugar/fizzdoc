@@ -1,6 +1,7 @@
 // The MCP server end to end, over the real protocol: every tool runs on the fixtures and the files it
 // writes are opened and checked, not just found.
 import { copyFile, mkdtemp, readFile, symlink, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -288,6 +289,12 @@ describe('fizzdoc MCP server', () => {
     expect(cleanedBytes.includes('HIDDEN-AFTER-EOI')).toBe(false);
     expect(cleanedBytes.subarray(-2)).toEqual(Buffer.from([0xff, 0xd9]));
     expect(readExif(new Uint8Array(cleanedBytes)).hasMetadata).toBe(false);
+
+    // A cut-off JPEG is refused, never written out as "-clean" with its GPS still inside.
+    await writeFile(at('cut.jpg'), (await readFile(at('exif.jpg'))).subarray(0, 400));
+    const cut = await call('remove_image_metadata', { file: at('cut.jpg') });
+    expect(cut.isError).toBe(true);
+    expect(existsSync(at('cut-clean.jpg'))).toBe(false);
 
     const qr = await call('make_qr_code', { text: 'https://fizzdoc.com', output: at('code.svg') });
     expect(qr.saved).toEqual([at('code.svg')]);

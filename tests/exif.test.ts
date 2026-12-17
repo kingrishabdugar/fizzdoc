@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { readExif, stripJpegMetadata } from '../src/engine/exif';
+import { LocalError } from '../src/engine/local';
 
 const ascii = (text: string) => new TextEncoder().encode(text);
 
@@ -237,7 +238,7 @@ describe('stripJpegMetadata metadata segment coverage', () => {
     expect(readExif(clean).hasMetadata).toBe(false);
   });
 
-  it('is idempotent and returns truncated or malformed JPEGs unchanged', () => {
+  it('is idempotent, and refuses truncated or malformed JPEGs instead of returning their metadata', () => {
     const jpeg = concat(
       minimalJpeg(rotationOnlyExif, segment(0xe2, concat(ascii('MPF\0'), [1])), segment(0xe3, ascii('vendor')), sos, scan),
       ascii('trailer'),
@@ -247,9 +248,9 @@ describe('stripJpegMetadata metadata segment coverage', () => {
 
     const original = makeJpegWithExif();
     const truncated = original.subarray(0, original.length - 2);
-    expect(sameBytes(stripJpegMetadata(truncated), truncated)).toBe(true);
+    expect(() => stripJpegMetadata(truncated)).toThrow(LocalError);
     const malformed = concat(soi, ascii('not a jpeg marker'), eoi);
-    expect(sameBytes(stripJpegMetadata(malformed), malformed)).toBe(true);
+    expect(() => stripJpegMetadata(malformed)).toThrow(LocalError);
   });
 });
 

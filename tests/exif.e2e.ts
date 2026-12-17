@@ -45,3 +45,14 @@ test('hides an area of a picture with the keyboard alone', async ({ page }) => {
   expect(bytes.includes('EOS R6')).toBe(false);
   expect(outside).toEqual([]);
 });
+
+test('a cut-off photo is refused, never handed back with its metadata', async ({ page }) => {
+  const outside = noOutsideRequests(page);
+  await page.goto('/exif-viewer-remover/');
+  const whole = readFileSync(photo);
+  await page.locator('#file-input').setInputFiles({ name: 'cut.jpg', mimeType: 'image/jpeg', buffer: whole.subarray(0, whole.length - 2) });
+  await page.locator('#run').click();
+  await expect(page.getByText('One of the images could not be read.')).toBeVisible();
+  await expect(page.locator('#download')).toBeHidden();
+  expect(outside).toEqual([]);
+});

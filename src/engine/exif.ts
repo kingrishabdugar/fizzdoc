@@ -2,7 +2,7 @@
 // MPF and other non-essential APPn segments, plus data after EOI).
 // Pure byte parsing so unit tests run directly in Node without browser globals.
 import { zipSync } from 'fflate';
-import { baseName, type Output } from './local';
+import { LocalError, baseName, type Output } from './local';
 
 export interface ExifInfo {
   make?: string;
@@ -276,8 +276,9 @@ export function stripJpegMetadata(bytes: Uint8Array, opts: StripOptions = {}): U
   const dropXmp = opts.xmp ?? true;
   const dropOther = opts.iptcAndComments ?? true;
   const layout = jpegLayout(bytes);
-  // Never guess at a malformed or truncated file: return it exactly as received.
-  if (!layout || !layout.complete || layout.eoiEnd < 0) return bytes;
+  // A damaged or cut-off file can't be walked safely, and returning it as-is would hand back its GPS
+  // and camera data labelled "clean". Fail instead, so the person is told the photo can't be read.
+  if (!layout || !layout.complete || layout.eoiEnd < 0) throw new LocalError('BAD_IMAGE');
   // Phone photos are often stored sideways with a rotation tag; keep just that tag so they stay upright.
   const turn = dropExif ? readExifLayout(bytes, layout).orientation : undefined;
   const chunks: Uint8Array[] = [];
