@@ -344,7 +344,13 @@ export async function removeImageMetadata(file: string, output?: string): Promis
   if (!/\.jpe?g$/i.test(path)) throw new ToolError('remove_image_metadata works with JPG photos here (lossless). For PNG, WebP and HEIC use https://fizzdoc.com/exif-viewer-remover/');
   const raw = new Uint8Array(await readFile(path));
   if (raw[0] !== 0xff || raw[1] !== 0xd8) throw new ToolError('This is not a JPEG file.');
-  const written = await save(target(output, path, `${stem(path)}-clean.jpg`), stripJpegMetadata(raw));
+  let clean: Uint8Array;
+  try {
+    clean = stripJpegMetadata(raw);
+  } catch {
+    throw new ToolError('This JPEG is damaged or cut short, so its metadata could not be removed safely. Nothing was written.');
+  }
+  const written = await save(target(output, path, `${stem(path)}-clean.jpg`), clean);
   return { written: [written], summary: 'Metadata removed', notes: [] };
 }
 

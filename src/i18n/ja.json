@@ -814,7 +814,6 @@
     "stamp.keys": "Stamp. Arrow keys move it, Shift for bigger steps. Plus and minus resize it.",
     "stamp.page": "Page {n}. Press Enter to place the stamp here.",
     "error.BAD_EVERY": "1ファイルに入れるページ数を入力してください。例：10",
-    "drop.how": "同じWi-Fiまたはホットスポットにある2台の端末の間で、ファイルやテキストを送れます。端末同士が直接つながるので、アップロードはなく、間にサーバーもありません。",
     "drop.start": "この端末から送る",
     "drop.join": "FizzDropのコードを読み取る",
     "drop.sameWifi": "2台とも同じWi-Fiに接続するか、片方がもう片方のためにホットスポットをオンにしてください。アプリもアカウントも不要です。",

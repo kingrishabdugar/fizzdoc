@@ -814,7 +814,6 @@
     "stamp.keys": "Stamp. Arrow keys move it, Shift for bigger steps. Plus and minus resize it.",
     "stamp.page": "Page {n}. Press Enter to place the stamp here.",
     "error.BAD_EVERY": "Ketik jumlah halaman untuk setiap file, misalnya 10.",
-    "drop.how": "Kirim berkas dan teks antara dua perangkat di Wi-Fi atau hotspot yang sama. Keduanya terhubung langsung: tidak ada yang diunggah, dan tidak ada server di antaranya.",
     "drop.start": "Kirim dari perangkat ini",
     "drop.join": "Pindai kode FizzDrop",
     "drop.sameWifi": "Kedua perangkat harus berada di Wi-Fi yang sama, atau salah satunya bisa menyalakan hotspot untuk yang lain. Tidak perlu aplikasi atau akun.",

@@ -814,7 +814,6 @@
     "stamp.keys": "Stamp. Arrow keys move it, Shift for bigger steps. Plus and minus resize it.",
     "stamp.page": "Page {n}. Press Enter to place the stamp here.",
     "error.BAD_EVERY": "Her dosyada kaç sayfa olacağını yazın, örneğin 10.",
-    "drop.how": "Aynı Wi-Fi veya hotspot üzerindeki iki cihaz arasında dosya ve metin gönderin. Doğrudan bağlanırlar: hiçbir şey yüklenmez ve aradaki bir sunucu yoktur.",
     "drop.start": "Bu cihazdan gönder",
     "drop.join": "FizzDrop kodunu tara",
     "drop.sameWifi": "İki cihazın da aynı Wi-Fi’de olması gerekir ya da biri diğeri için hotspot açabilir. Uygulama veya hesap gerekmez.",

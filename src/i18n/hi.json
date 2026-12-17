@@ -814,7 +814,6 @@
     "stamp.keys": "Stamp. Arrow keys move it, Shift for bigger steps. Plus and minus resize it.",
     "stamp.page": "Page {n}. Press Enter to place the stamp here.",
     "error.BAD_EVERY": "यह लिखें कि हर फ़ाइल में कितने पेज हों, जैसे 10।",
-    "drop.how": "एक ही Wi-Fi या हॉटस्पॉट पर दो डिवाइस के बीच फ़ाइलें और टेक्स्ट भेजें। वे सीधे जुड़ते हैं: कुछ अपलोड नहीं होता और बीच में कोई सर्वर नहीं है।",
     "drop.start": "इस डिवाइस से भेजें",
     "drop.join": "FizzDrop कोड स्कैन करें",
     "drop.sameWifi": "दोनों डिवाइस एक ही Wi-Fi पर होने चाहिए, या एक डिवाइस दूसरे के लिए हॉटस्पॉट चालू कर सकता है। ऐप या अकाउंट की ज़रूरत नहीं।",

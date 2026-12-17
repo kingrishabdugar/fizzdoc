@@ -1,6 +1,7 @@
 // The MCP server end to end, over the real protocol: every tool runs on the fixtures and the files it
 // writes are opened and checked, not just found.
 import { copyFile, mkdtemp, readFile, symlink, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -268,6 +269,32 @@ describe('fizzdoc MCP server', () => {
     expect(readExif(new Uint8Array(await readFile(at('exif.jpg')))).gps).toBeTruthy();
     const clean = await call('remove_image_metadata', { file: at('exif.jpg') });
     expect(readExif(new Uint8Array(await readFile(clean.saved[0]))).gps).toBeFalsy();
+
+    // A valid JPEG with an MPF APP2 segment and a payload after EOI must come back with neither.
+    const mpfPayload = Buffer.concat([Buffer.from('MPF\0'), Buffer.from('HIDDEN-MPF')]);
+    const mpfSegment = Buffer.concat([
+      Buffer.from([0xff, 0xe2, ((mpfPayload.length + 2) >> 8) & 0xff, (mpfPayload.length + 2) & 0xff]),
+      mpfPayload,
+    ]);
+    const crafted = Buffer.concat([
+      Buffer.from([0xff, 0xd8]),
+      mpfSegment,
+      Buffer.from([0xff, 0xda, 0x00, 0x04, 0x11, 0x22, 0xff, 0xd9]),
+      Buffer.from('HIDDEN-AFTER-EOI'),
+    ]);
+    await writeFile(at('crafted.jpg'), crafted);
+    const craftedClean = await call('remove_image_metadata', { file: at('crafted.jpg') });
+    const cleanedBytes = await readFile(craftedClean.saved[0]);
+    expect(cleanedBytes.includes('HIDDEN-MPF')).toBe(false);
+    expect(cleanedBytes.includes('HIDDEN-AFTER-EOI')).toBe(false);
+    expect(cleanedBytes.subarray(-2)).toEqual(Buffer.from([0xff, 0xd9]));
+    expect(readExif(new Uint8Array(cleanedBytes)).hasMetadata).toBe(false);
+
+    // A cut-off JPEG is refused, never written out as "-clean" with its GPS still inside.
+    await writeFile(at('cut.jpg'), (await readFile(at('exif.jpg'))).subarray(0, 400));
+    const cut = await call('remove_image_metadata', { file: at('cut.jpg') });
+    expect(cut.isError).toBe(true);
+    expect(existsSync(at('cut-clean.jpg'))).toBe(false);
 
     const qr = await call('make_qr_code', { text: 'https://fizzdoc.com', output: at('code.svg') });
     expect(qr.saved).toEqual([at('code.svg')]);

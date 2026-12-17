@@ -814,7 +814,6 @@
     "stamp.keys": "Stamp. Arrow keys move it, Shift for bigger steps. Plus and minus resize it.",
     "stamp.page": "Page {n}. Press Enter to place the stamp here.",
     "error.BAD_EVERY": "Digita quante pagine deve avere ogni file, per esempio 10.",
-    "drop.how": "Invia file e testo tra due dispositivi sullo stesso Wi-Fi o hotspot. Si collegano direttamente: non viene caricato nulla e non c’è alcun server in mezzo.",
     "drop.start": "Invia da questo dispositivo",
     "drop.join": "Scansiona un codice FizzDrop",
     "drop.sameWifi": "Entrambi i dispositivi devono essere sullo stesso Wi-Fi, oppure uno può attivare un hotspot per l’altro. Nessuna app e nessun account.",
