@@ -193,6 +193,7 @@
     "error.TOO_LARGE": "Cette taille est trop grande pour être créée dans un navigateur (plus de 100 mégapixels). Choisissez une taille plus petite.",
     "error.NO_TEXT": "Ce PDF ne contient pas de texte à extraire — c'est probablement une image numérisée. Lancez d'abord OCR PDF, puis réessayez.",
     "error.NO_WATERMARK": "Saisissez le texte du filigrane (lettres, chiffres et symboles courants).",
+    "error.NO_STAMP": "Choisissez une image PNG ou JPG, puis cliquez sur une page pour la placer.",
     "error.BAD_JSON": "Ce fichier n’est pas un JSON valide. Vérifiez s’il manque une virgule, un guillemet ou un crochet.",
     "error.BAD_JSON_AT": "Ce fichier n’est pas un JSON valide : il y a un problème près de la ligne {line}, colonne {column}. Vérifiez s’il manque une virgule, un guillemet ou un crochet.",
     "error.SHEET_TOO_BIG": "C’est plus que ce qu’une feuille Excel peut contenir (1 048 576 lignes et 16 384 colonnes). Répartissez les données dans des fichiers plus petits.",
@@ -225,6 +226,7 @@
     "sum.recognized": "reconnu",
     "sum.numbered": "numérotées",
     "sum.watermarked": "filigranées",
+    "sum.Stamp added to": "Tampon ajouté sur",
     "sum.smaller": "plus léger",
     "sum.Already optimized": "Déjà optimisé",
     "sum.Metadata removed": "Métadonnées supprimées",
@@ -804,6 +806,13 @@
     "vf.muteOriginal": "Supprimer le son d’origine de la vidéo",
     "vm.meta": "Clips : {n} · {s} s au total · {mb} Mo",
     "ws.everyPages": "Pages par fichier",
+    "stamp.choose": "Choisir une image (PNG ou JPG)",
+    "stamp.allPages": "Appliquer à toutes les pages",
+    "stamp.animated": "Les PNG animés sont enregistrés comme image fixe.",
+    "stamp.hint": "Choisissez une image, puis cliquez sur une page pour la placer.",
+    "stamp.placed": "Cliquez sur une page pour la placer, ou allez sur une page avec Tab et appuyez sur Entrée. Faites glisser pour déplacer, tirez le coin pour redimensionner.",
+    "stamp.keys": "Tampon. Les flèches le déplacent, Maj pour des pas plus grands. Plus et moins le redimensionnent.",
+    "stamp.page": "Page {n}. Appuyez sur Entrée pour placer le tampon ici.",
     "error.BAD_EVERY": "Saisissez le nombre de pages que chaque fichier doit contenir, par exemple 10.",
     "drop.start": "Envoyer depuis cet appareil",
     "drop.join": "Scanner un code FizzDrop",
@@ -4439,6 +4448,45 @@
         "envoyer des fichiers sans internet",
         "envoyer des fichiers par wifi sans appli",
         "alternative à airdrop pour windows et android"
+      ]
+    },
+    "add-image-to-pdf": {
+      "name": "Ajouter une image à un PDF",
+      "summary": "Placez un logo, un cachet ou une signature en image sur les pages.",
+      "action": "Ajouter l’image",
+      "title": "Ajouter une Image à un PDF Gratuit : Logo, Cachet, Signature | Fizzdoc",
+      "description": "Ajoutez une image PNG ou JPG à un PDF dans le navigateur : logo, cachet ou signature. Placez-la d’un clic, déplacez-la, redimensionnez-la ou mettez-la partout.",
+      "h1": "Ajouter une image ou un tampon à un PDF",
+      "lede": "Placez votre logo, le cachet de votre entreprise ou une image de votre signature exactement où il faut. Cliquez sur une page pour la placer, faites glisser pour la déplacer, tirez le coin pour la redimensionner.",
+      "steps": [
+        "Ajoutez un fichier PDF.",
+        "Choisissez une image PNG ou JPG, puis cliquez sur une page pour la placer.",
+        "Faites glisser pour déplacer, tirez le coin pour redimensionner, puis cliquez sur « Ajouter l’image »."
+      ],
+      "faq": [
+        [
+          "Mes fichiers sont-ils envoyés quelque part ?",
+          "Non. Fizzdoc effectue tout le travail dans votre onglet de navigateur, grâce à des moteurs open source compilés en WebAssembly et en JavaScript. Votre fichier est lu depuis votre appareil, traité localement, puis le résultat est enregistré directement sur votre appareil. Vous pouvez le vérifier vous-même : ouvrez les outils de développement de votre navigateur, allez dans l'onglet Réseau et lancez une opération — aucune requête ne transporte votre fichier."
+        ],
+        [
+          "Puis-je la mettre sur toutes les pages ?",
+          "Oui. Cochez « Appliquer à toutes les pages » et l’image est placée au même endroit sur chaque page, pratique pour un logo ou un cachet."
+        ],
+        [
+          "Un PNG transparent reste-t-il transparent ?",
+          "Oui. La transparence du PNG est conservée : une signature ou un cachet sur fond transparent se pose proprement sur la page."
+        ],
+        [
+          "Est-ce que Fizzdoc est gratuit ?",
+          "Oui, et ça restera gratuit : pas d'inscription, pas de filigrane, pas de limite quotidienne et pas d'offre premium. Fizzdoc est open source sous licence Apache-2.0, donc n'importe qui peut faire tourner sa propre copie."
+        ]
+      ],
+      "keywords": [
+        "ajouter une image à un pdf",
+        "mettre un logo sur les pages d’un pdf",
+        "ajouter une signature en image sur un pdf",
+        "mettre un tampon sur un pdf",
+        "insérer un png dans un pdf gratuit"
       ]
     }
   }

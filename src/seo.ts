@@ -102,6 +102,7 @@ const SCAN = '<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2
 const ICON_PATHS: Record<ToolOp, string> = {
   'page-numbers': '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M11 13h1v5"/><path d="M10 18h3"/>',
   'watermark-pdf': '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+  'stamp-image': '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-5 3 3 3-3 5 5"/>',
   'compress-pdf': SHRINK,
   'office-compress': SHRINK,
   'audio-split': '<path d="M3 12h2M7 8v8M11 5v14M15 9v6"/><path d="m18 8 3 8M21 8l-3 8"/>',
@@ -436,7 +437,7 @@ function workspaceHtml(c: Copy, tool: Tool) {
     return `<section class="workspace wide" id="workspace" aria-label="${esc(tool.name)}"><div id="${tool.op}"${tool.preset?.kind ? ` data-kind="${esc(tool.preset.kind)}"` : ''}></div></section>`;
   const { accept, choose, multiple } = input(c, tool);
   return `
-<section class="workspace${['edit-pdf', 'redact-pdf', 'audio-split', 'remove-bg', 'photo-edit', 'collage', 'id-photo', 'view', 'exif', 'redact-image', 'video-quick', 'video-merge', 'video-timeline', 'video-fx'].includes(tool.op) ? ' wide' : ''}" id="workspace" data-multiple="${multiple}" aria-label="${esc(tool.name)}">
+<section class="workspace${['edit-pdf', 'stamp-image', 'redact-pdf', 'audio-split', 'remove-bg', 'photo-edit', 'collage', 'id-photo', 'view', 'exif', 'redact-image', 'video-quick', 'video-merge', 'video-timeline', 'video-fx'].includes(tool.op) ? ' wide' : ''}" id="workspace" data-multiple="${multiple}" aria-label="${esc(tool.name)}">
   <label class="drop" id="drop">
     <input id="file-input" type="file" accept="${accept}"${multiple ? ' multiple' : ''}>
     <span class="drop-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m6 10 6-6 6 6"/><path d="M4 20h16"/></svg></span>
@@ -444,7 +445,7 @@ function workspaceHtml(c: Copy, tool: Tool) {
     <span>${esc(c.t(multiple ? 'ws.dropMany' : 'ws.dropOne'))}</span>
   </label>
   <ol id="file-list" class="file-list" aria-label="${esc(c.t('ws.files'))}"></ol>
-  ${['edit-pdf', 'redact-pdf', 'image-ocr', 'audio-split', 'remove-bg', 'photo-edit', 'collage', 'id-photo', 'view', 'exif', 'redact-image', 'video-quick', 'video-merge', 'video-timeline', 'video-fx'].includes(tool.op) ? '<div id="viewer" class="viewer"></div>' : ''}
+  ${['edit-pdf', 'stamp-image', 'redact-pdf', 'image-ocr', 'audio-split', 'remove-bg', 'photo-edit', 'collage', 'id-photo', 'view', 'exif', 'redact-image', 'video-quick', 'video-merge', 'video-timeline', 'video-fx'].includes(tool.op) ? '<div id="viewer" class="viewer"></div>' : ''}
   ${multiple ? `<p class="hint" id="reorder-hint" hidden>${esc(c.t('ws.reorder'))}</p>` : ''}
   <div class="options">
     ${

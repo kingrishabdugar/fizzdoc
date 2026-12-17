@@ -193,6 +193,7 @@
     "error.TOO_LARGE": "Kích thước đó quá lớn để tạo trong trình duyệt (hơn 100 megapixel). Hãy chọn kích thước nhỏ hơn.",
     "error.NO_TEXT": "Tệp PDF này không có văn bản để trích xuất — có thể đây là bản quét dạng hình ảnh. Hãy chạy công cụ OCR PDF trước, rồi thử lại.",
     "error.NO_WATERMARK": "Nhập nội dung watermark (chữ cái, số và ký hiệu thông dụng).",
+    "error.NO_STAMP": "Chọn ảnh PNG hoặc JPG, rồi bấm vào một trang để đặt.",
     "error.BAD_JSON": "Tệp này không phải JSON hợp lệ. Hãy kiểm tra xem có thiếu dấu phẩy, dấu ngoặc kép hoặc dấu ngoặc nào không.",
     "error.BAD_JSON_AT": "Tệp này không phải JSON hợp lệ: có lỗi gần dòng {line}, cột {column}. Hãy kiểm tra xem có thiếu dấu phẩy, dấu ngoặc kép hoặc dấu ngoặc nào không.",
     "error.SHEET_TOO_BIG": "Dữ liệu này vượt quá sức chứa của một trang tính Excel (1.048.576 hàng và 16.384 cột). Hãy chia dữ liệu thành các tệp nhỏ hơn.",
@@ -225,6 +226,7 @@
     "sum.recognized": "đã nhận dạng",
     "sum.numbered": "đã đánh số",
     "sum.watermarked": "đã thêm watermark",
+    "sum.Stamp added to": "Đã thêm con dấu vào",
     "sum.smaller": "nhỏ hơn",
     "sum.Already optimized": "Đã được tối ưu",
     "sum.Metadata removed": "Đã xóa metadata",
@@ -804,6 +806,13 @@
     "vf.muteOriginal": "Xóa âm thanh gốc của video",
     "vm.meta": "Clip: {n} · tổng {s} giây · {mb} MB",
     "ws.everyPages": "Số trang mỗi tệp",
+    "stamp.choose": "Chọn ảnh (PNG hoặc JPG)",
+    "stamp.allPages": "Áp dụng cho tất cả trang",
+    "stamp.animated": "PNG động được lưu thành ảnh tĩnh.",
+    "stamp.hint": "Chọn một ảnh, rồi bấm vào một trang để đặt.",
+    "stamp.placed": "Bấm vào một trang để đặt, hoặc dùng Tab để chuyển tới một trang rồi nhấn Enter. Kéo để di chuyển, kéo góc để đổi kích thước.",
+    "stamp.keys": "Con dấu. Phím mũi tên để di chuyển, Shift để bước lớn hơn. Dấu cộng và dấu trừ để đổi kích thước.",
+    "stamp.page": "Trang {n}. Nhấn Enter để đặt con dấu ở đây.",
     "error.BAD_EVERY": "Nhập số trang cho mỗi tệp, ví dụ 10.",
     "drop.start": "Gửi từ thiết bị này",
     "drop.join": "Quét mã FizzDrop",
@@ -4439,6 +4448,45 @@
         "gửi file không cần internet",
         "gửi file qua wifi không cần app",
         "thay thế airdrop cho windows và android"
+      ]
+    },
+    "add-image-to-pdf": {
+      "name": "Thêm ảnh vào PDF",
+      "summary": "Đặt logo, con dấu hoặc ảnh chữ ký lên các trang PDF.",
+      "action": "Thêm ảnh",
+      "title": "Thêm Ảnh Vào PDF Miễn Phí: Logo, Con Dấu, Chữ Ký | Fizzdoc",
+      "description": "Thêm ảnh PNG hoặc JPG vào PDF ngay trong trình duyệt: logo, con dấu hoặc chữ ký. Bấm để đặt, kéo để di chuyển, đổi kích thước hoặc áp dụng cho mọi trang.",
+      "h1": "Thêm ảnh hoặc dấu vào PDF",
+      "lede": "Đặt logo, con dấu công ty hoặc ảnh chữ ký của bạn đúng chỗ cần thiết. Bấm vào một trang để đặt, kéo để di chuyển, kéo góc để đổi kích thước.",
+      "steps": [
+        "Thêm một tệp PDF.",
+        "Chọn ảnh PNG hoặc JPG, rồi bấm vào một trang để đặt.",
+        "Kéo để di chuyển, kéo góc để đổi kích thước, rồi bấm “Thêm ảnh”."
+      ],
+      "faq": [
+        [
+          "Tệp của tôi có được tải lên đâu không?",
+          "Không. Fizzdoc xử lý mọi thứ ngay trong tab trình duyệt của bạn, sử dụng các engine mã nguồn mở được biên dịch sang WebAssembly và JavaScript. Tệp của bạn được đọc từ thiết bị, xử lý cục bộ, rồi kết quả được lưu thẳng trở lại thiết bị. Bạn có thể tự kiểm chứng: mở công cụ dành cho nhà phát triển của trình duyệt, vào tab Network và thực hiện một thao tác — sẽ không có yêu cầu nào mang theo tệp của bạn."
+        ],
+        [
+          "Tôi có thể đặt lên mọi trang không?",
+          "Có. Đánh dấu “Áp dụng cho tất cả trang” và ảnh sẽ được đặt ở cùng một vị trí trên mọi trang, tiện cho logo hoặc con dấu."
+        ],
+        [
+          "PNG trong suốt có giữ được độ trong suốt không?",
+          "Có. Độ trong suốt của PNG được giữ nguyên, nên chữ ký hoặc con dấu nền trong suốt nằm gọn gàng trên trang."
+        ],
+        [
+          "Fizzdoc có miễn phí không?",
+          "Có, và sẽ luôn miễn phí: không cần đăng ký, không watermark, không giới hạn hằng ngày và không có gói trả phí. Fizzdoc là mã nguồn mở theo giấy phép Apache-2.0, nên ai cũng có thể tự chạy một bản sao của riêng mình."
+        ]
+      ],
+      "keywords": [
+        "cách thêm ảnh vào pdf",
+        "chèn logo vào trang pdf",
+        "chèn chữ ký dạng ảnh vào pdf",
+        "đóng dấu lên pdf",
+        "chèn png vào pdf miễn phí"
       ]
     }
   }

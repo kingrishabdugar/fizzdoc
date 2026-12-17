@@ -1,0 +1,12 @@
+.stamp-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-bottom: 1rem; }
+.stamp-pages { display: grid; gap: 1rem; justify-items: center; }
+.stamp-page { position: relative; width: min(100%, 760px); }
+.stamp-page canvas { display: block; width: 100%; box-shadow: 0 2px 14px rgb(0 0 0 / .18); }
+/* The overlay lets touch scroll the page; only the box and its handle hold the pointer. */
+.stamp-overlay { position: absolute; inset: 0; cursor: crosshair; }
+.stamp-box { position: absolute; outline: 2px dashed var(--accent, #2563eb); cursor: move; touch-action: none; }
+.stamp-box:focus-visible { outline: 3px solid var(--accent, #2563eb); outline-offset: 2px; }
+.stamp-box img { width: 100%; height: 100%; display: block; pointer-events: none; }
+.stamp-handle { position: absolute; right: -10px; bottom: -10px; width: 20px; height: 20px; border-radius: 50%; background: var(--accent, #2563eb); cursor: nwse-resize; touch-action: none; }
+.stamp-overlay:focus-visible { outline: 3px solid var(--accent, #2563eb); outline-offset: -3px; }
+.stamp-bar .button:focus-visible { outline: 3px solid var(--accent, #2563eb); outline-offset: 2px; }

@@ -193,6 +193,7 @@
     "error.TOO_LARGE": "这个尺寸太大，浏览器无法生成（超过 1 亿像素）。请选小一点的尺寸。",
     "error.NO_TEXT": "这个 PDF 里没有可提取的文字，可能是扫描图片。请先运行“PDF 文字识别 (OCR)”，再试一次。",
     "error.NO_WATERMARK": "请输入水印文字（字母、数字和常见符号）。",
+    "error.NO_STAMP": "请选择 PNG 或 JPG 图片，然后点击页面放置。",
     "error.BAD_JSON": "这个文件不是有效的 JSON。请检查是否缺少逗号、引号或括号。",
     "error.BAD_JSON_AT": "这个文件不是有效的 JSON：第 {line} 行第 {column} 列附近有问题。请检查是否缺少逗号、引号或括号。",
     "error.SHEET_TOO_BIG": "数据超过了一个 Excel 工作表的容量（1,048,576 行、16,384 列）。请把数据拆成更小的文件。",
@@ -225,6 +226,7 @@
     "sum.recognized": "已识别",
     "sum.numbered": "已加页码",
     "sum.watermarked": "已加水印",
+    "sum.Stamp added to": "已添加图章到",
     "sum.smaller": "更小",
     "sum.Already optimized": "已是最优",
     "sum.Metadata removed": "已删除元数据",
@@ -806,6 +808,13 @@
     "np.linkAddress": "链接地址",
     "np.done": "完成",
     "ws.everyPages": "每个文件的页数",
+    "stamp.choose": "选择图片（PNG 或 JPG）",
+    "stamp.allPages": "应用到所有页面",
+    "stamp.animated": "动画 PNG 会保存为静态图片。",
+    "stamp.hint": "选择一张图片，然后点击页面放置。",
+    "stamp.placed": "点击页面放置，或用 Tab 键移到页面后按 Enter。拖动移动，拉动角点调整大小。",
+    "stamp.keys": "图章。方向键移动，按住 Shift 步幅更大。加号和减号调整大小。",
+    "stamp.page": "第 {n} 页。按 Enter 在此放置图章。",
     "error.BAD_EVERY": "输入每个文件要有多少页，例如 10。",
     "drop.start": "从这台设备发送",
     "drop.join": "扫描 FizzDrop 码",
@@ -4441,6 +4450,45 @@
         "没有网络传文件",
         "不用软件通过wifi传文件",
         "windows和安卓的airdrop替代"
+      ]
+    },
+    "add-image-to-pdf": {
+      "name": "PDF 添加图片",
+      "summary": "在 PDF 页面上放置 Logo、印章或签名图片。",
+      "action": "添加图片",
+      "title": "免费PDF添加图片：Logo、印章、签名，无需上传 | Fizzdoc",
+      "description": "在浏览器中给 PDF 添加 PNG 或 JPG 图片，如 Logo、印章或签名。点击放置、拖动移动、调整大小，也可应用到每一页。免费，文件不会上传，隐私有保障。",
+      "h1": "给 PDF 添加图片或图章",
+      "lede": "把你的 Logo、公司印章或签名图片准确放到需要的位置。点击页面放置，拖动移动，拉动角点调整大小。",
+      "steps": [
+        "添加一个 PDF 文件。",
+        "选择 PNG 或 JPG 图片，然后点击页面放置。",
+        "拖动移动，拉动角点调整大小，然后点击“添加图片”。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "可以放到每一页吗？",
+          "可以。勾选“应用到所有页面”，图片就会放在每一页的同一位置，用于 Logo 或印章很方便。"
+        ],
+        [
+          "透明的 PNG 还会保持透明吗？",
+          "会。PNG 的透明度会保留，所以背景透明的签名或印章能干净地落在页面上。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
+      "keywords": [
+        "PDF添加图片",
+        "PDF插入Logo",
+        "PDF添加签名图片",
+        "PDF盖印章",
+        "PDF插入PNG图片免费"
       ]
     }
   }

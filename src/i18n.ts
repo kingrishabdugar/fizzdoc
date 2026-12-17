@@ -131,6 +131,13 @@ export const UI = {
   'ws.pagesExtract': 'Pages to extract',
   'ws.pagesOrder': 'New page order',
   'ws.everyPages': 'Pages per file',
+  'stamp.choose': 'Choose image (PNG or JPG)',
+  'stamp.allPages': 'Apply to all pages',
+  'stamp.animated': 'Animated PNGs are saved as a still image.',
+  'stamp.hint': 'Choose an image, then click a page to place it.',
+  'stamp.placed': 'Click a page to place it, or Tab to a page and press Enter. Drag to move, pull the corner to resize.',
+  'stamp.keys': 'Stamp. Arrow keys move it, Shift for bigger steps. Plus and minus resize it.',
+  'stamp.page': 'Page {n}. Press Enter to place the stamp here.',
   'ws.example': 'e.g. {example}',
   'ws.password': 'Password',
   'ws.repeat': 'Repeat password',
@@ -259,6 +266,7 @@ export const UI = {
   'error.TARGET_TOO_SMALL': 'That limit is too small for this image without making it unreadable. Try a larger one; most forms accept 50–200 KB.',
   'error.TOO_LARGE': 'That size is too large to create in a browser (over 100 megapixels). Choose a smaller size.',
   'error.NO_TEXT': 'This PDF has no text to extract — it is probably a scanned image. Run OCR PDF first, then try again.',
+  'error.NO_STAMP': 'Choose a PNG or JPG image, then click a page to place it.',
   'error.NO_WATERMARK': 'Type the watermark text (letters, numbers and common symbols).',
   'error.BAD_JSON': 'This file isn’t valid JSON. Check for a missing comma, quote or bracket.',
   'error.BAD_JSON_AT': 'This file isn’t valid JSON: there is a problem near line {line}, column {column}. Check for a missing comma, quote or bracket.',
@@ -303,6 +311,7 @@ export const UI = {
   'sum.recognized': 'recognized',
   'sum.numbered': 'numbered',
   'sum.watermarked': 'watermarked',
+  'sum.Stamp added to': 'Stamp added to',
   'sum.smaller': 'smaller',
   'sum.Already optimized': 'Already optimized',
   'sum.Metadata removed': 'Metadata removed',
@@ -918,7 +927,7 @@ export function t(key: UiKey, vars?: Record<string, string | number>) {
 /** Translates an engine summary such as "3 pages · 1,234 words" word by word. */
 export function localizeSummary(summary: string) {
   return summary
-    .split(/(Already optimized|Metadata removed|[A-Za-z]+)/)
+    .split(/(Already optimized|Metadata removed|Stamp added to|[A-Za-z]+)/)
     .map((part) => (`sum.${part}` in UI ? t(`sum.${part}` as UiKey) : part))
     .join('');
 }

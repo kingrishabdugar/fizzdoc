@@ -1156,6 +1156,28 @@ test('makes a scanned PDF searchable', async ({ page }) => {
   expect((await downloadBytes(page)).bytes.toString()).toMatch(/invoice/i);
 });
 
+test('places an image stamp and nudges it with the keyboard', async ({ page }) => {
+  await page.goto('/add-image-to-pdf/');
+  await page.locator('#file-input').setInputFiles(fixture('mixed'));
+  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8Xw8AAwMCAO+ip1sAAAAASUVORK5CYII=', 'base64');
+  await page.locator('.stamp input[type="file"]').setInputFiles({ name: 'seal.png', mimeType: 'image/png', buffer: png });
+  await page.locator('.stamp-overlay').first().click({ position: { x: 60, y: 60 } });
+  const box = page.locator('.stamp-box').first();
+  await expect(box).toBeVisible();
+  await box.focus();
+  const left = () => box.evaluate((el) => (el as HTMLElement).style.left);
+  const before = await left();
+  await page.keyboard.press('ArrowRight');
+  await expect.poll(left).not.toBe(before);
+  const nudged = await left();
+  await page.keyboard.press('Shift+ArrowRight');
+  await expect.poll(left).not.toBe(nudged);
+  await page.getByRole('button', { name: 'Add image' }).click();
+  await expect(page.locator('#status')).toContainText('Stamp added to 1 page');
+  const stamped = await PDFDocument.load((await downloadBytes(page)).bytes);
+  expect(stamped.getPages()[0].node.Resources()!.lookup(PDFName.of('XObject'))).toBeTruthy();
+});
+
 test('numbers and watermarks PDF pages, and converts between image formats', async ({ page }) => {
   await page.goto('/add-page-numbers-to-pdf/');
   await page.locator('#file-input').setInputFiles(fixture('mixed'));

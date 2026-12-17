@@ -193,6 +193,7 @@
     "error.TOO_LARGE": "Ukuran itu terlalu besar untuk dibuat di browser (lebih dari 100 megapiksel). Pilih ukuran yang lebih kecil.",
     "error.NO_TEXT": "PDF ini tidak memiliki teks untuk diekstrak — kemungkinan ini hasil pindaian gambar. Jalankan OCR PDF dulu, lalu coba lagi.",
     "error.NO_WATERMARK": "Masukkan teks watermark (huruf, angka, dan simbol umum).",
+    "error.NO_STAMP": "Pilih gambar PNG atau JPG, lalu klik halaman untuk menaruhnya.",
     "error.BAD_JSON": "File ini bukan JSON yang valid. Periksa apakah ada koma, tanda kutip, atau tanda kurung yang hilang.",
     "error.BAD_JSON_AT": "File ini bukan JSON yang valid: ada masalah di sekitar baris {line}, kolom {column}. Periksa apakah ada koma, tanda kutip, atau tanda kurung yang hilang.",
     "error.SHEET_TOO_BIG": "Itu melebihi kapasitas satu sheet Excel (1.048.576 baris dan 16.384 kolom). Pecah data menjadi file yang lebih kecil.",
@@ -225,6 +226,7 @@
     "sum.recognized": "dikenali",
     "sum.numbered": "diberi nomor",
     "sum.watermarked": "diberi watermark",
+    "sum.Stamp added to": "Stempel ditambahkan ke",
     "sum.smaller": "lebih kecil",
     "sum.Already optimized": "Sudah optimal",
     "sum.Metadata removed": "Metadata dihapus",
@@ -804,6 +806,13 @@
     "vf.muteOriginal": "Hapus suara asli video",
     "vm.meta": "Klip: {n} · total {s} dtk · {mb} MB",
     "ws.everyPages": "Halaman per file",
+    "stamp.choose": "Pilih gambar (PNG atau JPG)",
+    "stamp.allPages": "Terapkan ke semua halaman",
+    "stamp.animated": "PNG animasi disimpan sebagai gambar diam.",
+    "stamp.hint": "Pilih gambar, lalu klik halaman untuk menaruhnya.",
+    "stamp.placed": "Klik halaman untuk menaruhnya, atau pindah ke halaman dengan Tab lalu tekan Enter. Seret untuk memindahkan, tarik sudut untuk mengubah ukuran.",
+    "stamp.keys": "Stempel. Tombol panah menggesernya, Shift untuk langkah lebih besar. Plus dan minus mengubah ukuran.",
+    "stamp.page": "Halaman {n}. Tekan Enter untuk menaruh stempel di sini.",
     "error.BAD_EVERY": "Ketik jumlah halaman untuk setiap file, misalnya 10.",
     "drop.start": "Kirim dari perangkat ini",
     "drop.join": "Pindai kode FizzDrop",
@@ -4439,6 +4448,45 @@
         "kirim file tanpa internet",
         "kirim file lewat wifi tanpa aplikasi",
         "alternatif airdrop untuk windows dan android"
+      ]
+    },
+    "add-image-to-pdf": {
+      "name": "Tambah Gambar ke PDF",
+      "summary": "Taruh logo, stempel, atau gambar tanda tangan di halaman PDF.",
+      "action": "Tambah gambar",
+      "title": "Tambah Gambar ke PDF Gratis: Logo, Stempel, Tanda Tangan | Fizzdoc",
+      "description": "Tambahkan gambar PNG atau JPG ke PDF di browser: logo, stempel, atau tanda tangan. Klik untuk menaruh, seret, ubah ukuran, atau pasang di semua halaman. Gratis.",
+      "h1": "Tambahkan gambar atau stempel ke PDF",
+      "lede": "Taruh logo, stempel perusahaan, atau gambar tanda tangan Anda tepat di tempat yang diinginkan. Klik halaman untuk menaruhnya, seret untuk memindahkan, tarik sudutnya untuk mengubah ukuran.",
+      "steps": [
+        "Tambahkan satu file PDF.",
+        "Pilih gambar PNG atau JPG, lalu klik halaman untuk menaruhnya.",
+        "Seret untuk memindahkan, tarik sudut untuk mengubah ukuran, lalu klik “Tambah gambar”."
+      ],
+      "faq": [
+        [
+          "Apakah file saya diunggah ke suatu tempat?",
+          "Tidak. Fizzdoc melakukan semua proses di dalam tab browser Anda, menggunakan mesin open source yang dikompilasi ke WebAssembly dan JavaScript. File Anda dibaca dari perangkat Anda, diproses secara lokal, dan hasilnya langsung disimpan kembali ke perangkat Anda. Anda bisa membuktikannya sendiri: buka developer tools browser Anda, lihat tab Network, lalu jalankan sebuah proses — tidak ada request yang membawa file Anda."
+        ],
+        [
+          "Bisakah dipasang di setiap halaman?",
+          "Bisa. Centang “Terapkan ke semua halaman” dan gambar akan ditaruh di posisi yang sama di setiap halaman, praktis untuk logo atau stempel."
+        ],
+        [
+          "Apakah PNG transparan tetap transparan?",
+          "Ya. Transparansi PNG dipertahankan, jadi tanda tangan atau stempel dengan latar transparan tampil bersih di halaman."
+        ],
+        [
+          "Apakah Fizzdoc gratis?",
+          "Ya, dan akan tetap gratis: tanpa daftar, tanpa watermark, tanpa batas harian, dan tanpa paket berbayar. Fizzdoc adalah open source di bawah lisensi Apache-2.0, jadi siapa pun bisa menjalankan salinannya sendiri."
+        ]
+      ],
+      "keywords": [
+        "cara menambah gambar ke pdf",
+        "tambah logo di halaman pdf",
+        "tambah tanda tangan gambar ke pdf",
+        "beri stempel di pdf",
+        "sisipkan png ke pdf gratis"
       ]
     }
   }

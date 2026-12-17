@@ -193,6 +193,7 @@
     "error.TOO_LARGE": "Ten rozmiar jest za duży, by utworzyć go w przeglądarce (ponad 100 megapikseli). Wybierz mniejszy rozmiar.",
     "error.NO_TEXT": "Ten plik PDF nie zawiera tekstu do wyodrębnienia — to prawdopodobnie zeskanowany obraz. Najpierw uruchom OCR PDF, a potem spróbuj ponownie.",
     "error.NO_WATERMARK": "Wpisz tekst znaku wodnego (litery, cyfry i popularne symbole).",
+    "error.NO_STAMP": "Wybierz obraz PNG lub JPG, a potem kliknij stronę, aby go umieścić.",
     "error.BAD_JSON": "Ten plik nie jest poprawnym JSON-em. Sprawdź, czy nie brakuje przecinka, cudzysłowu lub nawiasu.",
     "error.BAD_JSON_AT": "Ten plik nie jest poprawnym JSON-em: problem występuje w pobliżu wiersza {line}, kolumny {column}. Sprawdź, czy nie brakuje przecinka, cudzysłowu lub nawiasu.",
     "error.SHEET_TOO_BIG": "To więcej, niż mieści jeden arkusz Excela (1 048 576 wierszy i 16 384 kolumn). Podziel dane na mniejsze pliki.",
@@ -225,6 +226,7 @@
     "sum.recognized": "rozpoznano",
     "sum.numbered": "ponumerowano",
     "sum.watermarked": "dodano znak wodny",
+    "sum.Stamp added to": "Dodano pieczątkę na",
     "sum.smaller": "mniejszy",
     "sum.Already optimized": "Już zoptymalizowany",
     "sum.Metadata removed": "Metadane usunięte",
@@ -804,6 +806,13 @@
     "vf.muteOriginal": "Usuń oryginalny dźwięk wideo",
     "vm.meta": "Klipy: {n} · razem {s} s · {mb} MB",
     "ws.everyPages": "Stron na plik",
+    "stamp.choose": "Wybierz obraz (PNG lub JPG)",
+    "stamp.allPages": "Zastosuj do wszystkich stron",
+    "stamp.animated": "Animowane pliki PNG są zapisywane jako obraz nieruchomy.",
+    "stamp.hint": "Wybierz obraz, a potem kliknij stronę, aby go umieścić.",
+    "stamp.placed": "Kliknij stronę, aby go umieścić, lub przejdź do strony klawiszem Tab i naciśnij Enter. Przeciągnij, aby przesunąć, pociągnij róg, aby zmienić rozmiar.",
+    "stamp.keys": "Pieczątka. Strzałki ją przesuwają, Shift daje większe kroki. Plus i minus zmieniają rozmiar.",
+    "stamp.page": "Strona {n}. Naciśnij Enter, aby umieścić tu pieczątkę.",
     "error.BAD_EVERY": "Wpisz, ile stron ma mieć każdy plik, na przykład 10.",
     "drop.start": "Wyślij z tego urządzenia",
     "drop.join": "Zeskanuj kod FizzDrop",
@@ -4439,6 +4448,45 @@
         "przesyłanie plików bez internetu",
         "wysyłanie plików przez wifi bez aplikacji",
         "odpowiednik airdrop na windows i android"
+      ]
+    },
+    "add-image-to-pdf": {
+      "name": "Dodaj obraz do PDF",
+      "summary": "Umieść logo, pieczęć lub podpis jako obraz na stronach PDF.",
+      "action": "Dodaj obraz",
+      "title": "Dodaj Obraz do PDF za Darmo: Logo, Pieczęć, Podpis | Fizzdoc",
+      "description": "Dodaj obraz PNG lub JPG do pliku PDF w przeglądarce: logo, pieczęć lub podpis. Kliknij, by umieścić, przeciągnij, zmień rozmiar lub dodaj na każdej stronie.",
+      "h1": "Dodaj obraz lub pieczątkę do pliku PDF",
+      "lede": "Umieść logo, pieczęć firmy lub obraz podpisu dokładnie tam, gdzie trzeba. Kliknij stronę, aby go ustawić, przeciągnij, aby przesunąć, pociągnij róg, aby zmienić rozmiar.",
+      "steps": [
+        "Dodaj jeden plik PDF.",
+        "Wybierz obraz PNG lub JPG, a potem kliknij stronę, aby go umieścić.",
+        "Przeciągnij, aby przesunąć, pociągnij róg, aby zmienić rozmiar, i kliknij „Dodaj obraz”."
+      ],
+      "faq": [
+        [
+          "Czy moje pliki są gdzieś przesyłane?",
+          "Nie. Fizzdoc wykonuje całą pracę w karcie przeglądarki, korzystając z otwartoźródłowych silników skompilowanych do WebAssembly i JavaScript. Twój plik jest odczytywany z urządzenia, przetwarzany lokalnie, a wynik trafia od razu z powrotem na Twoje urządzenie. Możesz to sam sprawdzić: otwórz narzędzia deweloperskie przeglądarki, przejdź do zakładki Sieć i uruchom zadanie — żadne żądanie nie przenosi Twojego pliku."
+        ],
+        [
+          "Czy mogę dodać go na każdej stronie?",
+          "Tak. Zaznacz „Zastosuj do wszystkich stron”, a obraz trafi w to samo miejsce na każdej stronie, co przydaje się przy logo lub pieczęci."
+        ],
+        [
+          "Czy przezroczysty PNG pozostaje przezroczysty?",
+          "Tak. Przezroczystość PNG jest zachowana, więc podpis lub pieczęć z przezroczystym tłem czysto leży na stronie."
+        ],
+        [
+          "Czy Fizzdoc jest darmowy?",
+          "Tak, i zawsze będzie za darmo: bez rejestracji, bez znaku wodnego, bez dziennego limitu i bez płatnej wersji. Fizzdoc jest open source na licencji Apache-2.0, więc każdy może uruchomić własną kopię."
+        ]
+      ],
+      "keywords": [
+        "dodaj obraz do pdf",
+        "dodaj logo na strony pdf",
+        "dodaj podpis jako obraz do pdf",
+        "przybij pieczęć na pdf",
+        "wstaw png do pdf za darmo"
       ]
     }
   }

@@ -193,6 +193,7 @@
     "error.TOO_LARGE": "Questa dimensione è troppo grande da creare nel browser (oltre 100 megapixel). Scegli una dimensione più piccola.",
     "error.NO_TEXT": "Questo PDF non ha testo da estrarre — probabilmente è un'immagine scansionata. Esegui prima OCR PDF, poi riprova.",
     "error.NO_WATERMARK": "Digita il testo della filigrana (lettere, numeri e simboli comuni).",
+    "error.NO_STAMP": "Scegli un’immagine PNG o JPG, poi clicca su una pagina per posizionarla.",
     "error.BAD_JSON": "Questo file non è un JSON valido. Controlla se manca una virgola, una virgoletta o una parentesi.",
     "error.BAD_JSON_AT": "Questo file non è un JSON valido: c’è un problema vicino alla riga {line}, colonna {column}. Controlla se manca una virgola, una virgoletta o una parentesi.",
     "error.SHEET_TOO_BIG": "È più di quanto possa contenere un foglio Excel (1.048.576 righe e 16.384 colonne). Dividi i dati in file più piccoli.",
@@ -225,6 +226,7 @@
     "sum.recognized": "riconosciuto",
     "sum.numbered": "numerato",
     "sum.watermarked": "con filigrana",
+    "sum.Stamp added to": "Timbro aggiunto a",
     "sum.smaller": "più piccolo",
     "sum.Already optimized": "Già ottimizzato",
     "sum.Metadata removed": "Metadati rimossi",
@@ -804,6 +806,13 @@
     "vf.muteOriginal": "Rimuovi l’audio originale del video",
     "vm.meta": "Clip: {n} · {s} s in tutto · {mb} MB",
     "ws.everyPages": "Pagine per file",
+    "stamp.choose": "Scegli immagine (PNG o JPG)",
+    "stamp.allPages": "Applica a tutte le pagine",
+    "stamp.animated": "I PNG animati vengono salvati come immagine fissa.",
+    "stamp.hint": "Scegli un’immagine, poi clicca su una pagina per posizionarla.",
+    "stamp.placed": "Clicca su una pagina per posizionarla, oppure vai a una pagina con Tab e premi Invio. Trascina per spostare, tira l’angolo per ridimensionare.",
+    "stamp.keys": "Timbro. I tasti freccia lo spostano, Maiusc per passi più grandi. Più e meno lo ridimensionano.",
+    "stamp.page": "Pagina {n}. Premi Invio per posizionare qui il timbro.",
     "error.BAD_EVERY": "Digita quante pagine deve avere ogni file, per esempio 10.",
     "drop.start": "Invia da questo dispositivo",
     "drop.join": "Scansiona un codice FizzDrop",
@@ -4439,6 +4448,45 @@
         "trasferire file senza internet",
         "inviare file via wifi senza app",
         "alternativa ad airdrop per windows e android"
+      ]
+    },
+    "add-image-to-pdf": {
+      "name": "Aggiungi Immagine al PDF",
+      "summary": "Inserisci un logo, un timbro o una firma come immagine sulle pagine.",
+      "action": "Aggiungi immagine",
+      "title": "Aggiungere Immagine a PDF Gratis: Logo, Timbro, Firma | Fizzdoc",
+      "description": "Aggiungi un’immagine PNG o JPG a un PDF nel browser: logo, timbro o firma. Clicca per posizionarla, trascina, ridimensiona o applicala a ogni pagina. Gratis.",
+      "h1": "Aggiungi un’immagine o un timbro a un PDF",
+      "lede": "Metti il tuo logo, il timbro aziendale o l’immagine della tua firma esattamente dove serve. Clicca su una pagina per posizionarla, trascina per spostarla, tira l’angolo per ridimensionarla.",
+      "steps": [
+        "Aggiungi un file PDF.",
+        "Scegli un’immagine PNG o JPG, poi clicca su una pagina per posizionarla.",
+        "Trascina per spostare, tira l’angolo per ridimensionare, poi clicca su “Aggiungi immagine”."
+      ],
+      "faq": [
+        [
+          "I miei file vengono caricati da qualche parte?",
+          "No. Fizzdoc esegue il lavoro direttamente nella scheda del browser, usando motori open source compilati in WebAssembly e JavaScript. Il file viene letto dal tuo dispositivo, elaborato in locale, e il risultato viene salvato di nuovo sul tuo dispositivo. Puoi verificarlo tu stesso: apri gli strumenti per sviluppatori del browser, vai alla scheda Rete ed esegui un'operazione — nessuna richiesta trasporta il tuo file."
+        ],
+        [
+          "Posso metterla su ogni pagina?",
+          "Sì. Spunta “Applica a tutte le pagine” e l’immagine viene posizionata nello stesso punto di ogni pagina, comodo per un logo o un timbro."
+        ],
+        [
+          "Un PNG trasparente resta trasparente?",
+          "Sì. La trasparenza del PNG viene mantenuta, quindi una firma o un timbro con sfondo trasparente si appoggia pulito sulla pagina."
+        ],
+        [
+          "Fizzdoc è gratuito?",
+          "Sì, e resterà gratuito: niente registrazione, niente filigrana, nessun limite giornaliero e nessun piano premium. Fizzdoc è open source con licenza Apache-2.0, quindi chiunque può eseguire la propria copia."
+        ]
+      ],
+      "keywords": [
+        "aggiungere immagine a un pdf",
+        "mettere logo sulle pagine di un pdf",
+        "aggiungere firma come immagine a un pdf",
+        "apporre timbro su un pdf",
+        "inserire png in pdf gratis"
       ]
     }
   }

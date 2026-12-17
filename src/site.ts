@@ -40,6 +40,7 @@ export type ToolOp =
   | 'image-ocr'
   | 'page-numbers'
   | 'watermark-pdf'
+  | 'stamp-image'
   | 'audio-split'
   | 'audio-merge'
   | 'transcribe'
@@ -1970,6 +1971,26 @@ TOOLS.push(
     ],
   },
   {
+    op: 'stamp-image',
+    format: 'pdf',
+    slug: 'add-image-to-pdf',
+    name: 'Add Image to PDF',
+    summary: 'Place a logo, seal or signature image on PDF pages.',
+    action: 'Add image',
+    title: 'Add Image to PDF Free — Logo, Seal, Signature | Fizzdoc',
+    description:
+      'Add a PNG or JPG image to a PDF in your browser: a logo, seal or signature. Click to place it, drag to move, resize, or put it on every page. Free.',
+    h1: 'Add an image or stamp to a PDF',
+    lede: 'Put your logo, company seal or signature image exactly where it belongs. Click a page to place it, drag to move it, pull the corner to resize.',
+    steps: ['Add one PDF file.', 'Choose a PNG or JPG image, then click a page to place it.', 'Drag to move, pull the corner to resize, then click “Add image”.'],
+    faq: [
+      PRIVACY_FAQ[0],
+      ['Can I put it on every page?', 'Yes. Tick “Apply to all pages” and the image is placed at the same spot on every page — handy for a logo or seal.'],
+      ['Does a transparent PNG stay transparent?', 'Yes. PNG transparency is kept, so a signature or seal with a clear background sits cleanly on the page.'],
+      PRIVACY_FAQ[1],
+    ],
+  },
+  {
     op: 'pdf-to-jpg',
     format: 'pdf',
     slug: 'pdf-to-png',
@@ -2530,6 +2551,13 @@ const KEYWORDS: Record<string, string[]> = {
     'split large PDF into smaller files',
     'divide PDF into parts of equal pages',
     'split PDF by page count free'
+  ],
+  'add-image-to-pdf': [
+    'add image to PDF',
+    'add logo to PDF pages',
+    'add signature image to PDF',
+    'stamp seal on PDF',
+    'insert PNG into PDF free'
   ],
   'rotate-pdf': [
     'rotate PDF and save',

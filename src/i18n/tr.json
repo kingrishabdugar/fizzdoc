@@ -193,6 +193,7 @@
     "error.TOO_LARGE": "Bu boyut tarayıcıda oluşturmak için çok büyük (100 megapikselden fazla). Daha küçük bir boyut seçin.",
     "error.NO_TEXT": "Bu PDF’de çıkarılacak metin yok — muhtemelen taranmış bir görüntü. Önce OCR PDF çalıştırın, ardından tekrar deneyin.",
     "error.NO_WATERMARK": "Filigran metnini yazın (harfler, rakamlar ve yaygın simgeler).",
+    "error.NO_STAMP": "Bir PNG veya JPG görsel seçin, sonra yerleştirmek için bir sayfaya tıklayın.",
     "error.BAD_JSON": "Bu dosya geçerli bir JSON değil. Eksik virgül, tırnak veya parantez olup olmadığını kontrol edin.",
     "error.BAD_JSON_AT": "Bu dosya geçerli bir JSON değil: {line}. satır, {column}. sütun civarında bir sorun var. Eksik virgül, tırnak veya parantez olup olmadığını kontrol edin.",
     "error.SHEET_TOO_BIG": "Bu, tek bir Excel sayfasının alabileceğinden fazla (1.048.576 satır ve 16.384 sütun). Verileri daha küçük dosyalara bölün.",
@@ -225,6 +226,7 @@
     "sum.recognized": "tanındı",
     "sum.numbered": "numaralandırıldı",
     "sum.watermarked": "filigranlandı",
+    "sum.Stamp added to": "Damga eklendi:",
     "sum.smaller": "daha küçük",
     "sum.Already optimized": "Zaten optimize edilmiş",
     "sum.Metadata removed": "Meta veriler kaldırıldı",
@@ -804,6 +806,13 @@
     "vf.muteOriginal": "Videonun kendi sesini kaldır",
     "vm.meta": "Klipler: {n} · toplam {s} sn · {mb} MB",
     "ws.everyPages": "Dosya başına sayfa",
+    "stamp.choose": "Görsel seçin (PNG veya JPG)",
+    "stamp.allPages": "Tüm sayfalara uygula",
+    "stamp.animated": "Hareketli PNG'ler sabit görsel olarak kaydedilir.",
+    "stamp.hint": "Bir görsel seçin, sonra yerleştirmek için bir sayfaya tıklayın.",
+    "stamp.placed": "Yerleştirmek için bir sayfaya tıklayın veya Tab ile bir sayfaya gidip Enter'a basın. Taşımak için sürükleyin, boyutlandırmak için köşeyi çekin.",
+    "stamp.keys": "Damga. Ok tuşları taşır, daha büyük adımlar için Shift. Artı ve eksi boyutu değiştirir.",
+    "stamp.page": "Sayfa {n}. Damgayı buraya yerleştirmek için Enter'a basın.",
     "error.BAD_EVERY": "Her dosyada kaç sayfa olacağını yazın, örneğin 10.",
     "drop.start": "Bu cihazdan gönder",
     "drop.join": "FizzDrop kodunu tara",
@@ -4439,6 +4448,45 @@
         "internetsiz dosya gönderme",
         "uygulamasız wifi ile dosya gönderme",
         "windows ve android için airdrop alternatifi"
+      ]
+    },
+    "add-image-to-pdf": {
+      "name": "PDF'e Görsel Ekle",
+      "summary": "PDF sayfalarına logo, mühür veya imza görseli yerleştirin.",
+      "action": "Görsel Ekle",
+      "title": "PDF'e Görsel Ekle Ücretsiz: Logo, Mühür, İmza | Fizzdoc",
+      "description": "Tarayıcınızda PDF'e PNG veya JPG görsel ekleyin: logo, mühür veya imza. Tıklayarak yerleştirin, sürükleyin, boyutlandırın ya da her sayfaya uygulayın. Ücretsiz.",
+      "h1": "Bir PDF'e görsel veya damga ekleyin",
+      "lede": "Logonuzu, firma mührünüzü veya imza görselinizi tam olması gereken yere koyun. Yerleştirmek için sayfaya tıklayın, taşımak için sürükleyin, boyutlandırmak için köşeyi çekin.",
+      "steps": [
+        "Bir PDF dosyası ekleyin.",
+        "Bir PNG veya JPG görsel seçin, sonra yerleştirmek için bir sayfaya tıklayın.",
+        "Taşımak için sürükleyin, boyutlandırmak için köşeyi çekin, sonra “Görsel Ekle”ye tıklayın."
+      ],
+      "faq": [
+        [
+          "Dosyalarım herhangi bir yere yükleniyor mu?",
+          "Hayır. Fizzdoc, WebAssembly ve JavaScript'e derlenmiş açık kaynaklı motorları kullanarak işlemi tarayıcı sekmenizin içinde yapar. Dosyanız cihazınızdan okunur, yerel olarak işlenir ve sonuç doğrudan cihazınıza kaydedilir. Bunu kendiniz de kontrol edebilirsiniz: tarayıcınızın geliştirici araçlarını açın, Ağ (Network) sekmesine gidin ve bir işlem çalıştırın — hiçbir istek dosyanızı taşımaz."
+        ],
+        [
+          "Her sayfaya koyabilir miyim?",
+          "Evet. “Tüm sayfalara uygula” kutusunu işaretleyin, görsel her sayfada aynı yere yerleştirilir. Logo veya mühür için kullanışlıdır."
+        ],
+        [
+          "Saydam bir PNG saydam kalır mı?",
+          "Evet. PNG saydamlığı korunur, bu yüzden arka planı saydam bir imza veya mühür sayfaya temiz biçimde oturur."
+        ],
+        [
+          "Fizzdoc ücretsiz mi?",
+          "Evet, ve ücretsiz kalacak: kayıt yok, filigran yok, günlük limit yok, ücretli katman yok. Fizzdoc, Apache-2.0 lisansıyla açık kaynaktır, bu yüzden herkes kendi kopyasını çalıştırabilir."
+        ]
+      ],
+      "keywords": [
+        "pdf'e görsel ekleme",
+        "pdf sayfalarına logo ekleme",
+        "pdf'e imza görseli ekleme",
+        "pdf'e mühür damgası vurma",
+        "pdf'e png ekleme ücretsiz"
       ]
     }
   }

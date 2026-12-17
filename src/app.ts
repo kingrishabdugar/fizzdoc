@@ -92,6 +92,11 @@ function setUp(op: ToolOp) {
   type Editor = { save(options: Options, onProgress: (fraction: number) => void): Promise<Output>; destroy(): void; update?(files: File[]): void };
   const EDITORS: Partial<Record<ToolOp, (file: File, viewer: HTMLElement) => Promise<Editor>>> = {
     'edit-pdf': async (file, view) => (await import('./tools/edit-pdf')).openEditor(file, view),
+    'stamp-image': async (file, view) =>
+      (await import('./tools/stamp-image')).openStampEditor(file, view, {
+        isCurrent: () => editor?.file === file,
+        onChange: clearResult, // a moved stamp makes the old download stale
+      }),
     'audio-split': async (file, view) => (await import('./tools/audio-split')).openSplitter(file, view),
     'video-quick': async (file, view) => (await import('./tools/video-quick')).openVideoQuick(file, view, options()),
     'video-timeline': async (file, view) => (await import('./tools/video-timeline')).openVideoTimeline(file, view),
@@ -200,6 +205,7 @@ function setUp(op: ToolOp) {
       };
     },
     'edit-pdf': async (_, o) => (await editor!.ready).save(o, progressLabel),
+    'stamp-image': async (_, o) => (await editor!.ready).save(o, progressLabel),
     'redact-pdf': async (_, o) => (await editor!.ready).save(o, progressLabel),
     'remove-bg': async (_, o) => (await editor!.ready).save(o, progressLabel),
     'photo-edit': async (_, o) => (await editor!.ready).save(o, progressLabel),
@@ -241,6 +247,7 @@ function setUp(op: ToolOp) {
     const ready = open(file, viewer!);
     editor = { file, ready };
     ready.catch((error) => {
+      if (editor?.file !== file) return; // a stale editor must not clear the new file
       files = [];
       render();
       fail(error);
