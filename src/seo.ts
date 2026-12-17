@@ -408,7 +408,10 @@ function optionsHtml(c: Copy, tool: Tool) {
     <label>${esc(c.t('ws.startAt'))}<input name="start" type="number" min="1" value="1" inputmode="numeric"></label>`;
   if (tool.op === 'watermark-pdf')
     return `<label>${esc(c.t('ws.wmText'))}<input name="text" value="${esc(c.t('ws.wmDefault'))}" maxlength="60" autocomplete="off"></label>
-    ${range(c.t('ws.opacity'), 'opacity', 20, 5, 60)}`;
+    ${range(c.t('ws.opacity'), 'opacity', 20, 5, 60)}
+    <label>${esc(c.t('ws.position'))}<select name="position">${option('diagonal', c.t('ws.wmDiagonal'), true)}${option('center', c.t('ws.wmCenter'))}${option('top', c.t('ws.wmTop'))}${option('bottom', c.t('ws.wmBottom'))}</select></label>
+    <label>${esc(c.t('ws.color'))}<select name="color">${option('grey', c.t('ws.wmGrey'), true)}${option('red', c.t('ws.wmRed'))}${option('blue', c.t('ws.wmBlue'))}</select></label>
+    <label>${esc(c.t('ws.size'))}<select name="size">${option('auto', c.t('ws.wmAuto'), true)}${option('small', c.t('ws.wmSmall'))}${option('large', c.t('ws.wmLarge'))}</select></label>`;
   if (mode === 'resize')
     return `<label>${esc(c.t('ws.width'))}<input name="width" type="number" min="1" max="16384" inputmode="numeric" placeholder="${esc(c.t('ws.auto'))}"></label>
     <label>${esc(c.t('ws.height'))}<input name="height" type="number" min="1" max="16384" inputmode="numeric" placeholder="${esc(c.t('ws.auto'))}"></label>
