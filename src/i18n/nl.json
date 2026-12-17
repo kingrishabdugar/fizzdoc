@@ -193,7 +193,7 @@
     "error.TOO_LARGE": "Dat formaat is te groot om in een browser te maken (meer dan 100 megapixel). Kies een kleiner formaat.",
     "error.NO_TEXT": "Deze PDF bevat geen tekst om te extraheren — het is waarschijnlijk een gescande afbeelding. Voer eerst OCR PDF uit en probeer het opnieuw.",
     "error.NO_WATERMARK": "Voer de watermerktekst in (letters, cijfers en gangbare symbolen).",
-    "error.NO_STAMP": "Choose a PNG or JPG image, then click a page to place it.",
+    "error.NO_STAMP": "Kies een PNG- of JPG-afbeelding en klik op een pagina om die te plaatsen.",
     "error.BAD_JSON": "Dit bestand is geen geldige JSON. Controleer op een ontbrekende komma, aanhalingsteken of haakje.",
     "error.BAD_JSON_AT": "Dit bestand is geen geldige JSON: er zit een fout bij regel {line}, kolom {column}. Controleer op een ontbrekende komma, aanhalingsteken of haakje.",
     "error.SHEET_TOO_BIG": "Dat is meer dan één Excel-blad aankan (1.048.576 rijen en 16.384 kolommen). Splits de gegevens op in kleinere bestanden.",
@@ -226,7 +226,7 @@
     "sum.recognized": "herkend",
     "sum.numbered": "genummerd",
     "sum.watermarked": "van watermerk voorzien",
-    "sum.Stamp added to": "Stamp added to",
+    "sum.Stamp added to": "Stempel toegevoegd aan",
     "sum.smaller": "kleiner",
     "sum.Already optimized": "Al geoptimaliseerd",
     "sum.Metadata removed": "Metadata verwijderd",
@@ -806,13 +806,13 @@
     "vf.muteOriginal": "Het eigen geluid van de video verwijderen",
     "vm.meta": "Clips: {n} · {s} s in totaal · {mb} MB",
     "ws.everyPages": "Pagina's per bestand",
-    "stamp.choose": "Choose image (PNG or JPG)",
-    "stamp.allPages": "Apply to all pages",
-    "stamp.animated": "Animated PNGs are saved as a still image.",
-    "stamp.hint": "Choose an image, then click a page to place it.",
-    "stamp.placed": "Click a page to place it, or Tab to a page and press Enter. Drag to move, pull the corner to resize.",
-    "stamp.keys": "Stamp. Arrow keys move it, Shift for bigger steps. Plus and minus resize it.",
-    "stamp.page": "Page {n}. Press Enter to place the stamp here.",
+    "stamp.choose": "Afbeelding kiezen (PNG of JPG)",
+    "stamp.allPages": "Toepassen op alle pagina's",
+    "stamp.animated": "Geanimeerde PNG's worden opgeslagen als stilstaande afbeelding.",
+    "stamp.hint": "Kies een afbeelding en klik op een pagina om die te plaatsen.",
+    "stamp.placed": "Klik op een pagina om te plaatsen, of ga met Tab naar een pagina en druk op Enter. Sleep om te verplaatsen, trek aan de hoek om het formaat te wijzigen.",
+    "stamp.keys": "Stempel. Pijltjestoetsen verplaatsen hem, Shift voor grotere stappen. Plus en min wijzigen het formaat.",
+    "stamp.page": "Pagina {n}. Druk op Enter om de stempel hier te plaatsen.",
     "error.BAD_EVERY": "Typ hoeveel pagina's elk bestand moet hebben, bijvoorbeeld 10.",
     "drop.start": "Verzenden vanaf dit apparaat",
     "drop.join": "Een FizzDrop-code scannen",
@@ -4451,14 +4451,42 @@
       ]
     },
     "add-image-to-pdf": {
-      "title": "Add Image to PDF Free — Logo, Seal, Signature | Fizzdoc",
-      "description": "Add a PNG or JPG image to a PDF in your browser: a logo, seal or signature. Click to place it, drag to move, resize, or put it on every page. Free.",
+      "name": "Afbeelding toevoegen aan PDF",
+      "summary": "Plaats een logo, zegel of handtekening als afbeelding op PDF-pagina's.",
+      "action": "Afbeelding toevoegen",
+      "title": "Afbeelding Toevoegen aan PDF Gratis: Logo en Handtekening | Fizzdoc",
+      "description": "Voeg een PNG- of JPG-afbeelding toe aan een PDF in je browser: logo, zegel of handtekening. Klik om te plaatsen, sleep, schaal of zet hem op elke pagina.",
+      "h1": "Een afbeelding of stempel toevoegen aan een PDF",
+      "lede": "Zet je logo, bedrijfszegel of handtekeningafbeelding precies waar het hoort. Klik op een pagina om te plaatsen, sleep om te verplaatsen en trek aan de hoek om het formaat te wijzigen.",
+      "steps": [
+        "Voeg één PDF-bestand toe.",
+        "Kies een PNG- of JPG-afbeelding en klik op een pagina om die te plaatsen.",
+        "Sleep om te verplaatsen, trek aan de hoek om het formaat te wijzigen en klik op “Afbeelding toevoegen”."
+      ],
+      "faq": [
+        [
+          "Worden mijn bestanden ergens geüpload?",
+          "Nee. Fizzdoc doet het werk in je browsertab, met opensource-engines die zijn gecompileerd naar WebAssembly en JavaScript. Je bestand wordt van je apparaat gelezen, lokaal verwerkt, en het resultaat wordt direct weer op je apparaat opgeslagen. Je kunt dit zelf controleren: open de ontwikkelaarstools van je browser, ga naar het tabblad Netwerk en voer een taak uit — er wordt geen enkel verzoek met je bestand verstuurd."
+        ],
+        [
+          "Kan ik het op elke pagina zetten?",
+          "Ja. Vink “Toepassen op alle pagina's” aan en de afbeelding komt op elke pagina op dezelfde plek, handig voor een logo of zegel."
+        ],
+        [
+          "Blijft een transparante PNG transparant?",
+          "Ja. PNG-transparantie blijft behouden, dus een handtekening of zegel met een doorzichtige achtergrond staat netjes op de pagina."
+        ],
+        [
+          "Is Fizzdoc gratis?",
+          "Ja, en het blijft gratis: geen account, geen watermerk, geen dagelijkse limiet en geen premium-abonnement. Fizzdoc is open source onder de Apache-2.0-licentie, dus iedereen kan zijn eigen versie draaien."
+        ]
+      ],
       "keywords": [
-        "add image to PDF",
-        "add logo to PDF pages",
-        "add signature image to PDF",
-        "stamp seal on PDF",
-        "insert PNG into PDF free"
+        "afbeelding toevoegen aan pdf",
+        "logo op pdf pagina's zetten",
+        "handtekening als afbeelding in pdf plaatsen",
+        "zegel stempelen op pdf",
+        "png invoegen in pdf gratis"
       ]
     }
   }

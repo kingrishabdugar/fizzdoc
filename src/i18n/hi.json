@@ -193,7 +193,7 @@
     "error.TOO_LARGE": "यह साइज़ ब्राउज़र में बनाने के लिए बहुत बड़ा है (100 मेगापिक्सल से ज़्यादा)। छोटा साइज़ चुनें।",
     "error.NO_TEXT": "इस PDF में निकालने के लिए कोई टेक्स्ट नहीं है — शायद यह स्कैन की गई इमेज है। पहले OCR PDF चलाएँ, फिर दोबारा कोशिश करें।",
     "error.NO_WATERMARK": "वॉटरमार्क टेक्स्ट टाइप करें (अक्षर, अंक और आम सिंबल)।",
-    "error.NO_STAMP": "Choose a PNG or JPG image, then click a page to place it.",
+    "error.NO_STAMP": "PNG या JPG इमेज चुनें, फिर पेज पर क्लिक करके उसे रखें।",
     "error.BAD_JSON": "यह फ़ाइल वैध JSON नहीं है। जाँच लें कि कोई कॉमा, कोट या ब्रैकेट छूटा तो नहीं।",
     "error.BAD_JSON_AT": "यह फ़ाइल वैध JSON नहीं है: लाइन {line}, कॉलम {column} के पास समस्या है। जाँच लें कि कोई कॉमा, कोट या ब्रैकेट छूटा तो नहीं।",
     "error.SHEET_TOO_BIG": "यह डेटा एक Excel शीट की क्षमता (1,048,576 पंक्तियाँ और 16,384 कॉलम) से ज़्यादा है। डेटा को छोटी फ़ाइलों में बाँट लें।",
@@ -226,7 +226,7 @@
     "sum.recognized": "पहचाना गया",
     "sum.numbered": "नंबर लगाए गए",
     "sum.watermarked": "वॉटरमार्क लगाया गया",
-    "sum.Stamp added to": "Stamp added to",
+    "sum.Stamp added to": "स्टैम्प जोड़ा गया:",
     "sum.smaller": "छोटा",
     "sum.Already optimized": "पहले से ऑप्टिमाइज़्ड",
     "sum.Metadata removed": "मेटाडेटा हटाया गया",
@@ -806,13 +806,13 @@
     "vf.muteOriginal": "वीडियो की अपनी आवाज़ हटाएँ",
     "vm.meta": "क्लिप: {n} · कुल {s} s · {mb} MB",
     "ws.everyPages": "प्रति फ़ाइल पेज",
-    "stamp.choose": "Choose image (PNG or JPG)",
-    "stamp.allPages": "Apply to all pages",
-    "stamp.animated": "Animated PNGs are saved as a still image.",
-    "stamp.hint": "Choose an image, then click a page to place it.",
-    "stamp.placed": "Click a page to place it, or Tab to a page and press Enter. Drag to move, pull the corner to resize.",
-    "stamp.keys": "Stamp. Arrow keys move it, Shift for bigger steps. Plus and minus resize it.",
-    "stamp.page": "Page {n}. Press Enter to place the stamp here.",
+    "stamp.choose": "इमेज चुनें (PNG या JPG)",
+    "stamp.allPages": "सभी पेजों पर लगाएँ",
+    "stamp.animated": "एनिमेटेड PNG स्टिल इमेज के रूप में सेव होती है।",
+    "stamp.hint": "इमेज चुनें, फिर पेज पर क्लिक करके उसे रखें।",
+    "stamp.placed": "रखने के लिए पेज पर क्लिक करें, या Tab से पेज पर जाकर Enter दबाएँ। ड्रैग करके हिलाएँ, कोने को खींचकर साइज़ बदलें।",
+    "stamp.keys": "स्टैम्प। तीर वाली कीज़ से हिलाएँ, बड़े कदम के लिए Shift। प्लस और माइनस से साइज़ बदलें।",
+    "stamp.page": "पेज {n}। स्टैम्प यहाँ रखने के लिए Enter दबाएँ।",
     "error.BAD_EVERY": "यह लिखें कि हर फ़ाइल में कितने पेज हों, जैसे 10।",
     "drop.start": "इस डिवाइस से भेजें",
     "drop.join": "FizzDrop कोड स्कैन करें",
@@ -4455,14 +4455,42 @@
       ]
     },
     "add-image-to-pdf": {
-      "title": "Add Image to PDF Free — Logo, Seal, Signature | Fizzdoc",
-      "description": "Add a PNG or JPG image to a PDF in your browser: a logo, seal or signature. Click to place it, drag to move, resize, or put it on every page. Free.",
+      "name": "PDF में इमेज जोड़ें",
+      "summary": "PDF के पेजों पर लोगो, सील या सिग्नेचर की इमेज लगाएँ।",
+      "action": "इमेज जोड़ें",
+      "title": "PDF में इमेज जोड़ें फ्री: लोगो, सील, सिग्नेचर | Fizzdoc",
+      "description": "ब्राउज़र में PDF पर PNG या JPG इमेज जोड़ें: लोगो, सील या सिग्नेचर। क्लिक करके रखें, ड्रैग करके हिलाएँ, साइज़ बदलें या हर पेज पर लगाएँ। फ्री।",
+      "h1": "PDF में इमेज या स्टैम्प जोड़ें",
+      "lede": "अपना लोगो, कंपनी की सील या सिग्नेचर इमेज ठीक वहीं रखें जहाँ चाहिए। पेज पर क्लिक करके रखें, ड्रैग करके हिलाएँ, कोने को खींचकर साइज़ बदलें।",
+      "steps": [
+        "एक PDF फ़ाइल जोड़ें।",
+        "PNG या JPG इमेज चुनें, फिर पेज पर क्लिक करके उसे रखें।",
+        "ड्रैग करके हिलाएँ, कोने को खींचकर साइज़ बदलें, फिर “इमेज जोड़ें” पर क्लिक करें।"
+      ],
+      "faq": [
+        [
+          "क्या मेरी फ़ाइलें कहीं अपलोड होती हैं?",
+          "नहीं। Fizzdoc यह काम आपके ब्राउज़र टैब के अंदर ही करता है, ओपन-सोर्स इंजन की मदद से जो WebAssembly और JavaScript में कंपाइल किए गए हैं। आपकी फ़ाइल आपके डिवाइस से पढ़ी जाती है, लोकली प्रोसेस होती है, और नतीजा सीधे आपके डिवाइस पर सेव हो जाता है। आप खुद चेक कर सकते हैं: अपने ब्राउज़र के डेवलपर टूल्स खोलें, Network टैब पर जाएँ और कोई काम चलाएँ — कोई भी रिक्वेस्ट आपकी फ़ाइल नहीं ले जाती।"
+        ],
+        [
+          "क्या इसे हर पेज पर लगाया जा सकता है?",
+          "हाँ। “सभी पेजों पर लगाएँ” पर टिक करें, तो इमेज हर पेज पर एक ही जगह लग जाती है। लोगो या सील के लिए यह काम की है।"
+        ],
+        [
+          "क्या ट्रांसपेरेंट PNG ट्रांसपेरेंट ही रहती है?",
+          "हाँ। PNG की पारदर्शिता बनी रहती है, इसलिए साफ़ बैकग्राउंड वाला सिग्नेचर या सील पेज पर सफ़ाई से बैठता है।"
+        ],
+        [
+          "क्या Fizzdoc मुफ़्त है?",
+          "हाँ, और यह हमेशा फ्री रहेगा: कोई साइन-अप नहीं, कोई वॉटरमार्क नहीं, कोई डेली लिमिट नहीं और कोई प्रीमियम प्लान नहीं। Fizzdoc, Apache-2.0 लाइसेंस के तहत ओपन सोर्स है, इसलिए कोई भी अपनी खुद की कॉपी चला सकता है।"
+        ]
+      ],
       "keywords": [
-        "add image to PDF",
-        "add logo to PDF pages",
-        "add signature image to PDF",
-        "stamp seal on PDF",
-        "insert PNG into PDF free"
+        "PDF में इमेज कैसे जोड़ें",
+        "PDF में लोगो कैसे लगाएँ",
+        "PDF पर सिग्नेचर इमेज लगाएँ",
+        "PDF पर सील स्टैम्प लगाएँ",
+        "PDF में PNG इमेज जोड़ें फ्री"
       ]
     }
   }
