@@ -8,6 +8,7 @@ const LANGS = [
   "mr",
   "ta",
   "te",
+  "pa",
   "es",
   "pt",
   "fr",

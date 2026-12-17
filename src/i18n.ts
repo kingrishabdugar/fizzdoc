@@ -8,6 +8,7 @@ export const LANGS = {
   mr: 'मराठी',
   ta: 'தமிழ்',
   te: 'తెలుగు',
+  pa: 'ਪੰਜਾਬੀ',
   es: 'Español',
   pt: 'Português',
   fr: 'Français',
