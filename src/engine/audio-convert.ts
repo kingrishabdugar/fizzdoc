@@ -41,13 +41,13 @@ const AAC_RATES = [8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000]
 export const pickSampleRate = (rate: number) => (AAC_RATES.includes(rate) ? rate : 44100);
 
 export function checkDuration(seconds: number) {
-  if (!Number.isFinite(seconds) || seconds < 0.01) throw new ConvertError('AUDIO_DECODE');
+  if (!Number.isFinite(seconds) || seconds <= 0) throw new ConvertError('AUDIO_DECODE');
   if (seconds > MAX_SECONDS) throw new ConvertError('AUDIO_TOO_LONG');
   return seconds;
 }
 
 export const outputName = (name: string, ext: string) =>
-  `${name.replace(/\.[^.]+$/, '') || 'audio'}.${ext}`;
+  `${name.replace(/\.[^.]*$/, '') || 'audio'}.${ext}`;
 
 /** Opens the file with Mediabunny and returns its primary audio track facts. */
 export async function inspectAudio(file: Blob) {
