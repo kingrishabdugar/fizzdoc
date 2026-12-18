@@ -428,11 +428,11 @@ function setUp(op: ToolOp) {
       try {
         const duration =
           op === 'audio-convert'
-            ? (await new OfflineAudioContext(1, 1, 44100).decodeAudioData(await file.arrayBuffer())).duration
+            ? await (await import('./engine/audio-convert')).inspectDuration(file)
             : parseAudio(new Uint8Array(await file.arrayBuffer())).duration;
         notes.set(file, formatTime(duration, false));
       } catch (error) {
-        fail(op === 'audio-convert' ? { code: 'AUDIO_DECODE' } : error);
+        fail(error);
       }
     }
     render();
