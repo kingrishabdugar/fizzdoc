@@ -3226,6 +3226,20 @@
         "M4A合并免费"
       ]
     },
+    "convert-audio": {
+      "name": "Convert Audio",
+      "summary": "Turn WAV, OPUS, OGG, WebM or FLAC into a small M4A that plays everywhere.",
+      "action": "Convert audio",
+      "title": "Convert Audio to M4A Free — WAV, OPUS, OGG, No Upload | Fizzdoc",
+      "description": "Convert WAV, WhatsApp OPUS voice notes, OGG, WebM or FLAC to M4A. Listen first. No upload. Free.",
+      "keywords": [
+        "convert whatsapp audio to m4a",
+        "wav to m4a free",
+        "opus to m4a no upload",
+        "ogg to m4a converter",
+        "flac to m4a browser"
+      ]
+    },
     "audio-to-text": {
       "name": "音频转文字",
       "summary": "把音频或视频文件里的语音转成文字或字幕。",

@@ -3224,6 +3224,20 @@
         "M4A ஃபைல்களை இலவசமாக மெர்ஜ் செய்ய"
       ]
     },
+    "convert-audio": {
+      "name": "Convert Audio",
+      "summary": "Turn WAV, OPUS, OGG, WebM or FLAC into a small M4A that plays everywhere.",
+      "action": "Convert audio",
+      "title": "Convert Audio to M4A Free — WAV, OPUS, OGG, No Upload | Fizzdoc",
+      "description": "Convert WAV, WhatsApp OPUS voice notes, OGG, WebM or FLAC to M4A. Listen first. No upload. Free.",
+      "keywords": [
+        "convert whatsapp audio to m4a",
+        "wav to m4a free",
+        "opus to m4a no upload",
+        "ogg to m4a converter",
+        "flac to m4a browser"
+      ]
+    },
     "audio-to-text": {
       "name": "ஆடியோவிலிருந்து உரை",
       "summary": "ஆடியோ அல்லது வீடியோ கோப்பிலுள்ள பேச்சை உரையாக அல்லது சப்டைட்டிலாக மாற்றுங்கள்.",
