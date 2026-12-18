@@ -432,7 +432,7 @@ function setUp(op: ToolOp) {
             : parseAudio(new Uint8Array(await file.arrayBuffer())).duration;
         notes.set(file, formatTime(duration, false));
       } catch (error) {
-        fail(error);
+        if (files.includes(file)) fail(error);
       }
     }
     render();
