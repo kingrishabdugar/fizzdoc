@@ -218,6 +218,11 @@ function setUp(op: ToolOp) {
     'video-quick': async (_, o) => (await editor!.ready).save(o, progressLabel),
     'video-timeline': async (_, o) => (await editor!.ready).save(o, progressLabel),
     'video-fx': async (_, o) => (await editor!.ready).save(o, progressLabel),
+    'audio-convert': async (f, o) =>
+      (await import('./engine/audio-convert')).convertAudioToM4a(f[0], {
+        bitrate: Number(o.bitrate) || 192_000,
+        onProgress: progressLabel,
+      }),
     'audio-merge': async (f) => {
       const { parseAudio, write, formatTime, extension } = await import('./engine/audio');
       const tracks = await Promise.all(f.map(async (file) => parseAudio(new Uint8Array(await file.arrayBuffer()))));
@@ -421,9 +426,13 @@ function setUp(op: ToolOp) {
     for (const file of files) {
       if (notes.has(file)) continue;
       try {
-        notes.set(file, formatTime(parseAudio(new Uint8Array(await file.arrayBuffer())).duration, false));
+        const duration =
+          op === 'audio-convert'
+            ? await (await import('./engine/audio-convert')).inspectDuration(file)
+            : parseAudio(new Uint8Array(await file.arrayBuffer())).duration;
+        notes.set(file, formatTime(duration, false));
       } catch (error) {
-        fail(error);
+        if (files.includes(file)) fail(error);
       }
     }
     render();
