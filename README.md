@@ -195,7 +195,8 @@ It's published on npm as [`fizzdoc-mcp`](https://www.npmjs.com/package/fizzdoc-m
 - **Audio:** trim, split and join MP3/M4A without re-encoding
 - **More PDF:** PDF to text or Markdown, page numbers, text watermark, JPG/PNG to PDF
 - **Office:** Word to Markdown or HTML, Excel to CSV or JSON (and back), pull out embedded images, remove author, company and other hidden metadata
-- **Photos and QR:** remove GPS and camera data from JPG photos without re-encoding, make a QR code as SVG
+- **Compress:** PDFs, Word/Excel/PowerPoint files and images, including a photo under a size in KB for a form
+- **Photos and QR:** resize or convert JPG, PNG and WebP, remove GPS and camera data from JPG photos without re-encoding, make a QR code as SVG
 
 ```sh
 claude mcp add fizzdoc -- npx -y fizzdoc-mcp
@@ -340,7 +341,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) to get started. First-time contributors 
 - [ ] Layout-faithful PDF → Word (tables, columns, images)
 - [ ] Fill PDF forms
 - [ ] More audio formats (WAV, OPUS, WebM) and conversion to MP3 or M4A
-- [ ] More tools in the MCP server: compress, convert, OCR, redact ([#61](https://github.com/kingrishabdugar/fizzdoc/issues/61))
+- [ ] More tools in the MCP server: OCR, redact ([#61](https://github.com/kingrishabdugar/fizzdoc/issues/61))
 
 Vote with a 👍 on the [issues](https://github.com/kingrishabdugar/fizzdoc/issues) you want most.
 

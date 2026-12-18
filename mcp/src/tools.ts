@@ -8,6 +8,7 @@ import { createRequire } from 'node:module';
 import { basename, dirname, extname, isAbsolute, join, relative, resolve } from 'node:path';
 import createQpdf from '@neslinesli93/qpdf-wasm';
 import { AudioError, extension, formatTime, framesBetween, parseAudio, parseTime, write, type Track } from '../../src/engine/audio';
+import { compressOffice as compressOfficeEngine, compressPdf as compressPdfEngine, hasMetadata, PDF_LEVELS, type ConvertOptions, type PdfLevel } from '../../src/engine/compress';
 import { csvToXlsx, jsonToXlsx, pdfToText as pdfToTextEngine, xlsxToCsv, xlsxToJson } from '../../src/engine/convert';
 import { stripJpegMetadata } from '../../src/engine/exif';
 import { LocalError, cleanOffice as cleanOfficeEngine, extractOfficeImages as extractOfficeImagesEngine, imagesToPdf as imagesToPdfEngine, type Output } from '../../src/engine/local';
@@ -17,6 +18,7 @@ import { DEFAULT_STYLE, svg as qrSvg } from '../../src/engine/qr';
 import { addPageNumbers as addPageNumbersEngine, type NumberPosition, watermarkPdf as watermarkPdfEngine, winAnsiSafe } from '../../src/engine/stamp';
 import { PdfError, countPages, runJob, type Job, type Qpdf } from '../../src/engine/pdf';
 import { UI, type UiKey } from '../../src/i18n';
+import { convertImage as convertImageEngine, nodeCodec, sniff } from './images';
 
 export interface Result {
   /** Files written, in order. */
@@ -49,6 +51,7 @@ export function describe(error: unknown): string {
   }
   if (error instanceof AudioError) return ui(`error.${error.code}`).replace('{detail}', error.detail);
   if (error instanceof LocalError) {
+    if (error.code === 'TOO_LARGE') return 'That size is too large (over 100 megapixels). Choose a smaller size.';
     if (error.code === 'NOT_OFFICE') return 'This is not an Office file (.docx, .xlsx or .pptx).';
     const text = ui(`error.${error.code}`);
     if (text.startsWith('error.')) return `Could not process the file (${error.code}).`;
@@ -363,4 +366,42 @@ export async function makeQrCode(text: string, output?: string): Promise<Result>
   const sized = code.svg.replace('<svg ', `<svg width="${code.width * 16}" height="${code.height * 16}" `);
   const written = await save(target(output, join(process.cwd(), 'x'), 'qr-code.svg'), new TextEncoder().encode(sized));
   return { written: [written], summary: 'QR code saved as SVG', notes: [] };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Images and compression (WebAssembly image codecs, see images.ts)
+// ---------------------------------------------------------------------------------------------
+
+const kb = (n: number) => (n < 1024 * 1024 ? `${Math.max(1, Math.round(n / 1024))} KB` : `${(n / (1024 * 1024)).toFixed(1)} MB`);
+
+/** Compresses, resizes or converts a JPG, PNG or WebP image, optionally to fit under a size in KB. */
+export async function convertImage(file: string, options: Partial<ConvertOptions> = {}, output?: string): Promise<Result> {
+  const o: ConvertOptions = { format: 'original', quality: 0.8, keepAspect: true, ...Object.fromEntries(Object.entries(options).filter(([, v]) => v !== undefined)) };
+  if ([o.width, o.height].some((n) => n !== undefined && !(n >= 1 && n <= 16384))) throw new LocalError('BAD_SIZE');
+  if (o.scale !== undefined && !(o.scale >= 1 && o.scale <= 1000)) throw new LocalError('BAD_SCALE');
+  if (o.targetKb !== undefined && !(o.targetKb >= 5)) throw new LocalError('BAD_TARGET');
+  if (!['jpeg', 'png', 'webp', 'original'].includes(o.format)) throw new ToolError('format must be jpg, png or webp.');
+  if (!(o.quality >= 0.1 && o.quality <= 1)) throw new ToolError('quality must be between 0.1 and 1.');
+  const path = await input(file);
+  const before = new Uint8Array(await readFile(path));
+  if (!sniff(before)) throw new ToolError('convert_image works with JPG, PNG and WebP here. For HEIC, GIF, BMP and other formats use https://fizzdoc.com/convert-image/');
+  const out = await convertImageEngine(before, o);
+  const ext = { jpeg: 'jpg', png: 'png', webp: 'webp' }[out.format];
+  const name = `${stem(path)}-${o.targetKb ? `${o.targetKb}kb` : `${out.width}x${out.height}`}.${ext}`;
+  const written = await save(target(output, path, name), out.data);
+  const change = out.data.length < before.length ? ` · ${Math.round((1 - out.data.length / before.length) * 100)}% smaller` : out.data === before ? ' · Already optimized' : '';
+  const notes = out.data !== before && hasMetadata(before) ? ['Camera data (EXIF, GPS) is not carried over.'] : [];
+  return { written: [written], summary: `${out.width} × ${out.height} ${out.format.toUpperCase()} · ${kb(out.data.length)}${change}`, notes };
+}
+
+/** Recompresses the pictures inside a PDF; text, links and fonts are kept. */
+export function compressPdf(file: string, level: PdfLevel = 'medium', output?: string) {
+  if (!(level in PDF_LEVELS)) throw new ToolError('level must be low, medium, high or extreme.');
+  return run([file], ([f]) => compressPdfEngine(f, { level }, nodeCodec), output);
+}
+
+/** Recompresses the JPEG pictures inside a .docx, .xlsx or .pptx. */
+export function compressOffice(file: string, level: 'light' | 'strong' = 'light', output?: string) {
+  if (level !== 'light' && level !== 'strong') throw new ToolError('level must be light or strong.');
+  return run([file], ([f]) => compressOfficeEngine(f, { level }, nodeCodec), output);
 }
