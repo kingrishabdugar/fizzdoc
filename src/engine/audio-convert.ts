@@ -27,6 +27,15 @@ export class ConvertError extends Error {
 export const pickBitrate = (bitrate: number) =>
   (BITRATES as readonly number[]).includes(bitrate) ? bitrate : 192_000;
 
+/**
+ * AAC-LC caps at 6144 bits per channel per 1024-sample frame, so a low-rate
+ * mono recording (a 16 kHz voice note tops out near 96 kbps) cannot take the
+ * full quality pick. Browsers reject the whole config instead of clamping,
+ * which would read as "this browser cannot make M4A" on a browser that can.
+ */
+export const clampBitrate = (bitrate: number, channels: number, sampleRate: number) =>
+  Math.min(pickBitrate(bitrate), Math.floor((channels * sampleRate * 6144) / 1024 / 1000) * 1000);
+
 /** AAC-LC rates browsers accept; anything else is resampled to 44.1 kHz. */
 const AAC_RATES = [8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000];
 export const pickSampleRate = (rate: number) => (AAC_RATES.includes(rate) ? rate : 44100);
@@ -60,15 +69,31 @@ export async function inspectAudio(file: Blob) {
   }
 }
 
+/** Duration for the file list, without decoding the whole recording into memory. */
+export async function inspectDuration(file: Blob) {
+  const { input, duration } = await inspectAudio(file);
+  input.dispose();
+  return duration;
+}
+
 export async function convertAudioToM4a(
   file: File,
   options: { bitrate: number; onProgress?: (fraction: number) => void },
 ) {
-  const bitrate = pickBitrate(options.bitrate);
   const { input, duration, channels, sampleRate } = await inspectAudio(file);
   try {
-    if (!(await canEncodeAudio('aac', { numberOfChannels: channels, sampleRate, bitrate })))
-      throw new ConvertError('AUDIO_AAC_UNSUPPORTED');
+    // Try the recording's own rate first, then 44.1 kHz, at a bitrate the
+    // rate can actually carry. Only give up when no config encodes.
+    let picked: { sampleRate: number; bitrate: number } | null = null;
+    for (const rate of [...new Set([sampleRate, 44100])]) {
+      const bitrate = clampBitrate(options.bitrate, channels, rate);
+      if (await canEncodeAudio('aac', { numberOfChannels: channels, sampleRate: rate, bitrate })) {
+        picked = { sampleRate: rate, bitrate };
+        break;
+      }
+    }
+    if (!picked) throw new ConvertError('AUDIO_AAC_UNSUPPORTED');
+    const { bitrate } = picked;
     const target = new BufferTarget();
     const output = new Output({
       format: new Mp4OutputFormat({ fastStart: 'in-memory' }),
@@ -79,7 +104,7 @@ export async function convertAudioToM4a(
       output,
       tracks: 'primary',
       video: { discard: true },
-      audio: { codec: 'aac', bitrate, numberOfChannels: channels, sampleRate, forceTranscode: true },
+      audio: { codec: 'aac', bitrate, numberOfChannels: channels, sampleRate: picked.sampleRate, forceTranscode: true },
       showWarnings: false,
     });
     if (!conversion.isValid) throw new ConvertError('AUDIO_DECODE');
