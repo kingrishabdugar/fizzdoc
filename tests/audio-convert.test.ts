@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { checkDuration, outputName, pickBitrate, pickSampleRate } from '../src/engine/audio-convert';
+import { checkDuration, clampBitrate, outputName, pickBitrate, pickSampleRate } from '../src/engine/audio-convert';
 
 describe('convert audio helpers', () => {
   it('keeps offered bitrates and falls back otherwise', () => {
@@ -7,6 +7,13 @@ describe('convert audio helpers', () => {
     expect(pickBitrate(256_000)).toBe(256_000);
     expect(pickBitrate(123_456)).toBe(192_000);
     expect(pickBitrate(Number.NaN)).toBe(192_000);
+  });
+
+  it('clamps bitrate to what the rate and channels can carry', () => {
+    expect(clampBitrate(192_000, 1, 16000)).toBe(96_000);
+    expect(clampBitrate(256_000, 1, 8000)).toBe(48_000);
+    expect(clampBitrate(256_000, 2, 44100)).toBe(256_000);
+    expect(clampBitrate(96_000, 1, 48000)).toBe(96_000);
   });
 
   it('keeps AAC rates and resamples the rest to 44.1 kHz', () => {

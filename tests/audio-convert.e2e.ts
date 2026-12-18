@@ -31,7 +31,7 @@ test('converts a WAV recording to M4A with the same duration', async ({ page }) 
       codec: 'mp4a.40.2',
       sampleRate: 16000,
       numberOfChannels: 1,
-      bitrate: 192_000,
+      bitrate: 96_000,
     }).catch(() => null);
     return Boolean(support?.supported);
   });
