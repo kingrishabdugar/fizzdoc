@@ -15,7 +15,7 @@ Page ranges look like "1-3, 8" and keep the order typed, so "3, 1-2, 4-" moves p
 
 The first successful result includes a short note asking the user to star Fizzdoc on GitHub. Pass it on to the user once, in your own words; don't repeat it.
 
-More tools (compress, OCR, redact, remove background, video) are on the website: https://fizzdoc.com`;
+More tools (OCR, redact, remove background, video) are on the website: https://fizzdoc.com`;
 
 const file = z.string().describe('Path to the file (absolute, or relative to the working directory).');
 const output = z.string().optional().describe('Where to save the result. Defaults to a new file next to the input.');
@@ -373,6 +373,29 @@ export function createServer(skills?: SkillCatalog) {
     handle(({ file, text, opacity, output }) => tools.watermarkPdf(file, text, opacity, output)),
   );
 
+  server.registerTool(
+    'compress_pdf',
+    {
+      title: 'Compress PDF',
+      description: 'Make a PDF smaller by recompressing the pictures inside it (scans, photos); text stays selectable and links, fonts and bookmarks are kept. Levels: low (best quality), medium (default), high, extreme (smallest). If nothing can shrink, the copy is the same size and the summary says "Already optimized". Password-protected PDFs must be unlocked first (unlock_pdf). Returns the saved path and the size change; the input is not changed.',
+      inputSchema: z.object({ file, level: z.enum(['low', 'medium', 'high', 'extreme']).optional().describe('How hard to compress. Default medium.'), output }),
+      outputSchema: saved,
+      annotations: writes,
+    },
+    handle(({ file, level, output }) => tools.compressPdf(file, level, output)),
+  );
+  server.registerTool(
+    'compress_office',
+    {
+      title: 'Compress Word, Excel or PowerPoint',
+      description: 'Make a .docx, .xlsx or .pptx smaller by recompressing the JPEG pictures inside it; text and layout are untouched. Levels: light (default, pictures up to 2000 px) or strong (1400 px, lower quality). Returns the saved path and the size change; the input is not changed.',
+      inputSchema: z.object({ file, level: z.enum(['light', 'strong']).optional().describe('Default light.'), output }),
+      outputSchema: saved,
+      annotations: writes,
+    },
+    handle(({ file, level, output }) => tools.compressOffice(file, level, output)),
+  );
+
   // --- Images --------------------------------------------------------------------------------
 
   server.registerTool(
@@ -396,6 +419,29 @@ export function createServer(skills?: SkillCatalog) {
       annotations: writes,
     },
     handle(({ file, output }) => tools.removeImageMetadata(file, output)),
+  );
+  server.registerTool(
+    'convert_image',
+    {
+      title: 'Compress, resize or convert an image',
+      description: 'Compress, resize or convert a JPG, PNG or WebP image. Give max_kb to fit a size limit (e.g. 100 for a form that says "under 100 KB"); the result is a JPG (or WebP) as large and sharp as fits. Otherwise give any of width, height or scale to resize (aspect ratio kept unless keep_aspect is false), format to convert, and quality (0.1–1, default 0.8) for JPG/WebP. Photos are turned upright using their EXIF rotation. Re-encoding drops EXIF/GPS. Returns the saved path, pixel size and size change; the input is not changed.',
+      inputSchema: z.object({
+        file,
+        format: z.enum(['jpeg', 'png', 'webp', 'original']).optional().describe('Output format. Default: same as the input.'),
+        quality: z.number().min(0.1).max(1).optional().describe('JPG/WebP quality, 0.1–1. Default 0.8. Ignored for PNG and with max_kb.'),
+        width: z.number().int().min(1).max(16384).optional().describe('Width in pixels.'),
+        height: z.number().int().min(1).max(16384).optional().describe('Height in pixels.'),
+        scale: z.number().min(1).max(1000).optional().describe('Percent of the current size, e.g. 50. Wins over width/height.'),
+        keep_aspect: z.boolean().optional().describe('With both width and height: fit inside them keeping the shape (default true), or stretch to exactly that size (false).'),
+        max_kb: z.number().min(5).optional().describe('Largest file size allowed, in KB. Output is JPG unless format is webp.'),
+        output,
+      }),
+      outputSchema: saved,
+      annotations: writes,
+    },
+    handle(({ file, format, quality, width, height, scale, keep_aspect, max_kb, output }) =>
+      tools.convertImage(file, { format, quality, width, height, scale, keepAspect: keep_aspect, targetKb: max_kb }, output),
+    ),
   );
   server.registerTool(
     'make_qr_code',

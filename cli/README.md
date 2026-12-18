@@ -27,6 +27,10 @@ fizzdoc unlock locked.pdf --password secret
 fizzdoc trim song.mp3 --start 0:30 --end 1:45
 fizzdoc to-markdown notes.docx
 fizzdoc strip photo.jpg          # remove EXIF metadata
+fizzdoc compress scan.pdf --level high
+fizzdoc compress photo.jpg --max-kb 100
+fizzdoc resize photo.jpg --width 1200
+fizzdoc convert photo.png --format webp
 fizzdoc qr "https://fizzdoc.com"
 ```
 
@@ -45,7 +49,9 @@ await trimAudio('song.mp3', '0:30', '1:45');
 
 Each function returns `{ written, summary, notes }` and throws an error that `describe(error)` turns into a plain-English message. Set `FIZZDOC_ROOT` to keep every read and write inside one folder.
 
-PDFs are handled by qpdf compiled to WebAssembly, so merges and splits are lossless and keep forms, links and bookmarks; audio is cut and joined without re-encoding. More tools (compress, OCR, redact, background removal) run in your browser at [fizzdoc.com](https://fizzdoc.com). ## For AI agents (MCP)
+PDFs are handled by qpdf compiled to WebAssembly, so merges and splits are lossless and keep forms, links and bookmarks; audio is cut and joined without re-encoding; images are compressed with MozJPEG, libwebp and a PNG encoder compiled to WebAssembly. More tools (OCR, redact, background removal) run in your browser at [fizzdoc.com](https://fizzdoc.com).
+
+## For AI agents (MCP)
 
 Every package above also runs Fizzdoc as a local MCP server for Claude, Codex, Cursor and other agents: `fizzdoc mcp`. pip, Scoop, Chocolatey, apt, dnf and the AUR also add a `fizzdoc-mcp` command (Snap: `fizzdoc.mcp`), and `uvx fizzdoc-mcp` or `npx -y fizzdoc-mcp` run it without installing anything:
 
