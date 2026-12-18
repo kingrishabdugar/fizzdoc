@@ -41,6 +41,7 @@ test('converts a WAV recording to M4A with the same duration', async ({ page }) 
   if (!canEncodeAac) {
     // No AAC encoder in this browser: the tool must say so plainly, not fail silently.
     await expect(page.locator('#status')).toContainText('cannot make M4A (AAC)');
+    expect(outside).toEqual([]);
     return;
   }
   await expect(page.locator('#result audio')).toBeVisible();

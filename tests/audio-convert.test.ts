@@ -34,5 +34,6 @@ describe('convert audio helpers', () => {
     expect(outputName('voice note.opus', 'm4a')).toBe('voice note.m4a');
     expect(outputName('no-extension', 'm4a')).toBe('no-extension.m4a');
     expect(outputName('.opus', 'm4a')).toBe('audio.m4a');
+    expect(outputName('voice.', 'm4a')).toBe('voice.m4a');
   });
 });
