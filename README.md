@@ -55,6 +55,7 @@
   <a href="https://pypi.org/project/fizzdoc/"><img src="https://img.shields.io/pypi/v/fizzdoc?style=flat-square&logo=pypi&logoColor=white&label=pypi&color=111827" alt="fizzdoc on PyPI"></a>
   <a href="https://www.npmjs.com/package/fizzdoc-mcp"><img src="https://img.shields.io/npm/v/fizzdoc-mcp?style=flat-square&logo=npm&label=fizzdoc-mcp&color=111827" alt="fizzdoc-mcp on npm"></a>
   <a href="https://snapcraft.io/fizzdoc"><img src="https://img.shields.io/snapcraft/v/fizzdoc/latest/stable?style=flat-square&logo=snapcraft&label=snap&color=111827" alt="fizzdoc on the Snap Store"></a>
+  <a href="https://community.chocolatey.org/packages/fizzdoc"><img src="https://img.shields.io/chocolatey/v/fizzdoc?style=flat-square&logo=chocolatey&label=choco&color=111827" alt="fizzdoc on Chocolatey"></a>
   <a href="https://pypi.org/project/fizzdoc-mcp/"><img src="https://img.shields.io/pypi/v/fizzdoc-mcp?style=flat-square&logo=pypi&logoColor=white&label=pypi%20mcp&color=111827" alt="fizzdoc-mcp on PyPI"></a>
   <a href="https://www.npmjs.com/package/fizzdoc-mcp"><img src="https://img.shields.io/npm/dm/fizzdoc-mcp?style=flat-square&label=mcp%20downloads&color=111827" alt="fizzdoc-mcp monthly downloads"></a>
   <a href="https://github.com/kingrishabdugar/fizzdoc/pkgs/container/fizzdoc"><img src="https://img.shields.io/badge/docker-ghcr.io-111827?style=flat-square&logo=docker&logoColor=white" alt="Docker image on GitHub Container Registry"></a>
@@ -179,10 +180,11 @@ fizzdoc mcp                   # the same tools as an MCP server for AI agents
 | [npm](https://www.npmjs.com/package/fizzdoc) | `npm install -g fizzdoc` |
 | [PyPI](https://pypi.org/project/fizzdoc/) | `pip install fizzdoc` |
 | [Snap Store](https://snapcraft.io/fizzdoc) | `sudo snap install fizzdoc` |
+| [Chocolatey](https://community.chocolatey.org/packages/fizzdoc) | `choco install fizzdoc` (also adds the `fizzdoc-mcp` command) |
 | Scoop | `scoop install https://github.com/kingrishabdugar/fizzdoc/releases/latest/download/fizzdoc.json` |
 | [GitHub Releases](https://github.com/kingrishabdugar/fizzdoc/releases/latest) | Single file for Windows, macOS and Linux, plus `.deb` and `.rpm` |
 | [Docker](#self-host-in-30-seconds) | The whole website: `docker run -p 8080:8080 ghcr.io/kingrishabdugar/fizzdoc` |
-| Chocolatey, winget | Submitted, waiting for the stores' review |
+| winget | Submitted, waiting for the store's review |
 
 See [cli/README.md](cli/README.md).
 
