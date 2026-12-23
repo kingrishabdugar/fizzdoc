@@ -288,7 +288,7 @@ It works in any modern browser on phones, tablets and desktops. Open a tool once
 <details>
 <summary><strong>What doesn't it do (yet)?</strong></summary>
 
-OCR is English-only for now, speech to text works best on clear English, audio is cut and joined without re-encoding only for MP3 and M4A (Convert Audio turns WAV, OPUS, OGG, WebM and FLAC into MP3 or M4A), and PowerPoint → PDF and legacy .doc/.xls/.ppt aren't supported. Edit PDF can only use letters the PDF's font already contains; other lines are covered and redrawn in a standard font, so to hide text for good use [Redact PDF](https://fizzdoc.com/redact-pdf/). See the roadmap below.
+OCR is English-only for now, speech to text works best on clear English, audio is cut and joined without re-encoding only for MP3, M4A and OPUS (Convert Audio turns WAV, OPUS, OGG, WebM and FLAC into MP3 or M4A), and PowerPoint → PDF and legacy .doc/.xls/.ppt aren't supported. Edit PDF can only use letters the PDF's font already contains; other lines are covered and redrawn in a standard font, so to hide text for good use [Redact PDF](https://fizzdoc.com/redact-pdf/). See the roadmap below.
 </details>
 
 ## Self-host in 30 seconds
@@ -345,7 +345,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) to get started. First-time contributors 
 - [ ] OCR in more languages, downloaded on demand
 - [ ] Layout-faithful PDF → Word (tables, columns, images)
 - [ ] Fill PDF forms
-- [ ] More audio formats (WAV, OPUS, WebM) and conversion to MP3 or M4A
+- [ ] More audio formats (WAV, WebM) and conversion to MP3 or M4A
 - [ ] More tools in the MCP server: OCR, redact ([#61](https://github.com/kingrishabdugar/fizzdoc/issues/61))
 
 Vote with a 👍 on the [issues](https://github.com/kingrishabdugar/fizzdoc/issues) you want most.

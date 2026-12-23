@@ -493,7 +493,7 @@ export const TOOLS: Tool[] = [
     h1: 'Cut, trim and split audio in your browser',
     lede: 'Drag the handles on the waveform or type exact times, listen to what you picked, and save. Cuts are made without re-encoding, so the sound quality stays exactly the same.',
     steps: [
-      'Add one MP3 or M4A file.',
+      'Add one MP3, M4A or OPUS file.',
       'Choose Trim to keep one part, or Split to cut it into several. Drag the handles or type times like 1:30.5, and press Preview to listen.',
       'Click “Save audio” and download your file, or all the parts in one ZIP.',
     ],
@@ -505,11 +505,11 @@ export const TOOLS: Tool[] = [
       ],
       [
         'Which audio formats work?',
-        'MP3 and M4A (including iPhone voice memos and most music files). WAV, OPUS, WebM and others are planned, and help is welcome on GitHub.',
+        'MP3, M4A and OPUS (including iPhone voice memos, WhatsApp voice notes and most music files). An .ogg file works when the sound inside is Opus, not Vorbis. WAV, WebM and others are planned, and help is welcome on GitHub.',
       ],
       PRIVACY_FAQ[1],
     ],
-    input: { accept: '.mp3,.m4a,audio/mpeg,audio/mp4,audio/x-m4a,audio/aac' },
+    input: { accept: '.mp3,.m4a,.opus,.ogg,.oga,audio/mpeg,audio/mp4,audio/x-m4a,audio/aac,audio/ogg,audio/opus' },
   },
   {
     op: 'audio-merge',
@@ -524,7 +524,7 @@ export const TOOLS: Tool[] = [
     h1: 'Merge audio files into one',
     lede: 'Add your MP3 or M4A files, put them in order and join them into one track. Listen to the result before you download it; nothing is re-encoded or uploaded.',
     steps: [
-      'Add two or more MP3 files, or two or more M4A files.',
+      'Add two or more files of the same type: all MP3, all M4A or all OPUS.',
       'Put them in order with the ↑ and ↓ buttons.',
       'Click “Merge audio”, listen to the result and download it.',
     ],
@@ -540,7 +540,7 @@ export const TOOLS: Tool[] = [
       ],
       PRIVACY_FAQ[1],
     ],
-    input: { accept: '.mp3,.m4a,audio/mpeg,audio/mp4,audio/x-m4a,audio/aac', multiple: true },
+    input: { accept: '.mp3,.m4a,.opus,.ogg,.oga,audio/mpeg,audio/mp4,audio/x-m4a,audio/aac,audio/ogg,audio/opus', multiple: true },
   },
   {
     op: 'audio-convert',

@@ -203,7 +203,7 @@ export const ALTERNATIVES: Alternative[] = [
     tools: ['split-audio', 'merge-audio', 'audio-to-text', 'mp3-to-text', 'video-to-text', 'subtitle-generator'],
     faq: [
       HOW_PRIVATE,
-      ['Which audio files work?', 'MP3 and M4A, including iPhone voice memos and most music files. They are cut between the file’s own audio frames without re-encoding, so the result sounds exactly like the original. WAV, OPUS and others are planned.'],
+      ['Which audio files work?', 'MP3, M4A and OPUS, including iPhone voice memos, WhatsApp voice notes and most music files. They are cut between the file’s own audio frames without re-encoding, so the result sounds exactly like the original. WAV and others are planned.'],
       NOT_AFFILIATED('MP3Cut'),
     ],
   },

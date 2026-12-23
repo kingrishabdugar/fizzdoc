@@ -856,7 +856,64 @@ test('trims, splits and merges audio without re-encoding, with a preview first',
   await page.goto('/merge-audio/');
   await page.locator('#file-input').setInputFiles([file('tone.mp3'), file('tone.m4a')]);
   await page.getByRole('button', { name: 'Merge audio' }).click();
-  await expect(page.locator('#status')).toContainText('all MP3 or all M4A');
+  await expect(page.locator('#status')).toContainText('all MP3, all M4A or all OPUS');
+  expect(seen.violations).toEqual([]);
+  expect(seen.requests.filter((r) => !/^(http:\/\/localhost[:/]|blob:|data:)/.test(r.url))).toEqual([]);
+});
+
+test('trims, splits and merges OPUS voice notes into files the browser can play', async ({ page }) => {
+  const { parseAudio, write } = await import('../src/engine/audio');
+  const seconds = (bytes: Uint8Array) => parseAudio(new Uint8Array(bytes)).duration;
+  // The browser's own decoder: how long the file really plays, and that it isn't silence.
+  const decode = (bytes: Uint8Array) =>
+    page.evaluate(async (list) => {
+      const buffer = await new OfflineAudioContext(1, 1, 48000).decodeAudioData(new Uint8Array(list).buffer);
+      return { seconds: buffer.duration, peak: buffer.getChannelData(0).reduce((max, v) => Math.max(max, Math.abs(v)), 0) };
+    }, [...bytes]);
+  const seen = watch(page);
+
+  await page.goto('/split-audio/');
+  await page.locator('#file-input').setInputFiles(file('tone.opus'));
+  await expect(page.locator('#file-list')).toContainText('0:06');
+  await page.getByLabel('Start', { exact: true }).fill('1');
+  await page.getByLabel('Start', { exact: true }).press('Enter');
+  await page.getByLabel('End', { exact: true }).fill('0:04.0');
+  await page.getByLabel('End', { exact: true }).press('Enter');
+  await page.getByRole('button', { name: 'Save audio' }).click();
+  await expect(page.locator('#status')).toContainText('1 file · 0:03');
+  const trimmed = await downloadBytes(page);
+  expect(trimmed.name).toBe('tone-trimmed.opus');
+  expect(seconds(trimmed.bytes)).toBeCloseTo(3, 1);
+  const played = await decode(trimmed.bytes);
+  expect(played.seconds).toBeCloseTo(3, 1);
+  expect(played.peak).toBeGreaterThan(0.05);
+
+  await page.getByRole('tab', { name: 'Split into parts' }).click();
+  await page.getByRole('button', { name: 'Save audio' }).click();
+  await expect(page.locator('.au-result audio')).toHaveCount(2);
+  const parts = Object.values(unzipSync(new Uint8Array((await downloadBytes(page)).bytes)));
+  const lengths = await Promise.all(parts.map(async (part) => (await decode(part)).seconds));
+  expect(lengths[0] + lengths[1]).toBeCloseTo(6, 1);
+
+  await page.goto('/merge-audio/');
+  await page.locator('#file-input').setInputFiles([file('tone.opus'), file('tone.opus')]);
+  await page.getByRole('button', { name: 'Merge audio' }).click();
+  await expect(page.locator('#status')).toContainText('2 files · 0:12');
+  const merged = await downloadBytes(page);
+  expect(merged.name).toBe('tone-merged.opus');
+  expect(seconds(merged.bytes)).toBeCloseTo(12, 1);
+  expect((await decode(merged.bytes)).seconds).toBeCloseTo(12, 1);
+
+  const stereo = parseAudio(new Uint8Array(readFileSync(file('tone.opus'))));
+  stereo.opus!.head[9] = 2;
+  const buffer = Buffer.from(await write([{ track: stereo, frames: stereo.frames }]).arrayBuffer());
+  await page.goto('/merge-audio/');
+  await page.locator('#file-input').setInputFiles([
+    { name: 'mono.opus', mimeType: 'audio/ogg', buffer: readFileSync(file('tone.opus')) },
+    { name: 'stereo.opus', mimeType: 'audio/ogg', buffer },
+  ]);
+  await page.getByRole('button', { name: 'Merge audio' }).click();
+  await expect(page.locator('#status')).toContainText('Some of these files are mono and others are stereo');
   expect(seen.violations).toEqual([]);
   expect(seen.requests.filter((r) => !/^(http:\/\/localhost[:/]|blob:|data:)/.test(r.url))).toEqual([]);
 });

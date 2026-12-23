@@ -1,10 +1,11 @@
-// Lossless cutting and joining for MP3 and M4A. MP3 is cut at frame boundaries; M4A (AAC or ALAC in
-// an MP4 box structure) is re-packaged sample by sample. Nothing is re-encoded, so quality is untouched
-// and it works the same in every browser. Tags (title, artist, cover art) are not carried over.
+// Lossless cutting and joining for MP3, M4A and Opus. MP3 is cut at frame boundaries; M4A (AAC or ALAC in
+// an MP4 box structure) is re-packaged sample by sample, and Opus (in an Ogg file) packet by packet.
+// Nothing is re-encoded, so quality is untouched and it works the same in every browser. Tags (title,
+// artist, cover art) are not carried over.
 
 export class AudioError extends Error {
   constructor(
-    readonly code: 'AUDIO_UNSUPPORTED' | 'AUDIO_MIXED' | 'AUDIO_MISMATCH' | 'AUDIO_EMPTY',
+    readonly code: 'AUDIO_UNSUPPORTED' | 'AUDIO_MIXED' | 'AUDIO_MISMATCH' | 'AUDIO_CHANNELS' | 'AUDIO_EMPTY',
     readonly detail = '',
   ) {
     super(code);
@@ -19,10 +20,12 @@ export interface Frame {
   duration: number;
   /** M4A only: duration in the track's timescale, as written back to the file. */
   units?: number;
+  /** Opus only: where the packet starts in the decoded stream, in 48 kHz samples (pre-skip included). */
+  start?: number;
 }
 
 export interface Track {
-  kind: 'mp3' | 'm4a';
+  kind: 'mp3' | 'm4a' | 'opus';
   bytes: Uint8Array;
   frames: Frame[];
   duration: number;
@@ -30,6 +33,8 @@ export interface Track {
   channels: number;
   /** M4A only: the sample description box, its timescale and a codec fingerprint for joining. */
   m4a?: { stsd: Uint8Array; timescale: number; codec: string };
+  /** Opus only: the OpusHead packet, and the part of the decoded stream that is meant to be heard. */
+  opus?: { head: Uint8Array; preSkip: number; end: number };
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -230,6 +235,180 @@ function parseM4a(bytes: Uint8Array): Track | null {
   };
 }
 
+// ---------------------------------------------------------------------------------------------
+// Opus in Ogg (RFC 3533 pages, RFC 7845 mapping). Positions always count 48 kHz samples.
+// ---------------------------------------------------------------------------------------------
+
+const PAGE = { continued: 1, first: 2, last: 4 };
+/** An Opus decoder needs 80 ms of sound to settle after a jump. */
+const PRE_ROLL = 3840;
+
+const CRC = Uint32Array.from({ length: 256 }, (_, i) => {
+  let crc = i << 24;
+  for (let bit = 0; bit < 8; bit++) crc = (crc << 1) ^ (crc < 0 ? 0x04c11db7 : 0);
+  return crc;
+});
+/** The checksum of a page, counting its own checksum field (bytes 22 to 25) as zero. */
+function pageCrc(page: Uint8Array) {
+  let crc = 0;
+  for (let i = 0; i < page.length; i++) crc = (crc << 8) ^ CRC[(crc >>> 24) ^ (i >= 22 && i < 26 ? 0 : page[i])];
+  return crc >>> 0;
+}
+
+/** How many samples a packet decodes to, or 0 when it isn't a valid Opus packet (RFC 6716, section 3.1). */
+function opusSamples(packet: Uint8Array) {
+  if (!packet.length) return 0;
+  const config = packet[0] >> 3;
+  const size = config < 12 ? [480, 960, 1920, 2880][config & 3] : config < 16 ? [480, 960][config & 1] : [120, 240, 480, 960][config & 3];
+  const code = packet[0] & 3;
+  const total = size * (code === 0 ? 1 : code < 3 ? 2 : packet[1] & 63);
+  return total <= 5760 ? total : 0;
+}
+
+function parseOpus(bytes: Uint8Array): Track | null {
+  if (ascii(bytes, 0, 4) !== 'OggS') return null;
+  // Vorbis or FLAC in Ogg, several streams in one file, or damage: say so rather than write a broken file.
+  const check = (ok: boolean) => {
+    if (!ok) throw new AudioError('AUDIO_UNSUPPORTED');
+  };
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const packets: Uint8Array[] = [];
+  let pending: Uint8Array[] = []; // the packet being read, which can run over several pages
+  let total = 0; // samples in the packets so far
+  let origin: number | undefined; // a recording of a live stream doesn't start at position 0
+  let end = 0;
+  let at = 0;
+  let done = false;
+  for (let sequence = 0; !done && ascii(bytes, at, 4) === 'OggS' && at + 27 <= bytes.length; sequence++) {
+    const table = bytes.subarray(at + 27, at + 27 + bytes[at + 26]);
+    let from = at + 27 + table.length;
+    const next = table.reduce((sum, n) => sum + n, from);
+    if (next > bytes.length) break;
+    const flags = bytes[at + 5];
+    check(bytes[at + 4] === 0 && view.getUint32(at + 22, true) === pageCrc(bytes.subarray(at, next)));
+    check(view.getUint32(at + 14, true) === view.getUint32(14, true) && view.getUint32(at + 18, true) === view.getUint32(18, true) + sequence);
+    check(!!(flags & PAGE.first) === !sequence && !!(flags & PAGE.continued) === !!pending.length);
+    const before = total;
+    for (const size of table) {
+      pending.push(bytes.subarray(from, from + size));
+      from += size;
+      if (size === 255) continue;
+      const packet = concat(pending);
+      pending = [];
+      if (packets.length > 1) {
+        const samples = opusSamples(packet);
+        check(samples > 0);
+        total += samples;
+      } else check(ascii(packet, 0, 8) === ['OpusHead', 'OpusTags'][packets.length]);
+      packets.push(packet);
+    }
+    done = !!(flags & PAGE.last);
+    end = total;
+    if (total > before) {
+      const position = Number(view.getBigInt64(at + 6, true));
+      origin ??= done ? 0 : Math.max(0, position - total);
+      // Only the last page may end early: that trims the encoder's padding.
+      const padding = total - (position - origin);
+      if (done && padding > 0 && padding <= total - before) end -= padding;
+    }
+    at = next;
+  }
+  // Another page further on means a damaged page here, or a second stream after the first.
+  for (let i = done ? at : at + 1; i < bytes.length; i++) check(bytes[i] !== 0x4f || ascii(bytes, i, 4) !== 'OggS');
+
+  const head = packets[0];
+  check(packets.length > 2 && head.length >= 19 && head[8] >> 4 === 0 && head[9] > 0 && (head[18] ? head.length >= 21 + head[9] : head[9] < 3));
+  const preSkip = head[10] | (head[11] << 8);
+  check(end > preSkip);
+  const frames: Frame[] = [];
+  let offset = head.length + packets[1].length;
+  let start = 0;
+  for (const packet of packets.slice(2)) {
+    if (start >= end) break;
+    const samples = opusSamples(packet);
+    // Times cover only what is heard, so parts add up exactly.
+    const [heard, stop] = [Math.max(start, preSkip), Math.max(Math.min(start + samples, end), preSkip)];
+    frames.push({ offset, size: packet.length, time: (heard - preSkip) / 48000, duration: (stop - heard) / 48000, start });
+    offset += packet.length;
+    start += samples;
+  }
+  // Packets can be split over pages, so the track holds them joined up instead of the file as it was.
+  return { kind: 'opus', bytes: concat(packets), frames, duration: (end - preSkip) / 48000, sampleRate: 48000, channels: head[9], opus: { head, preSkip, end } };
+}
+
+function writeOpus(selected: { track: Track; frames: Frame[] }[]) {
+  // Packets that are all pre-skip are never heard; joined on, they would repeat 80 ms of an earlier cut.
+  const parts = selected.map(({ track, frames }) => ({ track, frames: frames.filter((f) => f.duration) })).filter((p) => p.frames.length);
+  const packets: Uint8Array[] = [];
+  const add = ({ bytes }: Track, frames: Frame[]) => frames.forEach((f) => packets.push(bytes.subarray(f.offset, f.offset + f.size)));
+  const [first, last] = [parts[0], parts[parts.length - 1]];
+  // Start a little early and hide that in the pre-skip, so the decoder has settled when the cut begins.
+  // Only the start of a file can hide sound, so later parts follow on without it.
+  const { head, preSkip } = first.track.opus!;
+  const all = first.track.frames;
+  const heard = Math.max(first.frames[0].start!, preSkip);
+  const index = all.indexOf(first.frames[0]);
+  let from = index;
+  while (from > 0 && heard - all[from].start! < PRE_ROLL) from--;
+  const skip = heard - all[from].start!;
+  add(first.track, all.slice(from, index));
+  for (const { track, frames } of parts) add(track, frames);
+  const final = last.frames[last.frames.length - 1];
+  const padding = Math.max(0, final.start! + opusSamples(packets[packets.length - 1]) - last.track.opus!.end);
+
+  const header = head.slice();
+  header.set([skip & 255, skip >> 8], 10);
+
+  const pages: Uint8Array[] = [];
+  const serial = Math.floor(Math.random() * 2 ** 32);
+  let table: number[] = [];
+  let body: Uint8Array[] = [];
+  let flags = PAGE.first;
+  let position = -1; // -1: no packet ends on this page
+  const flush = () => {
+    const page = concat([text('OggS'), zeros(23), new Uint8Array(table), ...body]);
+    const view = new DataView(page.buffer);
+    page[5] = flags;
+    page[26] = table.length;
+    view.setBigInt64(6, BigInt(position), true);
+    view.setUint32(14, serial, true);
+    view.setUint32(18, pages.length, true);
+    view.setUint32(22, pageCrc(page), true);
+    pages.push(page);
+    [table, body, flags, position] = [[], [], 0, -1];
+  };
+  const put = (packet: Uint8Array, end: number) => {
+    for (let at = 0; at <= packet.length; at += 255) {
+      if (table.length === 255) {
+        flush();
+        if (at) flags = PAGE.continued;
+      }
+      const piece = packet.subarray(at, at + 255);
+      table.push(piece.length);
+      body.push(piece);
+    }
+    position = end;
+  };
+  put(header, 0);
+  flush();
+  put(concat([text('OpusTags'), new Uint8Array([7, 0, 0, 0]), text('fizzdoc'), zeros(4)]), 0);
+  flush();
+  let total = 0;
+  let pageStart = 0;
+  packets.forEach((packet, i) => {
+    // About a second to a page, and no packet split over two pages unless it has to be.
+    if (table.length && (total - pageStart >= 48000 || table.length + packet.length / 255 >= 255)) {
+      flush();
+      pageStart = total;
+    }
+    total += opusSamples(packet);
+    put(packet, i === packets.length - 1 ? total - padding : total);
+  });
+  flags |= PAGE.last;
+  flush();
+  return concat(pages);
+}
+
 // ---- writing ----
 
 const u32 = (n: number) => new Uint8Array([n >>> 24, (n >>> 16) & 255, (n >>> 8) & 255, n & 255]);
@@ -305,7 +484,7 @@ function writeM4a(stsd: Uint8Array, timescale: number, samples: { data: Uint8Arr
 // ---------------------------------------------------------------------------------------------
 
 export function parseAudio(bytes: Uint8Array): Track {
-  const track = parseM4a(bytes) ?? parseMp3(bytes);
+  const track = parseM4a(bytes) ?? parseOpus(bytes) ?? parseMp3(bytes);
   if (!track) throw new AudioError('AUDIO_UNSUPPORTED');
   return track;
 }
@@ -315,9 +494,12 @@ export function write(parts: { track: Track; frames: Frame[] }[]): Blob {
   const first = parts[0]?.track;
   if (!first || !parts.some((p) => p.frames.length)) throw new AudioError('AUDIO_EMPTY');
   if (parts.some((p) => p.track.kind !== first.kind)) throw new AudioError('AUDIO_MIXED');
-  const key = (t: Track) => (t.m4a ? t.m4a.codec : `${t.sampleRate}`);
+  if (first.opus && parts.some((p) => p.track.channels !== first.channels)) throw new AudioError('AUDIO_CHANNELS');
+  // One Opus header has one volume and one channel layout (byte 16 on) for the whole file.
+  const key = (t: Track) => (t.m4a ? t.m4a.codec : t.opus ? t.opus.head.subarray(16).join() : `${t.sampleRate}`);
   const odd = parts.find((p) => key(p.track) !== key(first));
   if (odd) throw new AudioError('AUDIO_MISMATCH', `${first.sampleRate / 1000} kHz / ${odd.track.sampleRate / 1000} kHz`);
+  if (first.kind === 'opus') return new Blob([writeOpus(parts) as Uint8Array<ArrayBuffer>], { type: 'audio/ogg' });
   const samples = parts.flatMap(({ track, frames }) =>
     frames.map((f) => ({ data: track.bytes.subarray(f.offset, f.offset + f.size), duration: f.units ?? 0 })),
   );
@@ -330,7 +512,7 @@ export function write(parts: { track: Track; frames: Frame[] }[]): Blob {
 export const framesBetween = (track: Track, start: number, end: number) =>
   track.frames.filter((f) => f.time + f.duration / 2 > start && f.time + f.duration / 2 <= end);
 
-export const extension = (track: Track) => (track.kind === 'mp3' ? 'mp3' : 'm4a');
+export const extension = (track: Track) => track.kind;
 
 /** "1:05:03.2", "4:07.5" — how durations and cut points are shown and typed. */
 export function formatTime(seconds: number, tenths = true) {
