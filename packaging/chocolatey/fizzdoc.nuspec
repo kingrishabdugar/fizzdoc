@@ -6,6 +6,7 @@
     <title>Fizzdoc</title>
     <authors>Rishab Dugar</authors>
     <owners>Rishab Dugar</owners>
+    <copyright>Copyright 2026 Rishab Dugar</copyright>
     <projectUrl>https://fizzdoc.com</projectUrl>
     <projectSourceUrl>https://github.com/kingrishabdugar/fizzdoc</projectSourceUrl>
     <docsUrl>https://github.com/kingrishabdugar/fizzdoc/tree/main/cli#readme</docsUrl>
