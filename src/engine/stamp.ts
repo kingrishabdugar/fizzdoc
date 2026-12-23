@@ -54,6 +54,95 @@ function visibleBox(page: { getCropBox(): { x: number; y: number; width: number;
   return width > 0 && height > 0 ? { x, y, width, height } : crop;
 }
 
+export type WatermarkPosition = 'diagonal' | 'center' | 'top' | 'bottom';
+export type WatermarkColor = 'grey' | 'red' | 'blue';
+export type WatermarkSize = 'auto' | 'small' | 'large';
+
+export interface WatermarkOptions {
+  text: string;
+  opacity?: number;
+  position?: WatermarkPosition;
+  color?: WatermarkColor;
+  size?: WatermarkSize;
+}
+
+/** PDF and canvas colours for each watermark colour. Grey keeps the original look. */
+export const WATERMARK_COLORS: Record<WatermarkColor, { rgb: readonly [number, number, number]; css: string }> = {
+  grey: { rgb: [0.55, 0.55, 0.55], css: 'rgb(140, 140, 140)' },
+  red: { rgb: [0.8, 0.15, 0.15], css: 'rgb(204, 38, 38)' },
+  blue: { rgb: [0.15, 0.32, 0.8], css: 'rgb(38, 82, 204)' },
+};
+
+const watermarkPosition = (value: unknown): WatermarkPosition =>
+  value === 'center' || value === 'top' || value === 'bottom' ? value : 'diagonal';
+const watermarkColor = (value: unknown): WatermarkColor => (value === 'red' || value === 'blue' ? value : 'grey');
+const watermarkSize = (value: unknown): WatermarkSize => (value === 'small' || value === 'large' ? value : 'auto');
+
+export interface WatermarkMetrics {
+  /** Width of the watermark when the font size or image scale is 1. */
+  naturalWidth: number;
+  /** Height relative to the font size or image scale (1 for text, picture.height / 200 for an image). */
+  heightRatio: number;
+  /** Images rotate around their bottom-left corner; text rotates around its baseline origin. */
+  image: boolean;
+}
+
+export interface WatermarkLayout {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  size: number;
+  /** Rotation in radians, clockwise in PDF's y-up coordinates. */
+  angle: number;
+}
+
+/** Where a watermark sits on a page and how big it is drawn. */
+export function watermarkLayout(
+  box: { x: number; y: number; width: number; height: number },
+  metrics: WatermarkMetrics,
+  options: { position?: WatermarkPosition; size?: WatermarkSize } = {},
+): WatermarkLayout {
+  const position = watermarkPosition(options.position);
+  const sizeOption = watermarkSize(options.size);
+  const diagonal = Math.hypot(box.width, box.height);
+  const span = position === 'diagonal' ? diagonal : box.width;
+  const natural = Math.max(1, metrics.naturalWidth);
+  // Auto is the original diagonal fit (and the same 70% fit across the page for horizontal positions).
+  const auto = Math.min(160, (span * 0.7) / natural);
+  const factor = sizeOption === 'small' ? 0.6 : sizeOption === 'large' ? 1.4 : 1;
+  const fit = (span * 0.95) / natural;
+  const size = sizeOption === 'auto' ? auto : Math.min(auto * factor, fit);
+  const width = metrics.naturalWidth * size;
+  const height = metrics.heightRatio * size;
+  const angle = position === 'diagonal' ? Math.atan2(box.height, box.width) : 0;
+  const cx = box.x + box.width / 2;
+  const cy = box.y + box.height / 2;
+  if (position === 'diagonal') {
+    // Rotate the text-local anchor around the page centre, matching drawText/drawImage origins.
+    const lx = -width / 2;
+    const ly = metrics.image ? -height / 2 : -size / 3;
+    return {
+      x: cx + lx * Math.cos(angle) - ly * Math.sin(angle),
+      y: cy + lx * Math.sin(angle) + ly * Math.cos(angle),
+      width,
+      height,
+      size,
+      angle,
+    };
+  }
+  const x = cx - width / 2;
+  if (position === 'center') {
+    return { x, y: cy - (metrics.image ? height / 2 : size / 3), width, height, size, angle };
+  }
+  const margin = Math.max(18, Math.min(box.width, box.height) * 0.04);
+  const y =
+    position === 'top'
+      ? box.y + box.height - margin - (metrics.image ? height : size * 0.75)
+      : box.y + margin + (metrics.image ? 0 : size * 0.25);
+  return { x, y, width, height, size, angle };
+}
+
 export async function addPageNumbers(
   file: File,
   options: { position?: NumberPosition; start?: number; style?: 'number' | 'page-of' } = {},
@@ -87,7 +176,7 @@ export const winAnsiSafe = (text: string) => text.replace(/[^\x20-\x7E\xA0-\xFF]
  * The watermark drawn by the browser, for text the standard PDF fonts can't show (Hindi, Tamil,
  * Chinese, emoji…): the device's own fonts render it, so every script comes out as typed.
  */
-async function textImage(text: string) {
+async function textImage(text: string, color: WatermarkColor) {
   const font = 'bold 200px sans-serif';
   const probe = new OffscreenCanvas(1, 1).getContext('2d')!;
   probe.font = font;
@@ -95,46 +184,56 @@ async function textImage(text: string) {
   const canvas = new OffscreenCanvas(width, 280);
   const context = canvas.getContext('2d')!;
   context.font = font;
-  context.fillStyle = 'rgb(140, 140, 140)';
+  context.fillStyle = WATERMARK_COLORS[color].css;
   context.textBaseline = 'middle';
   context.fillText(text, 20, 140);
   return { bytes: new Uint8Array(await (await canvas.convertToBlob({ type: 'image/png' })).arrayBuffer()), width, height: 280 };
 }
 
-export async function watermarkPdf(file: File, options: { text: string; opacity?: number }): Promise<Output> {
+export async function watermarkPdf(file: File, options: WatermarkOptions): Promise<Output> {
   const text = options.text.trim();
   if (!text) throw new LocalError('NO_WATERMARK');
   const pdf = await load(file);
   const { StandardFonts, rgb, degrees } = await import('pdf-lib');
   const opacity = Math.min(1, Math.max(0.05, options.opacity ?? 0.2));
+  const position = watermarkPosition(options.position);
+  const colorKey = watermarkColor(options.color);
+  const color = WATERMARK_COLORS[colorKey];
+  const sizeOption = watermarkSize(options.size);
   // Latin text stays real, crisp text; anything else is drawn by the browser so no character is lost.
   const vector = winAnsiSafe(text) === text;
   const font = vector ? await pdf.embedFont(StandardFonts.HelveticaBold) : undefined;
-  const picture = vector ? undefined : await textImage(text);
+  const picture = vector ? undefined : await textImage(text, colorKey);
   const image = picture && (await pdf.embedPng(picture.bytes));
   const pages = pdf.getPages();
   for (const page of pages) {
     const box = visibleBox(page);
-    // Diagonal across the page, as wide as ~70% of the diagonal.
-    const angle = Math.atan2(box.height, box.width);
-    const diagonal = Math.hypot(box.width, box.height);
     const naturalWidth = font ? font.widthOfTextAtSize(text, 1) : picture!.width / 200;
-    const size = Math.min(160, (diagonal * 0.7) / Math.max(1, naturalWidth));
-    const width = naturalWidth * size;
-    const height = font ? size : (picture!.height / 200) * size;
-    const cx = box.x + box.width / 2;
-    const cy = box.y + box.height / 2;
-    const rotate = degrees((angle * 180) / Math.PI);
+    const layout = watermarkLayout(
+      box,
+      { naturalWidth, heightRatio: font ? 1 : picture!.height / 200, image: !font },
+      { position, size: sizeOption },
+    );
+    const rotate = degrees((layout.angle * 180) / Math.PI);
     if (font) {
-      // drawText rotates around the text origin, so start half the text back along the diagonal.
-      const x = cx - (Math.cos(angle) * width) / 2 + (Math.sin(angle) * size) / 3;
-      const y = cy - (Math.sin(angle) * width) / 2 - (Math.cos(angle) * size) / 3;
-      page.drawText(text, { x, y, size, font, color: rgb(0.55, 0.55, 0.55), opacity, rotate });
+      page.drawText(text, {
+        x: layout.x,
+        y: layout.y,
+        size: layout.size,
+        font,
+        color: rgb(...color.rgb),
+        opacity,
+        rotate,
+      });
     } else {
-      // drawImage rotates around its bottom-left corner: step back half the width and half the height.
-      const x = cx - (Math.cos(angle) * width) / 2 + (Math.sin(angle) * height) / 2;
-      const y = cy - (Math.sin(angle) * width) / 2 - (Math.cos(angle) * height) / 2;
-      page.drawImage(image!, { x, y, width, height, opacity, rotate });
+      page.drawImage(image!, {
+        x: layout.x,
+        y: layout.y,
+        width: layout.width,
+        height: layout.height,
+        opacity,
+        rotate,
+      });
     }
   }
   return save(pdf, `${baseName(file)}-watermarked.pdf`, `${pages.length} ${pages.length === 1 ? 'page' : 'pages'} watermarked`);

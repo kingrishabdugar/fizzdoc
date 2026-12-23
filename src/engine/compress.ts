@@ -31,7 +31,7 @@ function shrinkSummary(before: number, after: number) {
   return `${Math.round((1 - after / before) * 100)}% smaller (${formatSize(before)} → ${formatSize(after)})`;
 }
 
-function scaleFor(width: number, height: number, maxSide: number) {
+export function scaleFor(width: number, height: number, maxSide: number) {
   const long = Math.max(width, height);
   if (long <= maxSide) return { width, height };
   const factor = maxSide / long;
@@ -306,7 +306,7 @@ function uniqueName(used: Set<string>, name: string) {
 }
 
 /** True if an image file carries EXIF or XMP metadata (JPEG APP1, PNG eXIf/iTXt, WebP EXIF/XMP chunks). */
-function hasMetadata(data: Uint8Array) {
+export function hasMetadata(data: Uint8Array) {
   const head = new TextDecoder('latin1').decode(data.subarray(0, 256 * 1024));
   return /Exif\0\0|eXIf|EXIF|XMP |x:xmpmeta/.test(head);
 }

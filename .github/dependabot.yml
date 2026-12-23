@@ -11,6 +11,9 @@ updates:
       # Types follow the Node version CI and contributors run (22), not the latest release.
       - dependency-name: '@types/node'
         update-types: ['version-update:semver-major']
+      # Mermaid 13 is a rewrite with a new API and no HTML-label switch; move to it on purpose, not in a weekly bump.
+      - dependency-name: mermaid
+        update-types: ['version-update:semver-major']
     open-pull-requests-limit: 5
   - package-ecosystem: github-actions
     directory: /

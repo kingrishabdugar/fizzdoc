@@ -144,6 +144,18 @@
     "ws.wmText": "水印文字",
     "ws.wmDefault": "CONFIDENTIAL",
     "ws.opacity": "不透明度",
+    "ws.color": "颜色",
+    "ws.size": "大小",
+    "ws.wmDiagonal": "对角线",
+    "ws.wmCenter": "居中",
+    "ws.wmTop": "顶部",
+    "ws.wmBottom": "底部",
+    "ws.wmGrey": "灰色",
+    "ws.wmRed": "红色",
+    "ws.wmBlue": "蓝色",
+    "ws.wmAuto": "自动",
+    "ws.wmSmall": "小",
+    "ws.wmLarge": "大",
     "pw.title": "这个 PDF 有密码保护",
     "pw.titleFile": "“{file}”有密码保护",
     "pw.hint": "输入密码。密码只保存在本设备上。",
@@ -383,6 +395,9 @@
     "error.AUDIO_MIXED": "一次只能合并同一种类型的文件：全部是 MP3，或全部是 M4A。",
     "error.AUDIO_MISMATCH": "这些文件的音频参数不同（例如 44.1 kHz 和 48 kHz），目前不重新编码就无法拼接。",
     "error.AUDIO_EMPTY": "请至少保留一段有声音的部分。",
+    "error.AUDIO_DECODE": "无法将此文件作为音频读取。请尝试 WAV、OPUS、OGG、WebM、FLAC、AAC、MP3 或 M4A。",
+    "error.AUDIO_AAC_UNSUPPORTED": "你的浏览器无法生成 M4A (AAC) 音频。Chrome、Edge 和 Safari 可以，请换用其中之一。",
+    "error.AUDIO_TOO_LONG": "这段录音超过两小时，在浏览器标签页中转换太大了。请先分割，再分别转换各段。",
     "sum.file": "个文件",
     "sum.files": "个文件",
     "au.trim": "裁剪",
@@ -415,6 +430,7 @@
     "ws.fmtTxt": "文本 (.txt)",
     "ws.fmtSrt": "字幕 (.srt)",
     "ws.fmtVtt": "网页字幕 (.vtt)",
+    "ws.fmtM4a": "M4A：体积小，到处都能播放",
     "ws.speechModel": "第一次使用时，浏览器会下载一次语音模型（{mb} MB）并保存。之后几秒就能启动，离线也可以。",
     "ws.speechEnglish": "对清晰的英语效果最好。其他语言和混合语音（例如印地语夹杂英语）常常识别有误，使用前请检查文字。",
     "ws.chooseMedia": "选择音频或视频文件",
@@ -3227,17 +3243,42 @@
       ]
     },
     "convert-audio": {
-      "name": "Convert Audio",
-      "summary": "Turn WAV, OPUS, OGG, WebM or FLAC into a small M4A that plays everywhere.",
-      "action": "Convert audio",
-      "title": "Convert Audio to M4A Free — WAV, OPUS, OGG, No Upload | Fizzdoc",
-      "description": "Convert WAV, WhatsApp OPUS voice notes, OGG, WebM or FLAC to M4A. Listen first. No upload. Free.",
+      "name": "音频转换",
+      "summary": "把 WAV、OPUS、OGG、WebM 或 FLAC 转成体积小、到处能播放的 M4A。",
+      "action": "转换音频",
+      "title": "免费音频转M4A：WAV、OPUS、OGG在线转换，无需上传 | Fizzdoc",
+      "description": "将 WAV 录音、WhatsApp 的 OPUS 语音消息、OGG、WebM 或 FLAC 文件转换为通用的 M4A 格式。保存前可以先试听效果，文件全程留在你的设备上，无需上传，完全免费使用。",
+      "h1": "在浏览器中把音频转换为 M4A",
+      "lede": "把 WAV 录音、WhatsApp 语音消息或 FLAC 文件转成体积小、到处能播放的 M4A。录音在你的设备上转换，绝不上传。",
+      "steps": [
+        "添加一个音频文件：WAV、OPUS、OGG、WebM、FLAC、AAC、MP3 或 M4A。",
+        "选择音质。192 kbps 的人声和音乐都很清晰。",
+        "点击“转换音频”，试听结果后下载。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "为什么提示我的浏览器无法生成 M4A？",
+          "生成 M4A 需要浏览器内置 AAC 编码器。Chrome、Edge 和 Safari 有，部分其他浏览器没有。用其中之一打开本页，同一个文件就能转换。"
+        ],
+        [
+          "转换会降低音质吗？",
+          "M4A 是压缩格式，所以 WAV 或 FLAC 文件会损失少量细节，在 192 kbps 下大多数人听不出来。再次转换 MP3 或 OPUS 文件无法找回音质。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
+        ]
+      ],
       "keywords": [
-        "convert whatsapp audio to m4a",
-        "wav to m4a free",
-        "opus to m4a no upload",
-        "ogg to m4a converter",
-        "flac to m4a browser"
+        "whatsapp语音转m4a",
+        "wav转m4a免费",
+        "opus转m4a无需上传",
+        "ogg转m4a转换器",
+        "flac转m4a在线"
       ]
     },
     "audio-to-text": {

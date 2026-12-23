@@ -144,6 +144,18 @@
     "ws.wmText": "워터마크 텍스트",
     "ws.wmDefault": "대외비",
     "ws.opacity": "불투명도",
+    "ws.color": "색상",
+    "ws.size": "크기",
+    "ws.wmDiagonal": "대각선",
+    "ws.wmCenter": "가운데",
+    "ws.wmTop": "위",
+    "ws.wmBottom": "아래",
+    "ws.wmGrey": "회색",
+    "ws.wmRed": "빨간색",
+    "ws.wmBlue": "파란색",
+    "ws.wmAuto": "자동",
+    "ws.wmSmall": "작게",
+    "ws.wmLarge": "크게",
     "pw.title": "이 PDF는 비밀번호로 보호되어 있어요",
     "pw.titleFile": "“{file}”은(는) 비밀번호로 보호되어 있어요",
     "pw.hint": "비밀번호를 입력하세요. 이 기기 안에만 머물러요.",
@@ -383,6 +395,9 @@
     "error.AUDIO_MIXED": "한 번에 한 가지 형식만 합칠 수 있어요. MP3끼리 또는 M4A끼리 선택하세요.",
     "error.AUDIO_MISMATCH": "이 파일들은 오디오 설정이 서로 달라서(예: 44.1kHz와 48kHz) 아직은 다시 인코딩하지 않고는 합칠 수 없어요.",
     "error.AUDIO_EMPTY": "소리가 있는 구간을 최소 하나는 남겨 주세요.",
+    "error.AUDIO_DECODE": "이 파일을 오디오로 읽을 수 없어요. WAV, OPUS, OGG, WebM, FLAC, AAC, MP3, M4A 파일로 해보세요.",
+    "error.AUDIO_AAC_UNSUPPORTED": "이 브라우저는 M4A(AAC) 오디오를 만들 수 없어요. Chrome, Edge, Safari에서는 가능하니 그중 하나로 해보세요.",
+    "error.AUDIO_TOO_LONG": "녹음이 2시간을 넘어 브라우저 탭에서 변환하기에는 너무 커요. 먼저 나눈 다음 각 부분을 변환하세요.",
     "sum.file": "파일",
     "sum.files": "파일",
     "au.trim": "자르기",
@@ -415,6 +430,7 @@
     "ws.fmtTxt": "텍스트 (.txt)",
     "ws.fmtSrt": "자막 (.srt)",
     "ws.fmtVtt": "웹 자막 (.vtt)",
+    "ws.fmtM4a": "M4A · 작고 어디서나 재생돼요",
     "ws.speechModel": "처음에는 브라우저가 음성 모델({mb}MB)을 한 번 내려받아 저장해요. 그 뒤에는 오프라인에서도 몇 초 만에 시작해요.",
     "ws.speechEnglish": "또렷한 영어 음성에서 가장 잘 작동해요. 다른 언어나 힌디어와 영어가 섞인 음성은 결과가 틀리는 경우가 많으니, 쓰기 전에 텍스트를 확인하세요.",
     "ws.chooseMedia": "오디오나 동영상 파일 선택",
@@ -3282,17 +3298,42 @@
       ]
     },
     "convert-audio": {
-      "name": "Convert Audio",
-      "summary": "Turn WAV, OPUS, OGG, WebM or FLAC into a small M4A that plays everywhere.",
-      "action": "Convert audio",
-      "title": "Convert Audio to M4A Free — WAV, OPUS, OGG, No Upload | Fizzdoc",
-      "description": "Convert WAV, WhatsApp OPUS voice notes, OGG, WebM or FLAC to M4A. Listen first. No upload. Free.",
+      "name": "오디오 변환",
+      "summary": "WAV, OPUS, OGG, WebM, FLAC을 어디서나 재생되는 작은 M4A로 바꿔요.",
+      "action": "오디오 변환",
+      "title": "오디오 M4A 변환 무료: WAV, OPUS, OGG, 업로드 없음 | Fizzdoc",
+      "description": "WAV, WhatsApp OPUS 음성 메시지, OGG, WebM, FLAC 파일을 M4A로 변환하세요. 저장하기 전에 미리 들어볼 수 있고, 파일 업로드 없이 내 기기에서 처리되며 무료입니다.",
+      "h1": "브라우저에서 오디오를 M4A로 변환하기",
+      "lede": "WAV 녹음, WhatsApp 음성 메시지, FLAC 파일을 어디서나 재생되는 작은 M4A로 바꿔요. 녹음은 내 기기에서 변환되며 업로드되지 않아요.",
+      "steps": [
+        "오디오 파일 하나를 추가하세요: WAV, OPUS, OGG, WebM, FLAC, AAC, MP3, M4A.",
+        "음질을 고르세요. 192 kbps면 말소리와 음악이 또렷하게 들려요.",
+        "“오디오 변환”을 클릭하고 결과를 들어본 뒤 다운로드하세요."
+      ],
+      "faq": [
+        [
+          "내 파일이 어딘가에 업로드되나요?",
+          "아니요. Fizzdoc은 브라우저 탭 안에서 모든 작업을 처리해요. WebAssembly와 JavaScript로 컴파일된 오픈 소스 엔진을 쓰고요. 파일은 내 기기에서 읽어 기기 안에서 처리하고, 결과도 곧바로 내 기기에 저장돼요. 직접 확인할 수도 있어요. 브라우저 개발자 도구를 열고 네트워크 탭을 본 상태로 작업을 실행해 보세요. 내 파일을 보내는 요청은 하나도 없어요."
+        ],
+        [
+          "브라우저에서 M4A를 만들 수 없다고 나오는 이유는 뭔가요?",
+          "M4A를 만들려면 브라우저에 AAC 인코더가 있어야 해요. Chrome, Edge, Safari에는 있지만 일부 브라우저에는 없어요. 그중 하나에서 이 페이지를 열면 같은 파일이 변환돼요."
+        ],
+        [
+          "변환하면 음질이 떨어지나요?",
+          "M4A는 압축 형식이라 WAV나 FLAC 파일은 세부 음이 조금 사라지지만, 192 kbps에서는 대부분 알아차리기 어려워요. MP3나 OPUS 파일을 다시 변환해도 음질이 돌아오지는 않아요."
+        ],
+        [
+          "Fizzdoc은 무료인가요?",
+          "네, 앞으로도 무료예요. 가입도, 워터마크도, 하루 사용 제한도, 유료 요금제도 없어요. Fizzdoc은 Apache-2.0 라이선스의 오픈 소스라서 누구나 자기만의 사본을 운영할 수 있어요."
+        ]
+      ],
       "keywords": [
-        "convert whatsapp audio to m4a",
-        "wav to m4a free",
-        "opus to m4a no upload",
-        "ogg to m4a converter",
-        "flac to m4a browser"
+        "whatsapp 음성 m4a 변환",
+        "wav m4a 변환 무료",
+        "업로드 없이 opus m4a 변환",
+        "ogg m4a 변환기",
+        "브라우저 flac m4a 변환"
       ]
     },
     "audio-to-text": {

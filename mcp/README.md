@@ -40,6 +40,9 @@ Ask Claude Code, Codex, Claude Desktop, Cursor or any other [MCP](https://modelc
 | `watermark_pdf` | Diagonal text watermark on every page (Latin letters) |
 | `images_to_pdf` | JPG and PNG images to one PDF, a page per image |
 | `remove_image_metadata` | Strip GPS, camera and date from a JPG without re-encoding |
+| `convert_image` | Compress, resize or convert a JPG, PNG or WebP, or fit it under a size in KB |
+| `compress_pdf` | Make a PDF smaller by recompressing its pictures; text stays selectable |
+| `compress_office` | Make a .docx, .xlsx or .pptx smaller by recompressing its JPEG pictures |
 | `make_qr_code` | A QR code for a link or text, as SVG |
 
 Page ranges look like `1-3, 8` (a trailing `-` means "to the end"). Times look like `1:30`, `90` or `1:02:03.5`.
@@ -138,7 +141,7 @@ The tools live in [`src/tools.ts`](src/tools.ts) and call the same engines as th
 npx vitest run tests/mcp.test.ts
 ```
 
-More tools (compress, convert, OCR, redact) are coming: see [#61](https://github.com/kingrishabdugar/fizzdoc/issues/61) and the other issues under [#57](https://github.com/kingrishabdugar/fizzdoc/issues/57). Contributions welcome.
+More tools (OCR, redact) are coming: see [#61](https://github.com/kingrishabdugar/fizzdoc/issues/61) and the other issues under [#57](https://github.com/kingrishabdugar/fizzdoc/issues/57). Contributions welcome.
 
 ## License
 

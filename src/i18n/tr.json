@@ -144,6 +144,18 @@
     "ws.wmText": "Filigran metni",
     "ws.wmDefault": "CONFIDENTIAL",
     "ws.opacity": "Saydamlık",
+    "ws.color": "Renk",
+    "ws.size": "Boyut",
+    "ws.wmDiagonal": "Çapraz",
+    "ws.wmCenter": "Orta",
+    "ws.wmTop": "Üst",
+    "ws.wmBottom": "Alt",
+    "ws.wmGrey": "Gri",
+    "ws.wmRed": "Kırmızı",
+    "ws.wmBlue": "Mavi",
+    "ws.wmAuto": "Otomatik",
+    "ws.wmSmall": "Küçük",
+    "ws.wmLarge": "Büyük",
     "pw.title": "Bu PDF parola korumalı",
     "pw.titleFile": "“{file}” parola korumalı",
     "pw.hint": "Parolasını yazın. Bu cihazda kalır.",
@@ -383,6 +395,9 @@
     "error.AUDIO_MIXED": "Aynı anda tek bir tür dosyayı birleştirin: hepsi MP3 ya da hepsi M4A.",
     "error.AUDIO_MISMATCH": "Bu dosyalar farklı ses ayarları kullanıyor (örneğin 44,1 kHz ve 48 kHz), bu yüzden henüz yeniden kodlama olmadan birleştirilemezler.",
     "error.AUDIO_EMPTY": "İçinde biraz ses olan en az bir parça bırakın.",
+    "error.AUDIO_DECODE": "Bu dosya ses olarak okunamadı. WAV, OPUS, OGG, WebM, FLAC, AAC, MP3 veya M4A deneyin.",
+    "error.AUDIO_AAC_UNSUPPORTED": "Tarayıcınız M4A (AAC) ses oluşturamıyor. Chrome, Edge ve Safari oluşturabilir; bunlardan birini deneyin.",
+    "error.AUDIO_TOO_LONG": "Bu kayıt iki saatten uzun, bir tarayıcı sekmesinde dönüştürmek için fazla. Önce bölün, sonra parçaları dönüştürün.",
     "sum.file": "dosya",
     "sum.files": "dosya",
     "au.trim": "Kırp",
@@ -415,6 +430,7 @@
     "ws.fmtTxt": "Metin (.txt)",
     "ws.fmtSrt": "Altyazı (.srt)",
     "ws.fmtVtt": "Web altyazısı (.vtt)",
+    "ws.fmtM4a": "M4A — küçük, her yerde çalar",
     "ws.speechModel": "İlk seferde tarayıcınız konuşma modelini ({mb} MB) bir kez indirir ve saklar. Sonrasında saniyeler içinde başlar, çevrimdışıyken bile.",
     "ws.speechEnglish": "En iyi sonucu net konuşulan İngilizcede verir. Diğer diller ve Hintçe ile İngilizce gibi karışık konuşma çoğu zaman hatalı çıkar, bu yüzden metni kullanmadan önce kontrol edin.",
     "ws.chooseMedia": "Bir ses veya video dosyası seçin",
@@ -3225,17 +3241,42 @@
       ]
     },
     "convert-audio": {
-      "name": "Convert Audio",
-      "summary": "Turn WAV, OPUS, OGG, WebM or FLAC into a small M4A that plays everywhere.",
-      "action": "Convert audio",
-      "title": "Convert Audio to M4A Free — WAV, OPUS, OGG, No Upload | Fizzdoc",
-      "description": "Convert WAV, WhatsApp OPUS voice notes, OGG, WebM or FLAC to M4A. Listen first. No upload. Free.",
+      "name": "Ses Dönüştür",
+      "summary": "WAV, OPUS, OGG, WebM veya FLAC dosyasını her yerde çalan küçük bir M4A’ya çevirin.",
+      "action": "Sesi dönüştür",
+      "title": "Ses Dosyasını M4A Yapma Ücretsiz — WAV, OPUS, Yüklemesiz | Fizzdoc",
+      "description": "WAV, WhatsApp OPUS sesli mesajı, OGG, WebM veya FLAC dosyasını M4A yapın. Önce dinleyin. Yükleme yok. Ücretsiz.",
+      "h1": "Sesi tarayıcınızda M4A’ya dönüştürün",
+      "lede": "WAV kaydını, WhatsApp sesli mesajını veya FLAC dosyasını her yerde çalan küçük bir M4A’ya çevirin. Kaydınız cihazınızda dönüştürülür, hiçbir yere yüklenmez.",
+      "steps": [
+        "Bir ses dosyası ekleyin: WAV, OPUS, OGG, WebM, FLAC, AAC, MP3 veya M4A.",
+        "Bir kalite seçin. 192 kbps konuşma ve müzik için net duyulur.",
+        "“Sesi dönüştür”e tıklayın, sonucu dinleyin ve indirin."
+      ],
+      "faq": [
+        [
+          "Dosyalarım herhangi bir yere yükleniyor mu?",
+          "Hayır. Fizzdoc, WebAssembly ve JavaScript'e derlenmiş açık kaynaklı motorları kullanarak işlemi tarayıcı sekmenizin içinde yapar. Dosyanız cihazınızdan okunur, yerel olarak işlenir ve sonuç doğrudan cihazınıza kaydedilir. Bunu kendiniz de kontrol edebilirsiniz: tarayıcınızın geliştirici araçlarını açın, Ağ (Network) sekmesine gidin ve bir işlem çalıştırın — hiçbir istek dosyanızı taşımaz."
+        ],
+        [
+          "Neden tarayıcımın M4A oluşturamadığı yazıyor?",
+          "M4A oluşturmak için tarayıcıda bir AAC kodlayıcı gerekir. Chrome, Edge ve Safari’de vardır, bazı tarayıcılarda yoktur. Bu sayfayı bunlardan birinde açın, aynı dosya dönüşecektir."
+        ],
+        [
+          "Dönüştürmek ses kalitesini düşürür mü?",
+          "M4A sıkıştırılmış bir biçimdir, bu yüzden WAV veya FLAC dosyası 192 kbps’de çoğu kulağın duymayacağı küçük bir ayrıntı kaybeder. MP3 veya OPUS dosyasını yeniden dönüştürmek kaliteyi geri getirmez."
+        ],
+        [
+          "Fizzdoc ücretsiz mi?",
+          "Evet, ve ücretsiz kalacak: kayıt yok, filigran yok, günlük limit yok, ücretli katman yok. Fizzdoc, Apache-2.0 lisansıyla açık kaynaktır, bu yüzden herkes kendi kopyasını çalıştırabilir."
+        ]
+      ],
       "keywords": [
-        "convert whatsapp audio to m4a",
-        "wav to m4a free",
-        "opus to m4a no upload",
-        "ogg to m4a converter",
-        "flac to m4a browser"
+        "whatsapp ses kaydını m4a yapma",
+        "wav m4a çevirme ücretsiz",
+        "yüklemeden opus m4a dönüştürme",
+        "ogg m4a dönüştürücü",
+        "tarayıcıda flac m4a çevirme"
       ]
     },
     "audio-to-text": {

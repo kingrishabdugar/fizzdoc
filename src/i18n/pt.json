@@ -144,6 +144,18 @@
     "ws.wmText": "Texto da marca d'água",
     "ws.wmDefault": "CONFIDENCIAL",
     "ws.opacity": "Opacidade",
+    "ws.color": "Cor",
+    "ws.size": "Tamanho",
+    "ws.wmDiagonal": "Diagonal",
+    "ws.wmCenter": "Centro",
+    "ws.wmTop": "Topo",
+    "ws.wmBottom": "Rodapé",
+    "ws.wmGrey": "Cinza",
+    "ws.wmRed": "Vermelho",
+    "ws.wmBlue": "Azul",
+    "ws.wmAuto": "Automático",
+    "ws.wmSmall": "Pequeno",
+    "ws.wmLarge": "Grande",
     "pw.title": "Este PDF está protegido por senha",
     "pw.titleFile": "“{file}” está protegido por senha",
     "pw.hint": "Digite a senha dele. Ela permanece neste dispositivo.",
@@ -383,6 +395,9 @@
     "error.AUDIO_MIXED": "Junte arquivos de um só tipo por vez: todos MP3 ou todos M4A.",
     "error.AUDIO_MISMATCH": "Esses arquivos usam configurações de áudio diferentes (por exemplo 44.1 kHz e 48 kHz), então ainda não podem ser juntados sem recodificação.",
     "error.AUDIO_EMPTY": "Mantenha pelo menos uma parte com algum áudio nela.",
+    "error.AUDIO_DECODE": "Não foi possível ler este arquivo como áudio. Tente WAV, OPUS, OGG, WebM, FLAC, AAC, MP3 ou M4A.",
+    "error.AUDIO_AAC_UNSUPPORTED": "Seu navegador não consegue criar áudio M4A (AAC). Chrome, Edge e Safari conseguem; tente um deles.",
+    "error.AUDIO_TOO_LONG": "Essa gravação tem mais de duas horas, é demais para converter em uma aba do navegador. Divida primeiro e depois converta as partes.",
     "sum.file": "arquivo",
     "sum.files": "arquivos",
     "au.trim": "Cortar",
@@ -415,6 +430,7 @@
     "ws.fmtTxt": "Texto (.txt)",
     "ws.fmtSrt": "Legendas (.srt)",
     "ws.fmtVtt": "Legendas para web (.vtt)",
+    "ws.fmtM4a": "M4A: pequeno, toca em qualquer lugar",
     "ws.speechModel": "Na primeira vez, seu navegador baixa o modelo de voz ({mb} MB) uma única vez e o guarda. Depois disso, ele inicia em segundos, até offline.",
     "ws.speechEnglish": "Funciona melhor com inglês falado com clareza. Outros idiomas e fala misturada, como hindi com inglês, muitas vezes saem errados, então revise o texto antes de usar.",
     "ws.chooseMedia": "Escolha um arquivo de áudio ou vídeo",
@@ -3225,17 +3241,42 @@
       ]
     },
     "convert-audio": {
-      "name": "Convert Audio",
-      "summary": "Turn WAV, OPUS, OGG, WebM or FLAC into a small M4A that plays everywhere.",
-      "action": "Convert audio",
-      "title": "Convert Audio to M4A Free — WAV, OPUS, OGG, No Upload | Fizzdoc",
-      "description": "Convert WAV, WhatsApp OPUS voice notes, OGG, WebM or FLAC to M4A. Listen first. No upload. Free.",
+      "name": "Converter áudio",
+      "summary": "Transforme WAV, OPUS, OGG, WebM ou FLAC em um M4A pequeno que toca em qualquer lugar.",
+      "action": "Converter áudio",
+      "title": "Converter Áudio para M4A Grátis: WAV, OPUS, Sem Upload | Fizzdoc",
+      "description": "Converta WAV, áudios OPUS do WhatsApp, OGG, WebM ou FLAC para M4A. Ouça antes. Sem upload. Grátis.",
+      "h1": "Converta áudio para M4A no seu navegador",
+      "lede": "Transforme uma gravação WAV, um áudio do WhatsApp ou um arquivo FLAC em um M4A pequeno que toca em qualquer lugar. A conversão é feita no seu aparelho, nada é enviado.",
+      "steps": [
+        "Adicione um arquivo de áudio: WAV, OPUS, OGG, WebM, FLAC, AAC, MP3 ou M4A.",
+        "Escolha a qualidade. 192 kbps soa claro para voz e música.",
+        "Clique em “Converter áudio”, ouça o resultado e baixe."
+      ],
+      "faq": [
+        [
+          "Meus arquivos são enviados para algum lugar?",
+          "Não. O Fizzdoc faz todo o trabalho dentro da aba do seu navegador, usando mecanismos de código aberto compilados para WebAssembly e JavaScript. Seu arquivo é lido do seu dispositivo, processado localmente, e o resultado é salvo direto de volta nele. Você pode conferir por conta própria: abra as ferramentas de desenvolvedor do navegador, vá até a aba Rede e rode uma tarefa — nenhuma requisição leva seu arquivo."
+        ],
+        [
+          "Por que aparece que meu navegador não consegue criar M4A?",
+          "Para criar M4A, o navegador precisa de um codificador AAC. Chrome, Edge e Safari têm; alguns outros navegadores não. Abra esta página em um deles e o mesmo arquivo será convertido."
+        ],
+        [
+          "A conversão reduz a qualidade do som?",
+          "M4A é um formato comprimido, então um arquivo WAV ou FLAC perde um pouco de detalhe que a maioria dos ouvidos não percebe a 192 kbps. Converter um MP3 ou OPUS de novo não recupera qualidade."
+        ],
+        [
+          "O Fizzdoc é gratuito?",
+          "Sim, e vai continuar sendo grátis: sem cadastro, sem marca d'água, sem limite diário e sem plano premium. O Fizzdoc é open source sob a licença Apache-2.0, então qualquer um pode rodar sua própria cópia."
+        ]
+      ],
       "keywords": [
-        "convert whatsapp audio to m4a",
-        "wav to m4a free",
-        "opus to m4a no upload",
-        "ogg to m4a converter",
-        "flac to m4a browser"
+        "converter áudio do whatsapp para m4a",
+        "wav para m4a grátis",
+        "opus para m4a sem upload",
+        "conversor de ogg para m4a",
+        "flac para m4a no navegador"
       ]
     },
     "audio-to-text": {

@@ -2,7 +2,19 @@ import { readFileSync } from 'node:fs';
 import { PDFDocument } from 'pdf-lib';
 import { describe, expect, it } from 'vitest';
 import { PDFArray, PDFDocument as Doc, PDFName, PDFNumber, decodePDFRawStream, degrees } from 'pdf-lib';
-import { addImageStamp, addPageNumbers, fromDisplayed, numberAt, stampBox, stampImageInfo, watermarkPdf, winAnsiSafe, withFixedPngCrc } from '../src/engine/stamp';
+import {
+  WATERMARK_COLORS,
+  addImageStamp,
+  addPageNumbers,
+  fromDisplayed,
+  numberAt,
+  stampBox,
+  stampImageInfo,
+  watermarkLayout,
+  watermarkPdf,
+  winAnsiSafe,
+  withFixedPngCrc,
+} from '../src/engine/stamp';
 
 const file = (name: string) => new File([readFileSync(new URL(`./fixtures/${name}`, import.meta.url))], name, { type: 'application/pdf' });
 const contents = async (blob: Blob) => {
@@ -55,7 +67,95 @@ describe('addPageNumbers', () => {
   });
 });
 
+describe('watermarkLayout', () => {
+  const box = { x: 0, y: 0, width: 600, height: 800 };
+  const metrics = { naturalWidth: 10, heightRatio: 1, image: false };
+
+  it('draws the default diagonal at 70% of the diagonal, rotated along it', () => {
+    const layout = watermarkLayout(box, metrics);
+    const angle = Math.atan2(box.height, box.width);
+    const size = Math.min(160, (Math.hypot(box.width, box.height) * 0.7) / metrics.naturalWidth);
+    const width = metrics.naturalWidth * size;
+    expect(layout.angle).toBeCloseTo(angle);
+    expect(layout.size).toBeCloseTo(size);
+    expect(layout.width).toBeCloseTo(width);
+    expect(layout.x).toBeCloseTo(300 - (Math.cos(angle) * width) / 2 + (Math.sin(angle) * size) / 3);
+    expect(layout.y).toBeCloseTo(400 - (Math.sin(angle) * width) / 2 - (Math.cos(angle) * size) / 3);
+  });
+
+  it('places horizontal watermarks at the centre, top and bottom', () => {
+    const horizontalSize = Math.min(160, (box.width * 0.7) / metrics.naturalWidth);
+    const center = watermarkLayout(box, metrics, { position: 'center' });
+    const top = watermarkLayout(box, metrics, { position: 'top' });
+    const bottom = watermarkLayout(box, metrics, { position: 'bottom' });
+    const margin = 600 * 0.04;
+    for (const layout of [center, top, bottom]) {
+      expect(layout.angle).toBe(0);
+      expect(layout.x).toBeCloseTo(300 - layout.width / 2);
+      expect(layout.size).toBeCloseTo(horizontalSize);
+    }
+    expect(center.y).toBeCloseTo(400 - horizontalSize / 3);
+    expect(top.y).toBeCloseTo(800 - margin - horizontalSize * 0.75);
+    expect(bottom.y).toBeCloseTo(margin + horizontalSize * 0.25);
+    expect(top.y).toBeGreaterThan(center.y);
+    expect(center.y).toBeGreaterThan(bottom.y);
+  });
+
+  it('keeps an offset CropBox', () => {
+    const offset = { ...box, x: 100, y: 50 };
+    const center = watermarkLayout(offset, metrics, { position: 'center' });
+    const top = watermarkLayout(offset, metrics, { position: 'top' });
+    const bottom = watermarkLayout(offset, metrics, { position: 'bottom' });
+    expect(center.x).toBeCloseTo(400 - center.width / 2);
+    expect(center.y).toBeCloseTo(450 - center.size / 3);
+    expect(top.y).toBeCloseTo(850 - 600 * 0.04 - center.size * 0.75);
+    expect(bottom.y).toBeCloseTo(50 + 600 * 0.04 + center.size * 0.25);
+  });
+
+  it('scales small and large around auto without overflowing the page', () => {
+    const auto = watermarkLayout(box, metrics);
+    const small = watermarkLayout(box, metrics, { size: 'small' });
+    const large = watermarkLayout(box, metrics, { size: 'large' });
+    expect(small.size).toBeCloseTo(auto.size * 0.6);
+    expect(large.size).toBeGreaterThan(auto.size);
+    expect(large.width).toBeLessThanOrEqual(Math.hypot(box.width, box.height) * 0.95);
+    // A long watermark already fills the 70% target: large is capped at 95% of the span.
+    const long = watermarkLayout(box, { ...metrics, naturalWidth: 100 }, { position: 'center', size: 'large' });
+    expect(long.width).toBeLessThanOrEqual(box.width * 0.95);
+  });
+
+  it('centres images by their height, not the text baseline', () => {
+    const image = { naturalWidth: 10, heightRatio: 1.4, image: true };
+    const center = watermarkLayout(box, image, { position: 'center' });
+    const top = watermarkLayout(box, image, { position: 'top' });
+    const bottom = watermarkLayout(box, image, { position: 'bottom' });
+    expect(center.y).toBeCloseTo(400 - center.height / 2);
+    expect(top.y).toBeCloseTo(800 - 600 * 0.04 - top.height);
+    expect(bottom.y).toBeCloseTo(600 * 0.04);
+  });
+
+  it('falls back to today’s defaults for missing or unknown options', () => {
+    const fallback = watermarkLayout(box, metrics, { position: 'sideways' as never, size: 'huge' as never });
+    expect(fallback).toEqual(watermarkLayout(box, metrics));
+  });
+});
+
 describe('watermarkPdf', () => {
+  const blank = async () => {
+    const pdf = await Doc.create();
+    pdf.addPage([600, 800]);
+    return new File([Buffer.from(await pdf.save())], 'blank.pdf', { type: 'application/pdf' });
+  };
+  const pageContent = async (blob: Blob) => {
+    const pdf = await PDFDocument.load(new Uint8Array(await blob.arrayBuffer()));
+    const page = pdf.getPages()[0];
+    const contents = page.node.Contents()!;
+    const refs = contents instanceof PDFArray ? contents.asArray() : [contents];
+    let out = '';
+    for (const ref of refs) out += Buffer.from(decodePDFRawStream(pdf.context.lookup(ref) as never).decode()).toString();
+    return out;
+  };
+
   it('stamps every page', async () => {
     const out = await watermarkPdf(file('mixed.pdf'), { text: 'CONFIDENTIAL', opacity: 0.3 });
     expect(out.summary).toBe('3 pages watermarked');
@@ -63,6 +163,51 @@ describe('watermarkPdf', () => {
   });
   it('refuses empty text instead of producing a blank stamp', async () => {
     await expect(watermarkPdf(file('mixed.pdf'), { text: '  ' })).rejects.toMatchObject({ code: 'NO_WATERMARK' });
+  });
+  it('keeps the original diagonal grey look by default', async () => {
+    const plain = await watermarkPdf(file('mixed.pdf'), { text: 'CONFIDENTIAL', opacity: 0.3 });
+    const explicit = await watermarkPdf(file('mixed.pdf'), {
+      text: 'CONFIDENTIAL',
+      opacity: 0.3,
+      position: 'diagonal',
+      color: 'grey',
+      size: 'auto',
+    });
+    const fallback = await watermarkPdf(file('mixed.pdf'), {
+      text: 'CONFIDENTIAL',
+      opacity: 0.3,
+      position: 'sideways' as never,
+      color: 'purple' as never,
+      size: 'huge' as never,
+    });
+    const content = await pageContent(plain.blob);
+    expect(content).toContain('0.55 0.55 0.55 rg');
+    expect(await pageContent(explicit.blob)).toBe(content);
+    expect(await pageContent(fallback.blob)).toBe(content);
+  });
+  it('draws the chosen colour, position and size', async () => {
+    const input = await blank();
+    const red = await watermarkPdf(input, { text: 'CONFIDENTIAL', color: 'red' });
+    const blue = await watermarkPdf(input, { text: 'CONFIDENTIAL', color: 'blue' });
+    expect(await pageContent(red.blob)).toContain('0.8 0.15 0.15 rg');
+    expect(await pageContent(blue.blob)).toContain('0.15 0.32 0.8 rg');
+
+    const top = await watermarkPdf(input, { text: 'CONFIDENTIAL', position: 'top', size: 'small' });
+    const bottom = await watermarkPdf(input, { text: 'CONFIDENTIAL', position: 'bottom', size: 'large' });
+    const topContent = await pageContent(top.blob);
+    const bottomContent = await pageContent(bottom.blob);
+    expect(topContent).not.toBe(bottomContent);
+
+    // Top/bottom watermarks are horizontal; the default diagonal keeps its rotation.
+    expect(topContent).toContain('1 0 0 1');
+    const diagonal = await watermarkPdf(input, { text: 'CONFIDENTIAL' });
+    expect(await pageContent(diagonal.blob)).not.toContain('1 0 0 1');
+  });
+  it('defines matching canvas colours for non-Latin text', () => {
+    // The browser draws non-Latin text on a canvas; both renderers must agree on the colour.
+    expect(WATERMARK_COLORS.grey.css).toBe('rgb(140, 140, 140)');
+    expect(WATERMARK_COLORS.red.css).toBe('rgb(204, 38, 38)');
+    expect(WATERMARK_COLORS.blue.css).toBe('rgb(38, 82, 204)');
   });
   // Text outside Latin-1 is drawn by the browser instead (covered in the e2e suite).
   it('knows which text the standard fonts can draw', () => {

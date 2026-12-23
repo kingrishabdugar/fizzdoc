@@ -7,12 +7,13 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Client, InMemoryTransport } from '@modelcontextprotocol/client';
 import { PDFDocument } from 'pdf-lib';
-import { strFromU8, unzipSync } from 'fflate';
+import { strFromU8, unzipSync, zipSync } from 'fflate';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { SkillsClient } from '@modelcontextprotocol/client/ext/skills';
 import { STAR_NOTE, createServer, loadSkill } from '../mcp/src/server';
 import { describe as describeError } from '../mcp/src/tools';
 import { parseAudio } from '../src/engine/audio';
+import { orient } from '../mcp/src/images';
 
 let dir: string;
 let client: Client;
@@ -46,6 +47,7 @@ beforeAll(async () => {
     'exif.jpg',
     'photo.jpg',
     'photo.png',
+    'big-photo.jpg',
   ]) {
     await copyFile(fixture(name), at(name));
   }
@@ -94,6 +96,9 @@ describe('fizzdoc MCP server', () => {
         'images_to_pdf',
         'remove_image_metadata',
         'make_qr_code',
+        'convert_image',
+        'compress_pdf',
+        'compress_office',
       ].sort(),
     );
     for (const tool of tools) expect(tool.description!.length, tool.name).toBeGreaterThan(20);
@@ -301,9 +306,77 @@ describe('fizzdoc MCP server', () => {
     expect(await readFile(qr.saved[0], 'utf8')).toMatch(/^<svg width="\d+" height="\d+"/);
   });
 
+  it('compresses, resizes and converts images, and compresses PDF and Office pictures', async () => {
+    const size = async (path: string) => {
+      const doc = await PDFDocument.create();
+      const bytes = await readFile(path);
+      const image = bytes[0] === 0x89 ? await doc.embedPng(bytes) : await doc.embedJpg(bytes);
+      return [image.width, image.height];
+    };
+    expect(await size(at('big-photo.jpg'))).toEqual([1800, 1350]);
+
+    const resized = await call('convert_image', { file: at('big-photo.jpg'), width: 800 });
+    expect(resized.saved).toEqual([at('big-photo-800x600.jpg')]);
+    expect(await size(resized.saved[0])).toEqual([800, 600]);
+    expect(resized.text).toMatch(/800 × 600 JPEG · \d+ KB · \d+% smaller/);
+
+    const fitted = await call('convert_image', { file: at('big-photo.jpg'), max_kb: 50 });
+    expect((await readFile(fitted.saved[0])).length).toBeLessThanOrEqual(50 * 1024);
+    expect(Math.max(...(await size(fitted.saved[0])))).toBeGreaterThanOrEqual(320);
+
+    const png = await call('convert_image', { file: at('photo.jpg'), format: 'png', scale: 200 });
+    expect(png.saved[0]).toMatch(/\.png$/);
+    const [w] = await size(at('photo.jpg'));
+    expect((await size(png.saved[0]))[0]).toBe(w * 2);
+
+    const webp = await call('convert_image', { file: at('photo.png'), format: 'webp' });
+    const head = await readFile(webp.saved[0]);
+    expect([head.subarray(0, 4).toString(), head.subarray(8, 12).toString()]).toEqual(['RIFF', 'WEBP']);
+
+    // EXIF/GPS goes, and the agent is told.
+    const gps = await call('convert_image', { file: at('exif.jpg'), quality: 0.5 });
+    expect(gps.text).toContain('EXIF, GPS');
+    const { readExif } = await import('../src/engine/exif');
+    expect(readExif(new Uint8Array(await readFile(gps.saved[0]))).gps).toBeFalsy();
+
+    await writeFile(at('anim.gif'), Buffer.from('GIF89a'));
+    const gif = await call('convert_image', { file: at('anim.gif') });
+    expect([gif.isError, gif.text.includes('fizzdoc.com/convert-image')]).toEqual([true, true]);
+    expect((await call('convert_image', { file: at('photo.jpg'), max_kb: 1 })).isError).toBe(true);
+
+    // A PDF holding a big photo on a small page gets smaller and keeps its pages.
+    const doc = await PDFDocument.create();
+    const photo = await doc.embedJpg(await readFile(at('big-photo.jpg')));
+    for (let i = 0; i < 2; i++) doc.addPage([300, 225]).drawImage(photo, { x: 0, y: 0, width: 300, height: 225 });
+    await writeFile(at('photo-doc.pdf'), await doc.save());
+    const small = await call('compress_pdf', { file: at('photo-doc.pdf'), level: 'high' });
+    expect(small.text).toMatch(/% smaller/);
+    expect((await readFile(small.saved[0])).length).toBeLessThan((await readFile(at('photo-doc.pdf'))).length / 2);
+    expect((await pdf(small.saved[0])).getPageCount()).toBe(2);
+
+    // A Word file with a large JPEG inside.
+    const parts = unzipSync(await readFile(at('report.docx')));
+    parts['word/media/photo.jpg'] = new Uint8Array(await readFile(at('big-photo.jpg')));
+    await writeFile(at('photo-report.docx'), zipSync(parts));
+    const office = await call('compress_office', { file: at('photo-report.docx'), level: 'strong' });
+    const shrunk = unzipSync(await readFile(office.saved[0]))['word/media/photo.jpg'];
+    expect(shrunk.length).toBeLessThan(parts['word/media/photo.jpg'].length);
+    expect(office.saved[0]).toMatch(/photo-report-compressed\.docx$/);
+  }, 60_000); // WebAssembly encoders: a few seconds per large photo
+
+  it('turns photos upright from their EXIF orientation', () => {
+    // 2×1 pixels, red then blue (one 32-bit value each); 6 means "turn 90° clockwise".
+    const px = (data: Uint8ClampedArray) => [...new Uint32Array(data.buffer)];
+    const image = { data: new Uint8ClampedArray(new Uint32Array([1, 2]).buffer), width: 2, height: 1 };
+    expect([orient(image, 6).width, orient(image, 6).height, ...px(orient(image, 6).data)]).toEqual([1, 2, 1, 2]);
+    expect(px(orient(image, 3).data)).toEqual([2, 1]);
+    expect(px(orient(image, 8).data)).toEqual([2, 1]);
+    expect(orient(image, 1)).toBe(image);
+  });
+
   it('returns structured results that match the output schema', async () => {
     const { tools } = await client.listTools();
-    expect(tools.filter((t) => t.outputSchema).length).toBe(26);
+    expect(tools.filter((t) => t.outputSchema).length).toBe(29);
     const result = (await client.callTool({ name: 'rotate_pdf', arguments: { file: at('sized.pdf'), angle: 90 } })) as { structuredContent?: { summary: string; written: string[]; notes: string[] } };
     expect(result.structuredContent?.written).toHaveLength(1);
     expect(result.structuredContent?.summary).toMatch(/3 pages/);
