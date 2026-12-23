@@ -26,6 +26,12 @@ Audio (MP3, M4A; no re-encoding)
   split song.mp3 --at 1:30,3:00
   merge a.mp3 b.mp3
 
+Compress and images (JPG, PNG, WebP)
+  compress a.pdf             [--level low|medium|high|extreme]; DOCX/XLSX/PPTX: [--level light|strong]
+  compress photo.jpg --max-kb 100   or [--quality 0.7]
+  resize photo.jpg --width 1200     or --height 800, --scale 50
+  convert photo.png --format webp   jpg, png or webp [--quality 0.8]
+
 Office, data and images
   to-markdown a.docx  |  to-html a.docx  |  office-images a.pptx
   to-csv a.xlsx  |  to-json a.xlsx  |  to-excel data.csv (or .json)
@@ -56,6 +62,12 @@ const { values: o, positionals } = parseArgs({
     position: { type: 'string' },
     style: { type: 'string' },
     format: { type: 'string' },
+    level: { type: 'string' },
+    quality: { type: 'string' },
+    'max-kb': { type: 'string' },
+    width: { type: 'string' },
+    height: { type: 'string' },
+    scale: { type: 'string' },
     json: { type: 'boolean' },
     help: { type: 'boolean', short: 'h' },
     version: { type: 'boolean', short: 'v' },
@@ -72,6 +84,19 @@ const isAudio = (f = files[0] ?? '') => /^\.(mp3|m4a)$/i.test(extname(f));
 const list = (v: string) => v.split(',').map((s) => s.trim()).filter(Boolean);
 const num = (v: string | undefined) => (v === undefined ? undefined : Number(v));
 const pw = o.password;
+const image = () =>
+  t.convertImage(
+    first(),
+    {
+      format: o.format === 'jpg' ? 'jpeg' : (o.format as never),
+      quality: num(o.quality),
+      targetKb: num(o['max-kb']),
+      width: num(o.width),
+      height: num(o.height),
+      scale: num(o.scale),
+    },
+    o.output,
+  );
 
 const commands: Record<string, () => Promise<unknown>> = {
   merge: () => (isAudio() ? t.mergeAudio(files, o.output) : t.mergePdf(files, o.output, files.map(() => pw ?? ''))),
@@ -103,6 +128,14 @@ const commands: Record<string, () => Promise<unknown>> = {
     if (/\.jpe?g$/i.test(f)) return t.removeImageMetadata(f, o.output);
     return t.cleanOffice(f, o.output);
   },
+  compress: () => {
+    const f = first();
+    if (/\.pdf$/i.test(f)) return t.compressPdf(f, o.level as never, o.output);
+    if (/\.(docx|xlsx|pptx)$/i.test(f)) return t.compressOffice(f, o.level as never, o.output);
+    return image();
+  },
+  resize: image,
+  convert: image,
   qr: () => t.makeQrCode(need(files.join(' '), 'the text or link'), o.output),
   info: () => (isAudio() ? t.audioInfo(first()) : t.pdfInfo(first())),
 };
@@ -119,7 +152,7 @@ if (o.version) {
   const quiet = { log: console.log, warn: console.warn, error: console.error };
   console.log = console.warn = console.error = () => {};
   try {
-    const result = await commands[cmd]().finally(() => Object.assign(console, quiet));
+    const result = await Promise.resolve().then(commands[cmd]).finally(() => Object.assign(console, quiet));
     if (o.json) console.log(JSON.stringify(result, null, 2));
     else if (result && typeof result === 'object' && 'written' in result) {
       const r = result as t.Result;

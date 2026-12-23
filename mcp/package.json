@@ -40,6 +40,10 @@
     "prepack": "npm run build && cp ../LICENSE ../NOTICE ."
   },
   "dependencies": {
+    "@jsquash/jpeg": "1.6.0",
+    "@jsquash/png": "3.1.1",
+    "@jsquash/resize": "2.1.1",
+    "@jsquash/webp": "1.5.0",
     "@modelcontextprotocol/server": "^2.5.0",
     "@neslinesli93/qpdf-wasm": "0.3.1",
     "zod": "^4.6.7"

@@ -45,6 +45,9 @@ Any other MCP client: command `npx`, args `["-y", "fizzdoc-mcp"]`. On Windows, s
 | Pictures inside a .docx/.xlsx/.pptx | `extract_office_images` |
 | Remove GPS and camera data from a photo | `remove_image_metadata` (JPG) |
 | A QR code for a link or text | `make_qr_code` (SVG) |
+| Photo under 50/100 KB for a form, resize, JPG/PNG/WebP | `convert_image` (`max_kb`, `width`, `scale`, `format`) |
+| Make a PDF smaller | `compress_pdf` (`level`: low to extreme) |
+| Make a Word, Excel or PowerPoint file smaller | `compress_office` |
 
 - Page ranges look like `1-3, 8` and keep the typed order; `4-` means page 4 to the end.
 - Times look like `1:30`, `90` or `1:02:03.5`. Audio is cut without re-encoding.

@@ -27,6 +27,15 @@ The deployed site ships these third-party components in `assets/`:
 | Archify (generator and runtime of `public/architecture.html`) | MIT | https://github.com/tt-a1i/archify |
 | JetBrains Mono typeface (embedded in `public/architecture.html`) | SIL Open Font License 1.1 | https://github.com/JetBrains/JetBrainsMono |
 
+The command-line program, the `fizzdoc` library and the `fizzdoc-mcp` server also include, for image compression in Node (not shipped to the site):
+
+| Component | License | Source |
+|---|---|---|
+| jSquash (@jsquash/jpeg, png, webp, resize) | Apache-2.0 | https://github.com/jamsinclair/jSquash |
+| MozJPEG (compiled into @jsquash/jpeg) | IJG, BSD-3-Clause and zlib | https://github.com/mozilla/mozjpeg |
+| libwebp (compiled into @jsquash/webp) | BSD-3-Clause | https://chromium.googlesource.com/webm/libwebp |
+| Squoosh PNG and resize codecs (Rust `png` and `resize` crates, compiled into @jsquash/png and @jsquash/resize) | Apache-2.0 (Squoosh); MIT or Apache-2.0 (crates) | https://github.com/GoogleChromeLabs/squoosh |
+
 The full copyright notices and license texts ship with the site at [`/third-party-licenses.txt`](public/third-party-licenses.txt).
 
 No AGPL components are included. Keep this table and that file in sync when adding an engine.
