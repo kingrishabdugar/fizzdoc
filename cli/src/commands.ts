@@ -8,7 +8,7 @@ const HELP = `fizzdoc: PDF, audio, Office and image tools that run on your compu
 Usage: fizzdoc <command> <files...> [options]
 
 PDF
-  merge a.pdf b.pdf          join PDFs (or MP3/M4A files) in order
+  merge a.pdf b.pdf          join PDFs (or MP3/M4A/OPUS files) in order
   split a.pdf --every 2      or --pages "1-3,4-9" (audio: --at 1:30,3:00)
   extract a.pdf --pages 1-3  keep these pages
   delete a.pdf --pages 2,5   remove these pages
@@ -21,7 +21,7 @@ PDF
   to-text a.pdf              [--format md]
   images-to-pdf a.jpg b.png
 
-Audio (MP3, M4A; no re-encoding)
+Audio (MP3, M4A, OPUS; no re-encoding)
   trim song.mp3 --start 0:30 [--end 1:45]
   split song.mp3 --at 1:30,3:00
   merge a.mp3 b.mp3
@@ -37,7 +37,7 @@ Office, data and images
   to-csv a.xlsx  |  to-json a.xlsx  |  to-excel data.csv (or .json)
   strip FILE                 remove metadata from a PDF, JPG, DOCX, XLSX or PPTX
   qr "https://example.com"   QR code as SVG
-  info FILE                  pages of a PDF, or length of an MP3/M4A
+  info FILE                  pages of a PDF, or length of an MP3/M4A/OPUS
 
 AI agents
   mcp                        run as an MCP server (stdio) for Claude, Codex, Cursor and others
@@ -80,7 +80,7 @@ const need = (v: string | undefined, flag: string) => {
   return v;
 };
 const first = () => need(files[0], 'a file');
-const isAudio = (f = files[0] ?? '') => /^\.(mp3|m4a)$/i.test(extname(f));
+const isAudio = (f = files[0] ?? '') => /^\.(mp3|m4a|opus|ogg|oga)$/i.test(extname(f));
 const list = (v: string) => v.split(',').map((s) => s.trim()).filter(Boolean);
 const num = (v: string | undefined) => (v === undefined ? undefined : Number(v));
 const pw = o.password;
