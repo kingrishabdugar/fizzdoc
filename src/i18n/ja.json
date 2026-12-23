@@ -144,6 +144,18 @@
     "ws.wmText": "透かしの文字",
     "ws.wmDefault": "CONFIDENTIAL",
     "ws.opacity": "不透明度",
+    "ws.color": "色",
+    "ws.size": "サイズ",
+    "ws.wmDiagonal": "斜め",
+    "ws.wmCenter": "中央",
+    "ws.wmTop": "上",
+    "ws.wmBottom": "下",
+    "ws.wmGrey": "グレー",
+    "ws.wmRed": "赤",
+    "ws.wmBlue": "青",
+    "ws.wmAuto": "自動",
+    "ws.wmSmall": "小",
+    "ws.wmLarge": "大",
     "pw.title": "このPDFはパスワードで保護されています",
     "pw.titleFile": "「{file}」はパスワードで保護されています",
     "pw.hint": "パスワードを入力してください。パスワードはこの端末の中だけで使われます。",
@@ -383,6 +395,9 @@
     "error.AUDIO_MIXED": "一度に結合できるのは1種類のファイルだけです。すべてMP3か、すべてM4Aにしてください。",
     "error.AUDIO_MISMATCH": "これらのファイルは音声の設定が異なる（例：44.1 kHzと48 kHz）ため、再エンコードなしでは今のところつなげられません。",
     "error.AUDIO_EMPTY": "音声が含まれる部分を少なくとも1つ残してください。",
+    "error.AUDIO_DECODE": "このファイルは音声として読み込めませんでした。WAV、OPUS、OGG、WebM、FLAC、AAC、MP3、M4Aをお試しください。",
+    "error.AUDIO_AAC_UNSUPPORTED": "お使いのブラウザではM4A（AAC）音声を作成できません。Chrome、Edge、Safariなら作成できるので、いずれかでお試しください。",
+    "error.AUDIO_TOO_LONG": "この録音は2時間を超えているため、ブラウザのタブで変換するには大きすぎます。先に分割してから、各パートを変換してください。",
     "sum.file": "ファイル",
     "sum.files": "ファイル",
     "au.trim": "トリミング",
@@ -415,6 +430,7 @@
     "ws.fmtTxt": "テキスト（.txt）",
     "ws.fmtSrt": "字幕（.srt）",
     "ws.fmtVtt": "Web字幕（.vtt）",
+    "ws.fmtM4a": "M4A：軽くてどこでも再生できる",
     "ws.speechModel": "初回だけ、ブラウザが音声認識モデル（{mb} MB）をダウンロードして保存します。次回からは数秒で始まり、オフラインでも使えます。",
     "ws.speechEnglish": "はっきりした英語の音声で最も精度が出ます。ほかの言語や、ヒンディー語と英語が混ざった音声などは誤りが多くなるため、使う前に文字を確認してください。",
     "ws.chooseMedia": "音声または動画ファイルを選択",
@@ -3225,17 +3241,42 @@
       ]
     },
     "convert-audio": {
-      "name": "Convert Audio",
-      "summary": "Turn WAV, OPUS, OGG, WebM or FLAC into a small M4A that plays everywhere.",
-      "action": "Convert audio",
-      "title": "Convert Audio to M4A Free — WAV, OPUS, OGG, No Upload | Fizzdoc",
-      "description": "Convert WAV, WhatsApp OPUS voice notes, OGG, WebM or FLAC to M4A. Listen first. No upload. Free.",
+      "name": "音声変換",
+      "summary": "WAV、OPUS、OGG、WebM、FLACを、どこでも再生できる軽いM4Aに変換します。",
+      "action": "音声を変換",
+      "title": "音声をM4Aに変換 無料・WAV/OPUS/OGG対応・アップロード不要 | Fizzdoc",
+      "description": "WAV、WhatsAppのOPUSボイスメッセージ、OGG、WebM、FLACをM4Aに変換します。保存する前に試聴できます。ファイルのアップロードは不要で、無料です。",
+      "h1": "ブラウザで音声をM4Aに変換",
+      "lede": "WAVの録音、WhatsAppのボイスメッセージ、FLACファイルを、どこでも再生できる軽いM4Aに変換します。変換はお使いの端末内で行われ、アップロードされることはありません。",
+      "steps": [
+        "音声ファイルを1つ追加します：WAV、OPUS、OGG、WebM、FLAC、AAC、MP3、M4A。",
+        "音質を選びます。192 kbpsなら声も音楽もクリアに聞こえます。",
+        "「音声を変換」をクリックし、結果を聞いてからダウンロードします。"
+      ],
+      "faq": [
+        [
+          "ファイルはどこかにアップロードされますか？",
+          "いいえ。Fizzdocはブラウザのタブの中ですべての処理を行います。WebAssemblyとJavaScriptにコンパイルされたオープンソースのエンジンを使っています。ファイルはお使いの端末から読み込まれ、端末の中で処理され、結果はそのまま端末に保存されます。ご自身で確かめることもできます。ブラウザの開発者ツールを開き、ネットワークタブを見ながら処理を実行してください。ファイルを送るリクエストは1つもありません。"
+        ],
+        [
+          "「このブラウザではM4Aを作成できません」と表示されるのはなぜですか？",
+          "M4Aの作成には、ブラウザにAACエンコーダーが必要です。Chrome、Edge、Safariには搭載されていますが、一部のブラウザにはありません。いずれかでこのページを開けば、同じファイルを変換できます。"
+        ],
+        [
+          "変換すると音質は落ちますか？",
+          "M4Aは圧縮形式のため、WAVやFLACはわずかに細部が失われますが、192 kbpsならほとんどの人には聞き分けられません。MP3やOPUSを変換し直しても、音質が戻ることはありません。"
+        ],
+        [
+          "Fizzdocは無料ですか？",
+          "はい。これからも無料です。会員登録不要、透かしなし、1日の回数制限なし、有料プランもありません。FizzdocはApache-2.0ライセンスのオープンソースなので、誰でも自分用のコピーを動かせます。"
+        ]
+      ],
       "keywords": [
-        "convert whatsapp audio to m4a",
-        "wav to m4a free",
-        "opus to m4a no upload",
-        "ogg to m4a converter",
-        "flac to m4a browser"
+        "whatsapp 音声 m4a 変換",
+        "wav m4a 変換 無料",
+        "opus m4a 変換 アップロード不要",
+        "ogg m4a コンバーター",
+        "flac m4a 変換 ブラウザ"
       ]
     },
     "audio-to-text": {

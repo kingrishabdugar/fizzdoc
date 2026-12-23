@@ -144,6 +144,18 @@
     "ws.wmText": "Watermerktekst",
     "ws.wmDefault": "VERTROUWELIJK",
     "ws.opacity": "Dekking",
+    "ws.color": "Kleur",
+    "ws.size": "Grootte",
+    "ws.wmDiagonal": "Diagonaal",
+    "ws.wmCenter": "Midden",
+    "ws.wmTop": "Boven",
+    "ws.wmBottom": "Onder",
+    "ws.wmGrey": "Grijs",
+    "ws.wmRed": "Rood",
+    "ws.wmBlue": "Blauw",
+    "ws.wmAuto": "Automatisch",
+    "ws.wmSmall": "Klein",
+    "ws.wmLarge": "Groot",
     "pw.title": "Deze PDF is met een wachtwoord beveiligd",
     "pw.titleFile": "“{file}” is met een wachtwoord beveiligd",
     "pw.hint": "Voer het wachtwoord in. Het blijft op dit apparaat.",
@@ -383,6 +395,9 @@
     "error.AUDIO_MIXED": "Voeg bestanden van één type per keer samen: allemaal MP3 of allemaal M4A.",
     "error.AUDIO_MISMATCH": "Deze bestanden gebruiken verschillende audio-instellingen (bijvoorbeeld 44,1 kHz en 48 kHz), dus ze kunnen nog niet zonder her-encoding worden samengevoegd.",
     "error.AUDIO_EMPTY": "Houd minstens één deel met wat audio erin over.",
+    "error.AUDIO_DECODE": "Dit bestand kon niet als audio worden gelezen. Probeer WAV, OPUS, OGG, WebM, FLAC, AAC, MP3 of M4A.",
+    "error.AUDIO_AAC_UNSUPPORTED": "Je browser kan geen M4A-audio (AAC) maken. Chrome, Edge en Safari kunnen dat wel; probeer een van die.",
+    "error.AUDIO_TOO_LONG": "Die opname duurt langer dan twee uur, dat is te veel om in een browsertabblad om te zetten. Splits hem eerst en zet dan de delen om.",
     "sum.file": "bestand",
     "sum.files": "bestanden",
     "au.trim": "Bijsnijden",
@@ -415,6 +430,7 @@
     "ws.fmtTxt": "Tekst (.txt)",
     "ws.fmtSrt": "Ondertitels (.srt)",
     "ws.fmtVtt": "Webondertitels (.vtt)",
+    "ws.fmtM4a": "M4A — klein, speelt overal af",
     "ws.speechModel": "De eerste keer downloadt je browser eenmalig het spraakmodel ({mb} MB) en bewaart dat. Daarna start het binnen een paar seconden, ook offline.",
     "ws.speechEnglish": "Werkt het best met duidelijk gesproken Engels. Andere talen en gemengde spraak, zoals Hindi met Engels, gaan vaak mis, dus controleer de tekst voordat je hem gebruikt.",
     "ws.chooseMedia": "Kies een audio- of videobestand",
@@ -3225,17 +3241,42 @@
       ]
     },
     "convert-audio": {
-      "name": "Convert Audio",
-      "summary": "Turn WAV, OPUS, OGG, WebM or FLAC into a small M4A that plays everywhere.",
-      "action": "Convert audio",
-      "title": "Convert Audio to M4A Free — WAV, OPUS, OGG, No Upload | Fizzdoc",
-      "description": "Convert WAV, WhatsApp OPUS voice notes, OGG, WebM or FLAC to M4A. Listen first. No upload. Free.",
+      "name": "Audio Converteren",
+      "summary": "Maak van WAV, OPUS, OGG, WebM of FLAC een kleine M4A die overal afspeelt.",
+      "action": "Audio converteren",
+      "title": "Audio naar M4A Omzetten Gratis — WAV, OPUS, Geen Upload | Fizzdoc",
+      "description": "Zet WAV, WhatsApp-spraakberichten (OPUS), OGG, WebM of FLAC om naar M4A. Eerst beluisteren. Geen upload. Gratis.",
+      "h1": "Zet audio om naar M4A in je browser",
+      "lede": "Maak van een WAV-opname, een WhatsApp-spraakbericht of een FLAC-bestand een kleine M4A die overal afspeelt. Je opname wordt op je apparaat omgezet en nooit geüpload.",
+      "steps": [
+        "Voeg één audiobestand toe: WAV, OPUS, OGG, WebM, FLAC, AAC, MP3 of M4A.",
+        "Kies een kwaliteit. 192 kbps klinkt helder voor spraak en muziek.",
+        "Klik op “Audio converteren”, beluister het resultaat en download het."
+      ],
+      "faq": [
+        [
+          "Worden mijn bestanden ergens geüpload?",
+          "Nee. Fizzdoc doet het werk in je browsertab, met opensource-engines die zijn gecompileerd naar WebAssembly en JavaScript. Je bestand wordt van je apparaat gelezen, lokaal verwerkt, en het resultaat wordt direct weer op je apparaat opgeslagen. Je kunt dit zelf controleren: open de ontwikkelaarstools van je browser, ga naar het tabblad Netwerk en voer een taak uit — er wordt geen enkel verzoek met je bestand verstuurd."
+        ],
+        [
+          "Waarom staat er dat mijn browser geen M4A kan maken?",
+          "Om M4A te maken heeft de browser een AAC-encoder nodig. Chrome, Edge en Safari hebben die, sommige andere browsers niet. Open deze pagina in een van die browsers en hetzelfde bestand wordt omgezet."
+        ],
+        [
+          "Gaat de geluidskwaliteit achteruit door het omzetten?",
+          "M4A is een gecomprimeerd formaat, dus een WAV- of FLAC-bestand verliest wat detail dat de meeste oren bij 192 kbps niet horen. Een MP3 of OPUS opnieuw omzetten kan geen kwaliteit terughalen."
+        ],
+        [
+          "Is Fizzdoc gratis?",
+          "Ja, en het blijft gratis: geen account, geen watermerk, geen dagelijkse limiet en geen premium-abonnement. Fizzdoc is open source onder de Apache-2.0-licentie, dus iedereen kan zijn eigen versie draaien."
+        ]
+      ],
       "keywords": [
-        "convert whatsapp audio to m4a",
-        "wav to m4a free",
-        "opus to m4a no upload",
-        "ogg to m4a converter",
-        "flac to m4a browser"
+        "whatsapp audio omzetten naar m4a",
+        "wav naar m4a gratis",
+        "opus naar m4a zonder upload",
+        "ogg naar m4a converter",
+        "flac naar m4a in de browser"
       ]
     },
     "audio-to-text": {
