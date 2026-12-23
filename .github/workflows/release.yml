@@ -5,7 +5,7 @@ name: Release
 # to every package manager whose secret is set (a missing secret just skips that one):
 #   npm (fizzdoc + fizzdoc-mcp) NPM_TOKEN · PyPI PYPI_API_TOKEN · Chocolatey CHOCO_API_KEY
 #   winget WINGET_GITHUB_TOKEN · apt + dnf repo CLOUDSMITH_API_KEY · Snap SNAPCRAFT_STORE_CREDENTIALS
-#   AUR AUR_SSH_PRIVATE_KEY
+#   AUR AUR_SSH_PRIVATE_KEY · official MCP Registry (GitHub OIDC, no secret; runs after npm)
 # The release also carries the Scoop manifest (fizzdoc.json), .deb, .rpm and SHA256SUMS; Docker (GHCR)
 # is started by the same run.
 on:
@@ -143,6 +143,42 @@ jobs:
           npm ci
           npm version "$VERSION" --no-git-tag-version -w cli -w mcp
           npm publish -w cli -w mcp --provenance --access public
+
+  # The official MCP Registry entry follows the npm release: same version, GitHub OIDC login (no secret).
+  registry:
+    needs: npm
+    if: always() && (needs.npm.result == 'success' || needs.npm.result == 'skipped') && (inputs.only == '' || contains(format(',{0},', inputs.only), ',registry,'))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.28
+    defaults:
+      run:
+        working-directory: mcp
+    steps:
+      - uses: actions/checkout@v7
+      - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+      - name: Download and verify mcp-publisher
+        run: |
+          set -euo pipefail
+          archive=mcp-publisher_linux_amd64.tar.gz
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          curl -fsSL -o "$archive" "$base_url/$archive"
+          curl -fsSL -o "$archive.sigstore.json" "$base_url/$archive.sigstore.json"
+          cosign verify-blob --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com "$archive"
+          tar xzf "$archive" mcp-publisher
+      - name: Set the version in server.json
+        run: jq --arg v "$VERSION" '.version = $v | .packages[0].version = $v' server.json > server.tmp && mv server.tmp server.json
+      # npm can take a few minutes to show a new version; the registry checks that it exists.
+      - name: Wait for fizzdoc-mcp on npm
+        timeout-minutes: 10
+        run: until curl -fsS "https://registry.npmjs.org/fizzdoc-mcp/$VERSION" > /dev/null; do sleep 15; done
+      - run: ./mcp-publisher login github-oidc
+      - run: ./mcp-publisher publish
 
   pypi:
     needs: release
