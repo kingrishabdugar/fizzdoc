@@ -389,11 +389,12 @@
     "footer.compare": "Alternativen zu bekannten Tools",
     "footer.privacy": "Datenschutz",
     "format.audio": "Audio",
-    "ws.chooseAudio": "MP3- oder M4A-Datei auswählen",
-    "ws.chooseAudios": "MP3- oder M4A-Dateien auswählen",
-    "error.AUDIO_UNSUPPORTED": "Diese Datei konnte nicht als MP3- oder M4A-Audio gelesen werden. Weitere Formate wie WAV, OPUS und WebM sind geplant.",
-    "error.AUDIO_MIXED": "Fügen Sie jeweils Dateien eines Typs zusammen: entweder alle MP3 oder alle M4A.",
+    "ws.chooseAudio": "MP3-, M4A- oder OPUS-Datei auswählen",
+    "ws.chooseAudios": "MP3-, M4A- oder OPUS-Dateien auswählen",
+    "error.AUDIO_UNSUPPORTED": "Diese Datei konnte nicht als MP3-, M4A- oder OPUS-Audio gelesen werden. Weitere Formate wie WAV und WebM sind geplant.",
+    "error.AUDIO_MIXED": "Fügen Sie jeweils Dateien eines Typs zusammen: entweder alle MP3, alle M4A oder alle OPUS.",
     "error.AUDIO_MISMATCH": "Diese Dateien verwenden unterschiedliche Audioeinstellungen (zum Beispiel 44.1 kHz und 48 kHz) und können daher noch nicht ohne Neucodierung zusammengefügt werden.",
+    "error.AUDIO_CHANNELS": "Diese Dateien sind teils mono, teils stereo und können daher noch nicht ohne Neucodierung zusammengefügt werden.",
     "error.AUDIO_EMPTY": "Behalten Sie mindestens einen Teil mit etwas Audio darin.",
     "error.AUDIO_DECODE": "Diese Datei konnte nicht als Audio gelesen werden. Versuchen Sie WAV, OPUS, OGG, WebM, FLAC, AAC, MP3 oder M4A.",
     "error.AUDIO_AAC_UNSUPPORTED": "Ihr Browser kann kein M4A-Audio (AAC) erzeugen. Chrome, Edge und Safari können das; versuchen Sie einen davon.",
@@ -3228,7 +3229,7 @@
       "h1": "Audio im Browser schneiden, zuschneiden und teilen",
       "lede": "Ziehen Sie die Griffe auf der Wellenform oder geben Sie genaue Zeiten ein, hören Sie sich die Auswahl an und speichern Sie. Die Schnitte erfolgen ohne Neucodierung, die Klangqualität bleibt also exakt erhalten.",
       "steps": [
-        "Eine MP3- oder M4A-Datei hinzufügen.",
+        "Eine MP3-, M4A- oder OPUS-Datei hinzufügen.",
         "Zuschneiden wählen, um einen Teil zu behalten, oder Teilen, um sie in mehrere Teile zu zerlegen. Griffe ziehen oder Zeiten wie 1:30.5 eingeben, und auf Vorschau klicken, um anzuhören.",
         "Auf „Audio speichern“ klicken und die Datei herunterladen, oder alle Teile in einem ZIP."
       ],
@@ -3243,7 +3244,7 @@
         ],
         [
           "Welche Audioformate funktionieren?",
-          "MP3 und M4A (einschließlich iPhone-Sprachmemos und der meisten Musikdateien). WAV, OPUS, WebM und weitere sind geplant, und Mithilfe auf GitHub ist willkommen."
+          "MP3, M4A und OPUS (einschließlich iPhone-Sprachmemos, WhatsApp-Sprachnachrichten und der meisten Musikdateien). Eine .ogg-Datei funktioniert, wenn der Ton darin Opus ist, nicht Vorbis. WAV, WebM und weitere sind geplant, und Mithilfe auf GitHub ist willkommen."
         ],
         [
           "Ist Fizzdoc kostenlos?",
@@ -3267,7 +3268,7 @@
       "h1": "Audiodateien zu einer zusammenfügen",
       "lede": "Fügen Sie Ihre MP3- oder M4A-Dateien hinzu, bringen Sie sie in die gewünschte Reihenfolge und fügen Sie sie zu einer Spur zusammen. Hören Sie sich das Ergebnis vor dem Herunterladen an; nichts wird neu codiert oder hochgeladen.",
       "steps": [
-        "Zwei oder mehr MP3-Dateien hinzufügen, oder zwei oder mehr M4A-Dateien.",
+        "Zwei oder mehr Dateien desselben Typs hinzufügen: alle MP3, alle M4A oder alle OPUS.",
         "Mit den Pfeilen ↑ und ↓ in die gewünschte Reihenfolge bringen.",
         "Auf „Audio zusammenfügen“ klicken, das Ergebnis anhören und herunterladen."
       ],

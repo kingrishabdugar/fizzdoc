@@ -389,11 +389,12 @@
     "footer.compare": "익숙한 도구의 대안",
     "footer.privacy": "개인정보",
     "format.audio": "오디오",
-    "ws.chooseAudio": "MP3 또는 M4A 파일 선택",
-    "ws.chooseAudios": "MP3 또는 M4A 파일 선택",
-    "error.AUDIO_UNSUPPORTED": "이 파일은 MP3나 M4A 오디오로 읽을 수 없어요. WAV, OPUS, WebM 등 다른 형식은 준비 중이에요.",
-    "error.AUDIO_MIXED": "한 번에 한 가지 형식만 합칠 수 있어요. MP3끼리 또는 M4A끼리 선택하세요.",
+    "ws.chooseAudio": "MP3, M4A 또는 OPUS 파일 선택",
+    "ws.chooseAudios": "MP3, M4A 또는 OPUS 파일 선택",
+    "error.AUDIO_UNSUPPORTED": "이 파일은 MP3, M4A, OPUS 오디오로 읽을 수 없어요. WAV, WebM 등 다른 형식은 준비 중이에요.",
+    "error.AUDIO_MIXED": "한 번에 한 가지 형식만 합칠 수 있어요. MP3끼리, M4A끼리 또는 OPUS끼리 선택하세요.",
     "error.AUDIO_MISMATCH": "이 파일들은 오디오 설정이 서로 달라서(예: 44.1kHz와 48kHz) 아직은 다시 인코딩하지 않고는 합칠 수 없어요.",
+    "error.AUDIO_CHANNELS": "이 파일들 중 일부는 모노이고 나머지는 스테레오라서 아직은 다시 인코딩하지 않고는 합칠 수 없어요.",
     "error.AUDIO_EMPTY": "소리가 있는 구간을 최소 하나는 남겨 주세요.",
     "error.AUDIO_DECODE": "이 파일을 오디오로 읽을 수 없어요. WAV, OPUS, OGG, WebM, FLAC, AAC, MP3, M4A 파일로 해보세요.",
     "error.AUDIO_AAC_UNSUPPORTED": "이 브라우저는 M4A(AAC) 오디오를 만들 수 없어요. Chrome, Edge, Safari에서는 가능하니 그중 하나로 해보세요.",
@@ -3230,7 +3231,7 @@
       "h1": "브라우저에서 오디오 자르기와 나누기",
       "lede": "파형의 핸들을 끌거나 정확한 시간을 입력하고, 고른 구간을 들어 본 뒤 저장해요. 재인코딩 없이 자르기 때문에 음질이 그대로예요.",
       "steps": [
-        "MP3 또는 M4A 파일 하나를 추가하세요.",
+        "MP3, M4A 또는 OPUS 파일 하나를 추가하세요.",
         "한 구간만 남기려면 자르기를, 여러 개로 나누려면 나누기를 고르세요. 핸들을 끌거나 1:30.5처럼 시간을 입력하고, 미리듣기를 눌러 들어 보세요.",
         "“오디오 저장”을 누르고 파일을 다운로드하세요. 여러 파트는 ZIP 하나로 받을 수 있어요."
       ],
@@ -3245,7 +3246,7 @@
         ],
         [
           "어떤 오디오 형식을 쓸 수 있나요?",
-          "MP3와 M4A예요(iPhone 음성 메모와 대부분의 음악 파일 포함). WAV, OPUS, WebM 등은 준비 중이고, GitHub에서 도움을 주시면 좋아요."
+          "MP3, M4A, OPUS예요(iPhone 음성 메모, WhatsApp 음성 메시지, 대부분의 음악 파일 포함). .ogg 파일은 안에 든 소리가 Vorbis가 아닌 Opus이면 사용할 수 있어요. WAV, WebM 등은 준비 중이고, GitHub에서 도움을 주시면 좋아요."
         ],
         [
           "Fizzdoc은 무료인가요?",
@@ -3269,7 +3270,7 @@
       "h1": "오디오 파일을 하나로 합치기",
       "lede": "MP3나 M4A 파일을 추가하고 순서를 정해 하나의 트랙으로 이어 붙여요. 다운로드하기 전에 결과를 들어 볼 수 있고, 재인코딩이나 업로드는 없어요.",
       "steps": [
-        "MP3 파일 2개 이상, 또는 M4A 파일 2개 이상을 추가하세요.",
+        "같은 형식의 파일을 2개 이상 추가하세요. MP3끼리, M4A끼리 또는 OPUS끼리 선택하세요.",
         "↑와 ↓ 버튼으로 순서를 정하세요.",
         "“오디오 합치기”를 누르고 결과를 들어 본 뒤 다운로드하세요."
       ],
