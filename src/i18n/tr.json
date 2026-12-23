@@ -701,7 +701,7 @@
     "ex.model": "Kamera modeli",
     "ex.date": "Çekim tarihi",
     "ex.software": "Yazılım",
-    "ex.otherOnly": "Kamera veya konum bilgisi yok, ancak diğer meta veriler (XMP, IPTC veya bir yorum) kaldırılabilir.",
+    "ex.otherOnly": "Kamera veya konum bilgisi yok, ancak diğer meta veriler (XMP, IPTC, bir yorum veya MPF ek resimleri) kaldırılabilir.",
     "ex.none": "Bu görselde kamera veya konum bilgisi bulunamadı.",
     "ri.hint": "Bir alanı gizlemek için resmin üzerinde sürükleyin veya “Kutu ekle”ye basıp ok tuşlarını kullanın.",
     "ri.canvas": "Karartma kutuları olan resim. Ok tuşları seçili kutuyu taşır, + ve − boyutunu değiştirir, Delete siler.",
@@ -4215,7 +4215,7 @@
         ],
         [
           "Does removing EXIF lower JPEG quality?",
-          "No. For JPEG files, Fizzdoc strips only metadata segments (EXIF, XMP, IPTC and comments) and keeps the original image pixels untouched."
+          "No. For JPEG files, Fizzdoc strips only metadata (EXIF, XMP, IPTC, comments and MPF, the extra pictures some phones store inside a photo) and keeps the main picture untouched."
         ],
         [
           "Can I clean multiple photos at once?",

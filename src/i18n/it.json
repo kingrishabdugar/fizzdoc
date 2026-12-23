@@ -701,7 +701,7 @@
     "ex.model": "Modello della fotocamera",
     "ex.date": "Data dello scatto",
     "ex.software": "Software",
-    "ex.otherOnly": "Nessun dato di fotocamera o luogo, ma altri metadati (XMP, IPTC o un commento) possono essere rimossi.",
+    "ex.otherOnly": "Nessun dato di fotocamera o luogo, ma altri metadati (XMP, IPTC, un commento o immagini aggiuntive MPF) possono essere rimossi.",
     "ex.none": "Nessun dato di fotocamera o luogo trovato in questa immagine.",
     "ri.hint": "Trascina sull’immagine per nascondere un’area, oppure premi “Aggiungi riquadro” e usa le frecce.",
     "ri.canvas": "Immagine con riquadri di oscuramento. Le frecce spostano il riquadro selezionato, + e − ne cambiano la dimensione, Canc lo elimina.",
@@ -4215,7 +4215,7 @@
         ],
         [
           "Does removing EXIF lower JPEG quality?",
-          "No. For JPEG files, Fizzdoc strips only metadata segments (EXIF, XMP, IPTC and comments) and keeps the original image pixels untouched."
+          "No. For JPEG files, Fizzdoc strips only metadata (EXIF, XMP, IPTC, comments and MPF, the extra pictures some phones store inside a photo) and keeps the main picture untouched."
         ],
         [
           "Can I clean multiple photos at once?",
