@@ -124,7 +124,7 @@ Most free online file tools ask you to upload your contract, payslip, bank state
 | Get a photo or signature **under 20 / 50 / 100 KB** for an exam, job or government form | [Compress image to 20 KB](https://fizzdoc.com/compress-image-to-20kb/) · [50 KB](https://fizzdoc.com/compress-image-to-50kb/) · [100 KB](https://fizzdoc.com/compress-image-to-100kb/) |
 | **Compress images without losing quality**, JPG, PNG or WebP, in bulk | [Compress Image](https://fizzdoc.com/compress-image/) |
 | **Cut an MP3**, trim a song or make a ringtone, with no quality loss | [Cut & Split Audio](https://fizzdoc.com/split-audio/) |
-| **Join MP3 or M4A** files or voice notes into one track | [Merge Audio](https://fizzdoc.com/merge-audio/) |
+| **Join MP3, M4A or OPUS** files or voice notes into one track | [Merge Audio](https://fizzdoc.com/merge-audio/) |
 | **Turn a WAV, WhatsApp voice note (OPUS), OGG or FLAC into M4A or MP3** | [Convert Audio](https://fizzdoc.com/convert-audio/) |
 | **Turn a recording, voice note or video into text**, privately | [Audio to Text](https://fizzdoc.com/audio-to-text/) |
 | **Make SRT subtitles** for a video, without uploading it | [Subtitle Generator](https://fizzdoc.com/subtitle-generator/) |
