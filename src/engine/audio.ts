@@ -1,11 +1,12 @@
-// Lossless cutting and joining for MP3, M4A and Opus. MP3 is cut at frame boundaries; M4A (AAC or ALAC in
-// an MP4 box structure) is re-packaged sample by sample, and Opus (in an Ogg file) packet by packet.
+// Lossless cutting and joining for MP3, M4A, Opus and WAV. MP3 is cut at frame boundaries; M4A (AAC or ALAC in
+// an MP4 box structure) is re-packaged sample by sample, Opus (in an Ogg file) packet by packet, and WAV in
+// 20 ms blocks.
 // Nothing is re-encoded, so quality is untouched and it works the same in every browser. Tags (title,
 // artist, cover art) are not carried over.
 
 export class AudioError extends Error {
   constructor(
-    readonly code: 'AUDIO_UNSUPPORTED' | 'AUDIO_MIXED' | 'AUDIO_MISMATCH' | 'AUDIO_CHANNELS' | 'AUDIO_EMPTY',
+    readonly code: 'AUDIO_UNSUPPORTED' | 'AUDIO_MIXED' | 'AUDIO_MISMATCH' | 'AUDIO_CHANNELS' | 'AUDIO_EMPTY' | 'AUDIO_WAV_SIZE',
     readonly detail = '',
   ) {
     super(code);
@@ -25,7 +26,7 @@ export interface Frame {
 }
 
 export interface Track {
-  kind: 'mp3' | 'm4a' | 'opus';
+  kind: 'mp3' | 'm4a' | 'opus' | 'wav';
   bytes: Uint8Array;
   frames: Frame[];
   duration: number;
@@ -35,6 +36,8 @@ export interface Track {
   m4a?: { stsd: Uint8Array; timescale: number; codec: string };
   /** Opus only: the OpusHead packet, and the part of the decoded stream that is meant to be heard. */
   opus?: { head: Uint8Array; preSkip: number; end: number };
+  /** WAV only: the format chunk, the bytes in one sample of every channel, and what must match for joining. */
+  wav?: { fmt: Uint8Array; align: number; codec: string };
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -409,6 +412,60 @@ function writeOpus(selected: { track: Track; frames: Frame[] }[]) {
   return concat(pages);
 }
 
+// ---------------------------------------------------------------------------------------------
+// WAV (RIFF chunks around uncompressed samples)
+// ---------------------------------------------------------------------------------------------
+
+function parseWav(bytes: Uint8Array): Track | null {
+  if (ascii(bytes, 0, 4) !== 'RIFF' || ascii(bytes, 8, 4) !== 'WAVE') return null;
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  let fmt = new Uint8Array();
+  let offset = 0;
+  let length = 0;
+  for (let at = 12; at + 8 <= bytes.length && !offset; ) {
+    const type = ascii(bytes, at, 4);
+    const size = view.getUint32(at + 4, true);
+    at += 8;
+    if (type === 'fmt ') fmt = bytes.slice(at, at + size - (size % 2));
+    if (type === 'data') {
+      offset = at;
+      // A recorder that was stopped short leaves 0 or a size past the end: the sound is the rest of the file.
+      length = Math.min(size || Infinity, bytes.length - at);
+    }
+    at += size + (size % 2);
+  }
+  if (fmt.length < 16) throw new AudioError('AUDIO_UNSUPPORTED');
+  const f = new DataView(fmt.buffer);
+  const [tag, channels, sampleRate, align, bits] = [f.getUint16(0, true), f.getUint16(2, true), f.getUint32(4, true), f.getUint16(12, true), f.getUint16(14, true)];
+  if (tag === 0x50 || tag === 0x55) return null; // MPEG frames in a WAV wrapper: parseMp3 reads those
+  // The extensible header holds the real format further on, and says which speaker each channel is for.
+  const extensible = tag === 0xfffe && fmt.length >= 40;
+  const format = extensible ? f.getUint16(24, true) : tag;
+  const speakers = extensible && channels > 2 ? f.getUint32(20, true) : 0;
+  const count = Math.floor(length / align);
+  // PCM, float, A-law and mu-law. Compressed kinds (ADPCM, GSM) pack many samples into a block, so they can't be cut this way.
+  const plain = [1, 3, 6, 7].includes(format) && align > 0 && align === channels * Math.ceil(bits / 8);
+  if (!plain || !sampleRate || !count) throw new AudioError('AUDIO_UNSUPPORTED');
+  const block = Math.ceil(sampleRate / 50);
+  const frames: Frame[] = [];
+  for (let i = 0; i < count; i += block) {
+    const samples = Math.min(block, count - i);
+    frames.push({ offset: offset + i * align, size: samples * align, time: i / sampleRate, duration: samples / sampleRate });
+  }
+  return { kind: 'wav', bytes, frames, duration: count / sampleRate, sampleRate, channels, wav: { fmt, align, codec: [format, sampleRate, bits, speakers].join('/') } };
+}
+
+function writeWav({ fmt, align, codec }: NonNullable<Track['wav']>, data: Uint8Array[]) {
+  const size = data.reduce((sum, d) => sum + d.length, 0);
+  // The sizes in the header are 32-bit; past that the file would say it is much shorter than it is.
+  if (size > 0xffffff00) throw new AudioError('AUDIO_WAV_SIZE');
+  const le = (n: number) => u32(n).reverse();
+  // Formats other than PCM also need their length in a "fact" chunk.
+  const fact = codec.startsWith('1/') ? [] : [text('fact'), le(4), le(size / align)];
+  const chunks = concat([text('WAVEfmt '), le(fmt.length), fmt, ...fact, text('data'), le(size)]);
+  return [text('RIFF'), le(chunks.length + size + (size % 2)), chunks, ...data, zeros(size % 2)];
+}
+
 // ---- writing ----
 
 const u32 = (n: number) => new Uint8Array([n >>> 24, (n >>> 16) & 255, (n >>> 8) & 255, n & 255]);
@@ -484,7 +541,7 @@ function writeM4a(stsd: Uint8Array, timescale: number, samples: { data: Uint8Arr
 // ---------------------------------------------------------------------------------------------
 
 export function parseAudio(bytes: Uint8Array): Track {
-  const track = parseM4a(bytes) ?? parseOpus(bytes) ?? parseMp3(bytes);
+  const track = parseM4a(bytes) ?? parseOpus(bytes) ?? parseWav(bytes) ?? parseMp3(bytes);
   if (!track) throw new AudioError('AUDIO_UNSUPPORTED');
   return track;
 }
@@ -494,15 +551,16 @@ export function write(parts: { track: Track; frames: Frame[] }[]): Blob {
   const first = parts[0]?.track;
   if (!first || !parts.some((p) => p.frames.length)) throw new AudioError('AUDIO_EMPTY');
   if (parts.some((p) => p.track.kind !== first.kind)) throw new AudioError('AUDIO_MIXED');
-  if (first.opus && parts.some((p) => p.track.channels !== first.channels)) throw new AudioError('AUDIO_CHANNELS');
+  if ((first.opus || first.wav) && parts.some((p) => p.track.channels !== first.channels)) throw new AudioError('AUDIO_CHANNELS');
   // One Opus header has one volume and one channel layout (byte 16 on) for the whole file.
-  const key = (t: Track) => (t.m4a ? t.m4a.codec : t.opus ? t.opus.head.subarray(16).join() : `${t.sampleRate}`);
+  const key = (t: Track) => (t.m4a ? t.m4a.codec : t.opus ? t.opus.head.subarray(16).join() : (t.wav?.codec ?? `${t.sampleRate}`));
   const odd = parts.find((p) => key(p.track) !== key(first));
   if (odd) throw new AudioError('AUDIO_MISMATCH', `${first.sampleRate / 1000} kHz / ${odd.track.sampleRate / 1000} kHz`);
   if (first.kind === 'opus') return new Blob([writeOpus(parts) as Uint8Array<ArrayBuffer>], { type: 'audio/ogg' });
   const samples = parts.flatMap(({ track, frames }) =>
     frames.map((f) => ({ data: track.bytes.subarray(f.offset, f.offset + f.size), duration: f.units ?? 0 })),
   );
+  if (first.wav) return new Blob(writeWav(first.wav, samples.map((s) => s.data)) as Uint8Array<ArrayBuffer>[], { type: 'audio/wav' });
   if (first.kind === 'mp3') return new Blob(samples.map((s) => s.data as Uint8Array<ArrayBuffer>), { type: 'audio/mpeg' });
   const { stsd, timescale } = first.m4a!;
   return new Blob([writeM4a(stsd, timescale, samples) as Uint8Array<ArrayBuffer>], { type: 'audio/mp4' });

@@ -219,7 +219,7 @@ export async function splitPdf(
 }
 
 // ---------------------------------------------------------------------------------------------
-// Audio (MP3 cut at frame boundaries, M4A and Opus re-packaged: nothing is re-encoded)
+// Audio (MP3 cut at frame boundaries, M4A and Opus re-packaged, WAV sliced: nothing is re-encoded)
 // ---------------------------------------------------------------------------------------------
 
 async function track(file: string): Promise<[string, Track]> {
@@ -267,7 +267,7 @@ export async function splitAudio(file: string, at: (string | number)[], outputDi
 }
 
 export async function mergeAudio(files: string[], output?: string): Promise<Result> {
-  if (files.length < 2) throw new ToolError('Give at least two MP3, M4A or OPUS files to join.');
+  if (files.length < 2) throw new ToolError('Give at least two MP3, M4A, OPUS or WAV files to join.');
   const tracks = await Promise.all(files.map(track));
   const blob = write(tracks.map(([, t]) => ({ track: t, frames: t.frames })));
   const [first, t] = tracks[0];

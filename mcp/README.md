@@ -26,9 +26,9 @@ Ask Claude Code, Codex, Claude Desktop, Cursor or any other [MCP](https://modelc
 | `protect_pdf` / `unlock_pdf` | Add or remove a password (AES-256) |
 | `remove_pdf_metadata` | Strip author, title, creator app and XMP data |
 | `pdf_info` | Page count and size |
-| `trim_audio` | Keep one part of an MP3, M4A or OPUS file |
-| `split_audio` | Cut an MP3, M4A or OPUS file into parts at given times |
-| `merge_audio` | Join files of one type (MP3, M4A or OPUS) into one |
+| `trim_audio` | Keep one part of an MP3, M4A, OPUS or WAV file |
+| `split_audio` | Cut an MP3, M4A, OPUS or WAV file into parts at given times |
+| `merge_audio` | Join files of one type (MP3, M4A, OPUS or WAV) into one |
 | `audio_info` | Format, duration, sample rate, channels |
 | `clean_office` | Strip author, editor, company and title from a .docx, .xlsx or .pptx |
 | `extract_office_images` | Save every picture in a .docx, .xlsx or .pptx into a ZIP |
