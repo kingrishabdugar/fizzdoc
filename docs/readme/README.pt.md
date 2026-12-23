@@ -50,12 +50,12 @@
 <h3 align="center">Ferramentas gratuitas e privadas de PDF, fotos, áudio e Office que nunca veem os seus arquivos.</h3>
 
 <p align="center">
-  96 ferramentas que funcionam <strong>100% no seu navegador</strong>. Sem uploads. Sem cadastro. Sem marca d'água. Sem limites. Grátis para sempre.
+  100 ferramentas que funcionam <strong>100% no seu navegador</strong>. Sem uploads. Sem cadastro. Sem marca d'água. Sem limites. Grátis para sempre.
 </p>
 
 <p align="center">
   <a href="https://fizzdoc.com/pt/"><strong>Abrir o Fizzdoc →</strong></a> &nbsp;·&nbsp;
-  <a href="../../README.md#all-96-tools"><strong>Todas as ferramentas (English)</strong></a> &nbsp;·&nbsp;
+  <a href="../../README.md#all-tools"><strong>Todas as ferramentas (English)</strong></a> &nbsp;·&nbsp;
   <a href="#hospedagem-própria-com-docker">Hospedar por conta própria</a>
 </p>
 
@@ -84,7 +84,7 @@ A maioria das ferramentas gratuitas online pede que você envie seu contrato, ho
 - **Áudio e vídeo:** cortar e juntar MP3/M4A sem perder qualidade, fala para texto e legendas, editor de vídeo, comprimir e juntar vídeos, adicionar música ou texto a um vídeo
 - **Mais:** gerador de QR Code (UPI, Wi-Fi, WhatsApp, vCard) e leitor, bloco de notas em Markdown com diagramas
 
-Veja todas as ferramentas no [README em inglês](../../README.md#all-96-tools) ou em [fizzdoc.com](https://fizzdoc.com/pt/).
+Veja todas as ferramentas no [README em inglês](../../README.md#all-tools) ou em [fizzdoc.com](https://fizzdoc.com/pt/).
 
 ## Hospedagem própria com Docker
 

@@ -50,12 +50,12 @@
 <h3 align="center">বিনামূল্যে, প্রাইভেট PDF, ছবি, অডিও আর Office টুল, যা আপনার ফাইল কখনও দেখে না।</h3>
 
 <p align="center">
-  96টি টুল, যা <strong>100% আপনার ব্রাউজারেই</strong> চলে। কোনো আপলোড নেই। কোনো সাইন-আপ নেই। কোনো ওয়াটারমার্ক নেই। কোনো সীমা নেই। চিরকাল ফ্রি।
+  100টি টুল, যা <strong>100% আপনার ব্রাউজারেই</strong> চলে। কোনো আপলোড নেই। কোনো সাইন-আপ নেই। কোনো ওয়াটারমার্ক নেই। কোনো সীমা নেই। চিরকাল ফ্রি।
 </p>
 
 <p align="center">
   <a href="https://fizzdoc.com/bn/"><strong>Fizzdoc খুলুন →</strong></a> &nbsp;·&nbsp;
-  <a href="../../README.md#all-96-tools"><strong>সব টুল (English)</strong></a> &nbsp;·&nbsp;
+  <a href="../../README.md#all-tools"><strong>সব টুল (English)</strong></a> &nbsp;·&nbsp;
   <a href="#docker-দিয়ে-সেলফ-হোস্ট">সেলফ-হোস্ট</a>
 </p>
 
@@ -84,7 +84,7 @@
 - **অডিও ও ভিডিও:** মান না কমিয়ে MP3/M4A কাটা ও জোড়া, অডিও থেকে টেক্সট ও সাবটাইটেল, ভিডিও এডিটর, ভিডিও কমপ্রেস ও মার্জ, ভিডিওতে গান বা লেখা যোগ করা
 - **আরও:** QR কোড জেনারেটর (UPI, Wi-Fi, WhatsApp, vCard) ও স্ক্যানার, ডায়াগ্রামসহ Markdown নোটপ্যাড
 
-সব টুল দেখুন [English README](../../README.md#all-96-tools)-এ অথবা [fizzdoc.com](https://fizzdoc.com/bn/)-এ।
+সব টুল দেখুন [English README](../../README.md#all-tools)-এ অথবা [fizzdoc.com](https://fizzdoc.com/bn/)-এ।
 
 ## Docker দিয়ে সেলফ-হোস্ট
 

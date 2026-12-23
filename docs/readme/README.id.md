@@ -50,12 +50,12 @@
 <h3 align="center">Alat PDF, foto, audio, dan Office yang gratis dan privat, tidak pernah melihat file Anda.</h3>
 
 <p align="center">
-  96 alat yang berjalan <strong>100% di browser Anda</strong>. Tanpa unggah. Tanpa daftar. Tanpa watermark. Tanpa batas. Gratis selamanya.
+  100 alat yang berjalan <strong>100% di browser Anda</strong>. Tanpa unggah. Tanpa daftar. Tanpa watermark. Tanpa batas. Gratis selamanya.
 </p>
 
 <p align="center">
   <a href="https://fizzdoc.com/id/"><strong>Buka Fizzdoc →</strong></a> &nbsp;·&nbsp;
-  <a href="../../README.md#all-96-tools"><strong>Semua alat (English)</strong></a> &nbsp;·&nbsp;
+  <a href="../../README.md#all-tools"><strong>Semua alat (English)</strong></a> &nbsp;·&nbsp;
   <a href="#hosting-sendiri-dengan-docker">Hosting sendiri</a>
 </p>
 
@@ -84,7 +84,7 @@ Kebanyakan alat file online gratis meminta Anda mengunggah kontrak, slip gaji, r
 - **Audio dan video:** potong dan gabung MP3/M4A tanpa kehilangan kualitas, suara ke teks dan subtitle, editor video, kompres dan gabung video, tambah musik atau teks ke video
 - **Lainnya:** pembuat kode QR (UPI, Wi-Fi, WhatsApp, vCard) dan pemindai, notepad Markdown dengan diagram
 
-Lihat semua alat di [README bahasa Inggris](../../README.md#all-96-tools) atau di [fizzdoc.com](https://fizzdoc.com/id/).
+Lihat semua alat di [README bahasa Inggris](../../README.md#all-tools) atau di [fizzdoc.com](https://fizzdoc.com/id/).
 
 ## Hosting sendiri dengan Docker
 

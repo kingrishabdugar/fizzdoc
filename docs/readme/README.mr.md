@@ -50,12 +50,12 @@
 <h3 align="center">मोफत, खाजगी PDF, फोटो, ऑडिओ आणि Office टूल्स, जे तुमच्या फाइल्स कधीच पाहत नाहीत.</h3>
 
 <p align="center">
-  96 टूल्स जे <strong>100% तुमच्या ब्राउझरमध्ये</strong> चालतात. अपलोड नाही. साइन-अप नाही. वॉटरमार्क नाही. मर्यादा नाही. कायम मोफत.
+  100 टूल्स जे <strong>100% तुमच्या ब्राउझरमध्ये</strong> चालतात. अपलोड नाही. साइन-अप नाही. वॉटरमार्क नाही. मर्यादा नाही. कायम मोफत.
 </p>
 
 <p align="center">
   <a href="https://fizzdoc.com/mr/"><strong>Fizzdoc उघडा →</strong></a> &nbsp;·&nbsp;
-  <a href="../../README.md#all-96-tools"><strong>सर्व टूल्स (English)</strong></a> &nbsp;·&nbsp;
+  <a href="../../README.md#all-tools"><strong>सर्व टूल्स (English)</strong></a> &nbsp;·&nbsp;
   <a href="#docker-वर-सेल्फ-होस्ट">सेल्फ-होस्ट</a>
 </p>
 
@@ -84,7 +84,7 @@
 - **ऑडिओ आणि व्हिडिओ:** दर्जा न घालवता MP3/M4A कापणे आणि जोडणे, ऑडिओ टू टेक्स्ट आणि सबटायटल, व्हिडिओ एडिटर, व्हिडिओ कॉम्प्रेस आणि मर्ज, व्हिडिओमध्ये संगीत किंवा मजकूर जोडणे
 - **आणखी:** QR कोड जनरेटर (UPI, Wi-Fi, WhatsApp, vCard) आणि स्कॅनर, डायग्रामसह Markdown नोटपॅड
 
-सर्व टूल्स [English README](../../README.md#all-96-tools) मध्ये किंवा [fizzdoc.com](https://fizzdoc.com/mr/) वर पहा.
+सर्व टूल्स [English README](../../README.md#all-tools) मध्ये किंवा [fizzdoc.com](https://fizzdoc.com/mr/) वर पहा.
 
 ## Docker वर सेल्फ-होस्ट
 

@@ -50,12 +50,12 @@
 <h3 align="center">Strumenti gratuiti e privati per PDF, foto, audio e Office che non vedono mai i tuoi file.</h3>
 
 <p align="center">
-  96 strumenti che funzionano <strong>al 100% nel tuo browser</strong>. Nessun upload. Nessuna registrazione. Nessuna filigrana. Nessun limite. Gratis per sempre.
+  100 strumenti che funzionano <strong>al 100% nel tuo browser</strong>. Nessun upload. Nessuna registrazione. Nessuna filigrana. Nessun limite. Gratis per sempre.
 </p>
 
 <p align="center">
   <a href="https://fizzdoc.com/it/"><strong>Apri Fizzdoc →</strong></a> &nbsp;·&nbsp;
-  <a href="../../README.md#all-96-tools"><strong>Tutti gli strumenti (English)</strong></a> &nbsp;·&nbsp;
+  <a href="../../README.md#all-tools"><strong>Tutti gli strumenti (English)</strong></a> &nbsp;·&nbsp;
   <a href="#self-hosting-con-docker">Self-hosting</a>
 </p>
 
@@ -84,7 +84,7 @@ La maggior parte degli strumenti gratuiti online ti chiede di caricare il tuo co
 - **Audio e video:** tagliare e unire MP3/M4A senza perdere qualità, da audio a testo e sottotitoli, editor video, comprimere e unire video, aggiungere musica o testo a un video
 - **Altro:** generatore di QR code (UPI, Wi-Fi, WhatsApp, vCard) e lettore, blocco note Markdown con diagrammi
 
-Trovi tutti gli strumenti nel [README in inglese](../../README.md#all-96-tools) o su [fizzdoc.com](https://fizzdoc.com/it/).
+Trovi tutti gli strumenti nel [README in inglese](../../README.md#all-tools) o su [fizzdoc.com](https://fizzdoc.com/it/).
 
 ## Self-hosting con Docker
 

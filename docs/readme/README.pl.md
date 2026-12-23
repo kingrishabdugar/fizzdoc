@@ -50,12 +50,12 @@
 <h3 align="center">Darmowe, prywatne narzędzia do PDF, zdjęć, audio i Office, które nie widzą Twoich plików.</h3>
 
 <p align="center">
-  96 narzędzi, które działają <strong>w 100% w Twojej przeglądarce</strong>. Bez wysyłania plików. Bez rejestracji. Bez znaku wodnego. Bez limitów. Darmowe na zawsze.
+  100 narzędzi, które działają <strong>w 100% w Twojej przeglądarce</strong>. Bez wysyłania plików. Bez rejestracji. Bez znaku wodnego. Bez limitów. Darmowe na zawsze.
 </p>
 
 <p align="center">
   <a href="https://fizzdoc.com/pl/"><strong>Otwórz Fizzdoc →</strong></a> &nbsp;·&nbsp;
-  <a href="../../README.md#all-96-tools"><strong>Wszystkie narzędzia (English)</strong></a> &nbsp;·&nbsp;
+  <a href="../../README.md#all-tools"><strong>Wszystkie narzędzia (English)</strong></a> &nbsp;·&nbsp;
   <a href="#docker-własny-hosting">Własny hosting</a>
 </p>
 
@@ -84,7 +84,7 @@ Większość darmowych narzędzi do plików online każe wysłać umowę, pasek 
 - **Audio i wideo:** przycinanie i łączenie MP3/M4A bez utraty jakości, mowa na tekst i napisy, edytor wideo, kompresja i łączenie filmów, dodawanie muzyki lub tekstu do filmu
 - **Więcej:** generator kodów QR (UPI, Wi-Fi, WhatsApp, vCard) i czytnik, notatnik Markdown z diagramami
 
-Wszystkie narzędzia znajdziesz w [angielskim README](../../README.md#all-96-tools) lub na [fizzdoc.com](https://fizzdoc.com/pl/).
+Wszystkie narzędzia znajdziesz w [angielskim README](../../README.md#all-tools) lub na [fizzdoc.com](https://fizzdoc.com/pl/).
 
 ## Docker: własny hosting
 

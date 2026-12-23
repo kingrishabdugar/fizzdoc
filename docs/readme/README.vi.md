@@ -50,12 +50,12 @@
 <h3 align="center">Công cụ PDF, ảnh, âm thanh và Office miễn phí, riêng tư, không bao giờ thấy tệp của bạn.</h3>
 
 <p align="center">
-  96 công cụ chạy <strong>100% trong trình duyệt của bạn</strong>. Không tải lên. Không cần đăng ký. Không watermark. Không giới hạn. Miễn phí mãi mãi.
+  100 công cụ chạy <strong>100% trong trình duyệt của bạn</strong>. Không tải lên. Không cần đăng ký. Không watermark. Không giới hạn. Miễn phí mãi mãi.
 </p>
 
 <p align="center">
   <a href="https://fizzdoc.com/vi/"><strong>Mở Fizzdoc →</strong></a> &nbsp;·&nbsp;
-  <a href="../../README.md#all-96-tools"><strong>Tất cả công cụ (English)</strong></a> &nbsp;·&nbsp;
+  <a href="../../README.md#all-tools"><strong>Tất cả công cụ (English)</strong></a> &nbsp;·&nbsp;
   <a href="#tự-lưu-trữ-bằng-docker">Tự lưu trữ</a>
 </p>
 
@@ -84,7 +84,7 @@ Hầu hết công cụ tệp trực tuyến miễn phí bắt bạn tải hợp 
 - **Âm thanh và video:** cắt và ghép MP3/M4A không mất chất lượng, âm thanh sang văn bản và phụ đề, chỉnh sửa video, nén và ghép video, thêm nhạc hoặc chữ vào video
 - **Thêm nữa:** tạo mã QR (UPI, Wi-Fi, WhatsApp, vCard) và quét mã, sổ ghi chú Markdown có sơ đồ
 
-Xem tất cả công cụ trong [README tiếng Anh](../../README.md#all-96-tools) hoặc trên [fizzdoc.com](https://fizzdoc.com/vi/).
+Xem tất cả công cụ trong [README tiếng Anh](../../README.md#all-tools) hoặc trên [fizzdoc.com](https://fizzdoc.com/vi/).
 
 ## Tự lưu trữ bằng Docker
 

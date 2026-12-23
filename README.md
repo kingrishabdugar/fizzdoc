@@ -30,7 +30,7 @@
 <h3 align="center">Free, private PDF, photo, audio and Office tools that never see your files.</h3>
 
 <p align="center">
-  97 tools to compress, convert, edit, redact, merge, split, OCR and transcribe PDFs, photos, Office files, audio and video. They run entirely in your browser, so your files never leave your device.<br>
+  100 tools to compress, convert, edit, redact, merge, split, OCR and transcribe PDFs, photos, Office files, audio and video. They run entirely in your browser, so your files never leave your device.<br>
   <strong>No upload, no sign-up, no watermark, no limits. 19 languages.</strong>
 </p>
 
@@ -38,7 +38,7 @@
 
 <p align="center">
   <a href="https://fizzdoc.com"><strong>Open Fizzdoc →</strong></a> &nbsp;·&nbsp;
-  <a href="#all-96-tools"><strong>All tools</strong></a> &nbsp;·&nbsp;
+  <a href="#all-tools"><strong>All tools</strong></a> &nbsp;·&nbsp;
   <a href="#how-it-works"><strong>How it works</strong></a> &nbsp;·&nbsp;
   <a href="CONTRIBUTING.md"><strong>Contribute</strong></a>
 </p>
@@ -74,7 +74,7 @@ Most free online file tools ask you to upload your contract, payslip, bank state
 | What you get | |
 |---|---|
 | **Your file stays on your device** | No upload endpoint exists, and the CSP blocks connections to any other site |
-| **97 tools in one place** | PDF, Word, Excel, PowerPoint, images, audio, video, JSON and Mermaid |
+| **100 tools in one place** | PDF, Word, Excel, PowerPoint, images, audio, video, JSON and Mermaid |
 | **Edit PDF text in its own font** | Changed lines are rewritten inside the PDF with its embedded font, size and colour |
 | **Speech to text on the device** | Whisper runs in the browser: TXT, SRT or VTT, offline after a one-time download |
 | **Free forever** | No account, no daily limits, no watermark, no premium tier |
@@ -147,7 +147,7 @@ Most free online file tools ask you to upload your contract, payslip, bank state
 | Export a **Mermaid diagram as PNG or SVG** for slides, docs or a README | [Mermaid to PNG](https://fizzdoc.com/mermaid-to-png/) · [Mermaid to SVG](https://fizzdoc.com/mermaid-to-svg/) |
 | **Remove hidden author and company names** before sharing an Office file or PDF | [Word](https://fizzdoc.com/remove-word-metadata/) · [Excel](https://fizzdoc.com/remove-excel-metadata/) · [PowerPoint](https://fizzdoc.com/remove-powerpoint-metadata/) · [PDF](https://fizzdoc.com/remove-pdf-metadata/) |
 
-## All 97 tools
+## All tools
 
 | Format | Tools |
 |---|---|
@@ -285,7 +285,7 @@ It works in any modern browser on phones, tablets and desktops. Open a tool once
 <details>
 <summary><strong>What doesn't it do (yet)?</strong></summary>
 
-OCR is English-only for now, speech to text works best on clear English, audio tools handle MP3 and M4A only, and PowerPoint → PDF and legacy .doc/.xls/.ppt aren't supported. Edit PDF can only use letters the PDF's font already contains; other lines are covered and redrawn in a standard font, so to hide text for good use [Redact PDF](https://fizzdoc.com/redact-pdf/). See the roadmap below.
+OCR is English-only for now, speech to text works best on clear English, audio is cut and joined without re-encoding only for MP3 and M4A (Convert Audio turns WAV, OPUS, OGG, WebM and FLAC into MP3 or M4A), and PowerPoint → PDF and legacy .doc/.xls/.ppt aren't supported. Edit PDF can only use letters the PDF's font already contains; other lines are covered and redrawn in a standard font, so to hide text for good use [Redact PDF](https://fizzdoc.com/redact-pdf/). See the roadmap below.
 </details>
 
 ## Self-host in 30 seconds

@@ -50,12 +50,12 @@
 <h3 align="center">Gratis en privé PDF-, foto-, audio- en Office-tools die je bestanden nooit zien.</h3>
 
 <p align="center">
-  96 tools die <strong>voor 100% in je browser</strong> draaien. Geen uploads. Geen aanmelding. Geen watermerk. Geen limieten. Voor altijd gratis.
+  100 tools die <strong>voor 100% in je browser</strong> draaien. Geen uploads. Geen aanmelding. Geen watermerk. Geen limieten. Voor altijd gratis.
 </p>
 
 <p align="center">
   <a href="https://fizzdoc.com/nl/"><strong>Fizzdoc openen →</strong></a> &nbsp;·&nbsp;
-  <a href="../../README.md#all-96-tools"><strong>Alle tools (English)</strong></a> &nbsp;·&nbsp;
+  <a href="../../README.md#all-tools"><strong>Alle tools (English)</strong></a> &nbsp;·&nbsp;
   <a href="#zelf-hosten-met-docker">Zelf hosten</a>
 </p>
 
@@ -84,7 +84,7 @@ De meeste gratis online bestandstools laten je je contract, loonstrook, bankafsc
 - **Audio en video:** MP3/M4A knippen en samenvoegen zonder kwaliteitsverlies, spraak naar tekst en ondertitels, video-editor, video's comprimeren en samenvoegen, muziek of tekst aan een video toevoegen
 - **Meer:** QR-codegenerator (UPI, Wi-Fi, WhatsApp, vCard) en scanner, Markdown-notitieblok met diagrammen
 
-Bekijk alle tools in de [Engelse README](../../README.md#all-96-tools) of op [fizzdoc.com](https://fizzdoc.com/nl/).
+Bekijk alle tools in de [Engelse README](../../README.md#all-tools) of op [fizzdoc.com](https://fizzdoc.com/nl/).
 
 ## Zelf hosten met Docker
 
