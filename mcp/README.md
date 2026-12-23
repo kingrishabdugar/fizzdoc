@@ -113,6 +113,27 @@ npm run build:mcp
 
 Then use `node /path/to/fizzdoc/mcp/dist/server.js` as the command in any of the setups above.
 
+### Docker
+
+```sh
+git clone https://github.com/kingrishabdugar/fizzdoc.git
+cd fizzdoc
+docker build -f mcp/Dockerfile -t fizzdoc-mcp .
+```
+
+Then use this as the command. The server sees only the folder you mount, and has no network:
+
+```json
+{
+  "mcpServers": {
+    "fizzdoc": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "--network", "none", "-v", "/path/to/folder:/path/to/folder", "fizzdoc-mcp"]
+    }
+  }
+}
+```
+
 ### Agent skill
 
 The [Fizzdoc skill](../skills/fizzdoc/SKILL.md) helps an agent pick the right tool and point to fizzdoc.com for the rest. Install it with `npx skills add kingrishabdugar/fizzdoc`, or copy `skills/fizzdoc` into your agent's skills folder.

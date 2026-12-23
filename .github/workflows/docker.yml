@@ -46,3 +46,19 @@ jobs:
           curl -fsS -o /dev/null http://localhost:8080/merge-pdf/
           curl -fsSI http://localhost:8080/ | grep -qi "x-content-type-options: nosniff"
           test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/nope/)" = 404
+
+  # The MCP server's image (mcp/Dockerfile): built and tried on PRs only; Docker's MCP catalog builds its own.
+  mcp:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -f mcp/Dockerfile -t fizzdoc-mcp:test .
+      # Lists the tools, then merges two PDFs in a mounted folder with the network off.
+      - run: |
+          mkdir /tmp/work && cp tests/fixtures/links.pdf tests/fixtures/mixed.pdf /tmp/work/
+          { cat tests/fixtures/mcp-smoke.jsonl; sleep 10; } |
+            docker run -i --rm --network none -v /tmp/work:/tmp/work fizzdoc-mcp:test > /tmp/out.jsonl
+          jq -se 'any(.[]; .id == 2 and (.result.tools | length) > 20)' /tmp/out.jsonl
+          jq -se 'any(.[]; .id == 3 and (.result.isError | not))' /tmp/out.jsonl
+          ls -l /tmp/work && test "$(ls /tmp/work/*.pdf | wc -l)" = 3
