@@ -106,6 +106,7 @@ const ICON_PATHS: Record<ToolOp, string> = {
   'compress-pdf': SHRINK,
   'office-compress': SHRINK,
   'audio-split': '<path d="M3 12h2M7 8v8M11 5v14M15 9v6"/><path d="m18 8 3 8M21 8l-3 8"/>',
+  'audio-convert': CONVERT,
   'audio-merge': '<path d="M3 12h2M7 9v6M11 6v12"/><path d="M14 12h7M18 9l3 3-3 3"/>',
   transcribe: '<path d="M3 11v2M6.5 8v8M10 10v4"/><path d="M14 7h7M14 12h7M14 17h4"/>',
   'video-quick': '<rect x="2" y="5" width="15" height="14" rx="2"/><path d="m17 9 5-3v12l-5-3z"/>',
@@ -242,6 +243,7 @@ const OP_ENGINES: Partial<Record<ToolOp, Engine[]>> = {
   view: ['pdf.js', 'fflate'],
   'audio-split': ['Web Audio', 'fflate'],
   'audio-merge': ['Web Audio', 'fflate'],
+  'audio-convert': ['Mediabunny'],
   'video-quick': ['Mediabunny'],
   'video-merge': ['Mediabunny'],
   'video-timeline': ['Mediabunny'],
@@ -378,6 +380,9 @@ function optionsHtml(c: Copy, tool: Tool) {
     <label>${esc(c.t('ws.pngSize'))}<select name="scale">${option('1', '1×')}${option('2', '2×', true)}${option('4', '4×')}</select></label>
     <label>${esc(c.t('ws.theme'))}<select name="theme">${(['default', 'neutral', 'dark', 'forest'] as const).map((th) => option(th, c.t(`ws.theme${th[0].toUpperCase()}${th.slice(1)}` as UiKey))).join('')}</select></label>
     <label class="check"><input name="transparent" type="checkbox"> ${esc(c.t('ws.transparent'))}</label>`;
+  if (tool.op === 'audio-convert')
+    return `<label>${esc(c.t('ws.saveAs'))}<select name="format">${option('m4a', c.t('ws.fmtM4a'))}</select></label>
+    <label>${esc(c.t('ws.quality'))}<select name="bitrate">${option('96000', '96 kbps')}${option('128000', '128 kbps')}${option('192000', '192 kbps', true)}${option('256000', '256 kbps')}</select></label>`;
   if (tool.op === 'transcribe')
     return `<label>${esc(c.t('ws.spokenLanguage'))}<select name="language">${option('', c.t('ws.langAuto'))}${SPEECH_LANGUAGES.map(([value, label]) => option(value, label)).join('')}</select></label>
     <label>${esc(c.t('ws.saveAs'))}<select name="format">${option('txt', c.t('ws.fmtTxt'))}${option('srt', c.t('ws.fmtSrt'), tool.preset?.format === 'srt')}${option('vtt', c.t('ws.fmtVtt'))}</select></label>

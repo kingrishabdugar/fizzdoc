@@ -43,6 +43,7 @@ export type ToolOp =
   | 'stamp-image'
   | 'audio-split'
   | 'audio-merge'
+  | 'audio-convert'
   | 'transcribe'
   | 'exif'
   | 'redact-image'
@@ -540,6 +541,37 @@ export const TOOLS: Tool[] = [
       PRIVACY_FAQ[1],
     ],
     input: { accept: '.mp3,.m4a,audio/mpeg,audio/mp4,audio/x-m4a,audio/aac', multiple: true },
+  },
+  {
+    op: 'audio-convert',
+    format: 'audio',
+    slug: 'convert-audio',
+    name: 'Convert Audio',
+    summary: 'Turn WAV, OPUS, OGG, WebM or FLAC into a small M4A that plays everywhere.',
+    action: 'Convert audio',
+    title: 'Convert Audio to M4A Free — WAV, OPUS, OGG, No Upload | Fizzdoc',
+    description:
+      'Convert WAV, WhatsApp OPUS voice notes, OGG, WebM or FLAC to M4A. Listen first. No upload. Free.',
+    h1: 'Convert audio to M4A in your browser',
+    lede: 'Turn a WAV recording, a WhatsApp voice note or a FLAC file into a small M4A that plays everywhere. Your recording is converted on your device, never uploaded.',
+    steps: [
+      'Add one audio file: WAV, OPUS, OGG, WebM, FLAC, AAC, MP3 or M4A.',
+      'Pick a quality. 192 kbps sounds clear for voice and music.',
+      'Click “Convert audio”, listen to the result and download it.',
+    ],
+    faq: [
+      PRIVACY_FAQ[0],
+      [
+        'Why does it say my browser cannot make M4A?',
+        'Making M4A needs an AAC encoder in the browser. Chrome, Edge and Safari have one; some other browsers do not. Open this page in one of those and the same file will convert.',
+      ],
+      [
+        'Will converting lower the sound quality?',
+        'M4A is a compressed format, so a WAV or FLAC file loses a little detail that most ears cannot hear at 192 kbps. Converting an MP3 or OPUS file again cannot add quality back.',
+      ],
+      PRIVACY_FAQ[1],
+    ],
+    input: { accept: 'audio/*,.wav,.opus,.ogg,.oga,.webm,.flac,.aac,.mp3,.m4a' },
   },
   {
     op: 'transcribe',
@@ -3102,6 +3134,13 @@ const KEYWORDS: Record<string, string[]> = {
     'record narration over mp4 no upload',
     'chipmunk deep robot voice video free',
     'dub video locally no watermark',
+  ],
+  'convert-audio': [
+    'convert whatsapp audio to m4a',
+    'wav to m4a free',
+    'opus to m4a no upload',
+    'ogg to m4a converter',
+    'flac to m4a browser',
   ],
 };
 for (const tool of TOOLS) tool.keywords = KEYWORDS[tool.slug];
