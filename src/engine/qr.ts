@@ -141,8 +141,8 @@ export function contrast(a: string, b: string): number {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-/** The code as an SVG document. Units are modules; the caller sets the pixel size. */
-export function svg(text: string, style: Style): { svg: string; width: number; height: number } {
+/** Where everything goes, in modules: shared by the SVG and the vector PDF so they always match. */
+function layout(text: string, style: Style) {
   // A logo hides some modules, so it needs the strongest error correction.
   const qr = encode(text, { ecc: style.logo ? 'H' : style.ecc, border: 0 });
   const size = qr.size;
@@ -180,14 +180,34 @@ export function svg(text: string, style: Style): { svg: string; width: number; h
         'z';
     }
 
+  // The frame: a label under the code, or a border around it with the label at the bottom.
   const m = style.margin;
-  const frameR = EYE_RADIUS[style.eyeFrame] * 6;
-  const ballR = EYE_RADIUS[style.eyeBall] * 3;
-  const eyes = [
-    [0, 0],
-    [size - 7, 0],
-    [0, size - 7],
-  ]
+  const box = style.frame === 'box';
+  const pad = box ? 1.5 : 0;
+  const label = style.frame !== 'none' && style.frameText.trim() ? size * 0.16 : 0;
+  const outer = size + 2 * m + 2 * pad;
+  return {
+    size,
+    dots,
+    eyes: [[0, 0], [size - 7, 0], [0, size - 7]],
+    frameR: EYE_RADIUS[style.eyeFrame] * 6,
+    ballR: EYE_RADIUS[style.eyeBall] * 3,
+    logoAt,
+    logoSide,
+    m,
+    box,
+    pad,
+    label,
+    outer,
+    height: outer + (label ? label + (box ? 0 : 1) : 0),
+    textColor: contrast(style.frameColor, '#ffffff') >= 3 ? '#ffffff' : '#000000',
+  };
+}
+
+/** The code as an SVG document. Units are modules; the caller sets the pixel size. */
+export function svg(text: string, style: Style): { svg: string; width: number; height: number } {
+  const { size, dots, eyes, frameR, ballR, logoAt, logoSide, m, box, pad, label, outer, height, textColor } = layout(text, style);
+  const eyeMarks = eyes
     .map(
       ([x, y]) =>
         `<rect x="${x + 0.5}" y="${y + 0.5}" width="6" height="6" rx="${frameR}" fill="none" stroke="${style.eyeColor}" stroke-width="1"/>` +
@@ -205,22 +225,13 @@ export function svg(text: string, style: Style): { svg: string; width: number; h
   const logo = style.logo
     ? `<image href="${xml(style.logo)}" x="${n(logoAt + 0.15)}" y="${n(logoAt + 0.15)}" width="${n(logoSide - 0.3)}" height="${n(logoSide - 0.3)}" preserveAspectRatio="xMidYMid meet"/>`
     : '';
-
-  // The frame: a label under the code, or a border around it with the label at the bottom.
-  const width = size + 2 * m;
-  const box = style.frame === 'box';
-  const pad = box ? 1.5 : 0;
-  const label = style.frame !== 'none' && style.frameText.trim() ? size * 0.16 : 0;
-  const outer = width + 2 * pad;
-  const height = outer + (label ? label + (box ? 0 : 1) : 0);
-  const textSize = label * 0.55;
   const frame =
     style.frame === 'none'
       ? ''
       : (box ? `<rect x="0.5" y="0.5" width="${n(outer - 1)}" height="${n(height - 1)}" rx="2" fill="none" stroke="${style.frameColor}" stroke-width="1"/>` : '') +
         (label
           ? `<rect x="${box ? 0 : m}" y="${n(height - label)}" width="${n(box ? outer : size)}" height="${n(label)}" rx="${box ? 0 : 1}" fill="${style.frameColor}"/>` +
-            `<text x="${n(outer / 2)}" y="${n(height - label / 2)}" fill="${contrast(style.frameColor, '#ffffff') >= 3 ? '#ffffff' : '#000000'}" font-family="system-ui, sans-serif" font-weight="700" font-size="${n(textSize)}" text-anchor="middle" dominant-baseline="central">${xml(style.frameText.trim())}</text>`
+            `<text x="${n(outer / 2)}" y="${n(height - label / 2)}" fill="${textColor}" font-family="system-ui, sans-serif" font-weight="700" font-size="${n(label * 0.55)}" text-anchor="middle" dominant-baseline="central">${xml(style.frameText.trim())}</text>`
           : '');
   // A background picture shows through a light veil, so dark dots on it keep enough contrast.
   const background =
@@ -237,7 +248,64 @@ export function svg(text: string, style: Style): { svg: string; width: number; h
       (gradient ? `<defs>${gradient}</defs>` : '') +
       background +
       frame +
-      `<g transform="translate(${n(m + pad)} ${n(m + pad)})"><path d="${dots}" fill="${fill}"/>${eyes}${logo}</g>` +
+      `<g transform="translate(${n(m + pad)} ${n(m + pad)})"><path d="${dots}" fill="${fill}"/>${eyeMarks}${logo}</g>` +
       '</svg>',
   };
+}
+
+/** A rounded rectangle as an SVG path. */
+const roundRect = (x: number, y: number, w: number, h: number, r: number) =>
+  r
+    ? `M${x + r} ${y}H${x + w - r}a${r} ${r} 0 0 1 ${r} ${r}V${y + h - r}a${r} ${r} 0 0 1 -${r} ${r}H${x + r}a${r} ${r} 0 0 1 -${r} -${r}V${y + r}a${r} ${r} 0 0 1 ${r} -${r}z`
+    : `M${x} ${y}H${x + w}V${y + h}H${x}z`;
+
+/**
+ * The code as a one-page PDF drawn with real vector shapes, so it stays sharp at any print size;
+ * `width` is in points. Null for what a PDF page can't draw the same way (a colour gradient, a
+ * background picture, or label text outside the standard PDF fonts): use a high-resolution image then.
+ */
+export async function pdf(text: string, style: Style, width: number): Promise<Uint8Array | null> {
+  const { PDFDocument, StandardFonts, rgb } = await import('pdf-lib');
+  const caption = style.frameText.trim();
+  if (style.gradient !== 'none' || style.image || (style.frame !== 'none' && caption.replace(/[\x20-\x7e\xa0-\xff]/g, ''))) return null;
+  const { dots, eyes, frameR, ballR, logoAt, logoSide, m, box, pad, label, outer, height, textColor } = layout(text, style);
+  const k = width / outer;
+  const doc = await PDFDocument.create();
+  const page = doc.addPage([width, height * k]);
+  const colour = (hex: string) => rgb(...([1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255) as [number, number, number]));
+  // drawSvgPath takes SVG coordinates (y down) from a top-left origin, scaled from modules to points.
+  const draw = (d: string, at: number, fill?: string, stroke?: string) =>
+    page.drawSvgPath(d, { x: at * k, y: page.getHeight() - at * k, scale: k, color: fill ? colour(fill) : undefined, borderColor: stroke ? colour(stroke) : undefined, borderWidth: stroke ? 1 : undefined });
+
+  if (style.background) draw(roundRect(0, 0, outer, height, box ? 2 : 0), 0, style.background);
+  if (box) draw(roundRect(0.5, 0.5, outer - 1, height - 1, 2), 0, undefined, style.frameColor);
+  if (label) {
+    draw(roundRect(box ? 0 : m, height - label, box ? outer : outer - 2 * m, label, box ? 0 : 1), 0, style.frameColor);
+    const font = await doc.embedFont(StandardFonts.HelveticaBold);
+    const size = label * 0.55 * k;
+    page.drawText(caption, {
+      x: (outer * k - font.widthOfTextAtSize(caption, size)) / 2,
+      y: (label / 2) * k - font.heightAtSize(size, { descender: false }) / 2,
+      size,
+      font,
+      color: colour(textColor),
+    });
+  }
+  const at = m + pad;
+  draw(dots, at, style.color);
+  for (const [x, y] of eyes) {
+    draw(roundRect(x + 0.5, y + 0.5, 6, 6, frameR), at, undefined, style.eyeColor);
+    draw(roundRect(x + 2, y + 2, 3, 3, ballR), at, style.eyeColor);
+  }
+  if (style.logo) {
+    const bytes = Uint8Array.from(atob(style.logo.slice(style.logo.indexOf(',') + 1)), (c) => c.charCodeAt(0));
+    const image = style.logo.startsWith('data:image/png') ? await doc.embedPng(bytes) : await doc.embedJpg(bytes);
+    // preserveAspectRatio="xMidYMid meet", as in the SVG.
+    const room = logoSide - 0.3;
+    const fit = Math.min(room / image.width, room / image.height);
+    const [w, h] = [image.width * fit, image.height * fit];
+    const [x, y] = [at + logoAt + 0.15 + (room - w) / 2, at + logoAt + 0.15 + (room - h) / 2];
+    page.drawImage(image, { x: x * k, y: page.getHeight() - (y + h) * k, width: w * k, height: h * k });
+  }
+  return doc.save();
 }
