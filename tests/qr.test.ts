@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_STYLE, contrast, payload, svg } from '../src/engine/qr';
+import { DEFAULT_STYLE, contrast, payload, pdf, svg } from '../src/engine/qr';
 import { linkWarnings, wifiFields } from '../src/tools/qr-scan';
 
 describe('QR payloads', () => {
@@ -79,5 +79,30 @@ describe('QR scanning', () => {
     expect(linkWarnings('http://xn--fizzdc-8va.com/')).toHaveLength(2); // not encrypted, look-alike letters
     expect(linkWarnings('https://paytm.com@203.0.113.9/login')).toHaveLength(2); // @ trick, bare number address
     expect(linkWarnings('https://bit.ly/abc')).toHaveLength(1);
+  });
+});
+
+describe('vector PDF', () => {
+  const url = 'https://fizzdoc.com';
+  it('draws the code as shapes at the requested width, with the logo as the only image', async () => {
+    const { PDFDict, PDFDocument, PDFName } = await import('pdf-lib');
+    const images = async (bytes: Uint8Array) => {
+      const page = (await PDFDocument.load(bytes)).getPage(0);
+      const xobjects = page.node.Resources()?.lookupMaybe(PDFName.of('XObject'), PDFDict);
+      return { size: [Math.round(page.getWidth()), Math.round(page.getHeight())], images: xobjects?.keys().length ?? 0 };
+    };
+    const plain = (await pdf(url, DEFAULT_STYLE, 200))!;
+    expect(await images(plain)).toEqual({ size: [200, 200], images: 0 });
+    expect(new TextDecoder().decode(plain)).not.toContain('/Subtype /Image');
+    const framed = await images((await pdf(url, { ...DEFAULT_STYLE, frame: 'label', frameText: 'SCAN ME' }, 200))!);
+    expect(framed.size[1]).toBeGreaterThan(200);
+    const png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+    expect((await images((await pdf(url, { ...DEFAULT_STYLE, logo: png }, 200))!)).images).toBe(1);
+  });
+
+  it('leaves what a PDF page cannot draw the same way to the image fallback', async () => {
+    expect(await pdf(url, { ...DEFAULT_STYLE, gradient: 'linear' }, 200)).toBeNull();
+    expect(await pdf(url, { ...DEFAULT_STYLE, image: 'data:image/jpeg;base64,' }, 200)).toBeNull();
+    expect(await pdf(url, { ...DEFAULT_STYLE, frame: 'label', frameText: 'स्कैन करें' }, 200)).toBeNull();
   });
 });

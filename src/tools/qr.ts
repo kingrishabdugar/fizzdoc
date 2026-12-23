@@ -1,6 +1,6 @@
 // QR Code Generator: type what the code should hold, style it, download it. The preview and every
 // download come from the same SVG (engine/qr.ts), and nothing leaves the device, logos included.
-import { DEFAULT_STYLE, contrast, payload, svg, type Dots, type Eye, type Fields, type Kind, type Style } from '../engine/qr';
+import { DEFAULT_STYLE, contrast, payload, pdf, svg, type Dots, type Eye, type Fields, type Kind, type Style } from '../engine/qr';
 import { t, type UiKey } from '../i18n';
 import './qr.css';
 
@@ -358,7 +358,7 @@ export function openQr(root: HTMLElement, preset: Record<string, string> = {}) {
   actions.append(download, copy, share);
   side.append(preview, check, warn, exportRow, actions);
 
-  let current: ReturnType<typeof svg> | undefined;
+  let current: (ReturnType<typeof svg> & { text: string; style: Style }) | undefined;
   function update() {
     for (const p of [dots, eyeFrame, eyeBall]) p.sync();
     for (const c of [color, color2, eyeColor, background, frameColor]) c.sync();
@@ -385,7 +385,7 @@ export function openQr(root: HTMLElement, preset: Record<string, string> = {}) {
       preview.setAttribute('aria-label', t('qr.empty'));
     } else
       try {
-        current = svg(text, style);
+        current = { ...svg(text, style), text, style: { ...style } };
         preview.innerHTML = current.svg;
         preview.setAttribute('aria-label', t('qr.previewOf', { text: text.length > 80 ? `${text.slice(0, 80)}…` : text }));
       } catch {
@@ -433,14 +433,19 @@ export function openQr(root: HTMLElement, preset: Record<string, string> = {}) {
     const base = (name.value.trim() || 'qr-code').replace(/[\\/:*?"<>|]+/g, '-');
     if (as === 'svg') return new File([code.svg], `${base}.svg`, { type: 'image/svg+xml' });
     if (as === 'pdf') {
-      // Printed at 300 dpi: 1024 px is about 87 mm wide.
-      const { PDFDocument } = await import('pdf-lib');
-      const pdf = await PDFDocument.create();
-      const png = await pdf.embedPng(await (await raster(code, px, 'image/png', false)).arrayBuffer());
+      // The page is the chosen size at 300 dpi (1024 px is about 87 mm wide). The code is drawn as vector
+      // shapes, sharp at any print size; a gradient, background picture or non-Latin label is a 300 dpi image.
       const width = (px / 300) * 72;
-      const height = (width * code.height) / code.width;
-      pdf.addPage([width, height]).drawImage(png, { x: 0, y: 0, width, height });
-      return new File([(await pdf.save()) as Uint8Array<ArrayBuffer>], `${base}.pdf`, { type: 'application/pdf' });
+      let bytes = await pdf(code.text, code.style, width);
+      if (!bytes) {
+        const { PDFDocument } = await import('pdf-lib');
+        const doc = await PDFDocument.create();
+        const png = await doc.embedPng(await (await raster(code, px, 'image/png', false)).arrayBuffer());
+        const height = (width * code.height) / code.width;
+        doc.addPage([width, height]).drawImage(png, { x: 0, y: 0, width, height });
+        bytes = await doc.save();
+      }
+      return new File([bytes as Uint8Array<ArrayBuffer>], `${base}.pdf`, { type: 'application/pdf' });
     }
     const type = `image/${as === 'jpg' ? 'jpeg' : as}`;
     return new File([await raster(code, px, type, as === 'jpg')], `${base}.${as}`, { type });
