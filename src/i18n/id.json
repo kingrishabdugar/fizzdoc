@@ -389,11 +389,12 @@
     "footer.compare": "Alternatif untuk alat yang sudah dikenal",
     "footer.privacy": "Privasi",
     "format.audio": "Audio",
-    "ws.chooseAudio": "Pilih file MP3 atau M4A",
-    "ws.chooseAudios": "Pilih file MP3 atau M4A",
-    "error.AUDIO_UNSUPPORTED": "File ini tidak dapat dibaca sebagai audio MP3 atau M4A. Format lain seperti WAV, OPUS, dan WebM sedang direncanakan.",
-    "error.AUDIO_MIXED": "Gabungkan file dari satu jenis dalam satu waktu: semua MP3 atau semua M4A.",
+    "ws.chooseAudio": "Pilih file MP3, M4A, atau OPUS",
+    "ws.chooseAudios": "Pilih file MP3, M4A, atau OPUS",
+    "error.AUDIO_UNSUPPORTED": "File ini tidak dapat dibaca sebagai audio MP3, M4A, atau OPUS. Format lain seperti WAV dan WebM sedang direncanakan.",
+    "error.AUDIO_MIXED": "Gabungkan file dari satu jenis dalam satu waktu: semua MP3, semua M4A, atau semua OPUS.",
     "error.AUDIO_MISMATCH": "File-file ini memakai pengaturan audio yang berbeda (misalnya 44,1 kHz dan 48 kHz), sehingga belum bisa digabungkan tanpa re-encoding.",
+    "error.AUDIO_CHANNELS": "Sebagian file ini mono dan sebagian lainnya stereo, sehingga belum bisa digabungkan tanpa re-encoding.",
     "error.AUDIO_EMPTY": "Sisakan setidaknya satu bagian yang masih berisi audio.",
     "error.AUDIO_DECODE": "File ini tidak bisa dibaca sebagai audio. Coba WAV, OPUS, OGG, WebM, FLAC, AAC, MP3, atau M4A.",
     "error.AUDIO_AAC_UNSUPPORTED": "Browser Anda tidak bisa membuat audio M4A (AAC). Chrome, Edge, dan Safari bisa; coba salah satunya.",
@@ -3228,7 +3229,7 @@
       "h1": "Potong, pangkas, dan bagi audio di browser Anda",
       "lede": "Seret gagang pada gelombang suara atau ketik waktu yang tepat, dengarkan bagian yang dipilih, lalu simpan. Pemotongan dilakukan tanpa re-encoding, sehingga kualitas suara tetap sama persis.",
       "steps": [
-        "Tambahkan satu file MP3 atau M4A.",
+        "Tambahkan satu file MP3, M4A, atau OPUS.",
         "Pilih Pangkas untuk menyimpan satu bagian, atau Bagi untuk memotongnya menjadi beberapa bagian. Seret gagang atau ketik waktu seperti 1:30.5, lalu tekan Pratinjau untuk mendengarkan.",
         "Klik “Simpan Audio” dan unduh file Anda, atau semua bagian dalam satu ZIP."
       ],
@@ -3243,7 +3244,7 @@
         ],
         [
           "Format audio apa saja yang didukung?",
-          "MP3 dan M4A (termasuk memo suara iPhone dan sebagian besar file musik). WAV, OPUS, WebM, dan lainnya sedang direncanakan, dan bantuan di GitHub sangat diterima."
+          "MP3, M4A, dan OPUS (termasuk memo suara iPhone, pesan suara WhatsApp, dan sebagian besar file musik). File .ogg bisa dipakai jika audio di dalamnya Opus, bukan Vorbis. WAV, WebM, dan lainnya sedang direncanakan, dan bantuan di GitHub sangat diterima."
         ],
         [
           "Apakah Fizzdoc gratis?",
@@ -3267,7 +3268,7 @@
       "h1": "Gabungkan file audio menjadi satu",
       "lede": "Tambahkan file MP3 atau M4A Anda, urutkan, lalu gabungkan menjadi satu trek. Dengarkan hasilnya sebelum mengunduh; tidak ada yang di-encode ulang atau diunggah.",
       "steps": [
-        "Tambahkan dua atau lebih file MP3, atau dua atau lebih file M4A.",
+        "Tambahkan dua atau lebih file dengan jenis yang sama: semua MP3, semua M4A, atau semua OPUS.",
         "Urutkan dengan tombol ↑ dan ↓.",
         "Klik “Gabungkan Audio”, dengarkan hasilnya, lalu unduh."
       ],

@@ -389,11 +389,12 @@
     "footer.compare": "Alternatieven voor bekende tools",
     "footer.privacy": "Privacy",
     "format.audio": "Audio",
-    "ws.chooseAudio": "Kies een MP3- of M4A-bestand",
-    "ws.chooseAudios": "Kies MP3- of M4A-bestanden",
-    "error.AUDIO_UNSUPPORTED": "Dit bestand kon niet worden gelezen als MP3- of M4A-audio. Andere formaten zoals WAV, OPUS en WebM zijn gepland.",
-    "error.AUDIO_MIXED": "Voeg bestanden van één type per keer samen: allemaal MP3 of allemaal M4A.",
+    "ws.chooseAudio": "Kies een MP3-, M4A- of OPUS-bestand",
+    "ws.chooseAudios": "Kies MP3-, M4A- of OPUS-bestanden",
+    "error.AUDIO_UNSUPPORTED": "Dit bestand kon niet worden gelezen als MP3-, M4A- of OPUS-audio. Andere formaten zoals WAV en WebM zijn gepland.",
+    "error.AUDIO_MIXED": "Voeg bestanden van één type per keer samen: allemaal MP3, allemaal M4A of allemaal OPUS.",
     "error.AUDIO_MISMATCH": "Deze bestanden gebruiken verschillende audio-instellingen (bijvoorbeeld 44,1 kHz en 48 kHz), dus ze kunnen nog niet zonder her-encoding worden samengevoegd.",
+    "error.AUDIO_CHANNELS": "Sommige van deze bestanden zijn mono en andere stereo, dus ze kunnen nog niet zonder her-encoding worden samengevoegd.",
     "error.AUDIO_EMPTY": "Houd minstens één deel met wat audio erin over.",
     "error.AUDIO_DECODE": "Dit bestand kon niet als audio worden gelezen. Probeer WAV, OPUS, OGG, WebM, FLAC, AAC, MP3 of M4A.",
     "error.AUDIO_AAC_UNSUPPORTED": "Je browser kan geen M4A-audio (AAC) maken. Chrome, Edge en Safari kunnen dat wel; probeer een van die.",
@@ -3228,7 +3229,7 @@
       "h1": "Audio knippen, bijsnijden en splitsen in je browser",
       "lede": "Sleep de handvatten op de golfvorm of typ exacte tijden, luister naar wat je koos, en sla op. Knippen gebeurt zonder her-encoding, dus de geluidskwaliteit blijft precies hetzelfde.",
       "steps": [
-        "Voeg één MP3- of M4A-bestand toe.",
+        "Voeg één MP3-, M4A- of OPUS-bestand toe.",
         "Kies Bijsnijden om één deel te houden, of Splitsen om het in meerdere delen te knippen. Sleep de handvatten of typ tijden zoals 1:30.5, en druk op Preview om te luisteren.",
         "Klik op “Audio opslaan” en download je bestand, of alle delen in één ZIP."
       ],
@@ -3243,7 +3244,7 @@
         ],
         [
           "Welke audioformaten werken er?",
-          "MP3 en M4A (inclusief iPhone-spraakmemo's en de meeste muziekbestanden). WAV, OPUS, WebM en andere zijn gepland, en hulp is welkom op GitHub."
+          "MP3, M4A en OPUS (inclusief iPhone-spraakmemo's, WhatsApp-spraakberichten en de meeste muziekbestanden). Een .ogg-bestand werkt als het geluid erin Opus is, niet Vorbis. WAV, WebM en andere zijn gepland, en hulp is welkom op GitHub."
         ],
         [
           "Is Fizzdoc gratis?",
@@ -3267,7 +3268,7 @@
       "h1": "Audiobestanden samenvoegen tot één",
       "lede": "Voeg je MP3- of M4A-bestanden toe, zet ze in de juiste volgorde en voeg ze samen tot één track. Luister naar het resultaat voordat je downloadt; er wordt niets opnieuw gecodeerd of geüpload.",
       "steps": [
-        "Voeg twee of meer MP3-bestanden toe, of twee of meer M4A-bestanden.",
+        "Voeg twee of meer bestanden van hetzelfde type toe: allemaal MP3, allemaal M4A of allemaal OPUS.",
         "Zet ze in de juiste volgorde met de ↑ en ↓ knoppen.",
         "Klik op “Audio samenvoegen”, luister naar het resultaat en download het."
       ],

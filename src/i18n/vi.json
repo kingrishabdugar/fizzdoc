@@ -389,11 +389,12 @@
     "footer.compare": "Lựa chọn thay thế cho công cụ quen thuộc",
     "footer.privacy": "Quyền riêng tư",
     "format.audio": "Âm thanh",
-    "ws.chooseAudio": "Chọn một tệp MP3 hoặc M4A",
-    "ws.chooseAudios": "Chọn các tệp MP3 hoặc M4A",
-    "error.AUDIO_UNSUPPORTED": "Không thể đọc tệp này dưới dạng âm thanh MP3 hoặc M4A. Các định dạng khác như WAV, OPUS và WebM đang được lên kế hoạch.",
-    "error.AUDIO_MIXED": "Chỉ ghép các tệp cùng một định dạng trong một lần: tất cả MP3 hoặc tất cả M4A.",
+    "ws.chooseAudio": "Chọn một tệp MP3, M4A hoặc OPUS",
+    "ws.chooseAudios": "Chọn các tệp MP3, M4A hoặc OPUS",
+    "error.AUDIO_UNSUPPORTED": "Không thể đọc tệp này dưới dạng âm thanh MP3, M4A hoặc OPUS. Các định dạng khác như WAV và WebM đang được lên kế hoạch.",
+    "error.AUDIO_MIXED": "Chỉ ghép các tệp cùng một định dạng trong một lần: tất cả MP3, tất cả M4A hoặc tất cả OPUS.",
     "error.AUDIO_MISMATCH": "Các tệp này dùng thông số âm thanh khác nhau (ví dụ 44,1 kHz và 48 kHz), nên chưa thể ghép mà không mã hóa lại.",
+    "error.AUDIO_CHANNELS": "Trong các tệp này, một số là mono còn một số là stereo, nên chưa thể ghép mà không mã hóa lại.",
     "error.AUDIO_EMPTY": "Hãy giữ lại ít nhất một đoạn có chứa âm thanh.",
     "error.AUDIO_DECODE": "Không đọc được tệp này dưới dạng âm thanh. Hãy thử WAV, OPUS, OGG, WebM, FLAC, AAC, MP3 hoặc M4A.",
     "error.AUDIO_AAC_UNSUPPORTED": "Trình duyệt của bạn không tạo được âm thanh M4A (AAC). Chrome, Edge và Safari làm được; hãy thử một trong số đó.",
@@ -3228,7 +3229,7 @@
       "h1": "Cắt, gọt và chia âm thanh ngay trong trình duyệt",
       "lede": "Kéo các tay cầm trên dạng sóng hoặc gõ đúng thời điểm, nghe thử đoạn đã chọn, rồi lưu lại. Việc cắt được thực hiện mà không mã hóa lại, nên chất lượng âm thanh giữ nguyên như cũ.",
       "steps": [
-        "Thêm một tệp MP3 hoặc M4A.",
+        "Thêm một tệp MP3, M4A hoặc OPUS.",
         "Chọn Cắt gọn để giữ lại một đoạn, hoặc Chia để cắt thành nhiều đoạn. Kéo các tay cầm hoặc gõ thời điểm như 1:30.5, rồi bấm Xem trước để nghe thử.",
         "Bấm “Lưu âm thanh” và tải tệp của bạn xuống, hoặc tải tất cả các đoạn trong một tệp ZIP."
       ],
@@ -3243,7 +3244,7 @@
         ],
         [
           "Những định dạng âm thanh nào hoạt động được?",
-          "MP3 và M4A (bao gồm ghi âm thoại trên iPhone và hầu hết các tệp nhạc). WAV, OPUS, WebM và các định dạng khác đang được lên kế hoạch, rất hoan nghênh đóng góp trên GitHub."
+          "MP3, M4A và OPUS (bao gồm ghi âm thoại trên iPhone, tin nhắn thoại WhatsApp và hầu hết các tệp nhạc). Tệp .ogg dùng được khi âm thanh bên trong là Opus, không phải Vorbis. WAV, WebM và các định dạng khác đang được lên kế hoạch, rất hoan nghênh đóng góp trên GitHub."
         ],
         [
           "Fizzdoc có miễn phí không?",
@@ -3267,7 +3268,7 @@
       "h1": "Ghép các tệp âm thanh thành một",
       "lede": "Thêm các tệp MP3 hoặc M4A của bạn, sắp xếp thứ tự rồi ghép thành một bản. Nghe thử kết quả trước khi tải xuống; không có gì bị mã hóa lại hay tải lên.",
       "steps": [
-        "Thêm từ hai tệp MP3 trở lên, hoặc từ hai tệp M4A trở lên.",
+        "Thêm từ hai tệp cùng một định dạng trở lên: tất cả MP3, tất cả M4A hoặc tất cả OPUS.",
         "Sắp xếp thứ tự bằng các nút ↑ và ↓.",
         "Bấm “Ghép âm thanh”, nghe thử kết quả rồi tải xuống."
       ],
