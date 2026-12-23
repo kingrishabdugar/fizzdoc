@@ -1,6 +1,6 @@
 ---
 name: fizzdoc
-description: Work with PDF, MP3/M4A, Word, Excel, CSV, JSON and JPG/PNG files on the user's computer without uploading them. Use when the user asks to merge, split, reorder, rotate, extract or delete PDF pages, add or remove a PDF password, add page numbers or a watermark, get a PDF's text, turn images into a PDF, convert Word to Markdown or HTML, convert between Excel, CSV and JSON, pull images out of an Office file, strip metadata from a PDF, Office file or photo, make a QR code, or trim, split, join or inspect audio. For other file jobs (compress, convert, OCR, redact, remove background, video), points the user to the matching free page on fizzdoc.com, which also runs on their device.
+description: Work with PDF, MP3/M4A, Word, Excel, CSV, JSON and JPG/PNG/WebP files on the user's computer without uploading them. Use when the user asks to merge, split, reorder, rotate, extract or delete PDF pages, add or remove a PDF password, add page numbers or a watermark, get a PDF's text, turn images into a PDF, convert Word to Markdown or HTML, convert between Excel, CSV and JSON, pull images out of an Office file, strip metadata from a PDF, Office file or photo, make a QR code, compress a PDF, Office file or photo (also to a size in KB), resize or convert a photo, or trim, split, join or inspect audio. For other file jobs (OCR, redact, remove background, video), points the user to the matching free page on fizzdoc.com, which also runs on their device.
 license: Apache-2.0
 ---
 
