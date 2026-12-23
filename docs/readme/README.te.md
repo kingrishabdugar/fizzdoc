@@ -50,12 +50,12 @@
 <h3 align="center">మీ ఫైళ్లను ఎప్పుడూ చూడని ఉచిత, ప్రైవేట్ PDF, ఫోటో, ఆడియో మరియు Office టూల్స్.</h3>
 
 <p align="center">
-  96 టూల్స్, <strong>100% మీ బ్రౌజర్‌లోనే</strong> నడుస్తాయి. అప్‌లోడ్ లేదు. సైన్-అప్ లేదు. వాటర్‌మార్క్ లేదు. పరిమితులు లేవు. ఎప్పటికీ ఉచితం.
+  100 టూల్స్, <strong>100% మీ బ్రౌజర్‌లోనే</strong> నడుస్తాయి. అప్‌లోడ్ లేదు. సైన్-అప్ లేదు. వాటర్‌మార్క్ లేదు. పరిమితులు లేవు. ఎప్పటికీ ఉచితం.
 </p>
 
 <p align="center">
   <a href="https://fizzdoc.com/te/"><strong>Fizzdoc తెరవండి →</strong></a> &nbsp;·&nbsp;
-  <a href="../../README.md#all-96-tools"><strong>అన్ని టూల్స్ (English)</strong></a> &nbsp;·&nbsp;
+  <a href="../../README.md#all-tools"><strong>అన్ని టూల్స్ (English)</strong></a> &nbsp;·&nbsp;
   <a href="#docker-తో-సెల్ఫ్-హోస్ట్">సెల్ఫ్-హోస్ట్</a>
 </p>
 
@@ -84,7 +84,7 @@
 - **ఆడియో మరియు వీడియో:** క్వాలిటీ తగ్గకుండా MP3/M4A కట్ చేయడం మరియు జోడించడం, ఆడియో నుండి టెక్స్ట్ మరియు సబ్‌టైటిల్స్, వీడియో ఎడిటర్, వీడియోలను కంప్రెస్ చేయడం మరియు మెర్జ్ చేయడం, వీడియోకు సంగీతం లేదా టెక్స్ట్ జోడించడం
 - **ఇంకా:** QR కోడ్ జనరేటర్ (UPI, Wi-Fi, WhatsApp, vCard) మరియు స్కానర్, డయాగ్రామ్‌లతో Markdown నోట్‌ప్యాడ్
 
-అన్ని టూల్స్‌ను [English README](../../README.md#all-96-tools) లో లేదా [fizzdoc.com](https://fizzdoc.com/te/) లో చూడండి.
+అన్ని టూల్స్‌ను [English README](../../README.md#all-tools) లో లేదా [fizzdoc.com](https://fizzdoc.com/te/) లో చూడండి.
 
 ## Docker తో సెల్ఫ్-హోస్ట్
 

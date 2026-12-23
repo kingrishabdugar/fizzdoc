@@ -50,12 +50,12 @@
 <h3 align="center">ファイルを一切見ない、無料でプライベートなPDF・写真・音声・Officeツール。</h3>
 
 <p align="center">
-  <strong>100%ブラウザ内で</strong>動く96個のツール。アップロードなし。登録なし。透かしなし。制限なし。ずっと無料。
+  <strong>100%ブラウザ内で</strong>動く100個のツール。アップロードなし。登録なし。透かしなし。制限なし。ずっと無料。
 </p>
 
 <p align="center">
   <a href="https://fizzdoc.com/ja/"><strong>Fizzdocを開く →</strong></a> &nbsp;·&nbsp;
-  <a href="../../README.md#all-96-tools"><strong>すべてのツール (English)</strong></a> &nbsp;·&nbsp;
+  <a href="../../README.md#all-tools"><strong>すべてのツール (English)</strong></a> &nbsp;·&nbsp;
   <a href="#docker-でセルフホスト">セルフホスト</a>
 </p>
 
@@ -84,7 +84,7 @@
 - **音声と動画:** 音質を落とさないMP3/M4Aのカットと結合、音声文字起こしと字幕、動画編集、動画の圧縮と結合、動画へのBGMや文字の追加
 - **その他:** QRコード作成（UPI、Wi-Fi、WhatsApp、vCard）と読み取り、図も使えるMarkdownメモ帳
 
-すべてのツールは[English README](../../README.md#all-96-tools)または[fizzdoc.com](https://fizzdoc.com/ja/)で見られます。
+すべてのツールは[English README](../../README.md#all-tools)または[fizzdoc.com](https://fizzdoc.com/ja/)で見られます。
 
 ## Docker でセルフホスト
 

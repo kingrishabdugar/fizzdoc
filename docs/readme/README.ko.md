@@ -50,12 +50,12 @@
 <h3 align="center">파일을 절대 보지 않는 무료 비공개 PDF, 사진, 오디오, Office 도구.</h3>
 
 <p align="center">
-  <strong>100% 브라우저 안에서</strong> 실행되는 96개 도구. 업로드 없음. 가입 없음. 워터마크 없음. 제한 없음. 영원히 무료.
+  <strong>100% 브라우저 안에서</strong> 실행되는 100개 도구. 업로드 없음. 가입 없음. 워터마크 없음. 제한 없음. 영원히 무료.
 </p>
 
 <p align="center">
   <a href="https://fizzdoc.com/ko/"><strong>Fizzdoc 열기 →</strong></a> &nbsp;·&nbsp;
-  <a href="../../README.md#all-96-tools"><strong>전체 도구 (English)</strong></a> &nbsp;·&nbsp;
+  <a href="../../README.md#all-tools"><strong>전체 도구 (English)</strong></a> &nbsp;·&nbsp;
   <a href="#docker로-직접-호스팅">직접 호스팅</a>
 </p>
 
@@ -84,7 +84,7 @@
 - **오디오와 동영상:** 음질 손실 없이 MP3/M4A 자르기와 합치기, 음성을 텍스트와 자막으로, 동영상 편집기, 동영상 압축과 병합, 동영상에 음악이나 텍스트 추가
 - **그 밖에:** QR 코드 생성기(UPI, Wi-Fi, WhatsApp, vCard)와 스캐너, 다이어그램을 쓸 수 있는 Markdown 메모장
 
-모든 도구는 [English README](../../README.md#all-96-tools) 또는 [fizzdoc.com](https://fizzdoc.com/ko/)에서 볼 수 있습니다.
+모든 도구는 [English README](../../README.md#all-tools) 또는 [fizzdoc.com](https://fizzdoc.com/ko/)에서 볼 수 있습니다.
 
 ## Docker로 직접 호스팅
 

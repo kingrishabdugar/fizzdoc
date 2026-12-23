@@ -50,12 +50,12 @@
 <h3 align="center">Herramientas gratuitas y privadas para PDF, fotos, audio y Office que nunca ven tus archivos.</h3>
 
 <p align="center">
-  96 herramientas que funcionan <strong>100% en tu navegador</strong>. Sin subidas. Sin registro. Sin marca de agua. Sin límites. Gratis para siempre.
+  100 herramientas que funcionan <strong>100% en tu navegador</strong>. Sin subidas. Sin registro. Sin marca de agua. Sin límites. Gratis para siempre.
 </p>
 
 <p align="center">
   <a href="https://fizzdoc.com/es/"><strong>Abrir Fizzdoc →</strong></a> &nbsp;·&nbsp;
-  <a href="../../README.md#all-96-tools"><strong>Todas las herramientas (English)</strong></a> &nbsp;·&nbsp;
+  <a href="../../README.md#all-tools"><strong>Todas las herramientas (English)</strong></a> &nbsp;·&nbsp;
   <a href="#autoalojamiento-con-docker">Autoalojar</a>
 </p>
 
@@ -84,7 +84,7 @@ La mayoría de las herramientas gratuitas en línea te piden subir tu contrato, 
 - **Audio y vídeo:** cortar y unir MP3/M4A sin perder calidad, voz a texto y subtítulos, editor de vídeo, comprimir y unir vídeos, añadir música o texto a un vídeo
 - **Más:** generador de códigos QR (UPI, Wi-Fi, WhatsApp, vCard) y lector, bloc de notas en Markdown con diagramas
 
-Mira todas las herramientas en el [README en inglés](../../README.md#all-96-tools) o en [fizzdoc.com](https://fizzdoc.com/es/).
+Mira todas las herramientas en el [README en inglés](../../README.md#all-tools) o en [fizzdoc.com](https://fizzdoc.com/es/).
 
 ## Autoalojamiento con Docker
 

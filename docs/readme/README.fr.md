@@ -50,12 +50,12 @@
 <h3 align="center">Des outils PDF, photo, audio et Office gratuits et privés, qui ne voient jamais vos fichiers.</h3>
 
 <p align="center">
-  96 outils qui fonctionnent <strong>100% dans votre navigateur</strong>. Aucun envoi. Aucune inscription. Aucun filigrane. Aucune limite. Gratuit pour toujours.
+  100 outils qui fonctionnent <strong>100% dans votre navigateur</strong>. Aucun envoi. Aucune inscription. Aucun filigrane. Aucune limite. Gratuit pour toujours.
 </p>
 
 <p align="center">
   <a href="https://fizzdoc.com/fr/"><strong>Ouvrir Fizzdoc →</strong></a> &nbsp;·&nbsp;
-  <a href="../../README.md#all-96-tools"><strong>Tous les outils (English)</strong></a> &nbsp;·&nbsp;
+  <a href="../../README.md#all-tools"><strong>Tous les outils (English)</strong></a> &nbsp;·&nbsp;
   <a href="#auto-hébergement-avec-docker">Auto-héberger</a>
 </p>
 
@@ -84,7 +84,7 @@ La plupart des outils de fichiers gratuits en ligne vous demandent d'envoyer vot
 - **Audio et vidéo :** couper et assembler des MP3/M4A sans perte de qualité, audio en texte et sous-titres, éditeur vidéo, compresser et fusionner des vidéos, ajouter de la musique ou du texte à une vidéo
 - **Et plus :** générateur de QR code (UPI, Wi-Fi, WhatsApp, vCard) et lecteur, bloc-notes Markdown avec diagrammes
 
-Voyez tous les outils dans le [README en anglais](../../README.md#all-96-tools) ou sur [fizzdoc.com](https://fizzdoc.com/fr/).
+Voyez tous les outils dans le [README en anglais](../../README.md#all-tools) ou sur [fizzdoc.com](https://fizzdoc.com/fr/).
 
 ## Auto-hébergement avec Docker
 

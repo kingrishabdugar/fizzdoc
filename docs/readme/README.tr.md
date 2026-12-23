@@ -50,12 +50,12 @@
 <h3 align="center">Dosyalarınızı asla görmeyen ücretsiz ve gizli PDF, fotoğraf, ses ve Office araçları.</h3>
 
 <p align="center">
-  <strong>%100 tarayıcınızda</strong> çalışan 96 araç. Yükleme yok. Kayıt yok. Filigran yok. Sınır yok. Sonsuza kadar ücretsiz.
+  <strong>%100 tarayıcınızda</strong> çalışan 100 araç. Yükleme yok. Kayıt yok. Filigran yok. Sınır yok. Sonsuza kadar ücretsiz.
 </p>
 
 <p align="center">
   <a href="https://fizzdoc.com/tr/"><strong>Fizzdoc'u aç →</strong></a> &nbsp;·&nbsp;
-  <a href="../../README.md#all-96-tools"><strong>Tüm araçlar (English)</strong></a> &nbsp;·&nbsp;
+  <a href="../../README.md#all-tools"><strong>Tüm araçlar (English)</strong></a> &nbsp;·&nbsp;
   <a href="#docker-ile-kendiniz-barındırın">Kendiniz barındırın</a>
 </p>
 
@@ -84,7 +84,7 @@
 - **Ses ve video:** kalite kaybetmeden MP3/M4A kesme ve birleştirme, sesten metne ve altyazı, video düzenleyici, video sıkıştırma ve birleştirme, videoya müzik veya metin ekleme
 - **Daha fazlası:** QR kod oluşturucu (UPI, Wi-Fi, WhatsApp, vCard) ve okuyucu, diyagram destekli Markdown not defteri
 
-Tüm araçları [İngilizce README](../../README.md#all-96-tools) içinde veya [fizzdoc.com](https://fizzdoc.com/tr/) adresinde görebilirsiniz.
+Tüm araçları [İngilizce README](../../README.md#all-tools) içinde veya [fizzdoc.com](https://fizzdoc.com/tr/) adresinde görebilirsiniz.
 
 ## Docker ile kendiniz barındırın
 

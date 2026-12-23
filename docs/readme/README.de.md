@@ -50,12 +50,12 @@
 <h3 align="center">Kostenlose, private PDF-, Foto-, Audio- und Office-Tools, die deine Dateien nie sehen.</h3>
 
 <p align="center">
-  96 Tools, die <strong>zu 100% in deinem Browser</strong> laufen. Kein Upload. Keine Anmeldung. Kein Wasserzeichen. Keine Limits. Für immer kostenlos.
+  100 Tools, die <strong>zu 100% in deinem Browser</strong> laufen. Kein Upload. Keine Anmeldung. Kein Wasserzeichen. Keine Limits. Für immer kostenlos.
 </p>
 
 <p align="center">
   <a href="https://fizzdoc.com/de/"><strong>Fizzdoc öffnen →</strong></a> &nbsp;·&nbsp;
-  <a href="../../README.md#all-96-tools"><strong>Alle Tools (English)</strong></a> &nbsp;·&nbsp;
+  <a href="../../README.md#all-tools"><strong>Alle Tools (English)</strong></a> &nbsp;·&nbsp;
   <a href="#selbst-hosten-mit-docker">Selbst hosten</a>
 </p>
 
@@ -84,7 +84,7 @@ Die meisten kostenlosen Online-Datei-Tools wollen, dass du deinen Vertrag, deine
 - **Audio und Video:** MP3/M4A ohne Qualitätsverlust schneiden und zusammenfügen, Sprache zu Text und Untertitel, Videoeditor, Videos komprimieren und zusammenführen, Musik oder Text zu einem Video hinzufügen
 - **Mehr:** QR-Code-Generator (UPI, Wi-Fi, WhatsApp, vCard) und Scanner, Markdown-Notizblock mit Diagrammen
 
-Alle Tools findest du im [englischen README](../../README.md#all-96-tools) oder auf [fizzdoc.com](https://fizzdoc.com/de/).
+Alle Tools findest du im [englischen README](../../README.md#all-tools) oder auf [fizzdoc.com](https://fizzdoc.com/de/).
 
 ## Selbst hosten mit Docker
 
