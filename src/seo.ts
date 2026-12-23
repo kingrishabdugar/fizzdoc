@@ -381,7 +381,7 @@ function optionsHtml(c: Copy, tool: Tool) {
     <label>${esc(c.t('ws.theme'))}<select name="theme">${(['default', 'neutral', 'dark', 'forest'] as const).map((th) => option(th, c.t(`ws.theme${th[0].toUpperCase()}${th.slice(1)}` as UiKey))).join('')}</select></label>
     <label class="check"><input name="transparent" type="checkbox"> ${esc(c.t('ws.transparent'))}</label>`;
   if (tool.op === 'audio-convert')
-    return `<label>${esc(c.t('ws.saveAs'))}<select name="format">${option('m4a', c.t('ws.fmtM4a'))}</select></label>
+    return `<label>${esc(c.t('ws.saveAs'))}<select name="format">${option('m4a', c.t('ws.fmtM4a'))}${option('mp3', c.t('ws.fmtMp3'))}</select></label>
     <label>${esc(c.t('ws.quality'))}<select name="bitrate">${option('96000', '96 kbps')}${option('128000', '128 kbps')}${option('192000', '192 kbps', true)}${option('256000', '256 kbps')}</select></label>`;
   if (tool.op === 'transcribe')
     return `<label>${esc(c.t('ws.spokenLanguage'))}<select name="language">${option('', c.t('ws.langAuto'))}${SPEECH_LANGUAGES.map(([value, label]) => option(value, label)).join('')}</select></label>
