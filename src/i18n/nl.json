@@ -1722,6 +1722,37 @@
       "description": "Open en lees gratis een pdf, Word, Excel, CSV, afbeelding, tekst of Markdown in je browser. Geen upload, geen account, geen app om te installeren.",
       "h1": "Open elk bestand in je browser",
       "lede": "Kies een bestand en het opent op de pagina: pdf, Word, Excel, CSV, afbeeldingen, tekst en Markdown. Niets te installeren, en het bestand verlaat je apparaat nooit.",
+      "steps": [
+        "Kies een bestand of sleep het naar de pagina.",
+        "Lees het meteen daar. Lange pdf's en grote werkbladen worden geladen terwijl je scrolt.",
+        "Kies een ander bestand om dat in plaats daarvan te openen."
+      ],
+      "faq": [
+        [
+          "Worden mijn bestanden ergens geüpload?",
+          "Nee. Fizzdoc doet het werk in je browsertab, met opensource-engines die zijn gecompileerd naar WebAssembly en JavaScript. Je bestand wordt van je apparaat gelezen, lokaal verwerkt, en het resultaat wordt direct weer op je apparaat opgeslagen. Je kunt dit zelf controleren: open de ontwikkelaarstools van je browser, ga naar het tabblad Netwerk en voer een taak uit — er wordt geen enkel verzoek met je bestand verstuurd."
+        ],
+        [
+          "Welke bestanden kan ik openen?",
+          "PDF, Word (.docx), Excel (.xlsx), CSV, afbeeldingen (JPG, PNG, WebP, GIF, SVG en meer), platte tekst, JSON en Markdown. PowerPoint komt hierna."
+        ],
+        [
+          "Ziet een Word-bestand er precies zo uit als in Word?",
+          "Bijna, maar niet precies. Tekst, koppen, lijsten, tabellen en afbeeldingen worden getoond; pagina-einden en sommige details van de opmaak kunnen afwijken. Wil je het exacte uiterlijk behouden, sla het document dan eerst in Word op als PDF."
+        ],
+        [
+          "Is het veilig om een bestand te openen dat iemand me heeft gestuurd?",
+          "Het bestand wordt alleen getoond. Niets erin kan worden uitgevoerd: documenten worden weergegeven in een afgeschermd kader met scripts uitgeschakeld, en de pagina kan niets ergens naartoe sturen."
+        ],
+        [
+          "Kan ik het bestand bewerken?",
+          "Deze pagina toont het alleen. Gebruik “PDF bewerken” om een PDF te wijzigen, en de “Foto-editor” voor foto's."
+        ],
+        [
+          "Is Fizzdoc gratis?",
+          "Ja, en het blijft gratis: geen account, geen watermerk, geen dagelijkse limiet en geen premium-abonnement. Fizzdoc is open source onder de Apache-2.0-licentie, dus iedereen kan zijn eigen versie draaien."
+        ]
+      ],
       "keywords": [
         "bestandsviewer online",
         "pdf online openen",
@@ -1840,14 +1871,38 @@
       ]
     },
     "excel-to-pdf": {
-      "title": "Excel to PDF Free — XLSX to PDF, No Upload | Fizzdoc",
-      "description": "Convert every sheet in an Excel workbook to a printable PDF in your browser. Each sheet gets its own page; nothing is uploaded. Free.",
+      "name": "Excel naar PDF",
+      "summary": "Druk elk blad van een Excel-werkmap af als PDF.",
+      "action": "Naar PDF converteren",
+      "title": "Excel naar PDF Gratis — XLSX naar PDF, Zonder Upload | Fizzdoc",
+      "description": "Zet elk blad van een Excel-werkmap in je browser om naar een afdrukbare PDF. Elk blad krijgt een eigen pagina; er wordt niets geüpload. Gratis.",
+      "h1": "Excel naar PDF converteren",
+      "lede": "Druk elk blad van een .xlsx-werkmap af als PDF. Elk blad heeft een eigen kop en begint op een nieuwe pagina; je spreadsheet blijft op je apparaat.",
+      "steps": [
+        "Voeg één .xlsx-werkmap toe.",
+        "Klik op “Naar PDF converteren”.",
+        "Kies “Opslaan als PDF” in het venster dat opent en klik op Opslaan."
+      ],
+      "faq": [
+        [
+          "Worden mijn bestanden ergens geüpload?",
+          "Nee. Fizzdoc doet het werk in je browsertab, met opensource-engines die zijn gecompileerd naar WebAssembly en JavaScript. Je bestand wordt van je apparaat gelezen, lokaal verwerkt, en het resultaat wordt direct weer op je apparaat opgeslagen. Je kunt dit zelf controleren: open de ontwikkelaarstools van je browser, ga naar het tabblad Netwerk en voer een taak uit — er wordt geen enkel verzoek met je bestand verstuurd."
+        ],
+        [
+          "Waarom opent er een afdrukvenster?",
+          "Je browser heeft een ingebouwde PDF-schrijver die elke taal en elk lettertype perfect afhandelt. Fizzdoc bereidt het document voor en geeft het door aan die schrijver: kies “Opslaan als PDF” als bestemming en klik op Opslaan. Er wordt niets afgedrukt of verstuurd."
+        ],
+        [
+          "Is Fizzdoc gratis?",
+          "Ja, en het blijft gratis: geen account, geen watermerk, geen dagelijkse limiet en geen premium-abonnement. Fizzdoc is open source onder de Apache-2.0-licentie, dus iedereen kan zijn eigen versie draaien."
+        ]
+      ],
       "keywords": [
-        "convert XLSX to PDF",
-        "print Excel workbook to PDF",
-        "save Excel sheets as PDF",
-        "Google Sheets to PDF",
-        "Excel PDF converter free"
+        "xlsx naar pdf converteren",
+        "excel werkmap afdrukken als pdf",
+        "excel bladen opslaan als pdf",
+        "google sheets naar pdf",
+        "excel pdf converter gratis"
       ]
     },
     "excel-to-csv": {
@@ -3629,7 +3684,7 @@
         "video achtergrond veranderen",
         "achtergrond verwijderen zonder green screen",
         "video achtergrond weghalen online",
-        "remove video background"
+        "video achtergrond verwijderen"
       ]
     },
     "remove-gif-background": {
@@ -3668,7 +3723,7 @@
         "gif transparant maken",
         "geanimeerde gif achtergrond verwijderen",
         "gif achtergrond veranderen",
-        "remove gif background"
+        "gif achtergrond verwijderen"
       ]
     },
     "make-background-white": {
@@ -4153,264 +4208,486 @@
       ]
     },
     "passport-photo-maker": {
-      "name": "Passport & ID Photo Maker",
-      "summary": "Make 35×45 mm or 2×2 in passport photos with white background and print sheet.",
-      "action": "Download photo",
-      "title": "Free Passport Size Photo Maker — 35x45, 2x2, No Upload | Fizzdoc",
-      "description": "Make a free passport, visa or ID photo in your browser: 35x45 mm India/UK/Schengen, 2x2 in US/OCI, white background, 300 DPI print sheet and KB cap. No upload.",
-      "h1": "Make a passport or ID photo without uploading it",
-      "lede": "Crop to exact passport and visa sizes, switch to a plain white or light-blue background on your device, and export a 300 DPI photo or 4×6 / A4 print sheet.",
+      "name": "Pasfoto en ID-foto maken",
+      "summary": "Maak pasfoto's van 35×45 mm of 2×2 in met witte achtergrond en afdrukvel.",
+      "action": "Foto downloaden",
+      "title": "Gratis Pasfoto Maken — 35x45, 2x2, Zonder Upload | Fizzdoc",
+      "description": "Gratis pas-, visum- of ID-foto in je browser: 35x45 mm India/VK/Schengen, 2x2 in VS/OCI, witte achtergrond, 300 DPI-afdrukvel en KB-limiet. Geen upload.",
+      "h1": "Maak een pas- of ID-foto zonder die te uploaden",
+      "lede": "Snijd bij op exacte pas- en visumformaten, kies op je apparaat een witte of lichtblauwe achtergrond en exporteer een foto van 300 DPI of een afdrukvel van 4×6 / A4.",
       "steps": [
-        "Choose a clear front-facing photo from your phone or computer.",
-        "Pick your country preset, align your head inside the guide, and optionally remove the background to white.",
-        "Choose a single photo (with an optional 20–100 KB limit) or a 4×6 / A4 print sheet, then click “Download photo”."
+        "Kies een scherpe foto van voren vanaf je telefoon of computer.",
+        "Kies de instelling voor je land, plaats je hoofd binnen de hulplijn en vervang de achtergrond eventueel door wit.",
+        "Kies een losse foto (met een optionele limiet van 20–100 KB) of een afdrukvel van 4×6 / A4 en klik dan op “Foto downloaden”."
       ],
       "faq": [
         [
-          "Are my files uploaded to a server?",
-          "No. Everything runs locally in your browser."
+          "Worden mijn bestanden ergens geüpload?",
+          "Nee. Fizzdoc doet het werk in je browsertab, met opensource-engines die zijn gecompileerd naar WebAssembly en JavaScript. Je bestand wordt van je apparaat gelezen, lokaal verwerkt, en het resultaat wordt direct weer op je apparaat opgeslagen. Je kunt dit zelf controleren: open de ontwikkelaarstools van je browser, ga naar het tabblad Netwerk en voer een taak uit — er wordt geen enkel verzoek met je bestand verstuurd."
         ],
         [
-          "Which passport and visa sizes are included?",
-          "India Passport (35 × 45 mm), US Passport & Visa (2 × 2 in), UK & Schengen Visa (35 × 45 mm), India OCI (2 × 2 in) and India PAN / form photos (25 × 35 mm), all exported at 300 DPI."
+          "Welke pas- en visumformaten zijn beschikbaar?",
+          "Indiaas paspoort (35 × 45 mm), Amerikaans paspoort en visum (2 × 2 in), VK- en Schengenvisum (35 × 45 mm), India OCI (2 × 2 in) en Indiase PAN- / formulierfoto's (25 × 35 mm), allemaal geëxporteerd op 300 DPI."
         ],
         [
-          "Can I print multiple copies on one sheet?",
-          "Yes. Switch Output layout to a 4 × 6 inch or A4 sheet to tile multiple copies at 300 DPI with light cutting lines."
+          "Kan ik meerdere exemplaren op één vel afdrukken?",
+          "Ja. Zet “Indeling” op een vel van 4 × 6 inch of A4 om meerdere exemplaren op 300 DPI naast elkaar te plaatsen, met lichte snijlijnen."
         ],
         [
-          "Can I keep the JPG under 20 KB or 50 KB for online forms?",
-          "Yes. Pick Under 20 KB, Under 50 KB or Under 100 KB on a single photo to fit strict government form upload limits."
+          "Kan ik de JPG onder 20 KB of 50 KB houden voor online formulieren?",
+          "Ja. Kies bij een losse foto “Onder 20 KB”, “Onder 50 KB” of “Onder 100 KB” om aan strenge uploadlimieten van overheidsformulieren te voldoen."
         ],
         [
-          "Is Fizzdoc really free?",
-          "Yes, completely free with no watermark and no sign-up."
+          "Is Fizzdoc gratis?",
+          "Ja, en het blijft gratis: geen account, geen watermerk, geen dagelijkse limiet en geen premium-abonnement. Fizzdoc is open source onder de Apache-2.0-licentie, dus iedereen kan zijn eigen versie draaien."
         ]
       ],
       "keywords": [
-        "passport size photo online free",
-        "35x45 photo maker",
-        "passport photo white background",
-        "indian passport photo maker",
-        "2x2 visa photo maker free"
+        "pasfoto maken online gratis",
+        "35x45 foto maken",
+        "pasfoto witte achtergrond",
+        "indiase pasfoto maken",
+        "2x2 visumfoto maken gratis"
       ]
     },
     "exif-viewer-remover": {
-      "name": "EXIF Viewer & Remover",
-      "summary": "Inspect camera, date and GPS location tags, then strip all metadata.",
-      "action": "Remove metadata",
-      "title": "Free EXIF Viewer & Metadata Remover — No Upload | Fizzdoc",
-      "description": "View and remove EXIF, GPS location, camera model and date metadata from JPG, PNG and WebP photos free in your browser. Batch supported, nothing uploaded.",
-      "h1": "View and remove photo EXIF and GPS data without uploading",
-      "lede": "Inspect hidden camera, date and GPS location tags in plain words, then strip all metadata losslessly from one photo or a whole batch.",
+      "name": "EXIF bekijken en verwijderen",
+      "summary": "Bekijk camera-, datum- en GPS-locatiegegevens en verwijder daarna alle metadata.",
+      "action": "Metadata verwijderen",
+      "title": "EXIF Bekijken en Metadata Verwijderen Gratis — Geen Upload | Fizzdoc",
+      "description": "Bekijk en verwijder EXIF, GPS-locatie, cameramodel en datum uit JPG-, PNG- en WebP-foto's, gratis in je browser. Ook in bulk, er wordt niets geüpload.",
+      "h1": "EXIF- en GPS-gegevens van foto's bekijken en verwijderen zonder upload",
+      "lede": "Bekijk verborgen camera-, datum- en GPS-locatiegegevens in gewone taal en verwijder daarna alle metadata zonder kwaliteitsverlies, uit één foto of een hele reeks.",
       "steps": [
-        "Select one or more photos from your phone or computer.",
-        "Review any camera, date or GPS location tags found (no external map is loaded).",
-        "Click “Remove metadata” to download clean copies with all EXIF and GPS stripped."
+        "Selecteer één of meer foto's vanaf je telefoon of computer.",
+        "Controleer de gevonden camera-, datum- of GPS-locatiegegevens (er wordt geen externe kaart geladen).",
+        "Klik op “Metadata verwijderen” om schone kopieën zonder EXIF- en GPS-gegevens te downloaden."
       ],
       "faq": [
         [
-          "Are my files uploaded to a server?",
-          "No. Everything runs locally in your browser."
+          "Worden mijn bestanden ergens geüpload?",
+          "Nee. Fizzdoc doet het werk in je browsertab, met opensource-engines die zijn gecompileerd naar WebAssembly en JavaScript. Je bestand wordt van je apparaat gelezen, lokaal verwerkt, en het resultaat wordt direct weer op je apparaat opgeslagen. Je kunt dit zelf controleren: open de ontwikkelaarstools van je browser, ga naar het tabblad Netwerk en voer een taak uit — er wordt geen enkel verzoek met je bestand verstuurd."
         ],
         [
-          "Does removing EXIF lower JPEG quality?",
-          "No. For JPEG files, Fizzdoc strips only metadata (EXIF, XMP, IPTC, comments and MPF, the extra pictures some phones store inside a photo) and keeps the main picture untouched."
+          "Wordt de JPEG-kwaliteit lager als ik EXIF verwijder?",
+          "Nee. Bij JPEG-bestanden verwijdert Fizzdoc alleen metadata (EXIF, XMP, IPTC, opmerkingen en MPF, de extra foto's die sommige telefoons in een foto opslaan) en blijft de hoofdafbeelding onaangetast."
         ],
         [
-          "Can I clean multiple photos at once?",
-          "Yes. Select several photos to strip metadata from all of them and download a single ZIP file."
+          "Kan ik meerdere foto's tegelijk opschonen?",
+          "Ja. Selecteer meerdere foto's om uit allemaal de metadata te verwijderen en download één ZIP-bestand."
         ],
         [
-          "Is Fizzdoc really free?",
-          "Yes, completely free with no watermark and no sign-up."
+          "Is Fizzdoc gratis?",
+          "Ja, en het blijft gratis: geen account, geen watermerk, geen dagelijkse limiet en geen premium-abonnement. Fizzdoc is open source onder de Apache-2.0-licentie, dus iedereen kan zijn eigen versie draaien."
         ]
       ],
       "keywords": [
-        "exif viewer online free",
-        "remove exif data from photo",
-        "strip gps metadata image",
-        "photo metadata remover",
-        "view image exif without upload"
+        "exif viewer online gratis",
+        "exif gegevens uit foto verwijderen",
+        "gps locatie uit afbeelding verwijderen",
+        "foto metadata verwijderen",
+        "exif bekijken zonder upload"
       ]
     },
     "redact-image": {
-      "name": "Redact Image",
-      "summary": "Black out or blur faces, text and sensitive areas permanently.",
-      "action": "Download redacted image",
-      "title": "Free Image Redactor — Blur or Black Out Areas, No Upload | Fizzdoc",
-      "description": "Permanently blur or black out faces, license plates, addresses and private details in a photo free in your browser. Keyboard accessible, nothing uploaded.",
-      "h1": "Blur or black out parts of an image without uploading it",
-      "lede": "Draw solid black boxes or permanent blur over sensitive areas on your device. Pixels are flattened on export and EXIF metadata is removed.",
+      "name": "Afbeelding afdekken",
+      "summary": "Maak gezichten, tekst en gevoelige delen definitief zwart of vaag.",
+      "action": "Afgedekte afbeelding downloaden",
+      "title": "Afbeelding Vervagen of Zwart Maken — Gratis, Zonder Upload | Fizzdoc",
+      "description": "Maak gezichten, kentekens, adressen en privégegevens in een foto definitief vaag of zwart, gratis in je browser. Ook met toetsenbord, er wordt niets geüpload.",
+      "h1": "Delen van een afbeelding vervagen of zwart maken zonder upload",
+      "lede": "Teken op je eigen apparaat dichte zwarte vakken of een blijvende vervaging over gevoelige delen. Bij het exporteren worden de pixels samengevoegd en EXIF-metadata verwijderd.",
       "steps": [
-        "Choose a photo from your device.",
-        "Pick Black box or Blur, then drag over sensitive areas (or press Add box and move with arrow keys).",
-        "Click “Download redacted image” to save a permanently flattened copy."
+        "Kies een foto vanaf je apparaat.",
+        "Kies “Zwart vak” of “Vervagen” en sleep over gevoelige delen (of klik op “Vak toevoegen” en verplaats het met de pijltjestoetsen).",
+        "Klik op “Afgedekte afbeelding downloaden” om een definitief samengevoegde kopie op te slaan."
       ],
       "faq": [
         [
-          "Are my files uploaded to a server?",
-          "No. Everything runs locally in your browser."
+          "Worden mijn bestanden ergens geüpload?",
+          "Nee. Fizzdoc doet het werk in je browsertab, met opensource-engines die zijn gecompileerd naar WebAssembly en JavaScript. Je bestand wordt van je apparaat gelezen, lokaal verwerkt, en het resultaat wordt direct weer op je apparaat opgeslagen. Je kunt dit zelf controleren: open de ontwikkelaarstools van je browser, ga naar het tabblad Netwerk en voer een taak uit — er wordt geen enkel verzoek met je bestand verstuurd."
         ],
         [
-          "Can someone undo the blur or black box later?",
-          "No. Fizzdoc flattens the redactions directly into the exported image pixels and removes EXIF metadata."
+          "Kan iemand de vervaging of het zwarte vak later ongedaan maken?",
+          "Nee. Fizzdoc verwerkt de afdekkingen direct in de pixels van de geëxporteerde afbeelding en verwijdert de EXIF-metadata."
         ],
         [
-          "Can I use the image redactor with a keyboard?",
-          "Yes. Click Add box, then use arrow keys (Shift for bigger steps), + / - to resize, and Delete to remove a box."
+          "Kan ik het afdekken met het toetsenbord doen?",
+          "Ja. Klik op “Vak toevoegen” en gebruik dan de pijltjestoetsen (Shift voor grotere stappen), + / - om het formaat te wijzigen en Delete om een vak te verwijderen."
         ],
         [
-          "Is Fizzdoc really free?",
-          "Yes, completely free with no watermark and no sign-up."
+          "Is Fizzdoc gratis?",
+          "Ja, en het blijft gratis: geen account, geen watermerk, geen dagelijkse limiet en geen premium-abonnement. Fizzdoc is open source onder de Apache-2.0-licentie, dus iedereen kan zijn eigen versie draaien."
         ]
       ],
       "keywords": [
-        "redact image online free",
-        "blur face in photo free",
-        "black out text in image",
-        "censor photo without upload",
-        "hide sensitive info image"
+        "afbeelding zwart maken online gratis",
+        "gezicht op foto vervagen gratis",
+        "tekst in afbeelding zwart maken",
+        "foto censureren zonder upload",
+        "gevoelige informatie in afbeelding verbergen"
       ]
     },
     "document-scanner": {
-      "name": "Document Scanner",
-      "summary": "Scan paper pages with your camera or photos, flatten corners, apply filters, and save as PDF.",
-      "action": "Download PDF",
-      "title": "Document Scanner Free — Photo to Clean PDF in Browser | Fizzdoc",
-      "description": "Scan paper documents from your camera or photos into a clean multi-page PDF with perspective fix and filters. Free, offline, no upload.",
+      "name": "Documentscanner",
+      "summary": "Scan papieren pagina's met je camera of uit foto's, trek hoeken recht, pas filters toe en bewaar als PDF.",
+      "action": "PDF downloaden",
+      "title": "Gratis Documentscanner — Foto naar PDF in je Browser | Fizzdoc",
+      "description": "Scan papieren documenten met je camera of uit foto's naar een nette meerpagina-PDF, met perspectiefcorrectie en filters. Gratis, offline, geen upload.",
+      "h1": "Papieren documenten scannen naar PDF zonder ze te uploaden",
+      "lede": "Leg pagina's vast met je camera of kies foto's, pas de 4 hoeken van de pagina aan, trek het perspectief recht, gebruik de filters Magische kleur, Zwart-wit of Grijstinten en voeg de pagina's op je apparaat samen tot één PDF.",
+      "steps": [
+        "Tik op “Camera openen” om een pagina vast te leggen, of klik op “Foto’s kiezen” om een bestaande afbeelding te gebruiken.",
+        "Pas zo nodig de 4 automatisch gevonden hoeken aan, kies een filter (Magische kleur, Zwart-wit of Grijstinten) en klik op “Pagina toevoegen”.",
+        "Herhaal dit voor meer pagina's en klik dan op “PDF downloaden” om je document met meerdere pagina's op te slaan."
+      ],
+      "faq": [
+        [
+          "Stuurt de scanner mijn camerafoto's naar een server?",
+          "Nee. Vastleggen, hoeken zoeken, perspectief rechttrekken, filteren en de PDF maken gebeurt allemaal in je browsertab."
+        ],
+        [
+          "Welk filter moet ik kiezen?",
+          "Magische kleur maakt het papier witter en de tekst scherper en behoudt gekleurde stempels en handtekeningen. Zwart-wit gebruikt een adaptieve drempel voor haarscherpe scans in kopieerstijl."
+        ],
+        [
+          "Worden mijn bestanden ergens geüpload?",
+          "Nee. Fizzdoc doet het werk in je browsertab, met opensource-engines die zijn gecompileerd naar WebAssembly en JavaScript. Je bestand wordt van je apparaat gelezen, lokaal verwerkt, en het resultaat wordt direct weer op je apparaat opgeslagen. Je kunt dit zelf controleren: open de ontwikkelaarstools van je browser, ga naar het tabblad Netwerk en voer een taak uit — er wordt geen enkel verzoek met je bestand verstuurd."
+        ],
+        [
+          "Is Fizzdoc gratis?",
+          "Ja, en het blijft gratis: geen account, geen watermerk, geen dagelijkse limiet en geen premium-abonnement. Fizzdoc is open source onder de Apache-2.0-licentie, dus iedereen kan zijn eigen versie draaien."
+        ]
+      ],
       "keywords": [
-        "free document scanner online",
-        "photo to pdf scanner no upload",
-        "scan paper to pdf in browser",
-        "perspective crop document pdf",
-        "camscanner alternative free"
+        "gratis documenten scannen online",
+        "foto naar pdf scanner zonder upload",
+        "papier scannen naar pdf in browser",
+        "document perspectief bijsnijden pdf",
+        "camscanner alternatief gratis"
       ]
     },
     "video-editor": {
-      "name": "Video Editor",
-      "summary": "Trim, mute, boost volume, rotate, extract audio, or compress MP4 and WebM clips.",
-      "action": "Export video",
-      "title": "Free Video Editor — Trim, Mute, Rotate, Compress Online | Fizzdoc",
-      "description": "Trim, mute, boost volume, rotate, extract audio, or compress MP4 and WebM videos in your browser. Free, offline, no upload, no watermark.",
+      "name": "Video-editor",
+      "summary": "Knip, demp, versterk het volume, draai, haal audio eruit of comprimeer MP4- en WebM-clips.",
+      "action": "Video exporteren",
+      "title": "Gratis Video-editor — Knippen, Draaien, Comprimeren | Fizzdoc",
+      "description": "Knip, demp, versterk, draai, comprimeer of haal audio uit MP4- en WebM-video's in je browser. Gratis, offline, zonder upload, zonder watermerk.",
+      "h1": "Video's bewerken in je browser zonder ze te uploaden",
+      "lede": "Knip, demp, versterk het volume, draai, haal audio eruit of verklein MP4- en WebM-clips op je eigen apparaat met WebCodecs. Geen upload, geen watermerk, geen account.",
+      "steps": [
+        "Kies een videobestand (MP4, MOV, WebM of MKV).",
+        "Kies wat je wilt doen: begin en eind bijknippen, draaien, dempen of het volume versterken, comprimeren voor WhatsApp of audio eruit halen.",
+        "Klik op “Video exporteren” en download het eindresultaat rechtstreeks uit je browser."
+      ],
+      "faq": [
+        [
+          "Welke browsers en bestandstypen worden ondersteund?",
+          "Elke moderne browser met WebCodecs (Chrome, Edge, Safari en recente versies van Firefox). De tool opent MP4-, MOV-, WebM- en MKV-bestanden en slaat op als H.264 MP4 of VP9 WebM."
+        ],
+        [
+          "Laat een lange 1080p-video mijn telefoon crashen?",
+          "Grote clips opnieuw coderen kost in de browser van een telefoon veel geheugen. Fizzdoc waarschuwt je voordat je begint en laat je de uitvoerresolutie beperken tot 720p of 480p of een korter stuk knippen."
+        ],
+        [
+          "Worden mijn bestanden ergens geüpload?",
+          "Nee. Fizzdoc doet het werk in je browsertab, met opensource-engines die zijn gecompileerd naar WebAssembly en JavaScript. Je bestand wordt van je apparaat gelezen, lokaal verwerkt, en het resultaat wordt direct weer op je apparaat opgeslagen. Je kunt dit zelf controleren: open de ontwikkelaarstools van je browser, ga naar het tabblad Netwerk en voer een taak uit — er wordt geen enkel verzoek met je bestand verstuurd."
+        ],
+        [
+          "Is Fizzdoc gratis?",
+          "Ja, en het blijft gratis: geen account, geen watermerk, geen dagelijkse limiet en geen premium-abonnement. Fizzdoc is open source onder de Apache-2.0-licentie, dus iedereen kan zijn eigen versie draaien."
+        ]
+      ],
       "keywords": [
-        "free video editor no upload",
-        "trim video online free",
-        "mute video in browser",
-        "rotate mp4 video free",
-        "boost video volume online"
+        "gratis video editor zonder upload",
+        "video knippen online gratis",
+        "video dempen in browser",
+        "mp4 video draaien gratis",
+        "videovolume versterken online"
       ]
     },
     "compress-video": {
-      "name": "Compress Video",
-      "summary": "Shrink an MP4, MOV, or WebM video to fit 16 MB for WhatsApp or any target size.",
-      "action": "Compress video",
-      "title": "Compress Video Free — Shrink MP4 to 16 MB for WhatsApp | Fizzdoc",
-      "description": "Shrink MP4, MOV, and WebM videos to fit 16 MB for WhatsApp or any target size right in your browser. Free, private, no upload, no watermark.",
+      "name": "Video comprimeren",
+      "summary": "Verklein een MP4-, MOV- of WebM-video tot 16 MB voor WhatsApp of elke gewenste grootte.",
+      "action": "Video comprimeren",
+      "title": "Video Comprimeren Gratis — MP4 naar 16 MB voor WhatsApp | Fizzdoc",
+      "description": "Verklein MP4-, MOV- en WebM-video's tot 16 MB voor WhatsApp of elke gewenste grootte, direct in je browser. Gratis, privé, zonder upload of watermerk.",
+      "h1": "Video comprimeren voor WhatsApp zonder te uploaden",
+      "lede": "Kies een doelgrootte, zoals 16 MB voor WhatsApp, beperk eventueel de resolutie tot 720p of 480p en codeer de video opnieuw, gewoon in je browser.",
+      "steps": [
+        "Kies een MP4-, MOV- of WebM-video vanaf je apparaat.",
+        "Stel de doelgrootte in MB in (standaard 16 MB voor WhatsApp) en eventueel een maximale resolutie.",
+        "Klik op “Video comprimeren” en download het kleinere bestand."
+      ],
+      "faq": [
+        [
+          "Hoe werkt de instelling van 16 MB voor WhatsApp?",
+          "Fizzdoc berekent op basis van de lengte van je clip een veilige video- en audiobitrate, zodat de MP4 onder 16 MB blijft, en schakelt bij langere clips automatisch terug naar 720p of 480p."
+        ],
+        [
+          "Worden mijn bestanden ergens geüpload?",
+          "Nee. Fizzdoc doet het werk in je browsertab, met opensource-engines die zijn gecompileerd naar WebAssembly en JavaScript. Je bestand wordt van je apparaat gelezen, lokaal verwerkt, en het resultaat wordt direct weer op je apparaat opgeslagen. Je kunt dit zelf controleren: open de ontwikkelaarstools van je browser, ga naar het tabblad Netwerk en voer een taak uit — er wordt geen enkel verzoek met je bestand verstuurd."
+        ],
+        [
+          "Is Fizzdoc gratis?",
+          "Ja, en het blijft gratis: geen account, geen watermerk, geen dagelijkse limiet en geen premium-abonnement. Fizzdoc is open source onder de Apache-2.0-licentie, dus iedereen kan zijn eigen versie draaien."
+        ]
+      ],
       "keywords": [
-        "compress video for whatsapp",
-        "compress mp4 to 16mb free",
-        "shrink video file size online",
-        "video compressor no upload",
-        "reduce video size in browser"
+        "video comprimeren voor whatsapp",
+        "mp4 comprimeren naar 16mb gratis",
+        "videobestand verkleinen online",
+        "video compressor zonder upload",
+        "videogrootte verkleinen in browser"
       ]
     },
     "extract-audio-from-video": {
-      "name": "Extract Audio from Video",
-      "summary": "Pull the sound track out of an MP4, MOV, or WebM video as M4A, MP3, or WAV.",
-      "action": "Extract audio",
-      "title": "Extract Audio from Video Free — MP4 to M4A, MP3 or WAV | Fizzdoc",
-      "description": "Pull the audio track out of an MP4, WebM, or MOV video as M4A, MP3, or WAV inside your browser. Free, private, no upload, works offline.",
+      "name": "Audio uit video halen",
+      "summary": "Haal het geluidsspoor uit een MP4-, MOV- of WebM-video als M4A, MP3 of WAV.",
+      "action": "Audio eruit halen",
+      "title": "Audio uit Video Halen Gratis — MP4 naar M4A, MP3 of WAV | Fizzdoc",
+      "description": "Haal het audiospoor uit een MP4-, WebM- of MOV-video als M4A, MP3 of WAV, in je browser. Gratis, privé, zonder upload, werkt offline.",
+      "h1": "Audio uit een video halen zonder te uploaden",
+      "lede": "Bewaar het geluidsspoor van elke MP4-, MOV- of WebM-video als M4A, MP3 of WAV, direct op je apparaat, eventueel bijgeknipt en met versterkt volume.",
+      "steps": [
+        "Kies een videobestand met een audiospoor.",
+        "Kies M4A, MP3 of WAV en knip eventueel begin en eind bij of pas het volume aan.",
+        "Klik op “Audio eruit halen” en download het audiobestand."
+      ],
+      "faq": [
+        [
+          "Welk audioformaat moet ik kiezen?",
+          "M4A (AAC) is compact en speelt af op telefoons en laptops. Kies WAV om zonder verlies te bewerken, of MP3 als je browser MP3-codering via WebCodecs ondersteunt."
+        ],
+        [
+          "Worden mijn bestanden ergens geüpload?",
+          "Nee. Fizzdoc doet het werk in je browsertab, met opensource-engines die zijn gecompileerd naar WebAssembly en JavaScript. Je bestand wordt van je apparaat gelezen, lokaal verwerkt, en het resultaat wordt direct weer op je apparaat opgeslagen. Je kunt dit zelf controleren: open de ontwikkelaarstools van je browser, ga naar het tabblad Netwerk en voer een taak uit — er wordt geen enkel verzoek met je bestand verstuurd."
+        ],
+        [
+          "Is Fizzdoc gratis?",
+          "Ja, en het blijft gratis: geen account, geen watermerk, geen dagelijkse limiet en geen premium-abonnement. Fizzdoc is open source onder de Apache-2.0-licentie, dus iedereen kan zijn eigen versie draaien."
+        ]
+      ],
       "keywords": [
-        "extract audio from video free",
-        "mp4 to mp3 no upload",
-        "video to m4a converter free",
-        "strip audio from mp4 browser",
-        "save sound from video online"
+        "audio uit video halen gratis",
+        "mp4 naar mp3 zonder upload",
+        "video naar m4a converter gratis",
+        "geluid uit mp4 halen in browser",
+        "geluid van video opslaan online"
       ]
     },
     "merge-videos": {
-      "name": "Merge Videos",
-      "summary": "Join multiple MP4, MOV, or WebM clips, change speed, reverse playback, or resize to 9:16.",
-      "action": "Merge & export",
-      "title": "Merge Videos Free — Join MP4 Clips, Speed, Reverse | Fizzdoc",
-      "description": "Merge multiple MP4, MOV, or WebM clips, change video speed, reverse playback, or resize to 9:16 for Reels and Shorts in your browser. Free, no upload.",
+      "name": "Video's samenvoegen",
+      "summary": "Voeg MP4-, MOV- of WebM-clips samen, wijzig de snelheid, speel achteruit af of pas aan naar 9:16.",
+      "action": "Samenvoegen en exporteren",
+      "title": "Video's Samenvoegen Gratis — MP4, Snelheid, Achteruit | Fizzdoc",
+      "description": "Voeg MP4-, MOV- of WebM-clips samen, wijzig de snelheid, speel achteruit af of pas aan naar 9:16 voor Reels en Shorts in je browser. Gratis, geen upload.",
+      "h1": "Video's samenvoegen en de snelheid aanpassen zonder upload",
+      "lede": "Voeg clips in elke volgorde samen, speel ze sneller of trager af (0.25x tot 4x), draai korte clips om of pas ze aan voor Reels en Shorts, gewoon in je browser.",
+      "steps": [
+        "Voeg één of meer MP4-, MOV- of WebM-clips toe en zet ze in de juiste volgorde.",
+        "Kies een beeldverhouding (origineel, 9:16 Reels, 1:1 vierkant), de snelheid of achteruit afspelen.",
+        "Klik op “Samenvoegen en exporteren” om je video lokaal te renderen en te downloaden."
+      ],
+      "faq": [
+        [
+          "Kan ik video's met verschillende resoluties samenvoegen?",
+          "Ja. Fizzdoc plaatst elke clip op hetzelfde canvas, bijgesneden om het te vullen of passend gemaakt met balken, zodat clips van verschillende groottes soepel op elkaar aansluiten."
+        ],
+        [
+          "Waarom is achteruit afspelen beperkt bij lange clips?",
+          "Om een video om te draaien moeten gedecodeerde beelden in het geheugen blijven. Houd omgedraaide clips kort (minder dan 20 seconden) en gebruik 720p op telefoons, zodat het geheugen niet volloopt."
+        ],
+        [
+          "Worden mijn bestanden ergens geüpload?",
+          "Nee. Fizzdoc doet het werk in je browsertab, met opensource-engines die zijn gecompileerd naar WebAssembly en JavaScript. Je bestand wordt van je apparaat gelezen, lokaal verwerkt, en het resultaat wordt direct weer op je apparaat opgeslagen. Je kunt dit zelf controleren: open de ontwikkelaarstools van je browser, ga naar het tabblad Netwerk en voer een taak uit — er wordt geen enkel verzoek met je bestand verstuurd."
+        ],
+        [
+          "Is Fizzdoc gratis?",
+          "Ja, en het blijft gratis: geen account, geen watermerk, geen dagelijkse limiet en geen premium-abonnement. Fizzdoc is open source onder de Apache-2.0-licentie, dus iedereen kan zijn eigen versie draaien."
+        ]
+      ],
       "keywords": [
-        "merge videos online free no upload",
-        "join mp4 clips in browser",
-        "change video speed online free",
-        "reverse video online no watermark",
-        "combine video files locally"
+        "video's samenvoegen online gratis zonder upload",
+        "mp4 clips samenvoegen in browser",
+        "videosnelheid aanpassen online gratis",
+        "video achterstevoren afspelen online zonder watermerk",
+        "videobestanden lokaal combineren"
       ]
     },
     "video-for-reels": {
-      "name": "Resize Video for Reels",
-      "summary": "Reframe MP4, MOV, or WebM clips to 9:16 for Reels and Shorts or 1:1 square with crop or pad.",
-      "action": "Export video",
-      "title": "Resize Video for Reels Free — 9:16 Shorts and 1:1 | Fizzdoc",
-      "description": "Reframe MP4, MOV, or WebM videos to 9:16 for Reels and Shorts or 1:1 square with crop or pad right in your browser. Free, offline, no upload.",
+      "name": "Video aanpassen voor Reels",
+      "summary": "Zet MP4-, MOV- of WebM-clips om naar 9:16 voor Reels en Shorts of vierkant 1:1, met bijsnijden of randen.",
+      "action": "Video exporteren",
+      "title": "Video voor Reels Aanpassen Gratis — 9:16 Shorts en 1:1 | Fizzdoc",
+      "description": "Zet MP4-, MOV- of WebM-video's om naar 9:16 voor Reels en Shorts of vierkant 1:1, met bijsnijden of randen, direct in je browser. Gratis, offline, geen upload.",
+      "h1": "Video aanpassen naar 9:16 voor Reels en Shorts zonder upload",
+      "lede": "Zet liggende of vierkante clips op je eigen apparaat om naar verticale 9:16 Reels en YouTube Shorts, 1:1 vierkant of 4:5 staand, netjes bijgesneden of met gekleurde randen.",
+      "steps": [
+        "Kies één of meer videoclips vanaf je apparaat.",
+        "Kies 9:16 Reels / Shorts, 1:1 vierkant of 4:5 staand en daarna “Beeld vullen” of “Alles tonen” met gekleurde balken.",
+        "Klik op “Video exporteren” om de aangepaste clip zonder watermerk op te slaan."
+      ],
+      "faq": [
+        [
+          "Wat is het verschil tussen bijsnijden en balken?",
+          "Bijsnijden vult het hele 9:16-beeld door de zijkanten van een brede video weg te halen. Met balken blijft het hele originele beeld zichtbaar en komt er een effen achtergrondkleur boven en onder."
+        ],
+        [
+          "Worden mijn bestanden ergens geüpload?",
+          "Nee. Fizzdoc doet het werk in je browsertab, met opensource-engines die zijn gecompileerd naar WebAssembly en JavaScript. Je bestand wordt van je apparaat gelezen, lokaal verwerkt, en het resultaat wordt direct weer op je apparaat opgeslagen. Je kunt dit zelf controleren: open de ontwikkelaarstools van je browser, ga naar het tabblad Netwerk en voer een taak uit — er wordt geen enkel verzoek met je bestand verstuurd."
+        ],
+        [
+          "Is Fizzdoc gratis?",
+          "Ja, en het blijft gratis: geen account, geen watermerk, geen dagelijkse limiet en geen premium-abonnement. Fizzdoc is open source onder de Apache-2.0-licentie, dus iedereen kan zijn eigen versie draaien."
+        ]
+      ],
       "keywords": [
-        "resize video to 9:16 free",
-        "make video for reels online",
-        "convert landscape video to shorts",
-        "crop video to 1:1 square free",
-        "aspect ratio video converter browser"
+        "video formaat aanpassen naar 9:16 gratis",
+        "video maken voor reels online",
+        "liggende video omzetten naar shorts",
+        "video vierkant bijsnijden 1:1 gratis",
+        "beeldverhouding video aanpassen in browser"
       ]
     },
     "add-text-to-video": {
-      "name": "Add Text to Video",
-      "summary": "Add timed captions or titles, fade in and out, and mix background music into MP4 or WebM.",
-      "action": "Export video",
-      "title": "Add Text to Video Free — Timed Captions, Fade, Music | Fizzdoc",
-      "description": "Add timed text overlays, fade in and out, or background music to MP4, MOV, and WebM videos in your browser. Free, offline, no upload, no watermark.",
+      "name": "Tekst aan video toevoegen",
+      "summary": "Voeg getimede ondertitels of titels, in- en uitfaden en achtergrondmuziek toe aan MP4 of WebM.",
+      "action": "Video exporteren",
+      "title": "Tekst aan Video Toevoegen Gratis — Ondertiteling, Muziek | Fizzdoc",
+      "description": "Voeg getimede tekst, in- en uitfaden of achtergrondmuziek toe aan MP4-, MOV- en WebM-video's in je browser. Gratis, offline, zonder upload of watermerk.",
+      "h1": "Tekst en fades aan een video toevoegen zonder te uploaden",
+      "lede": "Zet getimede ondertitels of titels boven, in het midden of onder in je clip, voeg vloeiend in- en uitfaden toe en mix eventueel lokaal achtergrondmuziek.",
+      "steps": [
+        "Kies een MP4-, MOV- of WebM-video vanaf je apparaat.",
+        "Voeg één of meer getimede teksten toe met begin- en eindseconde, positie en kleur, plus eventueel muziek en fades.",
+        "Klik op “Video exporteren” om de clip te renderen en zonder watermerk te downloaden."
+      ],
+      "faq": [
+        [
+          "Kan ik meerdere ondertitels op verschillende momenten toevoegen?",
+          "Ja. Klik op “Tekst toevoegen” om zoveel getimede ondertitels te maken als je nodig hebt, elk met een eigen begintijd, eindtijd, positie en kleur."
+        ],
+        [
+          "Worden mijn bestanden ergens geüpload?",
+          "Nee. Fizzdoc doet het werk in je browsertab, met opensource-engines die zijn gecompileerd naar WebAssembly en JavaScript. Je bestand wordt van je apparaat gelezen, lokaal verwerkt, en het resultaat wordt direct weer op je apparaat opgeslagen. Je kunt dit zelf controleren: open de ontwikkelaarstools van je browser, ga naar het tabblad Netwerk en voer een taak uit — er wordt geen enkel verzoek met je bestand verstuurd."
+        ],
+        [
+          "Is Fizzdoc gratis?",
+          "Ja, en het blijft gratis: geen account, geen watermerk, geen dagelijkse limiet en geen premium-abonnement. Fizzdoc is open source onder de Apache-2.0-licentie, dus iedereen kan zijn eigen versie draaien."
+        ]
+      ],
       "keywords": [
-        "add text to video free no watermark",
-        "timed text overlay video browser",
-        "video fade in fade out online",
-        "put caption on mp4 no upload",
-        "add title to video locally"
+        "tekst aan video toevoegen gratis zonder watermerk",
+        "getimede tekst op video in browser",
+        "video in en uit laten faden online",
+        "ondertitel op mp4 zetten zonder upload",
+        "titel aan video toevoegen lokaal"
       ]
     },
     "add-music-to-video": {
-      "name": "Add Music to Video",
-      "summary": "Mix background music into an MP4, MOV, or WebM video with per-track volume sliders and fades.",
-      "action": "Export video",
-      "title": "Add Music to Video Free — Mix Audio, Volume and Fade | Fizzdoc",
-      "description": "Mix background music into an MP4, MOV, or WebM video with per-track volume sliders and smooth fade in and out right in your browser. Free, no upload.",
+      "name": "Muziek aan video toevoegen",
+      "summary": "Mix achtergrondmuziek in een MP4-, MOV- of WebM-video met volumeschuiven per spoor en fades.",
+      "action": "Video exporteren",
+      "title": "Muziek aan Video Toevoegen Gratis — Volume en Fade | Fizzdoc",
+      "description": "Mix achtergrondmuziek in een MP4-, MOV- of WebM-video met volumeschuiven per spoor en vloeiend in- en uitfaden, direct in je browser. Gratis, geen upload.",
+      "h1": "Achtergrondmuziek aan een video toevoegen zonder te uploaden",
+      "lede": "Leg een MP3-, M4A- of WAV-soundtrack over je video, regel het originele geluid en de muziek apart, herhaal kortere nummers en voeg vloeiende fades toe.",
+      "steps": [
+        "Kies je videobestand (MP4, MOV of WebM).",
+        "Kies een bestand met achtergrondmuziek, stel de schuiven “Videogeluid” en “Muziek” in en bepaal het aantal seconden voor in- en uitfaden.",
+        "Klik op “Video exporteren” om de gemixte video rechtstreeks uit je browser op te slaan."
+      ],
+      "faq": [
+        [
+          "Wat gebeurt er als mijn muziek korter is dan de video?",
+          "Laat “Herhaal de muziek als die korter is dan de video” aangevinkt en Fizzdoc herhaalt het nummer naadloos tot de hele clip gevuld is."
+        ],
+        [
+          "Worden mijn bestanden ergens geüpload?",
+          "Nee. Fizzdoc doet het werk in je browsertab, met opensource-engines die zijn gecompileerd naar WebAssembly en JavaScript. Je bestand wordt van je apparaat gelezen, lokaal verwerkt, en het resultaat wordt direct weer op je apparaat opgeslagen. Je kunt dit zelf controleren: open de ontwikkelaarstools van je browser, ga naar het tabblad Netwerk en voer een taak uit — er wordt geen enkel verzoek met je bestand verstuurd."
+        ],
+        [
+          "Is Fizzdoc gratis?",
+          "Ja, en het blijft gratis: geen account, geen watermerk, geen dagelijkse limiet en geen premium-abonnement. Fizzdoc is open source onder de Apache-2.0-licentie, dus iedereen kan zijn eigen versie draaien."
+        ]
+      ],
       "keywords": [
-        "add music to video online free",
-        "mix background audio into mp4",
-        "add song to video no watermark",
-        "adjust video and music volume free",
-        "put mp3 on video in browser"
+        "muziek aan video toevoegen online gratis",
+        "achtergrondmuziek in mp4 mixen",
+        "liedje aan video toevoegen zonder watermerk",
+        "volume van video en muziek aanpassen gratis",
+        "mp3 onder video zetten in browser"
       ]
     },
     "video-filters-effects": {
-      "name": "Video Filters & Effects",
-      "summary": "Apply colour filters, transitions, stickers, picture-in-picture, voice-over, and voice effects.",
-      "action": "Export video",
-      "title": "Video Filters and Effects Free — PiP, Stickers, Voice | Fizzdoc",
-      "description": "Apply video filters, transitions, stickers, picture-in-picture, voice-over, and voice changer effects to MP4 and WebM in your browser. Free, no upload.",
+      "name": "Videofilters en effecten",
+      "summary": "Pas kleurfilters, overgangen, stickers, beeld-in-beeld, voice-over en stemeffecten toe.",
+      "action": "Video exporteren",
+      "title": "Videofilters en Effecten Gratis — PiP, Stickers, Stem | Fizzdoc",
+      "description": "Pas filters, overgangen, stickers, beeld-in-beeld, voice-over en stemvervormer toe op MP4- en WebM-video's in je browser. Gratis, geen upload.",
+      "h1": "Videofilters, stickers en PiP toevoegen zonder te uploaden",
+      "lede": "Geef MP4-, MOV- of WebM-clips lokaal een eigen stijl met kleurfilters, fade-, veeg- en zoomovergangen, stickers, beeld-in-beeld, voice-over en stemvervormer.",
+      "steps": [
+        "Kies een videobestand (MP4, MOV of WebM).",
+        "Kies een kleurfilter, overgang, sticker of beeld-in-beeld, of neem een voice-over op met stemeffecten.",
+        "Klik op “Video exporteren” om je clip te renderen en zonder watermerk te downloaden."
+      ],
+      "faq": [
+        [
+          "Kan ik een foto of tweede video als beeld-in-beeld toevoegen?",
+          "Ja. Kies een willekeurige afbeelding of video bij “Beeld-in-beeld” en selecteer in welke hoek die moet komen."
+        ],
+        [
+          "Worden mijn bestanden ergens geüpload?",
+          "Nee. Fizzdoc doet het werk in je browsertab, met opensource-engines die zijn gecompileerd naar WebAssembly en JavaScript. Je bestand wordt van je apparaat gelezen, lokaal verwerkt, en het resultaat wordt direct weer op je apparaat opgeslagen. Je kunt dit zelf controleren: open de ontwikkelaarstools van je browser, ga naar het tabblad Netwerk en voer een taak uit — er wordt geen enkel verzoek met je bestand verstuurd."
+        ],
+        [
+          "Is Fizzdoc gratis?",
+          "Ja, en het blijft gratis: geen account, geen watermerk, geen dagelijkse limiet en geen premium-abonnement. Fizzdoc is open source onder de Apache-2.0-licentie, dus iedereen kan zijn eigen versie draaien."
+        ]
+      ],
       "keywords": [
-        "video filters online free no upload",
-        "picture in picture video editor browser",
-        "add stickers to video no watermark",
-        "video transitions online free",
-        "cinematic filter mp4 locally"
+        "videofilters online gratis zonder upload",
+        "beeld in beeld video editor browser",
+        "stickers aan video toevoegen zonder watermerk",
+        "video overgangen online gratis",
+        "filmisch filter mp4 lokaal"
       ]
     },
     "video-voiceover": {
-      "name": "Video Voice-over & Changer",
-      "summary": "Record or add a voice-over to MP4/WebM with built-in chipmunk, deep, robot, and echo voice effects.",
-      "action": "Export video",
-      "title": "Add Voiceover to Video Free — Record and Voice Changer | Fizzdoc",
-      "description": "Record a voice-over or add audio to MP4 and WebM videos with built-in voice changer effects (deep, chipmunk, robot, echo) in your browser. Free, no upload.",
+      "name": "Voice-over en stemvervormer",
+      "summary": "Neem een voice-over op of voeg er een toe aan MP4/WebM, met stemeffecten: eekhoorn, diep, robot en echo.",
+      "action": "Video exporteren",
+      "title": "Voice-over aan Video Gratis — Opnemen en Stem Vervormen | Fizzdoc",
+      "description": "Neem een voice-over op of voeg audio toe aan MP4- en WebM-video's, met stemeffecten (diep, eekhoorn, robot, echo), in je browser. Gratis, geen upload.",
+      "h1": "Voice-over opnemen en de stem in een video lokaal vervormen",
+      "lede": "Spreek rechtstreeks via je microfoon in of upload een audiobestand, kies de effecten eekhoorn, diep, robot of echo en bewaar een nieuwe video zonder te uploaden.",
+      "steps": [
+        "Kies een MP4-, MOV- of WebM-video vanaf je apparaat.",
+        "Klik op “Voice-over opnemen” (of kies een audiobestand) en desgewenst een voorinstelling van de stemveranderaar.",
+        "Klik op “Video exporteren” om je ingesproken video te mixen en te downloaden."
+      ],
+      "faq": [
+        [
+          "Wordt mijn microfoonopname ergens geüpload?",
+          "Nee. Je voice-over blijft in het geheugen van de browser, wordt lokaal gemixt met WebCodecs en wordt gewist zodra je het tabblad sluit."
+        ],
+        [
+          "Worden mijn bestanden ergens geüpload?",
+          "Nee. Fizzdoc doet het werk in je browsertab, met opensource-engines die zijn gecompileerd naar WebAssembly en JavaScript. Je bestand wordt van je apparaat gelezen, lokaal verwerkt, en het resultaat wordt direct weer op je apparaat opgeslagen. Je kunt dit zelf controleren: open de ontwikkelaarstools van je browser, ga naar het tabblad Netwerk en voer een taak uit — er wordt geen enkel verzoek met je bestand verstuurd."
+        ],
+        [
+          "Is Fizzdoc gratis?",
+          "Ja, en het blijft gratis: geen account, geen watermerk, geen dagelijkse limiet en geen premium-abonnement. Fizzdoc is open source onder de Apache-2.0-licentie, dus iedereen kan zijn eigen versie draaien."
+        ]
+      ],
       "keywords": [
-        "add voiceover to video online free",
-        "video voice changer in browser",
-        "record narration over mp4 no upload",
-        "chipmunk deep robot voice video free",
-        "dub video locally no watermark"
+        "voice over aan video toevoegen online gratis",
+        "stemvervormer voor video in browser",
+        "commentaar inspreken bij mp4 zonder upload",
+        "eekhoorn diepe robotstem video gratis",
+        "video lokaal nasynchroniseren zonder watermerk"
       ]
     },
     "notepad": {

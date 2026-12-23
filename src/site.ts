@@ -1577,7 +1577,7 @@ TOOLS.push(
       ],
       [
         'Can I print multiple copies on one sheet?',
-        'Yes. Switch Output layout to a 4 × 6 inch or A4 sheet to tile multiple copies at 300 DPI with light cutting lines.',
+        'Yes. Switch Layout to a 4 × 6 inch or A4 sheet to tile multiple copies at 300 DPI with light cutting lines.',
       ],
       [
         'Can I keep the JPG under 20 KB or 50 KB for online forms?',
@@ -2205,8 +2205,8 @@ TOOLS.push(
     h1: 'Scan paper documents to PDF without uploading them',
     lede: 'Capture pages with your camera or pick photos, adjust the 4 page corners, flatten perspective, apply Magic colour, B&W or grayscale filters, and combine pages into one PDF on your device.',
     steps: [
-      'Tap “Open camera” to capture a page, or click “Choose photo” to pick an existing image.',
-      'Adjust the auto-detected 4 corners if needed, choose a filter (Magic colour, Black & white, or Grayscale), and click “Flatten & add page”.',
+      'Tap “Open camera” to capture a page, or click “Choose photos” to pick an existing image.',
+      'Adjust the auto-detected 4 corners if needed, choose a filter (Magic colour, Black & white, or Grayscale), and click “Add page”.',
       'Repeat for more pages, then click “Download PDF” to save your multi-page document.',
     ],
     faq: [
@@ -2320,7 +2320,7 @@ TOOLS.push(
     lede: 'Join clips in any order, speed up or slow down playback (0.25x to 4x), reverse short clips, or reframe for Reels and Shorts right in your browser.',
     steps: [
       'Add one or more MP4, MOV, or WebM video clips and arrange their order.',
-      'Choose an aspect ratio (Original, 9:16 Reels, 1:1 Square), speed, or reverse playback.',
+      'Choose a shape (same as the first clip, 9:16 Reels, 1:1 Square), speed, or play backwards.',
       'Click “Merge & export” to render and download your finished video locally.',
     ],
     faq: [
@@ -2351,7 +2351,7 @@ TOOLS.push(
     lede: 'Convert landscape or square clips into vertical 9:16 Reels and YouTube Shorts, 1:1 square, or 4:5 portrait with clean crop or coloured padding on your own device.',
     steps: [
       'Choose one or more video clips from your device.',
-      'Pick 9:16 Reels / Shorts, 1:1 Square, or 4:5 Portrait and choose Crop to fill or Fit with background pad.',
+      'Pick 9:16 Reels / Shorts, 1:1 Square, or 4:5 Portrait and choose “Fill the frame” or “Show all”.',
       'Click “Export video” to save the reframed clip with no watermark.',
     ],
     faq: [
@@ -2384,7 +2384,7 @@ TOOLS.push(
     faq: [
       [
         'Can I add multiple text captions at different timestamps?',
-        'Yes. Click “+ Add text overlay” to create as many timed captions as you need, each with its own start time, end time, position, and colour.',
+        'Yes. Click “Add text” to create as many timed captions as you need, each with its own start time, end time, position, and colour.',
       ],
       ...PRIVACY_FAQ,
     ],
@@ -2404,13 +2404,13 @@ TOOLS.push(
     lede: 'Layer an MP3, M4A, or WAV soundtrack over your video, balance original video volume and music volume separately, loop shorter tracks, and add smooth fades.',
     steps: [
       'Choose your video file (MP4, MOV, or WebM).',
-      'Pick a background music file, adjust Video volume and Music volume sliders, and set fade in/out seconds.',
+      'Pick a background music file, adjust the Video sound and Music sliders, and set fade in/out seconds.',
       'Click “Export video” to save the mixed video straight from your browser.',
     ],
     faq: [
       [
         'What happens if my music track is shorter than the video?',
-        'Leave “Loop music if shorter than video” checked and Fizzdoc seamlessly repeats the track to cover the full clip.',
+        'Leave “Repeat the music if it’s shorter than the video” checked and Fizzdoc seamlessly repeats the track to cover the full clip.',
       ],
       ...PRIVACY_FAQ,
     ],

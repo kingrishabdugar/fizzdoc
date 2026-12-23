@@ -1722,6 +1722,37 @@
       "description": "Apri e leggi gratis un PDF, Word, Excel, CSV, un’immagine, un testo o un Markdown nel browser. Nessun upload, nessuna registrazione, nessuna app.",
       "h1": "Apri qualsiasi file nel browser",
       "lede": "Scegli un file e si apre nella pagina: PDF, Word, Excel, CSV, immagini, testo e Markdown. Niente da installare, e il file non lascia mai il tuo dispositivo.",
+      "steps": [
+        "Scegli un file o trascinalo sulla pagina.",
+        "Leggilo direttamente lì. I PDF lunghi e i fogli grandi si caricano mentre scorri.",
+        "Scegli un altro file per aprirlo al suo posto."
+      ],
+      "faq": [
+        [
+          "I miei file vengono caricati da qualche parte?",
+          "No. Fizzdoc esegue il lavoro direttamente nella scheda del browser, usando motori open source compilati in WebAssembly e JavaScript. Il file viene letto dal tuo dispositivo, elaborato in locale, e il risultato viene salvato di nuovo sul tuo dispositivo. Puoi verificarlo tu stesso: apri gli strumenti per sviluppatori del browser, vai alla scheda Rete ed esegui un'operazione — nessuna richiesta trasporta il tuo file."
+        ],
+        [
+          "Quali file posso aprire?",
+          "PDF, Word (.docx), Excel (.xlsx), CSV, immagini (JPG, PNG, WebP, GIF, SVG e altre), testo semplice, JSON e Markdown. PowerPoint è in arrivo."
+        ],
+        [
+          "Un file Word appare esattamente come in Word?",
+          "Quasi, ma non esattamente. Testo, titoli, elenchi, tabelle e immagini vengono mostrati; interruzioni di pagina e alcuni dettagli di impaginazione possono differire. Per mantenere l’aspetto esatto, salva prima il documento come PDF in Word."
+        ],
+        [
+          "È sicuro aprire un file che mi hanno inviato?",
+          "Il file viene solo mostrato. Nulla al suo interno può essere eseguito: i documenti sono visualizzati in un riquadro bloccato con gli script disattivati, e la pagina non può inviare nulla da nessuna parte."
+        ],
+        [
+          "Posso modificare il file?",
+          "Questa pagina lo mostra soltanto. Per modificare un PDF usa “Modifica PDF”, e per le foto usa “Editor Foto”."
+        ],
+        [
+          "Fizzdoc è gratuito?",
+          "Sì, e resterà gratuito: niente registrazione, niente filigrana, nessun limite giornaliero e nessun piano premium. Fizzdoc è open source con licenza Apache-2.0, quindi chiunque può eseguire la propria copia."
+        ]
+      ],
       "keywords": [
         "visualizzatore file online",
         "aprire pdf online",
@@ -1840,14 +1871,38 @@
       ]
     },
     "excel-to-pdf": {
-      "title": "Excel to PDF Free — XLSX to PDF, No Upload | Fizzdoc",
-      "description": "Convert every sheet in an Excel workbook to a printable PDF in your browser. Each sheet gets its own page; nothing is uploaded. Free.",
+      "name": "Excel in PDF",
+      "summary": "Stampa in PDF ogni foglio di una cartella Excel.",
+      "action": "Converti in PDF",
+      "title": "Excel in PDF Gratis — Da XLSX a PDF, Senza Upload | Fizzdoc",
+      "description": "Converti ogni foglio di una cartella Excel in un PDF stampabile nel tuo browser. Ogni foglio ha la sua pagina; nulla viene caricato. Gratis.",
+      "h1": "Converti Excel in PDF",
+      "lede": "Stampa in PDF ogni foglio di una cartella .xlsx. Ogni foglio ha la propria intestazione e inizia su una nuova pagina; il tuo foglio di calcolo resta sul tuo dispositivo.",
+      "steps": [
+        "Aggiungi una cartella .xlsx.",
+        "Clicca su “Converti in PDF”.",
+        "Scegli “Salva come PDF” nella finestra che si apre e clicca Salva."
+      ],
+      "faq": [
+        [
+          "I miei file vengono caricati da qualche parte?",
+          "No. Fizzdoc esegue il lavoro direttamente nella scheda del browser, usando motori open source compilati in WebAssembly e JavaScript. Il file viene letto dal tuo dispositivo, elaborato in locale, e il risultato viene salvato di nuovo sul tuo dispositivo. Puoi verificarlo tu stesso: apri gli strumenti per sviluppatori del browser, vai alla scheda Rete ed esegui un'operazione — nessuna richiesta trasporta il tuo file."
+        ],
+        [
+          "Perché si apre una finestra di stampa?",
+          "Il tuo browser ha uno strumento integrato per creare PDF che gestisce perfettamente ogni lingua e font. Fizzdoc prepara il documento e lo passa a quello strumento: scegli “Salva come PDF” come destinazione e clicca Salva. Niente viene stampato o inviato altrove."
+        ],
+        [
+          "Fizzdoc è gratuito?",
+          "Sì, e resterà gratuito: niente registrazione, niente filigrana, nessun limite giornaliero e nessun piano premium. Fizzdoc è open source con licenza Apache-2.0, quindi chiunque può eseguire la propria copia."
+        ]
+      ],
       "keywords": [
-        "convert XLSX to PDF",
-        "print Excel workbook to PDF",
-        "save Excel sheets as PDF",
-        "Google Sheets to PDF",
-        "Excel PDF converter free"
+        "convertire xlsx in pdf",
+        "stampare cartella excel in pdf",
+        "salvare fogli excel in pdf",
+        "google sheets in pdf",
+        "convertitore excel pdf gratis"
       ]
     },
     "excel-to-csv": {
@@ -3629,7 +3684,7 @@
         "cambiare sfondo video",
         "togliere sfondo video senza green screen",
         "scontornare video online",
-        "remove video background"
+        "rimuovere sfondo da video"
       ]
     },
     "remove-gif-background": {
@@ -3668,7 +3723,7 @@
         "rendere gif trasparente",
         "togliere sfondo gif animata gratis",
         "cambiare sfondo gif",
-        "remove gif background"
+        "rimuovere sfondo da gif"
       ]
     },
     "make-background-white": {
@@ -4153,264 +4208,486 @@
       ]
     },
     "passport-photo-maker": {
-      "name": "Passport & ID Photo Maker",
-      "summary": "Make 35×45 mm or 2×2 in passport photos with white background and print sheet.",
-      "action": "Download photo",
-      "title": "Free Passport Size Photo Maker — 35x45, 2x2, No Upload | Fizzdoc",
-      "description": "Make a free passport, visa or ID photo in your browser: 35x45 mm India/UK/Schengen, 2x2 in US/OCI, white background, 300 DPI print sheet and KB cap. No upload.",
-      "h1": "Make a passport or ID photo without uploading it",
-      "lede": "Crop to exact passport and visa sizes, switch to a plain white or light-blue background on your device, and export a 300 DPI photo or 4×6 / A4 print sheet.",
+      "name": "Foto tessera e passaporto",
+      "summary": "Crea foto per passaporto 35×45 mm o 2×2 in con sfondo bianco e foglio di stampa.",
+      "action": "Scarica foto",
+      "title": "Foto Tessera Gratis Online — 35x45, 2x2, Senza Upload | Fizzdoc",
+      "description": "Foto passaporto, visto o documento gratis: 35x45 mm India/UK/Schengen, 2x2 in US/OCI, sfondo bianco, foglio di stampa a 300 DPI e limite KB. Senza upload.",
+      "h1": "Crea una foto tessera o passaporto senza caricarla",
+      "lede": "Ritaglia nei formati esatti per passaporti e visti, passa a uno sfondo bianco o azzurro sul tuo dispositivo ed esporta una foto a 300 DPI o un foglio di stampa 4×6 / A4.",
       "steps": [
-        "Choose a clear front-facing photo from your phone or computer.",
-        "Pick your country preset, align your head inside the guide, and optionally remove the background to white.",
-        "Choose a single photo (with an optional 20–100 KB limit) or a 4×6 / A4 print sheet, then click “Download photo”."
+        "Scegli una foto frontale e nitida dal telefono o dal computer.",
+        "Scegli il formato del tuo paese, allinea la testa nella guida e, se vuoi, rimuovi lo sfondo rendendolo bianco.",
+        "Scegli una foto singola (con limite facoltativo di 20–100 KB) o un foglio di stampa 4×6 / A4, poi clicca su “Scarica foto”."
       ],
       "faq": [
         [
-          "Are my files uploaded to a server?",
-          "No. Everything runs locally in your browser."
+          "I miei file vengono caricati da qualche parte?",
+          "No. Fizzdoc esegue il lavoro direttamente nella scheda del browser, usando motori open source compilati in WebAssembly e JavaScript. Il file viene letto dal tuo dispositivo, elaborato in locale, e il risultato viene salvato di nuovo sul tuo dispositivo. Puoi verificarlo tu stesso: apri gli strumenti per sviluppatori del browser, vai alla scheda Rete ed esegui un'operazione — nessuna richiesta trasporta il tuo file."
         ],
         [
-          "Which passport and visa sizes are included?",
-          "India Passport (35 × 45 mm), US Passport & Visa (2 × 2 in), UK & Schengen Visa (35 × 45 mm), India OCI (2 × 2 in) and India PAN / form photos (25 × 35 mm), all exported at 300 DPI."
+          "Quali formati per passaporti e visti sono inclusi?",
+          "Passaporto indiano (35 × 45 mm), passaporto e visto USA (2 × 2 in), visto UK e Schengen (35 × 45 mm), India OCI (2 × 2 in) e foto PAN / moduli indiani (25 × 35 mm), tutte esportate a 300 DPI."
         ],
         [
-          "Can I print multiple copies on one sheet?",
-          "Yes. Switch Output layout to a 4 × 6 inch or A4 sheet to tile multiple copies at 300 DPI with light cutting lines."
+          "Posso stampare più copie su un solo foglio?",
+          "Sì. Imposta “Disposizione” su un foglio da 4 × 6 pollici o A4 per affiancare più copie a 300 DPI con sottili linee di taglio."
         ],
         [
-          "Can I keep the JPG under 20 KB or 50 KB for online forms?",
-          "Yes. Pick Under 20 KB, Under 50 KB or Under 100 KB on a single photo to fit strict government form upload limits."
+          "Posso tenere il JPG sotto i 20 KB o 50 KB per i moduli online?",
+          "Sì. Su una foto singola scegli “Meno di 20 KB”, “Meno di 50 KB” o “Meno di 100 KB” per rispettare i severi limiti di caricamento dei moduli ufficiali."
         ],
         [
-          "Is Fizzdoc really free?",
-          "Yes, completely free with no watermark and no sign-up."
+          "Fizzdoc è gratuito?",
+          "Sì, e resterà gratuito: niente registrazione, niente filigrana, nessun limite giornaliero e nessun piano premium. Fizzdoc è open source con licenza Apache-2.0, quindi chiunque può eseguire la propria copia."
         ]
       ],
       "keywords": [
-        "passport size photo online free",
-        "35x45 photo maker",
-        "passport photo white background",
-        "indian passport photo maker",
-        "2x2 visa photo maker free"
+        "foto tessera online gratis",
+        "creare foto 35x45",
+        "foto passaporto sfondo bianco",
+        "foto passaporto indiano",
+        "foto visto 2x2 gratis"
       ]
     },
     "exif-viewer-remover": {
-      "name": "EXIF Viewer & Remover",
-      "summary": "Inspect camera, date and GPS location tags, then strip all metadata.",
-      "action": "Remove metadata",
-      "title": "Free EXIF Viewer & Metadata Remover — No Upload | Fizzdoc",
-      "description": "View and remove EXIF, GPS location, camera model and date metadata from JPG, PNG and WebP photos free in your browser. Batch supported, nothing uploaded.",
-      "h1": "View and remove photo EXIF and GPS data without uploading",
-      "lede": "Inspect hidden camera, date and GPS location tags in plain words, then strip all metadata losslessly from one photo or a whole batch.",
+      "name": "Visualizzatore e rimozione EXIF",
+      "summary": "Controlla i dati di fotocamera, data e posizione GPS, poi elimina tutti i metadati.",
+      "action": "Rimuovi metadati",
+      "title": "Visualizza e Rimuovi Dati EXIF Gratis — Senza Upload | Fizzdoc",
+      "description": "Visualizza e rimuovi EXIF, posizione GPS, modello di fotocamera e data da foto JPG, PNG e WebP, gratis nel browser. Anche in blocco, senza alcun upload.",
+      "h1": "Visualizza e rimuovi dati EXIF e GPS dalle foto senza caricarle",
+      "lede": "Leggi in parole semplici i dati nascosti di fotocamera, data e posizione GPS, poi elimina tutti i metadati senza perdita di qualità, da una foto o da un intero gruppo.",
       "steps": [
-        "Select one or more photos from your phone or computer.",
-        "Review any camera, date or GPS location tags found (no external map is loaded).",
-        "Click “Remove metadata” to download clean copies with all EXIF and GPS stripped."
+        "Seleziona una o più foto dal telefono o dal computer.",
+        "Controlla i dati di fotocamera, data o posizione GPS trovati (non viene caricata nessuna mappa esterna).",
+        "Clicca su “Rimuovi metadati” per scaricare copie pulite, senza alcun dato EXIF e GPS."
       ],
       "faq": [
         [
-          "Are my files uploaded to a server?",
-          "No. Everything runs locally in your browser."
+          "I miei file vengono caricati da qualche parte?",
+          "No. Fizzdoc esegue il lavoro direttamente nella scheda del browser, usando motori open source compilati in WebAssembly e JavaScript. Il file viene letto dal tuo dispositivo, elaborato in locale, e il risultato viene salvato di nuovo sul tuo dispositivo. Puoi verificarlo tu stesso: apri gli strumenti per sviluppatori del browser, vai alla scheda Rete ed esegui un'operazione — nessuna richiesta trasporta il tuo file."
         ],
         [
-          "Does removing EXIF lower JPEG quality?",
-          "No. For JPEG files, Fizzdoc strips only metadata (EXIF, XMP, IPTC, comments and MPF, the extra pictures some phones store inside a photo) and keeps the main picture untouched."
+          "Rimuovere i dati EXIF riduce la qualità del JPEG?",
+          "No. Per i file JPEG, Fizzdoc elimina solo i metadati (EXIF, XMP, IPTC, commenti e MPF, le immagini aggiuntive che alcuni telefoni salvano dentro una foto) e lascia intatta l’immagine principale."
         ],
         [
-          "Can I clean multiple photos at once?",
-          "Yes. Select several photos to strip metadata from all of them and download a single ZIP file."
+          "Posso ripulire più foto insieme?",
+          "Sì. Seleziona più foto per rimuovere i metadati da tutte e scarica un unico file ZIP."
         ],
         [
-          "Is Fizzdoc really free?",
-          "Yes, completely free with no watermark and no sign-up."
+          "Fizzdoc è gratuito?",
+          "Sì, e resterà gratuito: niente registrazione, niente filigrana, nessun limite giornaliero e nessun piano premium. Fizzdoc è open source con licenza Apache-2.0, quindi chiunque può eseguire la propria copia."
         ]
       ],
       "keywords": [
-        "exif viewer online free",
-        "remove exif data from photo",
-        "strip gps metadata image",
-        "photo metadata remover",
-        "view image exif without upload"
+        "visualizzatore exif online gratis",
+        "rimuovere dati exif da una foto",
+        "rimuovere posizione gps da immagine",
+        "rimuovere metadati foto",
+        "vedere exif foto senza upload"
       ]
     },
     "redact-image": {
-      "name": "Redact Image",
-      "summary": "Black out or blur faces, text and sensitive areas permanently.",
-      "action": "Download redacted image",
-      "title": "Free Image Redactor — Blur or Black Out Areas, No Upload | Fizzdoc",
-      "description": "Permanently blur or black out faces, license plates, addresses and private details in a photo free in your browser. Keyboard accessible, nothing uploaded.",
-      "h1": "Blur or black out parts of an image without uploading it",
-      "lede": "Draw solid black boxes or permanent blur over sensitive areas on your device. Pixels are flattened on export and EXIF metadata is removed.",
+      "name": "Oscura immagine",
+      "summary": "Annerisci o sfoca in modo permanente volti, testo e aree sensibili.",
+      "action": "Scarica immagine oscurata",
+      "title": "Oscurare Immagini Gratis — Sfoca o Annerisci, Senza Upload | Fizzdoc",
+      "description": "Sfoca o annerisci per sempre volti, targhe, indirizzi e dettagli privati in una foto, gratis nel browser. Utilizzabile da tastiera, nulla viene caricato.",
+      "h1": "Sfoca o annerisci parti di un’immagine senza caricarla",
+      "lede": "Disegna riquadri neri coprenti o una sfocatura permanente sulle aree sensibili, sul tuo dispositivo. All’esportazione i pixel vengono uniti e i metadati EXIF rimossi.",
       "steps": [
-        "Choose a photo from your device.",
-        "Pick Black box or Blur, then drag over sensitive areas (or press Add box and move with arrow keys).",
-        "Click “Download redacted image” to save a permanently flattened copy."
+        "Scegli una foto dal tuo dispositivo.",
+        "Scegli “Riquadro nero” o “Sfocatura”, poi trascina sulle aree sensibili (oppure premi “Aggiungi riquadro” e spostalo con le frecce).",
+        "Clicca su “Scarica immagine oscurata” per salvare una copia unita in modo permanente."
       ],
       "faq": [
         [
-          "Are my files uploaded to a server?",
-          "No. Everything runs locally in your browser."
+          "I miei file vengono caricati da qualche parte?",
+          "No. Fizzdoc esegue il lavoro direttamente nella scheda del browser, usando motori open source compilati in WebAssembly e JavaScript. Il file viene letto dal tuo dispositivo, elaborato in locale, e il risultato viene salvato di nuovo sul tuo dispositivo. Puoi verificarlo tu stesso: apri gli strumenti per sviluppatori del browser, vai alla scheda Rete ed esegui un'operazione — nessuna richiesta trasporta il tuo file."
         ],
         [
-          "Can someone undo the blur or black box later?",
-          "No. Fizzdoc flattens the redactions directly into the exported image pixels and removes EXIF metadata."
+          "Qualcuno può annullare in seguito la sfocatura o il riquadro nero?",
+          "No. Fizzdoc applica gli oscuramenti direttamente nei pixel dell’immagine esportata e rimuove i metadati EXIF."
         ],
         [
-          "Can I use the image redactor with a keyboard?",
-          "Yes. Click Add box, then use arrow keys (Shift for bigger steps), + / - to resize, and Delete to remove a box."
+          "Posso usare lo strumento di oscuramento con la tastiera?",
+          "Sì. Clicca su “Aggiungi riquadro”, poi usa le frecce (Maiusc per passi più grandi), + / - per ridimensionare e Canc per eliminare un riquadro."
         ],
         [
-          "Is Fizzdoc really free?",
-          "Yes, completely free with no watermark and no sign-up."
+          "Fizzdoc è gratuito?",
+          "Sì, e resterà gratuito: niente registrazione, niente filigrana, nessun limite giornaliero e nessun piano premium. Fizzdoc è open source con licenza Apache-2.0, quindi chiunque può eseguire la propria copia."
         ]
       ],
       "keywords": [
-        "redact image online free",
-        "blur face in photo free",
-        "black out text in image",
-        "censor photo without upload",
-        "hide sensitive info image"
+        "oscurare immagine online gratis",
+        "sfocare un volto in una foto gratis",
+        "coprire testo in un’immagine",
+        "censurare foto senza upload",
+        "nascondere dati sensibili in un’immagine"
       ]
     },
     "document-scanner": {
-      "name": "Document Scanner",
-      "summary": "Scan paper pages with your camera or photos, flatten corners, apply filters, and save as PDF.",
-      "action": "Download PDF",
-      "title": "Document Scanner Free — Photo to Clean PDF in Browser | Fizzdoc",
-      "description": "Scan paper documents from your camera or photos into a clean multi-page PDF with perspective fix and filters. Free, offline, no upload.",
+      "name": "Scanner documenti",
+      "summary": "Scansiona pagine con la fotocamera o da foto, raddrizza gli angoli, applica filtri e salva in PDF.",
+      "action": "Scarica PDF",
+      "title": "Scanner Documenti Gratis — Da Foto a PDF nel Browser | Fizzdoc",
+      "description": "Scansiona documenti cartacei con la fotocamera o da foto in un PDF multipagina pulito, con correzione della prospettiva e filtri. Gratis, offline, senza upload.",
+      "h1": "Scansiona documenti cartacei in PDF senza caricarli",
+      "lede": "Fotografa le pagine o scegli delle foto, regola i 4 angoli della pagina, raddrizza la prospettiva, applica i filtri Colore magico, Bianco e nero o Scala di grigi e unisci le pagine in un unico PDF sul tuo dispositivo.",
+      "steps": [
+        "Tocca “Apri fotocamera” per fotografare una pagina, oppure clicca su “Scegli foto” per usare un’immagine esistente.",
+        "Se serve, regola i 4 angoli rilevati automaticamente, scegli un filtro (Colore magico, Bianco e nero o Scala di grigi) e clicca su “Aggiungi pagina”.",
+        "Ripeti per le altre pagine, poi clicca su “Scarica PDF” per salvare il documento multipagina."
+      ],
+      "faq": [
+        [
+          "Lo scanner invia le mie foto a un server?",
+          "No. Scatto, rilevamento degli angoli, correzione della prospettiva, filtri e creazione del PDF avvengono tutti nella scheda del browser."
+        ],
+        [
+          "Quale filtro devo scegliere?",
+          "Colore magico sbianca la carta e rende il testo più nitido mantenendo timbri e firme a colori. Bianco e nero usa una soglia adattiva per scansioni nitide in stile fotocopia."
+        ],
+        [
+          "I miei file vengono caricati da qualche parte?",
+          "No. Fizzdoc esegue il lavoro direttamente nella scheda del browser, usando motori open source compilati in WebAssembly e JavaScript. Il file viene letto dal tuo dispositivo, elaborato in locale, e il risultato viene salvato di nuovo sul tuo dispositivo. Puoi verificarlo tu stesso: apri gli strumenti per sviluppatori del browser, vai alla scheda Rete ed esegui un'operazione — nessuna richiesta trasporta il tuo file."
+        ],
+        [
+          "Fizzdoc è gratuito?",
+          "Sì, e resterà gratuito: niente registrazione, niente filigrana, nessun limite giornaliero e nessun piano premium. Fizzdoc è open source con licenza Apache-2.0, quindi chiunque può eseguire la propria copia."
+        ]
+      ],
       "keywords": [
-        "free document scanner online",
-        "photo to pdf scanner no upload",
-        "scan paper to pdf in browser",
-        "perspective crop document pdf",
-        "camscanner alternative free"
+        "scanner documenti online gratis",
+        "scanner foto in pdf senza upload",
+        "scansionare un foglio in pdf nel browser",
+        "correggere prospettiva documento pdf",
+        "alternativa a camscanner gratis"
       ]
     },
     "video-editor": {
-      "name": "Video Editor",
-      "summary": "Trim, mute, boost volume, rotate, extract audio, or compress MP4 and WebM clips.",
-      "action": "Export video",
-      "title": "Free Video Editor — Trim, Mute, Rotate, Compress Online | Fizzdoc",
-      "description": "Trim, mute, boost volume, rotate, extract audio, or compress MP4 and WebM videos in your browser. Free, offline, no upload, no watermark.",
+      "name": "Editor video",
+      "summary": "Taglia, togli l’audio, alza il volume, ruota, estrai l’audio o comprimi clip MP4 e WebM.",
+      "action": "Esporta video",
+      "title": "Editor Video Gratis — Taglia, Ruota, Comprimi Online | Fizzdoc",
+      "description": "Taglia, silenzia, alza il volume, ruota, estrai l’audio o comprimi video MP4 e WebM nel tuo browser. Gratis, offline, senza upload e senza filigrana.",
+      "h1": "Modifica i video nel browser senza caricarli",
+      "lede": "Taglia, togli l’audio, alza il volume, ruota, estrai l’audio o riduci clip MP4 e WebM sul tuo dispositivo con WebCodecs. Senza upload, senza filigrana, senza registrazione.",
+      "steps": [
+        "Scegli un file video (MP4, MOV, WebM o MKV).",
+        "Scegli l’azione: taglia inizio e fine, ruota, togli o alza il volume, comprimi per WhatsApp o estrai l’audio.",
+        "Clicca su “Esporta video” e scarica il file finito direttamente dal browser."
+      ],
+      "faq": [
+        [
+          "Quali browser e formati sono supportati?",
+          "Qualsiasi browser moderno con WebCodecs (Chrome, Edge, Safari e le versioni recenti di Firefox). Apre file MP4, MOV, WebM e MKV e salva in MP4 H.264 o WebM VP9."
+        ],
+        [
+          "Un video lungo in 1080p farà bloccare il mio telefono?",
+          "Ricodificare clip grandi nel browser di un telefono richiede molta memoria. Fizzdoc ti avvisa prima di iniziare e ti permette di limitare la risoluzione in uscita a 720p o 480p oppure di tagliare una parte più breve."
+        ],
+        [
+          "I miei file vengono caricati da qualche parte?",
+          "No. Fizzdoc esegue il lavoro direttamente nella scheda del browser, usando motori open source compilati in WebAssembly e JavaScript. Il file viene letto dal tuo dispositivo, elaborato in locale, e il risultato viene salvato di nuovo sul tuo dispositivo. Puoi verificarlo tu stesso: apri gli strumenti per sviluppatori del browser, vai alla scheda Rete ed esegui un'operazione — nessuna richiesta trasporta il tuo file."
+        ],
+        [
+          "Fizzdoc è gratuito?",
+          "Sì, e resterà gratuito: niente registrazione, niente filigrana, nessun limite giornaliero e nessun piano premium. Fizzdoc è open source con licenza Apache-2.0, quindi chiunque può eseguire la propria copia."
+        ]
+      ],
       "keywords": [
-        "free video editor no upload",
-        "trim video online free",
-        "mute video in browser",
-        "rotate mp4 video free",
-        "boost video volume online"
+        "editor video gratis senza upload",
+        "tagliare video online gratis",
+        "togliere audio a un video nel browser",
+        "ruotare video mp4 gratis",
+        "aumentare volume video online"
       ]
     },
     "compress-video": {
-      "name": "Compress Video",
-      "summary": "Shrink an MP4, MOV, or WebM video to fit 16 MB for WhatsApp or any target size.",
-      "action": "Compress video",
-      "title": "Compress Video Free — Shrink MP4 to 16 MB for WhatsApp | Fizzdoc",
-      "description": "Shrink MP4, MOV, and WebM videos to fit 16 MB for WhatsApp or any target size right in your browser. Free, private, no upload, no watermark.",
+      "name": "Comprimi video",
+      "summary": "Riduci un video MP4, MOV o WebM a 16 MB per WhatsApp o a qualsiasi dimensione.",
+      "action": "Comprimi video",
+      "title": "Comprimere Video Gratis — MP4 a 16 MB per WhatsApp | Fizzdoc",
+      "description": "Riduci video MP4, MOV e WebM a 16 MB per WhatsApp o a qualsiasi dimensione, direttamente nel browser. Gratis, privato, senza upload e senza filigrana.",
+      "h1": "Comprimi un video per WhatsApp senza caricarlo",
+      "lede": "Scegli una dimensione di destinazione, ad esempio 16 MB per WhatsApp, limita se vuoi la risoluzione a 720p o 480p e ricodifica direttamente nel browser.",
+      "steps": [
+        "Scegli un video MP4, MOV o WebM dal tuo dispositivo.",
+        "Imposta la dimensione desiderata in MB (16 MB per WhatsApp come predefinito) e, se vuoi, una risoluzione massima.",
+        "Clicca su “Comprimi video” e scarica il file più leggero."
+      ],
+      "faq": [
+        [
+          "Come funziona l’impostazione da 16 MB per WhatsApp?",
+          "Fizzdoc calcola dalla durata della clip un bitrate video e audio sicuro, in modo che l’MP4 finale resti sotto i 16 MB, scendendo automaticamente a 720p o 480p per le clip più lunghe."
+        ],
+        [
+          "I miei file vengono caricati da qualche parte?",
+          "No. Fizzdoc esegue il lavoro direttamente nella scheda del browser, usando motori open source compilati in WebAssembly e JavaScript. Il file viene letto dal tuo dispositivo, elaborato in locale, e il risultato viene salvato di nuovo sul tuo dispositivo. Puoi verificarlo tu stesso: apri gli strumenti per sviluppatori del browser, vai alla scheda Rete ed esegui un'operazione — nessuna richiesta trasporta il tuo file."
+        ],
+        [
+          "Fizzdoc è gratuito?",
+          "Sì, e resterà gratuito: niente registrazione, niente filigrana, nessun limite giornaliero e nessun piano premium. Fizzdoc è open source con licenza Apache-2.0, quindi chiunque può eseguire la propria copia."
+        ]
+      ],
       "keywords": [
-        "compress video for whatsapp",
-        "compress mp4 to 16mb free",
-        "shrink video file size online",
-        "video compressor no upload",
-        "reduce video size in browser"
+        "comprimere video per whatsapp",
+        "comprimere mp4 a 16mb gratis",
+        "ridurre dimensione video online",
+        "compressore video senza upload",
+        "ridurre il peso di un video nel browser"
       ]
     },
     "extract-audio-from-video": {
-      "name": "Extract Audio from Video",
-      "summary": "Pull the sound track out of an MP4, MOV, or WebM video as M4A, MP3, or WAV.",
-      "action": "Extract audio",
-      "title": "Extract Audio from Video Free — MP4 to M4A, MP3 or WAV | Fizzdoc",
-      "description": "Pull the audio track out of an MP4, WebM, or MOV video as M4A, MP3, or WAV inside your browser. Free, private, no upload, works offline.",
+      "name": "Estrai audio da video",
+      "summary": "Ricava la traccia audio da un video MP4, MOV o WebM in M4A, MP3 o WAV.",
+      "action": "Estrai audio",
+      "title": "Estrarre Audio da Video Gratis — MP4 in M4A, MP3 o WAV | Fizzdoc",
+      "description": "Ricava la traccia audio di un video MP4, WebM o MOV in M4A, MP3 o WAV dentro il tuo browser. Gratis, privato, senza upload, funziona offline.",
+      "h1": "Estrai l’audio da un video senza caricarlo",
+      "lede": "Salva la traccia audio di qualsiasi video MP4, MOV o WebM in M4A, MP3 o WAV direttamente sul tuo dispositivo, con taglio e aumento del volume facoltativi.",
+      "steps": [
+        "Scegli un file video con una traccia audio.",
+        "Scegli M4A, MP3 o WAV e, se vuoi, taglia inizio e fine o regola il volume.",
+        "Clicca su “Estrai audio” e scarica il file audio."
+      ],
+      "faq": [
+        [
+          "Quale formato audio devo scegliere?",
+          "M4A (AAC) è compatto e si riproduce su telefoni e portatili. Scegli WAV per un montaggio senza perdite, o MP3 se il tuo browser supporta la codifica MP3 con WebCodecs."
+        ],
+        [
+          "I miei file vengono caricati da qualche parte?",
+          "No. Fizzdoc esegue il lavoro direttamente nella scheda del browser, usando motori open source compilati in WebAssembly e JavaScript. Il file viene letto dal tuo dispositivo, elaborato in locale, e il risultato viene salvato di nuovo sul tuo dispositivo. Puoi verificarlo tu stesso: apri gli strumenti per sviluppatori del browser, vai alla scheda Rete ed esegui un'operazione — nessuna richiesta trasporta il tuo file."
+        ],
+        [
+          "Fizzdoc è gratuito?",
+          "Sì, e resterà gratuito: niente registrazione, niente filigrana, nessun limite giornaliero e nessun piano premium. Fizzdoc è open source con licenza Apache-2.0, quindi chiunque può eseguire la propria copia."
+        ]
+      ],
       "keywords": [
-        "extract audio from video free",
-        "mp4 to mp3 no upload",
-        "video to m4a converter free",
-        "strip audio from mp4 browser",
-        "save sound from video online"
+        "estrarre audio da video gratis",
+        "mp4 in mp3 senza upload",
+        "convertire video in m4a gratis",
+        "separare audio da mp4 nel browser",
+        "salvare il suono di un video online"
       ]
     },
     "merge-videos": {
-      "name": "Merge Videos",
-      "summary": "Join multiple MP4, MOV, or WebM clips, change speed, reverse playback, or resize to 9:16.",
-      "action": "Merge & export",
-      "title": "Merge Videos Free — Join MP4 Clips, Speed, Reverse | Fizzdoc",
-      "description": "Merge multiple MP4, MOV, or WebM clips, change video speed, reverse playback, or resize to 9:16 for Reels and Shorts in your browser. Free, no upload.",
+      "name": "Unisci video",
+      "summary": "Unisci clip MP4, MOV o WebM, cambia velocità, riproduci al contrario o ridimensiona in 9:16.",
+      "action": "Unisci ed esporta",
+      "title": "Unire Video Gratis — Clip MP4, Velocità, Al Contrario | Fizzdoc",
+      "description": "Unisci clip MP4, MOV o WebM, cambia la velocità, inverti la riproduzione o passa a 9:16 per Reels e Shorts nel tuo browser. Gratis, senza upload.",
+      "h1": "Unisci video e cambia velocità senza caricarli",
+      "lede": "Unisci le clip in qualsiasi ordine, accelera o rallenta la riproduzione (da 0.25x a 4x), inverti le clip brevi o adattale a Reels e Shorts direttamente nel browser.",
+      "steps": [
+        "Aggiungi una o più clip video MP4, MOV o WebM e mettile in ordine.",
+        "Scegli le proporzioni (Originale, 9:16 Reels, quadrato 1:1), la velocità o la riproduzione al contrario.",
+        "Clicca su “Unisci ed esporta” per generare e scaricare il video finito in locale."
+      ],
+      "faq": [
+        [
+          "Posso unire video con risoluzioni diverse?",
+          "Sì. Fizzdoc inquadra ogni clip su un’unica area, ritagliando per riempire o adattando con bordi, così clip di dimensioni diverse si uniscono senza stacchi."
+        ],
+        [
+          "Perché la riproduzione al contrario è limitata sulle clip lunghe?",
+          "Per invertire un video bisogna tenere in memoria i fotogrammi decodificati. Mantieni brevi le clip invertite (meno di 20 secondi) e usa 720p sul telefono per non esaurire la memoria."
+        ],
+        [
+          "I miei file vengono caricati da qualche parte?",
+          "No. Fizzdoc esegue il lavoro direttamente nella scheda del browser, usando motori open source compilati in WebAssembly e JavaScript. Il file viene letto dal tuo dispositivo, elaborato in locale, e il risultato viene salvato di nuovo sul tuo dispositivo. Puoi verificarlo tu stesso: apri gli strumenti per sviluppatori del browser, vai alla scheda Rete ed esegui un'operazione — nessuna richiesta trasporta il tuo file."
+        ],
+        [
+          "Fizzdoc è gratuito?",
+          "Sì, e resterà gratuito: niente registrazione, niente filigrana, nessun limite giornaliero e nessun piano premium. Fizzdoc è open source con licenza Apache-2.0, quindi chiunque può eseguire la propria copia."
+        ]
+      ],
       "keywords": [
-        "merge videos online free no upload",
-        "join mp4 clips in browser",
-        "change video speed online free",
-        "reverse video online no watermark",
-        "combine video files locally"
+        "unire video online gratis senza upload",
+        "unire clip mp4 nel browser",
+        "cambiare velocità video online gratis",
+        "video al contrario online senza filigrana",
+        "combinare file video in locale"
       ]
     },
     "video-for-reels": {
-      "name": "Resize Video for Reels",
-      "summary": "Reframe MP4, MOV, or WebM clips to 9:16 for Reels and Shorts or 1:1 square with crop or pad.",
-      "action": "Export video",
-      "title": "Resize Video for Reels Free — 9:16 Shorts and 1:1 | Fizzdoc",
-      "description": "Reframe MP4, MOV, or WebM videos to 9:16 for Reels and Shorts or 1:1 square with crop or pad right in your browser. Free, offline, no upload.",
+      "name": "Ridimensiona video per Reels",
+      "summary": "Adatta clip MP4, MOV o WebM in 9:16 per Reels e Shorts o in quadrato 1:1, con ritaglio o bordi.",
+      "action": "Esporta video",
+      "title": "Video per Reels Gratis — Shorts 9:16 e Quadrato 1:1 | Fizzdoc",
+      "description": "Adatta video MP4, MOV o WebM in 9:16 per Reels e Shorts o in quadrato 1:1, con ritaglio o bordi, direttamente nel browser. Gratis, offline, senza upload.",
+      "h1": "Ridimensiona i video in 9:16 per Reels e Shorts senza upload",
+      "lede": "Trasforma clip orizzontali o quadrate in Reels e YouTube Shorts verticali 9:16, quadrati 1:1 o verticali 4:5, con un ritaglio pulito o bordi colorati, sul tuo dispositivo.",
+      "steps": [
+        "Scegli una o più clip video dal tuo dispositivo.",
+        "Scegli 9:16 Reels / Shorts, Quadrato 1:1 o Verticale 4:5, poi “Riempi l’inquadratura” o “Mostra tutto” con bande colorate.",
+        "Clicca su “Esporta video” per salvare la clip adattata senza filigrana."
+      ],
+      "faq": [
+        [
+          "Che differenza c’è tra ritaglio e bande?",
+          "Il ritaglio riempie tutta l’inquadratura 9:16 tagliando i lati di un video largo. Le bande lasciano visibile tutto il fotogramma originale e aggiungono uno sfondo a tinta unita sopra e sotto."
+        ],
+        [
+          "I miei file vengono caricati da qualche parte?",
+          "No. Fizzdoc esegue il lavoro direttamente nella scheda del browser, usando motori open source compilati in WebAssembly e JavaScript. Il file viene letto dal tuo dispositivo, elaborato in locale, e il risultato viene salvato di nuovo sul tuo dispositivo. Puoi verificarlo tu stesso: apri gli strumenti per sviluppatori del browser, vai alla scheda Rete ed esegui un'operazione — nessuna richiesta trasporta il tuo file."
+        ],
+        [
+          "Fizzdoc è gratuito?",
+          "Sì, e resterà gratuito: niente registrazione, niente filigrana, nessun limite giornaliero e nessun piano premium. Fizzdoc è open source con licenza Apache-2.0, quindi chiunque può eseguire la propria copia."
+        ]
+      ],
       "keywords": [
-        "resize video to 9:16 free",
-        "make video for reels online",
-        "convert landscape video to shorts",
-        "crop video to 1:1 square free",
-        "aspect ratio video converter browser"
+        "ridimensionare video in 9:16 gratis",
+        "creare video per reels online",
+        "convertire video orizzontale in shorts",
+        "ritagliare video quadrato 1:1 gratis",
+        "cambiare formato video nel browser"
       ]
     },
     "add-text-to-video": {
-      "name": "Add Text to Video",
-      "summary": "Add timed captions or titles, fade in and out, and mix background music into MP4 or WebM.",
-      "action": "Export video",
-      "title": "Add Text to Video Free — Timed Captions, Fade, Music | Fizzdoc",
-      "description": "Add timed text overlays, fade in and out, or background music to MP4, MOV, and WebM videos in your browser. Free, offline, no upload, no watermark.",
+      "name": "Aggiungi testo al video",
+      "summary": "Aggiungi sottotitoli o titoli a tempo, dissolvenze e musica di sottofondo a video MP4 o WebM.",
+      "action": "Esporta video",
+      "title": "Aggiungere Testo a un Video — Sottotitoli e Musica | Fizzdoc",
+      "description": "Aggiungi testi a tempo, dissolvenze in entrata e uscita o musica di sottofondo a video MP4, MOV e WebM nel browser. Gratis, offline, senza upload né filigrana.",
+      "h1": "Aggiungi testi e dissolvenze ai video senza caricarli",
+      "lede": "Posiziona sottotitoli o titoli a tempo in alto, al centro o in basso nella clip, aggiungi dissolvenze morbide in entrata e uscita e, se vuoi, mixa in locale una musica di sottofondo.",
+      "steps": [
+        "Scegli un video MP4, MOV o WebM dal tuo dispositivo.",
+        "Aggiungi uno o più testi a tempo con secondi di inizio e fine, posizione e colore, più musica e dissolvenze facoltative.",
+        "Clicca su “Esporta video” per generare e scaricare la clip finita senza filigrana."
+      ],
+      "faq": [
+        [
+          "Posso aggiungere più sottotitoli in momenti diversi?",
+          "Sì. Clicca su “Aggiungi testo” per creare tutti i sottotitoli a tempo che ti servono, ognuno con il suo inizio, la sua fine, la posizione e il colore."
+        ],
+        [
+          "I miei file vengono caricati da qualche parte?",
+          "No. Fizzdoc esegue il lavoro direttamente nella scheda del browser, usando motori open source compilati in WebAssembly e JavaScript. Il file viene letto dal tuo dispositivo, elaborato in locale, e il risultato viene salvato di nuovo sul tuo dispositivo. Puoi verificarlo tu stesso: apri gli strumenti per sviluppatori del browser, vai alla scheda Rete ed esegui un'operazione — nessuna richiesta trasporta il tuo file."
+        ],
+        [
+          "Fizzdoc è gratuito?",
+          "Sì, e resterà gratuito: niente registrazione, niente filigrana, nessun limite giornaliero e nessun piano premium. Fizzdoc è open source con licenza Apache-2.0, quindi chiunque può eseguire la propria copia."
+        ]
+      ],
       "keywords": [
-        "add text to video free no watermark",
-        "timed text overlay video browser",
-        "video fade in fade out online",
-        "put caption on mp4 no upload",
-        "add title to video locally"
+        "aggiungere testo a un video gratis senza filigrana",
+        "testo a tempo su video nel browser",
+        "dissolvenza in entrata e uscita video online",
+        "mettere didascalia su mp4 senza upload",
+        "aggiungere titolo a un video in locale"
       ]
     },
     "add-music-to-video": {
-      "name": "Add Music to Video",
-      "summary": "Mix background music into an MP4, MOV, or WebM video with per-track volume sliders and fades.",
-      "action": "Export video",
-      "title": "Add Music to Video Free — Mix Audio, Volume and Fade | Fizzdoc",
-      "description": "Mix background music into an MP4, MOV, or WebM video with per-track volume sliders and smooth fade in and out right in your browser. Free, no upload.",
+      "name": "Aggiungi musica al video",
+      "summary": "Mixa musica di sottofondo in un video MP4, MOV o WebM, con volume per traccia e dissolvenze.",
+      "action": "Esporta video",
+      "title": "Aggiungere Musica a un Video — Volume e Dissolvenza | Fizzdoc",
+      "description": "Mixa musica di sottofondo in un video MP4, MOV o WebM, con cursori del volume per traccia e dissolvenze morbide, direttamente nel browser. Gratis, senza upload.",
+      "h1": "Aggiungi musica di sottofondo a un video senza caricarlo",
+      "lede": "Sovrapponi una colonna sonora MP3, M4A o WAV al tuo video, regola separatamente il volume originale e quello della musica, ripeti i brani più corti e aggiungi dissolvenze morbide.",
+      "steps": [
+        "Scegli il file video (MP4, MOV o WebM).",
+        "Scegli un file di musica di sottofondo, regola i cursori “Audio del video” e “Musica” e imposta i secondi di dissolvenza in entrata e uscita.",
+        "Clicca su “Esporta video” per salvare il video mixato direttamente dal browser."
+      ],
+      "faq": [
+        [
+          "Cosa succede se il brano è più corto del video?",
+          "Lascia spuntata l’opzione “Ripeti la musica se è più corta del video” e Fizzdoc ripete il brano senza interruzioni fino a coprire tutta la clip."
+        ],
+        [
+          "I miei file vengono caricati da qualche parte?",
+          "No. Fizzdoc esegue il lavoro direttamente nella scheda del browser, usando motori open source compilati in WebAssembly e JavaScript. Il file viene letto dal tuo dispositivo, elaborato in locale, e il risultato viene salvato di nuovo sul tuo dispositivo. Puoi verificarlo tu stesso: apri gli strumenti per sviluppatori del browser, vai alla scheda Rete ed esegui un'operazione — nessuna richiesta trasporta il tuo file."
+        ],
+        [
+          "Fizzdoc è gratuito?",
+          "Sì, e resterà gratuito: niente registrazione, niente filigrana, nessun limite giornaliero e nessun piano premium. Fizzdoc è open source con licenza Apache-2.0, quindi chiunque può eseguire la propria copia."
+        ]
+      ],
       "keywords": [
-        "add music to video online free",
-        "mix background audio into mp4",
-        "add song to video no watermark",
-        "adjust video and music volume free",
-        "put mp3 on video in browser"
+        "aggiungere musica a un video online gratis",
+        "mixare audio di sottofondo in un mp4",
+        "aggiungere canzone a un video senza filigrana",
+        "regolare volume di video e musica gratis",
+        "mettere mp3 su un video nel browser"
       ]
     },
     "video-filters-effects": {
-      "name": "Video Filters & Effects",
-      "summary": "Apply colour filters, transitions, stickers, picture-in-picture, voice-over, and voice effects.",
-      "action": "Export video",
-      "title": "Video Filters and Effects Free — PiP, Stickers, Voice | Fizzdoc",
-      "description": "Apply video filters, transitions, stickers, picture-in-picture, voice-over, and voice changer effects to MP4 and WebM in your browser. Free, no upload.",
+      "name": "Filtri ed effetti video",
+      "summary": "Applica filtri colore, transizioni, adesivi, picture-in-picture, voce fuori campo ed effetti voce.",
+      "action": "Esporta video",
+      "title": "Filtri ed Effetti Video Gratis — PiP, Adesivi, Voce | Fizzdoc",
+      "description": "Applica filtri, transizioni, adesivi, picture-in-picture, voce fuori campo ed effetti per cambiare voce a video MP4 e WebM nel browser. Gratis, senza upload.",
+      "h1": "Aggiungi filtri, adesivi e PiP ai video senza caricarli",
+      "lede": "Personalizza in locale clip MP4, MOV o WebM con filtri colore, transizioni a dissolvenza, tendina o zoom, adesivi, picture-in-picture, voce fuori campo ed effetti per cambiare voce.",
+      "steps": [
+        "Scegli un file video (MP4, MOV o WebM).",
+        "Scegli un filtro colore, una transizione, un adesivo o un’immagine nell’immagine, oppure registra una voce fuori campo con effetti voce.",
+        "Clicca su “Esporta video” per generare e scaricare la clip senza filigrana."
+      ],
+      "faq": [
+        [
+          "Posso sovrapporre una foto o un secondo video come Picture-in-Picture?",
+          "Sì. Scegli un’immagine o un video qualsiasi nel campo “Immagine nell’immagine” e seleziona l’angolo in cui posizionarlo."
+        ],
+        [
+          "I miei file vengono caricati da qualche parte?",
+          "No. Fizzdoc esegue il lavoro direttamente nella scheda del browser, usando motori open source compilati in WebAssembly e JavaScript. Il file viene letto dal tuo dispositivo, elaborato in locale, e il risultato viene salvato di nuovo sul tuo dispositivo. Puoi verificarlo tu stesso: apri gli strumenti per sviluppatori del browser, vai alla scheda Rete ed esegui un'operazione — nessuna richiesta trasporta il tuo file."
+        ],
+        [
+          "Fizzdoc è gratuito?",
+          "Sì, e resterà gratuito: niente registrazione, niente filigrana, nessun limite giornaliero e nessun piano premium. Fizzdoc è open source con licenza Apache-2.0, quindi chiunque può eseguire la propria copia."
+        ]
+      ],
       "keywords": [
-        "video filters online free no upload",
-        "picture in picture video editor browser",
-        "add stickers to video no watermark",
-        "video transitions online free",
-        "cinematic filter mp4 locally"
+        "filtri video online gratis senza upload",
+        "editor video picture in picture nel browser",
+        "aggiungere adesivi a un video senza filigrana",
+        "transizioni video online gratis",
+        "filtro cinematografico mp4 in locale"
       ]
     },
     "video-voiceover": {
-      "name": "Video Voice-over & Changer",
-      "summary": "Record or add a voice-over to MP4/WebM with built-in chipmunk, deep, robot, and echo voice effects.",
-      "action": "Export video",
-      "title": "Add Voiceover to Video Free — Record and Voice Changer | Fizzdoc",
-      "description": "Record a voice-over or add audio to MP4 and WebM videos with built-in voice changer effects (deep, chipmunk, robot, echo) in your browser. Free, no upload.",
+      "name": "Voce fuori campo e cambia voce",
+      "summary": "Registra o aggiungi una voce fuori campo a MP4/WebM, con effetti inclusi: scoiattolo, grave, robot ed eco.",
+      "action": "Esporta video",
+      "title": "Voce Fuori Campo nei Video Gratis — Registra e Cambia Voce | Fizzdoc",
+      "description": "Registra una voce fuori campo o aggiungi audio a video MP4 e WebM, con effetti voce (grave, scoiattolo, robot, eco), nel tuo browser. Gratis, senza upload.",
+      "h1": "Registra una voce fuori campo e cambia voce ai video in locale",
+      "lede": "Registra la narrazione dal microfono o carica un file audio, applica gli effetti scoiattolo, grave, robot o eco e salva un nuovo video senza caricare nulla.",
+      "steps": [
+        "Scegli un video MP4, MOV o WebM dal tuo dispositivo.",
+        "Clicca su “Registra voce fuori campo” (o scegli un file audio) e, se vuoi, un effetto di “Cambia voce”.",
+        "Clicca su “Esporta video” per mixare e scaricare il video con la narrazione."
+      ],
+      "faq": [
+        [
+          "La registrazione del microfono viene caricata da qualche parte?",
+          "No. La tua voce fuori campo resta nella memoria del browser, viene mixata in locale con WebCodecs e viene cancellata appena chiudi la scheda."
+        ],
+        [
+          "I miei file vengono caricati da qualche parte?",
+          "No. Fizzdoc esegue il lavoro direttamente nella scheda del browser, usando motori open source compilati in WebAssembly e JavaScript. Il file viene letto dal tuo dispositivo, elaborato in locale, e il risultato viene salvato di nuovo sul tuo dispositivo. Puoi verificarlo tu stesso: apri gli strumenti per sviluppatori del browser, vai alla scheda Rete ed esegui un'operazione — nessuna richiesta trasporta il tuo file."
+        ],
+        [
+          "Fizzdoc è gratuito?",
+          "Sì, e resterà gratuito: niente registrazione, niente filigrana, nessun limite giornaliero e nessun piano premium. Fizzdoc è open source con licenza Apache-2.0, quindi chiunque può eseguire la propria copia."
+        ]
+      ],
       "keywords": [
-        "add voiceover to video online free",
-        "video voice changer in browser",
-        "record narration over mp4 no upload",
-        "chipmunk deep robot voice video free",
-        "dub video locally no watermark"
+        "aggiungere voce fuori campo a un video online gratis",
+        "cambia voce per video nel browser",
+        "registrare narrazione su mp4 senza upload",
+        "voce scoiattolo grave robot video gratis",
+        "doppiare video in locale senza filigrana"
       ]
     },
     "notepad": {

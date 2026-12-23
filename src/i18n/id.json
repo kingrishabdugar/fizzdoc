@@ -1722,6 +1722,37 @@
       "description": "Buka dan baca file PDF, Word, Excel, CSV, gambar, teks, atau Markdown gratis di browser. Tanpa unggah, tanpa daftar, tanpa memasang aplikasi.",
       "h1": "Buka file apa saja di browser Anda",
       "lede": "Pilih file dan file itu terbuka di halaman: PDF, Word, Excel, CSV, gambar, teks, dan Markdown. Tidak ada yang perlu dipasang, dan file tidak pernah keluar dari perangkat Anda.",
+      "steps": [
+        "Pilih file, atau jatuhkan ke halaman.",
+        "Baca langsung di situ. PDF panjang dan lembar besar dimuat saat Anda menggulir.",
+        "Pilih file lain untuk membukanya sebagai gantinya."
+      ],
+      "faq": [
+        [
+          "Apakah file saya diunggah ke suatu tempat?",
+          "Tidak. Fizzdoc melakukan semua proses di dalam tab browser Anda, menggunakan mesin open source yang dikompilasi ke WebAssembly dan JavaScript. File Anda dibaca dari perangkat Anda, diproses secara lokal, dan hasilnya langsung disimpan kembali ke perangkat Anda. Anda bisa membuktikannya sendiri: buka developer tools browser Anda, lihat tab Network, lalu jalankan sebuah proses — tidak ada request yang membawa file Anda."
+        ],
+        [
+          "File apa saja yang bisa saya buka?",
+          "PDF, Word (.docx), Excel (.xlsx), CSV, gambar (JPG, PNG, WebP, GIF, SVG, dan lainnya), teks biasa, JSON, dan Markdown. PowerPoint menyusul."
+        ],
+        [
+          "Apakah file Word terlihat persis seperti di Word?",
+          "Mirip, tetapi tidak persis. Teks, judul, daftar, tabel, dan gambar ditampilkan; pemisah halaman dan beberapa detail tata letak bisa berbeda. Agar tampilannya persis, simpan dulu dokumen sebagai PDF di Word."
+        ],
+        [
+          "Apakah aman membuka file yang dikirim orang lain?",
+          "File hanya ditampilkan. Tidak ada isinya yang bisa berjalan: dokumen ditampilkan dalam bingkai terkunci dengan skrip dimatikan, dan halaman tidak bisa mengirim apa pun ke mana pun."
+        ],
+        [
+          "Bisakah saya mengedit file?",
+          "Halaman ini hanya menampilkannya. Untuk mengubah PDF gunakan Edit PDF, dan untuk foto gunakan Editor Foto."
+        ],
+        [
+          "Apakah Fizzdoc gratis?",
+          "Ya, dan akan tetap gratis: tanpa daftar, tanpa watermark, tanpa batas harian, dan tanpa paket berbayar. Fizzdoc adalah open source di bawah lisensi Apache-2.0, jadi siapa pun bisa menjalankan salinannya sendiri."
+        ]
+      ],
       "keywords": [
         "penampil file online",
         "buka pdf online",
@@ -1840,14 +1871,38 @@
       ]
     },
     "excel-to-pdf": {
-      "title": "Excel to PDF Free — XLSX to PDF, No Upload | Fizzdoc",
-      "description": "Convert every sheet in an Excel workbook to a printable PDF in your browser. Each sheet gets its own page; nothing is uploaded. Free.",
+      "name": "Excel ke PDF",
+      "summary": "Cetak setiap lembar buku kerja Excel ke PDF.",
+      "action": "Konversi ke PDF",
+      "title": "Excel ke PDF Gratis — XLSX ke PDF, Tanpa Unggah | Fizzdoc",
+      "description": "Ubah setiap lembar dalam buku kerja Excel menjadi PDF siap cetak di browser Anda. Tiap lembar mendapat halaman sendiri; tidak ada yang diunggah. Gratis.",
+      "h1": "Konversi Excel ke PDF",
+      "lede": "Cetak setiap lembar dalam buku kerja .xlsx ke PDF. Tiap lembar punya judul sendiri dan mulai di halaman baru; spreadsheet Anda tetap di perangkat Anda.",
+      "steps": [
+        "Tambahkan satu buku kerja .xlsx.",
+        "Klik “Konversi ke PDF”.",
+        "Pilih “Simpan sebagai PDF” di jendela yang muncul, lalu klik Simpan."
+      ],
+      "faq": [
+        [
+          "Apakah file saya diunggah ke suatu tempat?",
+          "Tidak. Fizzdoc melakukan semua proses di dalam tab browser Anda, menggunakan mesin open source yang dikompilasi ke WebAssembly dan JavaScript. File Anda dibaca dari perangkat Anda, diproses secara lokal, dan hasilnya langsung disimpan kembali ke perangkat Anda. Anda bisa membuktikannya sendiri: buka developer tools browser Anda, lihat tab Network, lalu jalankan sebuah proses — tidak ada request yang membawa file Anda."
+        ],
+        [
+          "Mengapa jendela cetak muncul?",
+          "Browser Anda memiliki penulis PDF bawaan yang menangani semua bahasa dan font dengan sempurna. Fizzdoc menyiapkan dokumen dan menyerahkannya ke penulis tersebut: pilih “Simpan sebagai PDF” sebagai tujuan lalu klik Simpan. Tidak ada yang dicetak atau dikirim ke mana pun."
+        ],
+        [
+          "Apakah Fizzdoc gratis?",
+          "Ya, dan akan tetap gratis: tanpa daftar, tanpa watermark, tanpa batas harian, dan tanpa paket berbayar. Fizzdoc adalah open source di bawah lisensi Apache-2.0, jadi siapa pun bisa menjalankan salinannya sendiri."
+        ]
+      ],
       "keywords": [
-        "convert XLSX to PDF",
-        "print Excel workbook to PDF",
-        "save Excel sheets as PDF",
-        "Google Sheets to PDF",
-        "Excel PDF converter free"
+        "ubah XLSX ke PDF",
+        "cetak buku kerja Excel ke PDF",
+        "simpan lembar Excel sebagai PDF",
+        "Google Sheets ke PDF",
+        "konverter Excel ke PDF gratis"
       ]
     },
     "excel-to-csv": {
@@ -2436,7 +2491,7 @@
         "menghilangkan background foto gratis",
         "ubah background foto jadi putih",
         "hapus background tanpa upload",
-        "remove bg"
+        "hapus bg foto"
       ]
     },
     "png-to-jpg": {
@@ -3629,7 +3684,7 @@
         "ganti background video",
         "hapus background video tanpa green screen",
         "menghilangkan latar video online",
-        "remove video background"
+        "hapus latar belakang video"
       ]
     },
     "remove-gif-background": {
@@ -3668,7 +3723,7 @@
         "buat gif transparan",
         "hapus latar gif animasi gratis",
         "ganti background gif",
-        "remove gif background"
+        "hapus latar belakang gif"
       ]
     },
     "make-background-white": {
@@ -4153,264 +4208,486 @@
       ]
     },
     "passport-photo-maker": {
-      "name": "Passport & ID Photo Maker",
-      "summary": "Make 35×45 mm or 2×2 in passport photos with white background and print sheet.",
-      "action": "Download photo",
-      "title": "Free Passport Size Photo Maker — 35x45, 2x2, No Upload | Fizzdoc",
-      "description": "Make a free passport, visa or ID photo in your browser: 35x45 mm India/UK/Schengen, 2x2 in US/OCI, white background, 300 DPI print sheet and KB cap. No upload.",
-      "h1": "Make a passport or ID photo without uploading it",
-      "lede": "Crop to exact passport and visa sizes, switch to a plain white or light-blue background on your device, and export a 300 DPI photo or 4×6 / A4 print sheet.",
+      "name": "Pembuat Pas Foto Paspor & ID",
+      "summary": "Buat pas foto paspor 35×45 mm atau 2×2 in dengan latar putih dan lembar cetak.",
+      "action": "Unduh foto",
+      "title": "Pembuat Pas Foto Gratis — 35x45, 2x2, Tanpa Unggah | Fizzdoc",
+      "description": "Buat pas foto paspor, visa, atau ID gratis di browser: 35x45 mm India/UK/Schengen, 2x2 in US/OCI, latar putih, lembar cetak 300 DPI, batas KB. Tanpa unggah.",
+      "h1": "Buat pas foto paspor atau ID tanpa mengunggahnya",
+      "lede": "Potong tepat ke ukuran paspor dan visa, ganti ke latar putih polos atau biru muda di perangkat Anda, lalu ekspor foto 300 DPI atau lembar cetak 4×6 / A4.",
       "steps": [
-        "Choose a clear front-facing photo from your phone or computer.",
-        "Pick your country preset, align your head inside the guide, and optionally remove the background to white.",
-        "Choose a single photo (with an optional 20–100 KB limit) or a 4×6 / A4 print sheet, then click “Download photo”."
+        "Pilih foto yang jelas dan menghadap depan dari ponsel atau komputer Anda.",
+        "Pilih preset negara Anda, sejajarkan kepala di dalam panduan, dan bila perlu hapus latar belakang menjadi putih.",
+        "Pilih satu foto (dengan batas opsional 20–100 KB) atau lembar cetak 4×6 / A4, lalu klik “Unduh foto”."
       ],
       "faq": [
         [
-          "Are my files uploaded to a server?",
-          "No. Everything runs locally in your browser."
+          "Apakah file saya diunggah ke suatu tempat?",
+          "Tidak. Fizzdoc melakukan semua proses di dalam tab browser Anda, menggunakan mesin open source yang dikompilasi ke WebAssembly dan JavaScript. File Anda dibaca dari perangkat Anda, diproses secara lokal, dan hasilnya langsung disimpan kembali ke perangkat Anda. Anda bisa membuktikannya sendiri: buka developer tools browser Anda, lihat tab Network, lalu jalankan sebuah proses — tidak ada request yang membawa file Anda."
         ],
         [
-          "Which passport and visa sizes are included?",
-          "India Passport (35 × 45 mm), US Passport & Visa (2 × 2 in), UK & Schengen Visa (35 × 45 mm), India OCI (2 × 2 in) and India PAN / form photos (25 × 35 mm), all exported at 300 DPI."
+          "Ukuran paspor dan visa apa saja yang tersedia?",
+          "Paspor India (35 × 45 mm), Paspor & Visa AS (2 × 2 in), Visa Inggris & Schengen (35 × 45 mm), OCI India (2 × 2 in), dan foto PAN / formulir India (25 × 35 mm), semuanya diekspor pada 300 DPI."
         ],
         [
-          "Can I print multiple copies on one sheet?",
-          "Yes. Switch Output layout to a 4 × 6 inch or A4 sheet to tile multiple copies at 300 DPI with light cutting lines."
+          "Bisakah saya mencetak beberapa salinan pada satu lembar?",
+          "Bisa. Ubah Tata letak ke lembar 4 × 6 inci atau A4 untuk menyusun beberapa salinan pada 300 DPI dengan garis potong tipis."
         ],
         [
-          "Can I keep the JPG under 20 KB or 50 KB for online forms?",
-          "Yes. Pick Under 20 KB, Under 50 KB or Under 100 KB on a single photo to fit strict government form upload limits."
+          "Bisakah JPG dijaga di bawah 20 KB atau 50 KB untuk formulir online?",
+          "Bisa. Pilih Di bawah 20 KB, Di bawah 50 KB, atau Di bawah 100 KB pada foto tunggal agar pas dengan batas unggah ketat formulir pemerintah."
         ],
         [
-          "Is Fizzdoc really free?",
-          "Yes, completely free with no watermark and no sign-up."
+          "Apakah Fizzdoc gratis?",
+          "Ya, dan akan tetap gratis: tanpa daftar, tanpa watermark, tanpa batas harian, dan tanpa paket berbayar. Fizzdoc adalah open source di bawah lisensi Apache-2.0, jadi siapa pun bisa menjalankan salinannya sendiri."
         ]
       ],
       "keywords": [
-        "passport size photo online free",
-        "35x45 photo maker",
-        "passport photo white background",
-        "indian passport photo maker",
-        "2x2 visa photo maker free"
+        "buat pas foto paspor online gratis",
+        "pembuat foto 35x45",
+        "foto paspor latar putih",
+        "pembuat foto paspor india",
+        "pembuat foto visa 2x2 gratis"
       ]
     },
     "exif-viewer-remover": {
-      "name": "EXIF Viewer & Remover",
-      "summary": "Inspect camera, date and GPS location tags, then strip all metadata.",
-      "action": "Remove metadata",
-      "title": "Free EXIF Viewer & Metadata Remover — No Upload | Fizzdoc",
-      "description": "View and remove EXIF, GPS location, camera model and date metadata from JPG, PNG and WebP photos free in your browser. Batch supported, nothing uploaded.",
-      "h1": "View and remove photo EXIF and GPS data without uploading",
-      "lede": "Inspect hidden camera, date and GPS location tags in plain words, then strip all metadata losslessly from one photo or a whole batch.",
+      "name": "Penampil & Penghapus EXIF",
+      "summary": "Periksa tag kamera, tanggal, dan lokasi GPS, lalu hapus semua metadata.",
+      "action": "Hapus metadata",
+      "title": "Penampil EXIF & Penghapus Metadata Gratis — Tanpa Unggah | Fizzdoc",
+      "description": "Lihat dan hapus metadata EXIF, lokasi GPS, model kamera, dan tanggal dari foto JPG, PNG, WebP gratis di browser. Mendukung banyak file, tanpa unggah.",
+      "h1": "Lihat dan hapus data EXIF dan GPS foto tanpa mengunggah",
+      "lede": "Periksa tag tersembunyi kamera, tanggal, dan lokasi GPS dalam bahasa yang mudah, lalu hapus semua metadata tanpa mengurangi kualitas dari satu foto atau sekaligus banyak.",
       "steps": [
-        "Select one or more photos from your phone or computer.",
-        "Review any camera, date or GPS location tags found (no external map is loaded).",
-        "Click “Remove metadata” to download clean copies with all EXIF and GPS stripped."
+        "Pilih satu atau lebih foto dari ponsel atau komputer Anda.",
+        "Tinjau tag kamera, tanggal, atau lokasi GPS yang ditemukan (tidak ada peta eksternal yang dimuat).",
+        "Klik “Hapus metadata” untuk mengunduh salinan bersih tanpa EXIF dan GPS."
       ],
       "faq": [
         [
-          "Are my files uploaded to a server?",
-          "No. Everything runs locally in your browser."
+          "Apakah file saya diunggah ke suatu tempat?",
+          "Tidak. Fizzdoc melakukan semua proses di dalam tab browser Anda, menggunakan mesin open source yang dikompilasi ke WebAssembly dan JavaScript. File Anda dibaca dari perangkat Anda, diproses secara lokal, dan hasilnya langsung disimpan kembali ke perangkat Anda. Anda bisa membuktikannya sendiri: buka developer tools browser Anda, lihat tab Network, lalu jalankan sebuah proses — tidak ada request yang membawa file Anda."
         ],
         [
-          "Does removing EXIF lower JPEG quality?",
-          "No. For JPEG files, Fizzdoc strips only metadata (EXIF, XMP, IPTC, comments and MPF, the extra pictures some phones store inside a photo) and keeps the main picture untouched."
+          "Apakah menghapus EXIF menurunkan kualitas JPEG?",
+          "Tidak. Untuk file JPEG, Fizzdoc hanya membuang metadata (EXIF, XMP, IPTC, komentar, dan MPF, yaitu gambar tambahan yang disimpan sebagian ponsel di dalam foto) dan gambar utamanya tidak disentuh."
         ],
         [
-          "Can I clean multiple photos at once?",
-          "Yes. Select several photos to strip metadata from all of them and download a single ZIP file."
+          "Bisakah saya membersihkan banyak foto sekaligus?",
+          "Bisa. Pilih beberapa foto untuk menghapus metadata dari semuanya dan unduh satu file ZIP."
         ],
         [
-          "Is Fizzdoc really free?",
-          "Yes, completely free with no watermark and no sign-up."
+          "Apakah Fizzdoc gratis?",
+          "Ya, dan akan tetap gratis: tanpa daftar, tanpa watermark, tanpa batas harian, dan tanpa paket berbayar. Fizzdoc adalah open source di bawah lisensi Apache-2.0, jadi siapa pun bisa menjalankan salinannya sendiri."
         ]
       ],
       "keywords": [
-        "exif viewer online free",
-        "remove exif data from photo",
-        "strip gps metadata image",
-        "photo metadata remover",
-        "view image exif without upload"
+        "exif viewer online gratis",
+        "hapus data exif dari foto",
+        "hapus metadata gps gambar",
+        "penghapus metadata foto",
+        "lihat exif gambar tanpa upload"
       ]
     },
     "redact-image": {
-      "name": "Redact Image",
-      "summary": "Black out or blur faces, text and sensitive areas permanently.",
-      "action": "Download redacted image",
-      "title": "Free Image Redactor — Blur or Black Out Areas, No Upload | Fizzdoc",
-      "description": "Permanently blur or black out faces, license plates, addresses and private details in a photo free in your browser. Keyboard accessible, nothing uploaded.",
-      "h1": "Blur or black out parts of an image without uploading it",
-      "lede": "Draw solid black boxes or permanent blur over sensitive areas on your device. Pixels are flattened on export and EXIF metadata is removed.",
+      "name": "Sensor Gambar",
+      "summary": "Hitamkan atau buramkan wajah, teks, dan area sensitif secara permanen.",
+      "action": "Unduh gambar tersensor",
+      "title": "Sensor Gambar Gratis — Buramkan atau Hitamkan Area | Fizzdoc",
+      "description": "Buramkan atau hitamkan wajah, pelat nomor, alamat, dan data pribadi di foto secara permanen, gratis di browser. Bisa dipakai dengan keyboard, tanpa unggah.",
+      "h1": "Buramkan atau hitamkan bagian gambar tanpa mengunggahnya",
+      "lede": "Gambar kotak hitam pekat atau buram permanen di atas area sensitif pada perangkat Anda. Piksel diratakan saat diekspor dan metadata EXIF dihapus.",
       "steps": [
-        "Choose a photo from your device.",
-        "Pick Black box or Blur, then drag over sensitive areas (or press Add box and move with arrow keys).",
-        "Click “Download redacted image” to save a permanently flattened copy."
+        "Pilih foto dari perangkat Anda.",
+        "Pilih Kotak hitam atau Buram, lalu seret di atas area sensitif (atau tekan Tambah kotak dan geser dengan tombol panah).",
+        "Klik “Unduh gambar tersensor” untuk menyimpan salinan yang diratakan secara permanen."
       ],
       "faq": [
         [
-          "Are my files uploaded to a server?",
-          "No. Everything runs locally in your browser."
+          "Apakah file saya diunggah ke suatu tempat?",
+          "Tidak. Fizzdoc melakukan semua proses di dalam tab browser Anda, menggunakan mesin open source yang dikompilasi ke WebAssembly dan JavaScript. File Anda dibaca dari perangkat Anda, diproses secara lokal, dan hasilnya langsung disimpan kembali ke perangkat Anda. Anda bisa membuktikannya sendiri: buka developer tools browser Anda, lihat tab Network, lalu jalankan sebuah proses — tidak ada request yang membawa file Anda."
         ],
         [
-          "Can someone undo the blur or black box later?",
-          "No. Fizzdoc flattens the redactions directly into the exported image pixels and removes EXIF metadata."
+          "Bisakah orang lain membatalkan buram atau kotak hitam nanti?",
+          "Tidak. Fizzdoc meratakan sensor langsung ke piksel gambar yang diekspor dan menghapus metadata EXIF."
         ],
         [
-          "Can I use the image redactor with a keyboard?",
-          "Yes. Click Add box, then use arrow keys (Shift for bigger steps), + / - to resize, and Delete to remove a box."
+          "Bisakah sensor gambar dipakai dengan keyboard?",
+          "Bisa. Klik Tambah kotak, lalu gunakan tombol panah (Shift untuk langkah lebih besar), + / - untuk mengubah ukuran, dan Delete untuk menghapus kotak."
         ],
         [
-          "Is Fizzdoc really free?",
-          "Yes, completely free with no watermark and no sign-up."
+          "Apakah Fizzdoc gratis?",
+          "Ya, dan akan tetap gratis: tanpa daftar, tanpa watermark, tanpa batas harian, dan tanpa paket berbayar. Fizzdoc adalah open source di bawah lisensi Apache-2.0, jadi siapa pun bisa menjalankan salinannya sendiri."
         ]
       ],
       "keywords": [
-        "redact image online free",
-        "blur face in photo free",
-        "black out text in image",
-        "censor photo without upload",
-        "hide sensitive info image"
+        "sensor gambar online gratis",
+        "buramkan wajah di foto gratis",
+        "hitamkan teks di gambar",
+        "sensor foto tanpa upload",
+        "sembunyikan info sensitif di gambar"
       ]
     },
     "document-scanner": {
-      "name": "Document Scanner",
-      "summary": "Scan paper pages with your camera or photos, flatten corners, apply filters, and save as PDF.",
-      "action": "Download PDF",
-      "title": "Document Scanner Free — Photo to Clean PDF in Browser | Fizzdoc",
-      "description": "Scan paper documents from your camera or photos into a clean multi-page PDF with perspective fix and filters. Free, offline, no upload.",
+      "name": "Pemindai Dokumen",
+      "summary": "Pindai halaman kertas dengan kamera atau foto, ratakan sudut, terapkan filter, dan simpan sebagai PDF.",
+      "action": "Unduh PDF",
+      "title": "Pemindai Dokumen Gratis — Foto ke PDF Bersih di Browser | Fizzdoc",
+      "description": "Pindai dokumen kertas dari kamera atau foto menjadi PDF multihalaman yang bersih dengan koreksi perspektif dan filter. Gratis, offline, tanpa unggah.",
+      "h1": "Pindai dokumen kertas ke PDF tanpa mengunggahnya",
+      "lede": "Ambil halaman dengan kamera atau pilih foto, atur 4 sudut halaman, ratakan perspektif, terapkan filter Warna ajaib, Hitam putih, atau Skala abu-abu, dan gabungkan halaman menjadi satu PDF di perangkat Anda.",
+      "steps": [
+        "Ketuk “Buka kamera” untuk memotret halaman, atau klik “Pilih foto” untuk memilih gambar yang sudah ada.",
+        "Atur 4 sudut yang terdeteksi otomatis bila perlu, pilih filter (Warna ajaib, Hitam putih, atau Skala abu-abu), lalu klik “Tambah halaman”.",
+        "Ulangi untuk halaman lain, lalu klik “Unduh PDF” untuk menyimpan dokumen multihalaman Anda."
+      ],
+      "faq": [
+        [
+          "Apakah pemindai mengirim foto kamera saya ke server?",
+          "Tidak. Pengambilan gambar, deteksi sudut, perataan perspektif, pemfilteran, dan pembuatan PDF semuanya terjadi di dalam tab browser Anda."
+        ],
+        [
+          "Filter mana yang sebaiknya saya pilih?",
+          "Warna ajaib memutihkan kertas dan menajamkan teks sambil mempertahankan stempel dan tanda tangan berwarna. Hitam putih memakai ambang batas adaptif untuk hasil pindaian tajam seperti fotokopi."
+        ],
+        [
+          "Apakah file saya diunggah ke suatu tempat?",
+          "Tidak. Fizzdoc melakukan semua proses di dalam tab browser Anda, menggunakan mesin open source yang dikompilasi ke WebAssembly dan JavaScript. File Anda dibaca dari perangkat Anda, diproses secara lokal, dan hasilnya langsung disimpan kembali ke perangkat Anda. Anda bisa membuktikannya sendiri: buka developer tools browser Anda, lihat tab Network, lalu jalankan sebuah proses — tidak ada request yang membawa file Anda."
+        ],
+        [
+          "Apakah Fizzdoc gratis?",
+          "Ya, dan akan tetap gratis: tanpa daftar, tanpa watermark, tanpa batas harian, dan tanpa paket berbayar. Fizzdoc adalah open source di bawah lisensi Apache-2.0, jadi siapa pun bisa menjalankan salinannya sendiri."
+        ]
+      ],
       "keywords": [
-        "free document scanner online",
-        "photo to pdf scanner no upload",
-        "scan paper to pdf in browser",
-        "perspective crop document pdf",
-        "camscanner alternative free"
+        "scan dokumen online gratis",
+        "scanner foto ke pdf tanpa upload",
+        "scan kertas ke pdf di browser",
+        "potong perspektif dokumen pdf",
+        "alternatif camscanner gratis"
       ]
     },
     "video-editor": {
-      "name": "Video Editor",
-      "summary": "Trim, mute, boost volume, rotate, extract audio, or compress MP4 and WebM clips.",
-      "action": "Export video",
-      "title": "Free Video Editor — Trim, Mute, Rotate, Compress Online | Fizzdoc",
-      "description": "Trim, mute, boost volume, rotate, extract audio, or compress MP4 and WebM videos in your browser. Free, offline, no upload, no watermark.",
+      "name": "Editor Video",
+      "summary": "Potong, bisukan, naikkan volume, putar, ekstrak audio, atau kompres klip MP4 dan WebM.",
+      "action": "Ekspor video",
+      "title": "Editor Video Gratis — Potong, Bisukan, Putar, Kompres | Fizzdoc",
+      "description": "Potong, bisukan, naikkan volume, putar, ekstrak audio, atau kompres video MP4 dan WebM di browser. Gratis, offline, tanpa unggah, tanpa watermark.",
+      "h1": "Edit video di browser tanpa mengunggahnya",
+      "lede": "Potong, bisukan, naikkan volume, putar, ekstrak audio, atau perkecil klip MP4 dan WebM di perangkat Anda sendiri dengan WebCodecs. Tanpa unggah, tanpa watermark, tanpa daftar.",
+      "steps": [
+        "Pilih file video (MP4, MOV, WebM, atau MKV).",
+        "Pilih tindakan: potong waktu awal dan akhir, putar, bisukan atau naikkan volume, kompres untuk WhatsApp, atau ekstrak audio.",
+        "Klik “Ekspor video” dan unduh file jadi langsung dari browser Anda."
+      ],
+      "faq": [
+        [
+          "Browser dan format apa yang didukung?",
+          "Browser modern apa pun dengan WebCodecs (Chrome, Edge, Safari, dan Firefox terbaru). Ini membuka file MP4, MOV, WebM, dan MKV serta menyimpan H.264 MP4 atau VP9 WebM."
+        ],
+        [
+          "Apakah video 1080p yang panjang akan membuat ponsel saya crash?",
+          "Klip besar butuh banyak memori untuk dikodekan ulang di browser ponsel. Fizzdoc memberi peringatan sebelum mulai dan membolehkan Anda membatasi resolusi keluaran ke 720p atau 480p atau memotong bagian yang lebih pendek."
+        ],
+        [
+          "Apakah file saya diunggah ke suatu tempat?",
+          "Tidak. Fizzdoc melakukan semua proses di dalam tab browser Anda, menggunakan mesin open source yang dikompilasi ke WebAssembly dan JavaScript. File Anda dibaca dari perangkat Anda, diproses secara lokal, dan hasilnya langsung disimpan kembali ke perangkat Anda. Anda bisa membuktikannya sendiri: buka developer tools browser Anda, lihat tab Network, lalu jalankan sebuah proses — tidak ada request yang membawa file Anda."
+        ],
+        [
+          "Apakah Fizzdoc gratis?",
+          "Ya, dan akan tetap gratis: tanpa daftar, tanpa watermark, tanpa batas harian, dan tanpa paket berbayar. Fizzdoc adalah open source di bawah lisensi Apache-2.0, jadi siapa pun bisa menjalankan salinannya sendiri."
+        ]
+      ],
       "keywords": [
-        "free video editor no upload",
-        "trim video online free",
-        "mute video in browser",
-        "rotate mp4 video free",
-        "boost video volume online"
+        "edit video gratis tanpa upload",
+        "potong video online gratis",
+        "bisukan video di browser",
+        "putar video mp4 gratis",
+        "perbesar volume video online"
       ]
     },
     "compress-video": {
-      "name": "Compress Video",
-      "summary": "Shrink an MP4, MOV, or WebM video to fit 16 MB for WhatsApp or any target size.",
-      "action": "Compress video",
-      "title": "Compress Video Free — Shrink MP4 to 16 MB for WhatsApp | Fizzdoc",
-      "description": "Shrink MP4, MOV, and WebM videos to fit 16 MB for WhatsApp or any target size right in your browser. Free, private, no upload, no watermark.",
+      "name": "Kompres Video",
+      "summary": "Perkecil video MP4, MOV, atau WebM agar pas 16 MB untuk WhatsApp atau ukuran target apa pun.",
+      "action": "Kompres video",
+      "title": "Kompres Video Gratis — MP4 jadi 16 MB untuk WhatsApp | Fizzdoc",
+      "description": "Perkecil video MP4, MOV, dan WebM agar pas 16 MB untuk WhatsApp atau ukuran target apa pun langsung di browser. Gratis, privat, tanpa unggah, tanpa watermark.",
+      "h1": "Kompres video untuk WhatsApp tanpa mengunggahnya",
+      "lede": "Pilih ukuran file target, misalnya 16 MB untuk WhatsApp, batasi resolusi ke 720p atau 480p bila perlu, dan kodekan ulang langsung di browser.",
+      "steps": [
+        "Pilih video MP4, MOV, atau WebM dari perangkat Anda.",
+        "Atur ukuran target dalam MB (bawaan 16 MB untuk WhatsApp) dan batas resolusi opsional.",
+        "Klik “Kompres video” dan unduh file yang lebih kecil."
+      ],
+      "faq": [
+        [
+          "Bagaimana preset WhatsApp 16 MB bekerja?",
+          "Fizzdoc menghitung bitrate video dan audio yang aman dari durasi klip agar MP4 hasilnya tetap di bawah 16 MB, dan otomatis turun ke 720p atau 480p untuk klip yang lebih panjang."
+        ],
+        [
+          "Apakah file saya diunggah ke suatu tempat?",
+          "Tidak. Fizzdoc melakukan semua proses di dalam tab browser Anda, menggunakan mesin open source yang dikompilasi ke WebAssembly dan JavaScript. File Anda dibaca dari perangkat Anda, diproses secara lokal, dan hasilnya langsung disimpan kembali ke perangkat Anda. Anda bisa membuktikannya sendiri: buka developer tools browser Anda, lihat tab Network, lalu jalankan sebuah proses — tidak ada request yang membawa file Anda."
+        ],
+        [
+          "Apakah Fizzdoc gratis?",
+          "Ya, dan akan tetap gratis: tanpa daftar, tanpa watermark, tanpa batas harian, dan tanpa paket berbayar. Fizzdoc adalah open source di bawah lisensi Apache-2.0, jadi siapa pun bisa menjalankan salinannya sendiri."
+        ]
+      ],
       "keywords": [
-        "compress video for whatsapp",
-        "compress mp4 to 16mb free",
-        "shrink video file size online",
-        "video compressor no upload",
-        "reduce video size in browser"
+        "kompres video untuk whatsapp",
+        "kompres mp4 jadi 16mb gratis",
+        "perkecil ukuran file video online",
+        "kompres video tanpa upload",
+        "perkecil ukuran video di browser"
       ]
     },
     "extract-audio-from-video": {
-      "name": "Extract Audio from Video",
-      "summary": "Pull the sound track out of an MP4, MOV, or WebM video as M4A, MP3, or WAV.",
-      "action": "Extract audio",
-      "title": "Extract Audio from Video Free — MP4 to M4A, MP3 or WAV | Fizzdoc",
-      "description": "Pull the audio track out of an MP4, WebM, or MOV video as M4A, MP3, or WAV inside your browser. Free, private, no upload, works offline.",
+      "name": "Ekstrak Audio dari Video",
+      "summary": "Ambil trek suara dari video MP4, MOV, atau WebM sebagai M4A, MP3, atau WAV.",
+      "action": "Ekstrak audio",
+      "title": "Ekstrak Audio Video Gratis — MP4 ke M4A, MP3, WAV | Fizzdoc",
+      "description": "Ambil trek audio dari video MP4, WebM, atau MOV sebagai M4A, MP3, atau WAV di dalam browser Anda. Gratis, privat, tanpa unggah, bisa offline.",
+      "h1": "Ekstrak audio dari video tanpa mengunggahnya",
+      "lede": "Simpan trek suara dari video MP4, MOV, atau WebM sebagai M4A, MP3, atau WAV langsung di perangkat Anda, dengan opsi potong dan naikkan volume.",
+      "steps": [
+        "Pilih file video yang memiliki trek audio.",
+        "Pilih M4A, MP3, atau WAV dan bila perlu potong waktu awal dan akhir atau atur volume.",
+        "Klik “Ekstrak audio” dan unduh file audionya."
+      ],
+      "faq": [
+        [
+          "Format audio mana yang sebaiknya saya pilih?",
+          "M4A (AAC) ringkas dan bisa diputar di ponsel dan laptop. Pilih WAV untuk pengeditan lossless, atau MP3 jika browser Anda mendukung pengodean MP3 WebCodecs."
+        ],
+        [
+          "Apakah file saya diunggah ke suatu tempat?",
+          "Tidak. Fizzdoc melakukan semua proses di dalam tab browser Anda, menggunakan mesin open source yang dikompilasi ke WebAssembly dan JavaScript. File Anda dibaca dari perangkat Anda, diproses secara lokal, dan hasilnya langsung disimpan kembali ke perangkat Anda. Anda bisa membuktikannya sendiri: buka developer tools browser Anda, lihat tab Network, lalu jalankan sebuah proses — tidak ada request yang membawa file Anda."
+        ],
+        [
+          "Apakah Fizzdoc gratis?",
+          "Ya, dan akan tetap gratis: tanpa daftar, tanpa watermark, tanpa batas harian, dan tanpa paket berbayar. Fizzdoc adalah open source di bawah lisensi Apache-2.0, jadi siapa pun bisa menjalankan salinannya sendiri."
+        ]
+      ],
       "keywords": [
-        "extract audio from video free",
-        "mp4 to mp3 no upload",
-        "video to m4a converter free",
-        "strip audio from mp4 browser",
-        "save sound from video online"
+        "ekstrak audio dari video gratis",
+        "mp4 ke mp3 tanpa upload",
+        "konverter video ke m4a gratis",
+        "pisahkan audio dari mp4 di browser",
+        "simpan suara dari video online"
       ]
     },
     "merge-videos": {
-      "name": "Merge Videos",
-      "summary": "Join multiple MP4, MOV, or WebM clips, change speed, reverse playback, or resize to 9:16.",
-      "action": "Merge & export",
-      "title": "Merge Videos Free — Join MP4 Clips, Speed, Reverse | Fizzdoc",
-      "description": "Merge multiple MP4, MOV, or WebM clips, change video speed, reverse playback, or resize to 9:16 for Reels and Shorts in your browser. Free, no upload.",
+      "name": "Gabung Video",
+      "summary": "Gabungkan beberapa klip MP4, MOV, atau WebM, ubah kecepatan, putar terbalik, atau ubah ukuran ke 9:16.",
+      "action": "Gabung & ekspor",
+      "title": "Gabung Video Gratis — Klip MP4, Kecepatan, Terbalik | Fizzdoc",
+      "description": "Gabungkan klip MP4, MOV, atau WebM, ubah kecepatan video, putar terbalik, atau ubah ke 9:16 untuk Reels dan Shorts di browser. Gratis, tanpa unggah.",
+      "h1": "Gabung video dan ubah kecepatan tanpa mengunggahnya",
+      "lede": "Gabungkan klip dalam urutan apa pun, percepat atau perlambat pemutaran (0.25x hingga 4x), putar terbalik klip pendek, atau ubah bingkai untuk Reels dan Shorts langsung di browser.",
+      "steps": [
+        "Tambahkan satu atau lebih klip video MP4, MOV, atau WebM dan atur urutannya.",
+        "Pilih rasio aspek (Sama seperti klip pertama, 9:16 Reels, 1:1 Persegi), kecepatan, atau pemutaran terbalik.",
+        "Klik “Gabung & ekspor” untuk merender dan mengunduh video jadi secara lokal."
+      ],
+      "faq": [
+        [
+          "Bisakah saya menggabungkan video dengan resolusi berbeda?",
+          "Bisa. Fizzdoc membingkai setiap klip ke satu kanvas dengan potong-untuk-mengisi atau pas dengan bingkai tambahan sehingga klip berbeda ukuran tersambung mulus."
+        ],
+        [
+          "Mengapa pemutaran terbalik dibatasi pada klip panjang?",
+          "Membalik video perlu menampung frame yang sudah didekode di memori. Buat klip terbalik tetap pendek (di bawah 20 detik) dan gunakan 720p di ponsel agar tidak kehabisan memori."
+        ],
+        [
+          "Apakah file saya diunggah ke suatu tempat?",
+          "Tidak. Fizzdoc melakukan semua proses di dalam tab browser Anda, menggunakan mesin open source yang dikompilasi ke WebAssembly dan JavaScript. File Anda dibaca dari perangkat Anda, diproses secara lokal, dan hasilnya langsung disimpan kembali ke perangkat Anda. Anda bisa membuktikannya sendiri: buka developer tools browser Anda, lihat tab Network, lalu jalankan sebuah proses — tidak ada request yang membawa file Anda."
+        ],
+        [
+          "Apakah Fizzdoc gratis?",
+          "Ya, dan akan tetap gratis: tanpa daftar, tanpa watermark, tanpa batas harian, dan tanpa paket berbayar. Fizzdoc adalah open source di bawah lisensi Apache-2.0, jadi siapa pun bisa menjalankan salinannya sendiri."
+        ]
+      ],
       "keywords": [
-        "merge videos online free no upload",
-        "join mp4 clips in browser",
-        "change video speed online free",
-        "reverse video online no watermark",
-        "combine video files locally"
+        "gabung video online gratis tanpa upload",
+        "sambung klip mp4 di browser",
+        "ubah kecepatan video online gratis",
+        "putar video terbalik tanpa watermark",
+        "gabungkan file video secara lokal"
       ]
     },
     "video-for-reels": {
-      "name": "Resize Video for Reels",
-      "summary": "Reframe MP4, MOV, or WebM clips to 9:16 for Reels and Shorts or 1:1 square with crop or pad.",
-      "action": "Export video",
-      "title": "Resize Video for Reels Free — 9:16 Shorts and 1:1 | Fizzdoc",
-      "description": "Reframe MP4, MOV, or WebM videos to 9:16 for Reels and Shorts or 1:1 square with crop or pad right in your browser. Free, offline, no upload.",
+      "name": "Ubah Ukuran Video untuk Reels",
+      "summary": "Ubah bingkai klip MP4, MOV, atau WebM ke 9:16 untuk Reels dan Shorts atau persegi 1:1 dengan potong atau bingkai tambahan.",
+      "action": "Ekspor video",
+      "title": "Ubah Ukuran Video Reels Gratis — 9:16 Shorts dan 1:1 | Fizzdoc",
+      "description": "Ubah bingkai video MP4, MOV, atau WebM ke 9:16 untuk Reels dan Shorts atau persegi 1:1 dengan potong atau pad di browser. Gratis, offline, tanpa unggah.",
+      "h1": "Ubah ukuran video ke 9:16 untuk Reels dan Shorts tanpa mengunggah",
+      "lede": "Ubah klip lanskap atau persegi menjadi Reels 9:16 vertikal dan YouTube Shorts, persegi 1:1, atau potret 4:5 dengan potongan rapi atau bingkai berwarna di perangkat Anda sendiri.",
+      "steps": [
+        "Pilih satu atau lebih klip video dari perangkat Anda.",
+        "Pilih 9:16 Reels / Shorts, 1:1 Persegi, atau 4:5 Potret, lalu pilih Penuhi bingkai atau Tampilkan semua dengan bingkai latar.",
+        "Klik “Ekspor video” untuk menyimpan klip yang sudah diubah tanpa watermark."
+      ],
+      "faq": [
+        [
+          "Apa beda Potong dan Bingkai tambahan?",
+          "Potong mengisi seluruh bingkai 9:16 dengan memangkas sisi video lebar. Bingkai tambahan menjaga seluruh bingkai asli tetap terlihat dan menambahkan warna latar polos di atas dan bawah."
+        ],
+        [
+          "Apakah file saya diunggah ke suatu tempat?",
+          "Tidak. Fizzdoc melakukan semua proses di dalam tab browser Anda, menggunakan mesin open source yang dikompilasi ke WebAssembly dan JavaScript. File Anda dibaca dari perangkat Anda, diproses secara lokal, dan hasilnya langsung disimpan kembali ke perangkat Anda. Anda bisa membuktikannya sendiri: buka developer tools browser Anda, lihat tab Network, lalu jalankan sebuah proses — tidak ada request yang membawa file Anda."
+        ],
+        [
+          "Apakah Fizzdoc gratis?",
+          "Ya, dan akan tetap gratis: tanpa daftar, tanpa watermark, tanpa batas harian, dan tanpa paket berbayar. Fizzdoc adalah open source di bawah lisensi Apache-2.0, jadi siapa pun bisa menjalankan salinannya sendiri."
+        ]
+      ],
       "keywords": [
-        "resize video to 9:16 free",
-        "make video for reels online",
-        "convert landscape video to shorts",
-        "crop video to 1:1 square free",
-        "aspect ratio video converter browser"
+        "ubah ukuran video ke 9:16 gratis",
+        "buat video untuk reels online",
+        "ubah video landscape jadi shorts",
+        "potong video jadi persegi 1:1 gratis",
+        "pengubah rasio video di browser"
       ]
     },
     "add-text-to-video": {
-      "name": "Add Text to Video",
-      "summary": "Add timed captions or titles, fade in and out, and mix background music into MP4 or WebM.",
-      "action": "Export video",
-      "title": "Add Text to Video Free — Timed Captions, Fade, Music | Fizzdoc",
-      "description": "Add timed text overlays, fade in and out, or background music to MP4, MOV, and WebM videos in your browser. Free, offline, no upload, no watermark.",
+      "name": "Tambah Teks ke Video",
+      "summary": "Tambahkan teks atau judul berwaktu, fade in dan out, serta campur musik latar ke MP4 atau WebM.",
+      "action": "Ekspor video",
+      "title": "Tambah Teks ke Video Gratis — Caption, Fade, Musik | Fizzdoc",
+      "description": "Tambahkan teks berwaktu, fade in dan out, atau musik latar ke video MP4, MOV, dan WebM di browser. Gratis, offline, tanpa unggah, tanpa watermark.",
+      "h1": "Tambahkan teks dan fade ke video tanpa mengunggah",
+      "lede": "Tempatkan teks atau judul berwaktu di atas, tengah, atau bawah klip, tambahkan fade in dan out yang halus, dan bila perlu campur musik latar secara lokal.",
+      "steps": [
+        "Pilih video MP4, MOV, atau WebM dari perangkat Anda.",
+        "Tambahkan satu atau lebih teks berwaktu dengan detik mulai/selesai, posisi, dan warna, serta musik dan fade opsional.",
+        "Klik “Ekspor video” untuk merender dan mengunduh klip jadi tanpa watermark."
+      ],
+      "faq": [
+        [
+          "Bisakah saya menambahkan beberapa teks pada waktu yang berbeda?",
+          "Bisa. Klik “+ Tambah teks” untuk membuat sebanyak mungkin teks berwaktu yang Anda perlukan, masing-masing dengan waktu mulai, waktu selesai, posisi, dan warna sendiri."
+        ],
+        [
+          "Apakah file saya diunggah ke suatu tempat?",
+          "Tidak. Fizzdoc melakukan semua proses di dalam tab browser Anda, menggunakan mesin open source yang dikompilasi ke WebAssembly dan JavaScript. File Anda dibaca dari perangkat Anda, diproses secara lokal, dan hasilnya langsung disimpan kembali ke perangkat Anda. Anda bisa membuktikannya sendiri: buka developer tools browser Anda, lihat tab Network, lalu jalankan sebuah proses — tidak ada request yang membawa file Anda."
+        ],
+        [
+          "Apakah Fizzdoc gratis?",
+          "Ya, dan akan tetap gratis: tanpa daftar, tanpa watermark, tanpa batas harian, dan tanpa paket berbayar. Fizzdoc adalah open source di bawah lisensi Apache-2.0, jadi siapa pun bisa menjalankan salinannya sendiri."
+        ]
+      ],
       "keywords": [
-        "add text to video free no watermark",
-        "timed text overlay video browser",
-        "video fade in fade out online",
-        "put caption on mp4 no upload",
-        "add title to video locally"
+        "tambah teks ke video gratis tanpa watermark",
+        "teks berwaktu pada video di browser",
+        "efek fade in fade out video online",
+        "beri caption di mp4 tanpa upload",
+        "tambah judul ke video secara lokal"
       ]
     },
     "add-music-to-video": {
-      "name": "Add Music to Video",
-      "summary": "Mix background music into an MP4, MOV, or WebM video with per-track volume sliders and fades.",
-      "action": "Export video",
-      "title": "Add Music to Video Free — Mix Audio, Volume and Fade | Fizzdoc",
-      "description": "Mix background music into an MP4, MOV, or WebM video with per-track volume sliders and smooth fade in and out right in your browser. Free, no upload.",
+      "name": "Tambah Musik ke Video",
+      "summary": "Campur musik latar ke video MP4, MOV, atau WebM dengan penggeser volume per trek dan fade.",
+      "action": "Ekspor video",
+      "title": "Tambah Musik ke Video Gratis — Campur Audio, Volume, Fade | Fizzdoc",
+      "description": "Campur musik latar ke video MP4, MOV, atau WebM dengan penggeser volume per trek dan fade in-out yang halus di browser. Gratis, tanpa unggah.",
+      "h1": "Tambahkan musik latar ke video tanpa mengunggahnya",
+      "lede": "Lapisi video dengan soundtrack MP3, M4A, atau WAV, seimbangkan volume video asli dan volume musik secara terpisah, ulangi trek pendek, dan tambahkan fade halus.",
+      "steps": [
+        "Pilih file video Anda (MP4, MOV, atau WebM).",
+        "Pilih file musik latar, atur penggeser Suara video dan Musik, lalu tentukan detik fade in/out.",
+        "Klik “Ekspor video” untuk menyimpan video hasil campuran langsung dari browser."
+      ],
+      "faq": [
+        [
+          "Apa yang terjadi jika trek musik saya lebih pendek dari video?",
+          "Biarkan “Ulangi musik jika lebih pendek dari video” tetap dicentang dan Fizzdoc akan mengulang trek dengan mulus sampai menutupi seluruh klip."
+        ],
+        [
+          "Apakah file saya diunggah ke suatu tempat?",
+          "Tidak. Fizzdoc melakukan semua proses di dalam tab browser Anda, menggunakan mesin open source yang dikompilasi ke WebAssembly dan JavaScript. File Anda dibaca dari perangkat Anda, diproses secara lokal, dan hasilnya langsung disimpan kembali ke perangkat Anda. Anda bisa membuktikannya sendiri: buka developer tools browser Anda, lihat tab Network, lalu jalankan sebuah proses — tidak ada request yang membawa file Anda."
+        ],
+        [
+          "Apakah Fizzdoc gratis?",
+          "Ya, dan akan tetap gratis: tanpa daftar, tanpa watermark, tanpa batas harian, dan tanpa paket berbayar. Fizzdoc adalah open source di bawah lisensi Apache-2.0, jadi siapa pun bisa menjalankan salinannya sendiri."
+        ]
+      ],
       "keywords": [
-        "add music to video online free",
-        "mix background audio into mp4",
-        "add song to video no watermark",
-        "adjust video and music volume free",
-        "put mp3 on video in browser"
+        "tambah musik ke video online gratis",
+        "campur audio latar ke mp4",
+        "tambah lagu ke video tanpa watermark",
+        "atur volume video dan musik gratis",
+        "pasang mp3 di video lewat browser"
       ]
     },
     "video-filters-effects": {
-      "name": "Video Filters & Effects",
-      "summary": "Apply colour filters, transitions, stickers, picture-in-picture, voice-over, and voice effects.",
-      "action": "Export video",
-      "title": "Video Filters and Effects Free — PiP, Stickers, Voice | Fizzdoc",
-      "description": "Apply video filters, transitions, stickers, picture-in-picture, voice-over, and voice changer effects to MP4 and WebM in your browser. Free, no upload.",
+      "name": "Filter & Efek Video",
+      "summary": "Terapkan filter warna, transisi, stiker, picture-in-picture, sulih suara, dan efek suara.",
+      "action": "Ekspor video",
+      "title": "Filter dan Efek Video Gratis — PiP, Stiker, Suara | Fizzdoc",
+      "description": "Terapkan filter video, transisi, stiker, picture-in-picture, sulih suara, dan efek pengubah suara ke MP4 dan WebM di browser. Gratis, tanpa unggah.",
+      "h1": "Tambahkan filter video, stiker, dan PiP tanpa mengunggah",
+      "lede": "Percantik klip MP4, MOV, atau WebM dengan filter warna, transisi fade/wipe/zoom, stiker, picture-in-picture, sulih suara, dan efek pengubah suara secara lokal.",
+      "steps": [
+        "Pilih file video (MP4, MOV, atau WebM).",
+        "Pilih filter warna, transisi, stiker, picture-in-picture, atau rekam sulih suara dengan efek suara.",
+        "Klik “Ekspor video” untuk merender dan mengunduh klip Anda tanpa watermark."
+      ],
+      "faq": [
+        [
+          "Bisakah saya menumpuk foto atau video kedua sebagai Picture-in-Picture?",
+          "Bisa. Pilih file gambar atau video apa pun di pemilih Picture-in-Picture dan tentukan sudut tempat menaruhnya."
+        ],
+        [
+          "Apakah file saya diunggah ke suatu tempat?",
+          "Tidak. Fizzdoc melakukan semua proses di dalam tab browser Anda, menggunakan mesin open source yang dikompilasi ke WebAssembly dan JavaScript. File Anda dibaca dari perangkat Anda, diproses secara lokal, dan hasilnya langsung disimpan kembali ke perangkat Anda. Anda bisa membuktikannya sendiri: buka developer tools browser Anda, lihat tab Network, lalu jalankan sebuah proses — tidak ada request yang membawa file Anda."
+        ],
+        [
+          "Apakah Fizzdoc gratis?",
+          "Ya, dan akan tetap gratis: tanpa daftar, tanpa watermark, tanpa batas harian, dan tanpa paket berbayar. Fizzdoc adalah open source di bawah lisensi Apache-2.0, jadi siapa pun bisa menjalankan salinannya sendiri."
+        ]
+      ],
       "keywords": [
-        "video filters online free no upload",
-        "picture in picture video editor browser",
-        "add stickers to video no watermark",
-        "video transitions online free",
-        "cinematic filter mp4 locally"
+        "filter video online gratis tanpa upload",
+        "editor video picture in picture di browser",
+        "tambah stiker ke video tanpa watermark",
+        "transisi video online gratis",
+        "filter sinematik mp4 secara lokal"
       ]
     },
     "video-voiceover": {
-      "name": "Video Voice-over & Changer",
-      "summary": "Record or add a voice-over to MP4/WebM with built-in chipmunk, deep, robot, and echo voice effects.",
-      "action": "Export video",
-      "title": "Add Voiceover to Video Free — Record and Voice Changer | Fizzdoc",
-      "description": "Record a voice-over or add audio to MP4 and WebM videos with built-in voice changer effects (deep, chipmunk, robot, echo) in your browser. Free, no upload.",
+      "name": "Sulih Suara & Pengubah Suara Video",
+      "summary": "Rekam atau tambahkan sulih suara ke MP4/WebM dengan efek suara bawaan chipmunk, berat, robot, dan gema.",
+      "action": "Ekspor video",
+      "title": "Sulih Suara Video Gratis — Rekam dan Ubah Suara | Fizzdoc",
+      "description": "Rekam sulih suara atau tambahkan audio ke video MP4 dan WebM dengan pengubah suara bawaan (berat, chipmunk, robot, gema) di browser. Gratis, tanpa unggah.",
+      "h1": "Rekam sulih suara dan ubah suara video secara lokal",
+      "lede": "Rekam narasi langsung dari mikrofon atau unggah file audio, terapkan efek suara chipmunk, berat, robot, atau gema, dan simpan video baru tanpa mengunggah.",
+      "steps": [
+        "Pilih video MP4, MOV, atau WebM dari perangkat Anda.",
+        "Klik “Rekam pengisi suara” (atau pilih file audio) dan pilih preset pengubah suara jika diinginkan.",
+        "Klik “Ekspor video” untuk mencampur dan mengunduh video bernarasi Anda."
+      ],
+      "faq": [
+        [
+          "Apakah rekaman mikrofon saya diunggah ke mana pun?",
+          "Tidak. Sulih suara Anda tetap di memori browser, dicampur secara lokal dengan WebCodecs, dan dihapus begitu Anda menutup tab."
+        ],
+        [
+          "Apakah file saya diunggah ke suatu tempat?",
+          "Tidak. Fizzdoc melakukan semua proses di dalam tab browser Anda, menggunakan mesin open source yang dikompilasi ke WebAssembly dan JavaScript. File Anda dibaca dari perangkat Anda, diproses secara lokal, dan hasilnya langsung disimpan kembali ke perangkat Anda. Anda bisa membuktikannya sendiri: buka developer tools browser Anda, lihat tab Network, lalu jalankan sebuah proses — tidak ada request yang membawa file Anda."
+        ],
+        [
+          "Apakah Fizzdoc gratis?",
+          "Ya, dan akan tetap gratis: tanpa daftar, tanpa watermark, tanpa batas harian, dan tanpa paket berbayar. Fizzdoc adalah open source di bawah lisensi Apache-2.0, jadi siapa pun bisa menjalankan salinannya sendiri."
+        ]
+      ],
       "keywords": [
-        "add voiceover to video online free",
-        "video voice changer in browser",
-        "record narration over mp4 no upload",
-        "chipmunk deep robot voice video free",
-        "dub video locally no watermark"
+        "tambah voice over ke video online gratis",
+        "pengubah suara video di browser",
+        "rekam narasi di mp4 tanpa upload",
+        "video suara chipmunk berat robot gratis",
+        "dubbing video lokal tanpa watermark"
       ]
     },
     "notepad": {

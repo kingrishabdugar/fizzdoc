@@ -1722,6 +1722,37 @@
       "description": "PDF、Word、Excel、CSV、画像、テキスト、Markdownのファイルを、ブラウザの中で無料で開いて読めます。アップロードも会員登録もアプリのインストールも不要です。",
       "h1": "どんなファイルもブラウザで開く",
       "lede": "ファイルを選ぶと、そのページで開きます。PDF、Word、Excel、CSV、画像、テキスト、Markdownに対応。インストールは不要で、ファイルが端末の外に出ることはありません。",
+      "steps": [
+        "ファイルを選ぶか、ページにドロップします。",
+        "その場で読めます。長いPDFや大きなシートは、スクロールに合わせて読み込まれます。",
+        "別のファイルを開くには、そのファイルを選びます。"
+      ],
+      "faq": [
+        [
+          "ファイルはどこかにアップロードされますか？",
+          "いいえ。Fizzdocはブラウザのタブの中ですべての処理を行います。WebAssemblyとJavaScriptにコンパイルされたオープンソースのエンジンを使っています。ファイルはお使いの端末から読み込まれ、端末の中で処理され、結果はそのまま端末に保存されます。ご自身で確かめることもできます。ブラウザの開発者ツールを開き、ネットワークタブを見ながら処理を実行してください。ファイルを送るリクエストは1つもありません。"
+        ],
+        [
+          "どんなファイルを開けますか？",
+          "PDF、Word（.docx）、Excel（.xlsx）、CSV、画像（JPG、PNG、WebP、GIF、SVGなど）、テキスト、JSON、Markdownです。PowerPointは今後対応予定です。"
+        ],
+        [
+          "WordファイルはWordで見たときとまったく同じに表示されますか？",
+          "近い見た目ですが、完全に同じではありません。文字、見出し、リスト、表、画像は表示されますが、改ページや一部のレイアウトは異なる場合があります。見た目をそのまま保つには、先にWordで文書をPDFとして保存してください。"
+        ],
+        [
+          "人から送られたファイルを開いても安全ですか？",
+          "ファイルは表示されるだけです。中の何かが実行されることはありません。文書はスクリプトを無効にした閉じた枠の中に表示され、ページはどこにも何も送信できません。"
+        ],
+        [
+          "ファイルを編集できますか？",
+          "このページは表示するだけです。PDFを変更するには「PDF編集」、写真には「写真編集」をお使いください。"
+        ],
+        [
+          "Fizzdocは無料ですか？",
+          "はい。これからも無料です。会員登録不要、透かしなし、1日の回数制限なし、有料プランもありません。FizzdocはApache-2.0ライセンスのオープンソースなので、誰でも自分用のコピーを動かせます。"
+        ]
+      ],
       "keywords": [
         "ファイル ビューア オンライン",
         "PDF 開く オンライン",
@@ -1840,14 +1871,38 @@
       ]
     },
     "excel-to-pdf": {
-      "title": "Excel to PDF Free — XLSX to PDF, No Upload | Fizzdoc",
-      "description": "Convert every sheet in an Excel workbook to a printable PDF in your browser. Each sheet gets its own page; nothing is uploaded. Free.",
+      "name": "Excel PDF変換",
+      "summary": "ExcelブックのすべてのシートをPDFに印刷します。",
+      "action": "PDFに変換",
+      "title": "Excel PDF変換 無料 — XLSXをPDFに・アップロード不要 | Fizzdoc",
+      "description": "Excelブックのすべてのシートを、ブラウザの中で印刷できるPDFに変換します。シートはそれぞれ別のページになります。ファイルがアップロードされることは一切ありません。無料で使えます。",
+      "h1": "ExcelをPDFに変換",
+      "lede": ".xlsxブックのすべてのシートをPDFに印刷します。各シートには見出しが付き、新しいページから始まります。表計算データは端末の外に出ません。",
+      "steps": [
+        ".xlsxブックを追加します。",
+        "「PDFに変換」をクリックします。",
+        "開いたウィンドウで「PDFとして保存」を選び、「保存」をクリックします。"
+      ],
+      "faq": [
+        [
+          "ファイルはどこかにアップロードされますか？",
+          "いいえ。Fizzdocはブラウザのタブの中ですべての処理を行います。WebAssemblyとJavaScriptにコンパイルされたオープンソースのエンジンを使っています。ファイルはお使いの端末から読み込まれ、端末の中で処理され、結果はそのまま端末に保存されます。ご自身で確かめることもできます。ブラウザの開発者ツールを開き、ネットワークタブを見ながら処理を実行してください。ファイルを送るリクエストは1つもありません。"
+        ],
+        [
+          "なぜ印刷ウィンドウが開くのですか？",
+          "ブラウザには、あらゆる言語とフォントを正確に扱えるPDF作成機能が内蔵されています。Fizzdocは文書を準備してその機能に渡します。出力先に「PDFとして保存」を選び、「保存」をクリックしてください。印刷されることも、どこかに送られることもありません。"
+        ],
+        [
+          "Fizzdocは無料ですか？",
+          "はい。これからも無料です。会員登録不要、透かしなし、1日の回数制限なし、有料プランもありません。FizzdocはApache-2.0ライセンスのオープンソースなので、誰でも自分用のコピーを動かせます。"
+        ]
+      ],
       "keywords": [
-        "convert XLSX to PDF",
-        "print Excel workbook to PDF",
-        "save Excel sheets as PDF",
-        "Google Sheets to PDF",
-        "Excel PDF converter free"
+        "XLSX PDF 変換",
+        "Excel ブック PDF 印刷",
+        "Excel シート PDF 保存",
+        "Google Sheets PDF 変換",
+        "Excel PDF 変換 無料"
       ]
     },
     "excel-to-csv": {
@@ -2436,7 +2491,7 @@
         "画像 背景 透過",
         "写真 背景 白 変更",
         "背景 削除 アップロード不要",
-        "写真 切り抜き 無料"
+        "写真 背景 削除 bg"
       ]
     },
     "png-to-jpg": {
@@ -3629,7 +3684,7 @@
         "動画 背景 変更",
         "動画 背景 透過",
         "動画 背景 グリーンバックなし",
-        "動画 人物 切り抜き"
+        "動画 背景を消す"
       ]
     },
     "remove-gif-background": {
@@ -3668,7 +3723,7 @@
         "透過GIF 作成",
         "GIF 背景 透過",
         "GIF 背景 削除 無料",
-        "アニメーションGIF 背景 変更"
+        "GIF 背景を消す"
       ]
     },
     "make-background-white": {
@@ -4153,264 +4208,486 @@
       ]
     },
     "passport-photo-maker": {
-      "name": "Passport & ID Photo Maker",
-      "summary": "Make 35×45 mm or 2×2 in passport photos with white background and print sheet.",
-      "action": "Download photo",
-      "title": "Free Passport Size Photo Maker — 35x45, 2x2, No Upload | Fizzdoc",
-      "description": "Make a free passport, visa or ID photo in your browser: 35x45 mm India/UK/Schengen, 2x2 in US/OCI, white background, 300 DPI print sheet and KB cap. No upload.",
-      "h1": "Make a passport or ID photo without uploading it",
-      "lede": "Crop to exact passport and visa sizes, switch to a plain white or light-blue background on your device, and export a 300 DPI photo or 4×6 / A4 print sheet.",
+      "name": "パスポート・証明写真メーカー",
+      "summary": "白い背景と印刷用シートに対応した、35×45 mmまたは2×2 inのパスポート写真を作ります。",
+      "action": "写真をダウンロード",
+      "title": "パスポート写真作成 無料 — 35x45・2x2・アップロード不要 | Fizzdoc",
+      "description": "パスポート、ビザ、ID用の写真をブラウザで無料作成。35x45 mm（India/UK/Schengen）、2x2 in（US/OCI）、白背景、300 DPIの印刷シート、KB上限に対応。アップロード不要です。",
+      "h1": "アップロードせずにパスポート写真や証明写真を作る",
+      "lede": "パスポートやビザの正確なサイズに切り抜き、端末上で無地の白か薄い青の背景に切り替えて、300 DPIの写真または4×6 / A4の印刷シートを書き出せます。",
       "steps": [
-        "Choose a clear front-facing photo from your phone or computer.",
-        "Pick your country preset, align your head inside the guide, and optionally remove the background to white.",
-        "Choose a single photo (with an optional 20–100 KB limit) or a 4×6 / A4 print sheet, then click “Download photo”."
+        "スマートフォンやパソコンから、正面を向いたはっきりした写真を選びます。",
+        "国のプリセットを選び、頭をガイドの中に合わせます。必要に応じて背景を削除して白にできます。",
+        "写真だけ（任意で20–100 KBの上限を指定可能）か、4×6 / A4の印刷シートを選び、「写真をダウンロード」をクリックします。"
       ],
       "faq": [
         [
-          "Are my files uploaded to a server?",
-          "No. Everything runs locally in your browser."
+          "ファイルはどこかにアップロードされますか？",
+          "いいえ。Fizzdocはブラウザのタブの中ですべての処理を行います。WebAssemblyとJavaScriptにコンパイルされたオープンソースのエンジンを使っています。ファイルはお使いの端末から読み込まれ、端末の中で処理され、結果はそのまま端末に保存されます。ご自身で確かめることもできます。ブラウザの開発者ツールを開き、ネットワークタブを見ながら処理を実行してください。ファイルを送るリクエストは1つもありません。"
         ],
         [
-          "Which passport and visa sizes are included?",
-          "India Passport (35 × 45 mm), US Passport & Visa (2 × 2 in), UK & Schengen Visa (35 × 45 mm), India OCI (2 × 2 in) and India PAN / form photos (25 × 35 mm), all exported at 300 DPI."
+          "どのパスポートやビザのサイズに対応していますか？",
+          "インドのパスポート（35 × 45 mm）、米国のパスポートとビザ（2 × 2 in）、英国とシェンゲンのビザ（35 × 45 mm）、インドのOCI（2 × 2 in）、インドのPAN / 書類用写真（25 × 35 mm）で、すべて300 DPIで書き出します。"
         ],
         [
-          "Can I print multiple copies on one sheet?",
-          "Yes. Switch Output layout to a 4 × 6 inch or A4 sheet to tile multiple copies at 300 DPI with light cutting lines."
+          "一つのシートに複数枚を印刷できますか？",
+          "はい。レイアウトを4 × 6インチまたはA4のシートに切り替えると、薄い切り取り線付きで複数枚が300 DPIで並びます。"
         ],
         [
-          "Can I keep the JPG under 20 KB or 50 KB for online forms?",
-          "Yes. Pick Under 20 KB, Under 50 KB or Under 100 KB on a single photo to fit strict government form upload limits."
+          "オンライン申請用にJPGを20 KBや50 KB以下にできますか？",
+          "はい。単体の写真で「20 KB以下」「50 KB以下」「100 KB以下」を選ぶと、行政の申請フォームの厳しいアップロード上限に収まります。"
         ],
         [
-          "Is Fizzdoc really free?",
-          "Yes, completely free with no watermark and no sign-up."
+          "Fizzdocは無料ですか？",
+          "はい。これからも無料です。会員登録不要、透かしなし、1日の回数制限なし、有料プランもありません。FizzdocはApache-2.0ライセンスのオープンソースなので、誰でも自分用のコピーを動かせます。"
         ]
       ],
       "keywords": [
-        "passport size photo online free",
-        "35x45 photo maker",
-        "passport photo white background",
-        "indian passport photo maker",
-        "2x2 visa photo maker free"
+        "証明写真 作成 無料 オンライン",
+        "35x45 写真 作成",
+        "パスポート写真 白背景",
+        "インド パスポート 写真 作成",
+        "2x2 ビザ写真 無料"
       ]
     },
     "exif-viewer-remover": {
-      "name": "EXIF Viewer & Remover",
-      "summary": "Inspect camera, date and GPS location tags, then strip all metadata.",
-      "action": "Remove metadata",
-      "title": "Free EXIF Viewer & Metadata Remover — No Upload | Fizzdoc",
-      "description": "View and remove EXIF, GPS location, camera model and date metadata from JPG, PNG and WebP photos free in your browser. Batch supported, nothing uploaded.",
-      "h1": "View and remove photo EXIF and GPS data without uploading",
-      "lede": "Inspect hidden camera, date and GPS location tags in plain words, then strip all metadata losslessly from one photo or a whole batch.",
+      "name": "EXIF表示・削除ツール",
+      "summary": "カメラ、日付、GPSの位置情報タグを確認して、すべてのメタデータを削除します。",
+      "action": "メタデータを削除",
+      "title": "EXIF表示・メタデータ削除 無料 — アップロード不要 | Fizzdoc",
+      "description": "JPG、PNG、WebP写真のEXIF、GPS位置情報、カメラ機種、日付のメタデータを、ブラウザで無料で表示・削除できます。一括処理に対応し、何もアップロードされません。",
+      "h1": "アップロードせずに写真のEXIFとGPSデータを表示・削除",
+      "lede": "隠れているカメラ、日付、GPS位置情報のタグを分かりやすい言葉で確認し、写真単体でもまとめてでも、画質を落とさずにすべてのメタデータを削除できます。",
       "steps": [
-        "Select one or more photos from your phone or computer.",
-        "Review any camera, date or GPS location tags found (no external map is loaded).",
-        "Click “Remove metadata” to download clean copies with all EXIF and GPS stripped."
+        "スマートフォンやパソコンから写真を一枚または複数選びます。",
+        "見つかったカメラ、日付、GPS位置情報のタグを確認します（外部の地図は読み込まれません）。",
+        "「メタデータを削除」をクリックして、EXIFとGPSをすべて取り除いたコピーをダウンロードします。"
       ],
       "faq": [
         [
-          "Are my files uploaded to a server?",
-          "No. Everything runs locally in your browser."
+          "ファイルはどこかにアップロードされますか？",
+          "いいえ。Fizzdocはブラウザのタブの中ですべての処理を行います。WebAssemblyとJavaScriptにコンパイルされたオープンソースのエンジンを使っています。ファイルはお使いの端末から読み込まれ、端末の中で処理され、結果はそのまま端末に保存されます。ご自身で確かめることもできます。ブラウザの開発者ツールを開き、ネットワークタブを見ながら処理を実行してください。ファイルを送るリクエストは1つもありません。"
         ],
         [
-          "Does removing EXIF lower JPEG quality?",
-          "No. For JPEG files, Fizzdoc strips only metadata (EXIF, XMP, IPTC, comments and MPF, the extra pictures some phones store inside a photo) and keeps the main picture untouched."
+          "EXIFを削除するとJPEGの画質は下がりますか？",
+          "いいえ。JPEGファイルの場合、Fizzdocはメタデータ（EXIF、XMP、IPTC、コメント、および一部のスマートフォンが写真内に保存する追加画像であるMPF）だけを取り除き、メインの画像には手を加えません。"
         ],
         [
-          "Can I clean multiple photos at once?",
-          "Yes. Select several photos to strip metadata from all of them and download a single ZIP file."
+          "複数の写真をまとめて処理できますか？",
+          "はい。複数の写真を選ぶと、すべてのメタデータを削除して、まとめたZIPファイルをダウンロードできます。"
         ],
         [
-          "Is Fizzdoc really free?",
-          "Yes, completely free with no watermark and no sign-up."
+          "Fizzdocは無料ですか？",
+          "はい。これからも無料です。会員登録不要、透かしなし、1日の回数制限なし、有料プランもありません。FizzdocはApache-2.0ライセンスのオープンソースなので、誰でも自分用のコピーを動かせます。"
         ]
       ],
       "keywords": [
-        "exif viewer online free",
-        "remove exif data from photo",
-        "strip gps metadata image",
-        "photo metadata remover",
-        "view image exif without upload"
+        "exif 確認 オンライン 無料",
+        "写真 exif 削除",
+        "画像 gps 情報 削除",
+        "写真 メタデータ 削除",
+        "アップロードなし exif 表示"
       ]
     },
     "redact-image": {
-      "name": "Redact Image",
-      "summary": "Black out or blur faces, text and sensitive areas permanently.",
-      "action": "Download redacted image",
-      "title": "Free Image Redactor — Blur or Black Out Areas, No Upload | Fizzdoc",
-      "description": "Permanently blur or black out faces, license plates, addresses and private details in a photo free in your browser. Keyboard accessible, nothing uploaded.",
-      "h1": "Blur or black out parts of an image without uploading it",
-      "lede": "Draw solid black boxes or permanent blur over sensitive areas on your device. Pixels are flattened on export and EXIF metadata is removed.",
+      "name": "画像の黒塗り・ぼかし",
+      "summary": "顔、文字、見せたくない部分を完全に黒塗り、またはぼかします。",
+      "action": "加工した画像をダウンロード",
+      "title": "画像の黒塗り・ぼかし 無料 — アップロード不要 | Fizzdoc",
+      "description": "写真の顔、ナンバープレート、住所、個人情報を、ブラウザで無料で完全にぼかしたり、黒く塗りつぶしたりできます。キーボード操作にも対応し、何もアップロードされません。",
+      "h1": "アップロードせずに画像の一部をぼかす・黒塗りする",
+      "lede": "見せたくない部分に、端末上で黒いボックスや元に戻せないぼかしをかけます。書き出し時にピクセルが一体化され、EXIFメタデータは削除されます。",
       "steps": [
-        "Choose a photo from your device.",
-        "Pick Black box or Blur, then drag over sensitive areas (or press Add box and move with arrow keys).",
-        "Click “Download redacted image” to save a permanently flattened copy."
+        "端末から写真を選びます。",
+        "黒いボックスかぼかしを選び、隠したい部分をドラッグします（または「ボックスを追加」を押して矢印キーで動かします）。",
+        "「加工した画像をダウンロード」をクリックして、一体化されたコピーを保存します。"
       ],
       "faq": [
         [
-          "Are my files uploaded to a server?",
-          "No. Everything runs locally in your browser."
+          "ファイルはどこかにアップロードされますか？",
+          "いいえ。Fizzdocはブラウザのタブの中ですべての処理を行います。WebAssemblyとJavaScriptにコンパイルされたオープンソースのエンジンを使っています。ファイルはお使いの端末から読み込まれ、端末の中で処理され、結果はそのまま端末に保存されます。ご自身で確かめることもできます。ブラウザの開発者ツールを開き、ネットワークタブを見ながら処理を実行してください。ファイルを送るリクエストは1つもありません。"
         ],
         [
-          "Can someone undo the blur or black box later?",
-          "No. Fizzdoc flattens the redactions directly into the exported image pixels and removes EXIF metadata."
+          "あとから誰かがぼかしや黒いボックスを外せますか？",
+          "いいえ。Fizzdocは隠した内容を書き出す画像のピクセルに直接焼き込み、EXIFメタデータを削除します。"
         ],
         [
-          "Can I use the image redactor with a keyboard?",
-          "Yes. Click Add box, then use arrow keys (Shift for bigger steps), + / - to resize, and Delete to remove a box."
+          "キーボードでも使えますか？",
+          "はい。「ボックスを追加」をクリックし、矢印キーで移動（Shiftで大きく移動）、+ / - でサイズ変更、Deleteでボックスを削除します。"
         ],
         [
-          "Is Fizzdoc really free?",
-          "Yes, completely free with no watermark and no sign-up."
+          "Fizzdocは無料ですか？",
+          "はい。これからも無料です。会員登録不要、透かしなし、1日の回数制限なし、有料プランもありません。FizzdocはApache-2.0ライセンスのオープンソースなので、誰でも自分用のコピーを動かせます。"
         ]
       ],
       "keywords": [
-        "redact image online free",
-        "blur face in photo free",
-        "black out text in image",
-        "censor photo without upload",
-        "hide sensitive info image"
+        "画像 黒塗り 無料 オンライン",
+        "写真 顔 ぼかし 無料",
+        "画像 文字 塗りつぶし",
+        "写真 モザイク アップロード不要",
+        "画像 個人情報 隠す"
       ]
     },
     "document-scanner": {
-      "name": "Document Scanner",
-      "summary": "Scan paper pages with your camera or photos, flatten corners, apply filters, and save as PDF.",
-      "action": "Download PDF",
-      "title": "Document Scanner Free — Photo to Clean PDF in Browser | Fizzdoc",
-      "description": "Scan paper documents from your camera or photos into a clean multi-page PDF with perspective fix and filters. Free, offline, no upload.",
+      "name": "書類スキャナー",
+      "summary": "カメラや写真で紙の書類を読み取り、角の歪みを補正し、フィルターをかけてPDFで保存します。",
+      "action": "PDFをダウンロード",
+      "title": "書類スキャン 無料 — 写真をきれいなPDFに | Fizzdoc",
+      "description": "カメラや写真から紙の書類を読み取り、歪み補正とフィルターで、きれいな複数ページのPDFにします。無料で、オフラインでも使え、ファイルがアップロードされることはありません。",
+      "h1": "アップロードせずに紙の書類をPDFにスキャン",
+      "lede": "カメラで撮影するか写真を選び、ページの4つの角を調整して歪みを補正し、マジックカラー、白黒、グレースケールのフィルターをかけて、端末上で複数ページを一つのPDFにまとめます。",
+      "steps": [
+        "「カメラを開く」をタップしてページを撮影するか、「写真を選択」をクリックして既存の画像を選びます。",
+        "必要に応じて自動検出された4つの角を調整し、フィルター（マジックカラー、白黒、グレースケール）を選んで、「ページを追加」をクリックします。",
+        "ページを増やすには同じ操作を繰り返し、「PDFをダウンロード」をクリックして複数ページの書類を保存します。"
+      ],
+      "faq": [
+        [
+          "スキャナーはカメラの写真をサーバーに送りますか？",
+          "いいえ。撮影、角の検出、歪み補正、フィルター処理、PDF作成は、すべてブラウザのタブの中で行われます。"
+        ],
+        [
+          "どのフィルターを選べばいいですか？",
+          "マジックカラーは、色付きの印鑑や署名を残しながら、紙を白くして文字をくっきりさせます。白黒は適応的しきい値処理を使い、コピー機のような鮮明な仕上がりになります。"
+        ],
+        [
+          "ファイルはどこかにアップロードされますか？",
+          "いいえ。Fizzdocはブラウザのタブの中ですべての処理を行います。WebAssemblyとJavaScriptにコンパイルされたオープンソースのエンジンを使っています。ファイルはお使いの端末から読み込まれ、端末の中で処理され、結果はそのまま端末に保存されます。ご自身で確かめることもできます。ブラウザの開発者ツールを開き、ネットワークタブを見ながら処理を実行してください。ファイルを送るリクエストは1つもありません。"
+        ],
+        [
+          "Fizzdocは無料ですか？",
+          "はい。これからも無料です。会員登録不要、透かしなし、1日の回数制限なし、有料プランもありません。FizzdocはApache-2.0ライセンスのオープンソースなので、誰でも自分用のコピーを動かせます。"
+        ]
+      ],
       "keywords": [
-        "free document scanner online",
-        "photo to pdf scanner no upload",
-        "scan paper to pdf in browser",
-        "perspective crop document pdf",
-        "camscanner alternative free"
+        "書類 スキャン 無料 オンライン",
+        "写真 PDF スキャン アップロード不要",
+        "紙 PDF化 ブラウザ",
+        "書類 台形補正 PDF",
+        "camscanner 代替 無料"
       ]
     },
     "video-editor": {
-      "name": "Video Editor",
-      "summary": "Trim, mute, boost volume, rotate, extract audio, or compress MP4 and WebM clips.",
-      "action": "Export video",
-      "title": "Free Video Editor — Trim, Mute, Rotate, Compress Online | Fizzdoc",
-      "description": "Trim, mute, boost volume, rotate, extract audio, or compress MP4 and WebM videos in your browser. Free, offline, no upload, no watermark.",
+      "name": "動画編集",
+      "summary": "MP4やWebMの動画を、カット、消音、音量アップ、回転、音声抽出、圧縮できます。",
+      "action": "動画を書き出す",
+      "title": "動画編集 無料 — カット・消音・回転・圧縮 | Fizzdoc",
+      "description": "MP4やWebMの動画を、ブラウザの中でカット、消音、音量アップ、回転、音声抽出、圧縮できます。無料で、オフラインでも使え、アップロード不要、透かしも入りません。",
+      "h1": "アップロードせずにブラウザで動画を編集",
+      "lede": "WebCodecsを使って、MP4やWebMの動画を自分の端末上でカット、消音、音量アップ、回転、音声抽出、圧縮できます。アップロード不要、透かしなし、会員登録不要です。",
+      "steps": [
+        "動画ファイル（MP4、MOV、WebM、MKV）を選びます。",
+        "操作を選びます。開始・終了時間のカット、回転、消音や音量アップ、WhatsApp向けの圧縮、音声の抽出ができます。",
+        "「動画を書き出す」をクリックして、完成したファイルをブラウザから直接ダウンロードします。"
+      ],
+      "faq": [
+        [
+          "どのブラウザと形式に対応していますか？",
+          "WebCodecsに対応した最新のブラウザ（Chrome、Edge、Safari、最近のFirefox）で使えます。MP4、MOV、WebM、MKVを開き、H.264のMP4かVP9のWebMで保存します。"
+        ],
+        [
+          "長い1080pの動画でスマートフォンが落ちませんか？",
+          "スマートフォンのブラウザで大きな動画を再エンコードするには、多くのメモリが必要です。Fizzdocは開始前に警告し、出力解像度を720pや480pに制限したり、短い区間に切り取ったりできます。"
+        ],
+        [
+          "ファイルはどこかにアップロードされますか？",
+          "いいえ。Fizzdocはブラウザのタブの中ですべての処理を行います。WebAssemblyとJavaScriptにコンパイルされたオープンソースのエンジンを使っています。ファイルはお使いの端末から読み込まれ、端末の中で処理され、結果はそのまま端末に保存されます。ご自身で確かめることもできます。ブラウザの開発者ツールを開き、ネットワークタブを見ながら処理を実行してください。ファイルを送るリクエストは1つもありません。"
+        ],
+        [
+          "Fizzdocは無料ですか？",
+          "はい。これからも無料です。会員登録不要、透かしなし、1日の回数制限なし、有料プランもありません。FizzdocはApache-2.0ライセンスのオープンソースなので、誰でも自分用のコピーを動かせます。"
+        ]
+      ],
       "keywords": [
-        "free video editor no upload",
-        "trim video online free",
-        "mute video in browser",
-        "rotate mp4 video free",
-        "boost video volume online"
+        "動画編集 無料 アップロードなし",
+        "動画 カット 無料 オンライン",
+        "動画 消音 ブラウザ",
+        "mp4 回転 無料",
+        "動画 音量 大きく オンライン"
       ]
     },
     "compress-video": {
-      "name": "Compress Video",
-      "summary": "Shrink an MP4, MOV, or WebM video to fit 16 MB for WhatsApp or any target size.",
-      "action": "Compress video",
-      "title": "Compress Video Free — Shrink MP4 to 16 MB for WhatsApp | Fizzdoc",
-      "description": "Shrink MP4, MOV, and WebM videos to fit 16 MB for WhatsApp or any target size right in your browser. Free, private, no upload, no watermark.",
+      "name": "動画圧縮",
+      "summary": "MP4、MOV、WebMの動画を、WhatsApp向けの16 MBや指定サイズに収まるように小さくします。",
+      "action": "動画を圧縮",
+      "title": "動画圧縮 無料 — MP4をWhatsApp用の16 MBに | Fizzdoc",
+      "description": "MP4、MOV、WebMの動画を、WhatsApp向けの16 MBや好きな目標サイズに収まるように、ブラウザの中で小さくします。無料でプライベート、アップロード不要、透かしなしです。",
+      "h1": "アップロードせずにWhatsApp向けに動画を圧縮",
+      "lede": "WhatsApp向けの16 MBなど目標のファイルサイズを選び、必要なら解像度を720pや480pに制限して、ブラウザの中で再エンコードします。",
+      "steps": [
+        "端末からMP4、MOV、WebMの動画を選びます。",
+        "目標サイズをMBで指定し（WhatsApp向けの初期値は16 MB）、必要に応じて解像度の上限を設定します。",
+        "「動画を圧縮」をクリックして、小さくなったファイルをダウンロードします。"
+      ],
+      "faq": [
+        [
+          "16 MBのWhatsApp向け設定はどのように働きますか？",
+          "Fizzdocは動画の長さから安全な映像と音声のビットレートを計算し、完成したMP4が16 MB未満になるようにします。長い動画では自動的に720pや480pに下げます。"
+        ],
+        [
+          "ファイルはどこかにアップロードされますか？",
+          "いいえ。Fizzdocはブラウザのタブの中ですべての処理を行います。WebAssemblyとJavaScriptにコンパイルされたオープンソースのエンジンを使っています。ファイルはお使いの端末から読み込まれ、端末の中で処理され、結果はそのまま端末に保存されます。ご自身で確かめることもできます。ブラウザの開発者ツールを開き、ネットワークタブを見ながら処理を実行してください。ファイルを送るリクエストは1つもありません。"
+        ],
+        [
+          "Fizzdocは無料ですか？",
+          "はい。これからも無料です。会員登録不要、透かしなし、1日の回数制限なし、有料プランもありません。FizzdocはApache-2.0ライセンスのオープンソースなので、誰でも自分用のコピーを動かせます。"
+        ]
+      ],
       "keywords": [
-        "compress video for whatsapp",
-        "compress mp4 to 16mb free",
-        "shrink video file size online",
-        "video compressor no upload",
-        "reduce video size in browser"
+        "WhatsApp 動画 圧縮",
+        "mp4 16mb 圧縮 無料",
+        "動画 容量 小さく オンライン",
+        "動画圧縮 アップロード不要",
+        "ブラウザ 動画サイズ 削減"
       ]
     },
     "extract-audio-from-video": {
-      "name": "Extract Audio from Video",
-      "summary": "Pull the sound track out of an MP4, MOV, or WebM video as M4A, MP3, or WAV.",
-      "action": "Extract audio",
-      "title": "Extract Audio from Video Free — MP4 to M4A, MP3 or WAV | Fizzdoc",
-      "description": "Pull the audio track out of an MP4, WebM, or MOV video as M4A, MP3, or WAV inside your browser. Free, private, no upload, works offline.",
+      "name": "動画から音声を抽出",
+      "summary": "MP4、MOV、WebMの動画から、音声をM4A、MP3、WAVとして取り出します。",
+      "action": "音声を抽出",
+      "title": "動画の音声抽出 無料 — MP4をM4A・MP3・WAVに | Fizzdoc",
+      "description": "MP4、WebM、MOVの動画から、ブラウザの中で音声トラックをM4A、MP3、WAVとして取り出します。無料でプライベート、アップロード不要、オフラインでも使えます。",
+      "h1": "アップロードせずに動画から音声を抽出",
+      "lede": "MP4、MOV、WebMの動画の音声を、端末上でそのままM4A、MP3、WAVとして保存できます。必要に応じてカットや音量アップも可能です。",
+      "steps": [
+        "音声トラックのある動画ファイルを選びます。",
+        "M4A、MP3、WAVを選び、必要に応じて開始・終了時間をカットしたり、音量を調整したりします。",
+        "「音声を抽出」をクリックして、音声ファイルをダウンロードします。"
+      ],
+      "faq": [
+        [
+          "どの音声形式を選べばいいですか？",
+          "M4A（AAC）はサイズが小さく、スマートフォンやノートパソコンで再生できます。劣化なしで編集するならWAV、ブラウザがWebCodecsでのMP3エンコードに対応していればMP3も選べます。"
+        ],
+        [
+          "ファイルはどこかにアップロードされますか？",
+          "いいえ。Fizzdocはブラウザのタブの中ですべての処理を行います。WebAssemblyとJavaScriptにコンパイルされたオープンソースのエンジンを使っています。ファイルはお使いの端末から読み込まれ、端末の中で処理され、結果はそのまま端末に保存されます。ご自身で確かめることもできます。ブラウザの開発者ツールを開き、ネットワークタブを見ながら処理を実行してください。ファイルを送るリクエストは1つもありません。"
+        ],
+        [
+          "Fizzdocは無料ですか？",
+          "はい。これからも無料です。会員登録不要、透かしなし、1日の回数制限なし、有料プランもありません。FizzdocはApache-2.0ライセンスのオープンソースなので、誰でも自分用のコピーを動かせます。"
+        ]
+      ],
       "keywords": [
-        "extract audio from video free",
-        "mp4 to mp3 no upload",
-        "video to m4a converter free",
-        "strip audio from mp4 browser",
-        "save sound from video online"
+        "動画 音声抽出 無料",
+        "mp4 mp3 変換 アップロード不要",
+        "動画 m4a 変換 無料",
+        "mp4 音声 取り出し ブラウザ",
+        "動画 音だけ保存 オンライン"
       ]
     },
     "merge-videos": {
-      "name": "Merge Videos",
-      "summary": "Join multiple MP4, MOV, or WebM clips, change speed, reverse playback, or resize to 9:16.",
-      "action": "Merge & export",
-      "title": "Merge Videos Free — Join MP4 Clips, Speed, Reverse | Fizzdoc",
-      "description": "Merge multiple MP4, MOV, or WebM clips, change video speed, reverse playback, or resize to 9:16 for Reels and Shorts in your browser. Free, no upload.",
+      "name": "動画結合",
+      "summary": "複数のMP4、MOV、WebM動画をつなげたり、速度変更、逆再生、9:16へのサイズ変更をしたりできます。",
+      "action": "結合して書き出す",
+      "title": "動画結合 無料 — MP4をつなぐ・速度変更・逆再生 | Fizzdoc",
+      "description": "ブラウザの中で複数のMP4、MOV、WebM動画を結合し、速度の変更、逆再生、ReelsやShorts向けの9:16へのサイズ変更ができます。無料で、アップロードは不要です。",
+      "h1": "アップロードせずに動画を結合・速度変更",
+      "lede": "好きな順番で動画をつなぎ、再生速度を上げ下げし（0.25xから4x）、短い動画を逆再生したり、ReelsやShorts向けに画面比率を変えたりできます。すべてブラウザの中で行います。",
+      "steps": [
+        "MP4、MOV、WebMの動画を一つ以上追加して、順番を並べ替えます。",
+        "画面比率（最初のクリップと同じ、9:16 Reels、1:1の正方形）、速度、逆再生を選びます。",
+        "「結合して書き出す」をクリックすると、端末上で動画を作成してダウンロードできます。"
+      ],
+      "faq": [
+        [
+          "解像度が違う動画も結合できますか？",
+          "はい。Fizzdocは切り抜いて埋めるか余白を付けて収める方法で、すべての動画を一つの画面に合わせるので、サイズが違っても自然につながります。"
+        ],
+        [
+          "長い動画で逆再生が制限されるのはなぜですか？",
+          "逆再生には、デコードしたフレームをメモリに保持する必要があります。メモリ不足を避けるため、逆再生する動画は短く（20秒未満）し、スマートフォンでは720pを使ってください。"
+        ],
+        [
+          "ファイルはどこかにアップロードされますか？",
+          "いいえ。Fizzdocはブラウザのタブの中ですべての処理を行います。WebAssemblyとJavaScriptにコンパイルされたオープンソースのエンジンを使っています。ファイルはお使いの端末から読み込まれ、端末の中で処理され、結果はそのまま端末に保存されます。ご自身で確かめることもできます。ブラウザの開発者ツールを開き、ネットワークタブを見ながら処理を実行してください。ファイルを送るリクエストは1つもありません。"
+        ],
+        [
+          "Fizzdocは無料ですか？",
+          "はい。これからも無料です。会員登録不要、透かしなし、1日の回数制限なし、有料プランもありません。FizzdocはApache-2.0ライセンスのオープンソースなので、誰でも自分用のコピーを動かせます。"
+        ]
+      ],
       "keywords": [
-        "merge videos online free no upload",
-        "join mp4 clips in browser",
-        "change video speed online free",
-        "reverse video online no watermark",
-        "combine video files locally"
+        "動画結合 無料 オンライン アップロードなし",
+        "mp4 つなげる ブラウザ",
+        "動画 速度変更 無料 オンライン",
+        "動画 逆再生 透かしなし",
+        "動画ファイル 結合 端末内"
       ]
     },
     "video-for-reels": {
-      "name": "Resize Video for Reels",
-      "summary": "Reframe MP4, MOV, or WebM clips to 9:16 for Reels and Shorts or 1:1 square with crop or pad.",
-      "action": "Export video",
-      "title": "Resize Video for Reels Free — 9:16 Shorts and 1:1 | Fizzdoc",
-      "description": "Reframe MP4, MOV, or WebM videos to 9:16 for Reels and Shorts or 1:1 square with crop or pad right in your browser. Free, offline, no upload.",
+      "name": "Reels用動画サイズ変更",
+      "summary": "MP4、MOV、WebM動画を、切り抜きや余白追加でReelsやShorts向けの9:16、または正方形の1:1に整えます。",
+      "action": "動画を書き出す",
+      "title": "Reels用動画サイズ変更 無料 — 9:16と1:1 | Fizzdoc",
+      "description": "MP4、MOV、WebM動画を、ブラウザの中で切り抜きや余白追加により、ReelsやShorts向けの9:16や正方形の1:1に整えます。無料で、オフラインでも使え、アップロード不要です。",
+      "h1": "アップロードせずにReelsやShorts用の9:16に変換",
+      "lede": "横長や正方形の動画を、自分の端末上で、きれいな切り抜きや色付きの余白を使って、縦型9:16のReelsやYouTube Shorts、1:1の正方形、4:5の縦長に変換します。",
+      "steps": [
+        "端末から動画を一つ以上選びます。",
+        "9:16 Reels / Shorts、1:1の正方形、4:5の縦長から選び、「枠いっぱいに表示」か、背景の余白を付ける「全体を表示」を選びます。",
+        "「動画を書き出す」をクリックして、透かしのない変換後の動画を保存します。"
+      ],
+      "faq": [
+        [
+          "切り抜きと余白追加の違いは何ですか？",
+          "切り抜きは、横長の動画の左右を削って9:16の枠全体を埋めます。余白追加は、元の映像全体を見せたまま、上下に単色の背景を加えます。"
+        ],
+        [
+          "ファイルはどこかにアップロードされますか？",
+          "いいえ。Fizzdocはブラウザのタブの中ですべての処理を行います。WebAssemblyとJavaScriptにコンパイルされたオープンソースのエンジンを使っています。ファイルはお使いの端末から読み込まれ、端末の中で処理され、結果はそのまま端末に保存されます。ご自身で確かめることもできます。ブラウザの開発者ツールを開き、ネットワークタブを見ながら処理を実行してください。ファイルを送るリクエストは1つもありません。"
+        ],
+        [
+          "Fizzdocは無料ですか？",
+          "はい。これからも無料です。会員登録不要、透かしなし、1日の回数制限なし、有料プランもありません。FizzdocはApache-2.0ライセンスのオープンソースなので、誰でも自分用のコピーを動かせます。"
+        ]
+      ],
       "keywords": [
-        "resize video to 9:16 free",
-        "make video for reels online",
-        "convert landscape video to shorts",
-        "crop video to 1:1 square free",
-        "aspect ratio video converter browser"
+        "動画 9:16 変換 無料",
+        "reels 動画 作成 オンライン",
+        "横動画 shorts 変換",
+        "動画 1:1 正方形 切り抜き 無料",
+        "動画 アスペクト比 変換 ブラウザ"
       ]
     },
     "add-text-to-video": {
-      "name": "Add Text to Video",
-      "summary": "Add timed captions or titles, fade in and out, and mix background music into MP4 or WebM.",
-      "action": "Export video",
-      "title": "Add Text to Video Free — Timed Captions, Fade, Music | Fizzdoc",
-      "description": "Add timed text overlays, fade in and out, or background music to MP4, MOV, and WebM videos in your browser. Free, offline, no upload, no watermark.",
+      "name": "動画に文字入れ",
+      "summary": "MP4やWebMに、時間指定の字幕やタイトル、フェードイン・フェードアウト、BGMを加えます。",
+      "action": "動画を書き出す",
+      "title": "動画に文字入れ 無料 — 字幕・フェード・音楽 | Fizzdoc",
+      "description": "MP4、MOV、WebM動画に、ブラウザの中で時間指定のテキスト、フェードイン・フェードアウト、BGMを追加できます。無料で、オフラインでも使え、アップロード不要、透かしなしです。",
+      "h1": "アップロードせずに動画に文字とフェードを追加",
+      "lede": "動画の上部、中央、下部に時間指定の字幕やタイトルを置き、滑らかなフェードイン・フェードアウトを加え、必要ならBGMも端末上で合成できます。",
+      "steps": [
+        "端末からMP4、MOV、WebMの動画を選びます。",
+        "開始・終了の秒数、位置、色を指定して時間指定の文字を一つ以上追加します。音楽やフェードも任意で設定できます。",
+        "「動画を書き出す」をクリックすると、透かしのない完成動画を作成してダウンロードできます。"
+      ],
+      "faq": [
+        [
+          "別々の時間に複数の字幕を追加できますか？",
+          "はい。「+ テキストを追加」をクリックすれば、時間指定の字幕を必要なだけ作れます。それぞれに開始時間、終了時間、位置、色を設定できます。"
+        ],
+        [
+          "ファイルはどこかにアップロードされますか？",
+          "いいえ。Fizzdocはブラウザのタブの中ですべての処理を行います。WebAssemblyとJavaScriptにコンパイルされたオープンソースのエンジンを使っています。ファイルはお使いの端末から読み込まれ、端末の中で処理され、結果はそのまま端末に保存されます。ご自身で確かめることもできます。ブラウザの開発者ツールを開き、ネットワークタブを見ながら処理を実行してください。ファイルを送るリクエストは1つもありません。"
+        ],
+        [
+          "Fizzdocは無料ですか？",
+          "はい。これからも無料です。会員登録不要、透かしなし、1日の回数制限なし、有料プランもありません。FizzdocはApache-2.0ライセンスのオープンソースなので、誰でも自分用のコピーを動かせます。"
+        ]
+      ],
       "keywords": [
-        "add text to video free no watermark",
-        "timed text overlay video browser",
-        "video fade in fade out online",
-        "put caption on mp4 no upload",
-        "add title to video locally"
+        "動画 文字入れ 無料 透かしなし",
+        "動画 テロップ 時間指定 ブラウザ",
+        "動画 フェードイン フェードアウト オンライン",
+        "mp4 字幕 入れる アップロード不要",
+        "動画 タイトル追加 端末内"
       ]
     },
     "add-music-to-video": {
-      "name": "Add Music to Video",
-      "summary": "Mix background music into an MP4, MOV, or WebM video with per-track volume sliders and fades.",
-      "action": "Export video",
-      "title": "Add Music to Video Free — Mix Audio, Volume and Fade | Fizzdoc",
-      "description": "Mix background music into an MP4, MOV, or WebM video with per-track volume sliders and smooth fade in and out right in your browser. Free, no upload.",
+      "name": "動画に音楽を追加",
+      "summary": "トラックごとの音量スライダーとフェードで、MP4、MOV、WebM動画にBGMを合わせます。",
+      "action": "動画を書き出す",
+      "title": "動画に音楽を追加 無料 — 音声ミックス・音量・フェード | Fizzdoc",
+      "description": "トラックごとの音量スライダーと滑らかなフェードイン・フェードアウトで、MP4、MOV、WebM動画にブラウザの中でBGMを合わせます。無料で、アップロードは不要です。",
+      "h1": "アップロードせずに動画にBGMを追加",
+      "lede": "MP3、M4A、WAVの音楽を動画に重ね、元の動画の音量と音楽の音量を別々に調整し、短い曲は繰り返し、滑らかなフェードを加えます。",
+      "steps": [
+        "動画ファイル（MP4、MOV、WebM）を選びます。",
+        "BGMのファイルを選び、「動画の音声」と「音楽」のスライダーを調整して、フェードイン・フェードアウトの秒数を設定します。",
+        "「動画を書き出す」をクリックして、合成した動画をブラウザから直接保存します。"
+      ],
+      "faq": [
+        [
+          "音楽が動画より短い場合はどうなりますか？",
+          "「音楽が動画より短いときは繰り返す」にチェックを入れたままにすると、Fizzdocが曲を自然に繰り返して動画全体をカバーします。"
+        ],
+        [
+          "ファイルはどこかにアップロードされますか？",
+          "いいえ。Fizzdocはブラウザのタブの中ですべての処理を行います。WebAssemblyとJavaScriptにコンパイルされたオープンソースのエンジンを使っています。ファイルはお使いの端末から読み込まれ、端末の中で処理され、結果はそのまま端末に保存されます。ご自身で確かめることもできます。ブラウザの開発者ツールを開き、ネットワークタブを見ながら処理を実行してください。ファイルを送るリクエストは1つもありません。"
+        ],
+        [
+          "Fizzdocは無料ですか？",
+          "はい。これからも無料です。会員登録不要、透かしなし、1日の回数制限なし、有料プランもありません。FizzdocはApache-2.0ライセンスのオープンソースなので、誰でも自分用のコピーを動かせます。"
+        ]
+      ],
       "keywords": [
-        "add music to video online free",
-        "mix background audio into mp4",
-        "add song to video no watermark",
-        "adjust video and music volume free",
-        "put mp3 on video in browser"
+        "動画 音楽 追加 無料 オンライン",
+        "mp4 BGM 合成",
+        "動画に曲を入れる 透かしなし",
+        "動画と音楽の音量調整 無料",
+        "動画 mp3 追加 ブラウザ"
       ]
     },
     "video-filters-effects": {
-      "name": "Video Filters & Effects",
-      "summary": "Apply colour filters, transitions, stickers, picture-in-picture, voice-over, and voice effects.",
-      "action": "Export video",
-      "title": "Video Filters and Effects Free — PiP, Stickers, Voice | Fizzdoc",
-      "description": "Apply video filters, transitions, stickers, picture-in-picture, voice-over, and voice changer effects to MP4 and WebM in your browser. Free, no upload.",
+      "name": "動画フィルター・エフェクト",
+      "summary": "カラーフィルター、トランジション、ステッカー、ピクチャーインピクチャー、ナレーション、ボイスエフェクトを適用します。",
+      "action": "動画を書き出す",
+      "title": "動画フィルター・エフェクト 無料 — PiP・ステッカー・声 | Fizzdoc",
+      "description": "MP4やWebMに、ブラウザの中で動画フィルター、トランジション、ステッカー、ピクチャーインピクチャー、ナレーション、ボイスチェンジャーの効果を適用できます。無料で、アップロード不要です。",
+      "h1": "アップロードせずに動画フィルター・ステッカー・PiPを追加",
+      "lede": "MP4、MOV、WebMの動画を、カラーフィルター、フェード・ワイプ・ズームのトランジション、ステッカー、ピクチャーインピクチャー、ナレーション、ボイスチェンジャーで端末上で仕上げます。",
+      "steps": [
+        "動画ファイル（MP4、MOV、WebM）を選びます。",
+        "カラーフィルター、トランジション、ステッカー、ピクチャーインピクチャーを選ぶか、ボイスエフェクト付きのナレーションを録音します。",
+        "「動画を書き出す」をクリックすると、透かしのない動画を作成してダウンロードできます。"
+      ],
+      "faq": [
+        [
+          "写真や別の動画をピクチャーインピクチャーとして重ねられますか？",
+          "はい。ピクチャーインピクチャーの選択欄で任意の画像か動画ファイルを選び、配置するコーナーを指定します。"
+        ],
+        [
+          "ファイルはどこかにアップロードされますか？",
+          "いいえ。Fizzdocはブラウザのタブの中ですべての処理を行います。WebAssemblyとJavaScriptにコンパイルされたオープンソースのエンジンを使っています。ファイルはお使いの端末から読み込まれ、端末の中で処理され、結果はそのまま端末に保存されます。ご自身で確かめることもできます。ブラウザの開発者ツールを開き、ネットワークタブを見ながら処理を実行してください。ファイルを送るリクエストは1つもありません。"
+        ],
+        [
+          "Fizzdocは無料ですか？",
+          "はい。これからも無料です。会員登録不要、透かしなし、1日の回数制限なし、有料プランもありません。FizzdocはApache-2.0ライセンスのオープンソースなので、誰でも自分用のコピーを動かせます。"
+        ]
+      ],
       "keywords": [
-        "video filters online free no upload",
-        "picture in picture video editor browser",
-        "add stickers to video no watermark",
-        "video transitions online free",
-        "cinematic filter mp4 locally"
+        "動画フィルター 無料 オンライン アップロードなし",
+        "ピクチャーインピクチャー 動画編集 ブラウザ",
+        "動画 ステッカー 追加 透かしなし",
+        "動画 トランジション 無料 オンライン",
+        "mp4 映画風フィルター 端末内"
       ]
     },
     "video-voiceover": {
-      "name": "Video Voice-over & Changer",
-      "summary": "Record or add a voice-over to MP4/WebM with built-in chipmunk, deep, robot, and echo voice effects.",
-      "action": "Export video",
-      "title": "Add Voiceover to Video Free — Record and Voice Changer | Fizzdoc",
-      "description": "Record a voice-over or add audio to MP4 and WebM videos with built-in voice changer effects (deep, chipmunk, robot, echo) in your browser. Free, no upload.",
+      "name": "動画ナレーション・ボイスチェンジャー",
+      "summary": "MP4/WebMにナレーションを録音または追加し、内蔵のチップマンク、低音、ロボット、エコーの声の効果を使えます。",
+      "action": "動画を書き出す",
+      "title": "動画にナレーション追加 無料 — 録音と声の変換 | Fizzdoc",
+      "description": "MP4やWebM動画に、ブラウザの中でナレーションを録音したり音声を追加したりできます。低音、チップマンク、ロボット、エコーのボイスチェンジャー内蔵。無料で、アップロード不要です。",
+      "h1": "端末内でナレーション録音と声の変換",
+      "lede": "マイクから直接ナレーションを録音するか音声ファイルを読み込み、チップマンク、低音、ロボット、エコーの効果をかけて、アップロードせずに新しい動画を保存します。",
+      "steps": [
+        "端末からMP4、MOV、WebMの動画を選びます。",
+        "「ナレーションを録音」をクリックし（または音声ファイルを選び）、必要に応じてボイスチェンジャーの設定を選びます。",
+        "「動画を書き出す」をクリックして、ナレーション入りの動画を合成してダウンロードします。"
+      ],
+      "faq": [
+        [
+          "マイクの録音はどこかにアップロードされますか？",
+          "いいえ。ナレーションはブラウザのメモリに保持され、WebCodecsで端末上で合成され、タブを閉じるとすぐに消去されます。"
+        ],
+        [
+          "ファイルはどこかにアップロードされますか？",
+          "いいえ。Fizzdocはブラウザのタブの中ですべての処理を行います。WebAssemblyとJavaScriptにコンパイルされたオープンソースのエンジンを使っています。ファイルはお使いの端末から読み込まれ、端末の中で処理され、結果はそのまま端末に保存されます。ご自身で確かめることもできます。ブラウザの開発者ツールを開き、ネットワークタブを見ながら処理を実行してください。ファイルを送るリクエストは1つもありません。"
+        ],
+        [
+          "Fizzdocは無料ですか？",
+          "はい。これからも無料です。会員登録不要、透かしなし、1日の回数制限なし、有料プランもありません。FizzdocはApache-2.0ライセンスのオープンソースなので、誰でも自分用のコピーを動かせます。"
+        ]
+      ],
       "keywords": [
-        "add voiceover to video online free",
-        "video voice changer in browser",
-        "record narration over mp4 no upload",
-        "chipmunk deep robot voice video free",
-        "dub video locally no watermark"
+        "動画 ナレーション 追加 無料 オンライン",
+        "動画 ボイスチェンジャー ブラウザ",
+        "mp4 ナレーション録音 アップロード不要",
+        "動画 声 チップマンク 低音 ロボット 無料",
+        "動画 アフレコ 端末内 透かしなし"
       ]
     },
     "notepad": {
