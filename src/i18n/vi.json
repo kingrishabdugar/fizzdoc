@@ -398,6 +398,7 @@
     "error.AUDIO_DECODE": "Không đọc được tệp này dưới dạng âm thanh. Hãy thử WAV, OPUS, OGG, WebM, FLAC, AAC, MP3 hoặc M4A.",
     "error.AUDIO_AAC_UNSUPPORTED": "Trình duyệt của bạn không tạo được âm thanh M4A (AAC). Chrome, Edge và Safari làm được; hãy thử một trong số đó.",
     "error.AUDIO_TOO_LONG": "Bản ghi này dài hơn hai giờ, quá lớn để chuyển đổi trong một tab trình duyệt. Hãy tách ra trước rồi chuyển đổi từng phần.",
+    "error.AUDIO_MP3_UNSUPPORTED": "Không tạo được MP3 trong trình duyệt này. Hãy chọn M4A, hoặc thử Chrome, Edge hay Safari.",
     "sum.file": "tệp",
     "sum.files": "tệp",
     "au.trim": "Cắt gọn",
@@ -431,6 +432,7 @@
     "ws.fmtSrt": "Phụ đề (.srt)",
     "ws.fmtVtt": "Phụ đề web (.vtt)",
     "ws.fmtM4a": "M4A — nhẹ, phát được mọi nơi",
+    "ws.fmtMp3": "MP3 — phát được trên mọi thiết bị",
     "ws.speechModel": "Lần đầu, trình duyệt sẽ tải mô hình giọng nói ({mb} MB) một lần rồi lưu lại. Sau đó nó khởi động trong vài giây, kể cả khi ngoại tuyến.",
     "ws.speechEnglish": "Hoạt động tốt nhất với tiếng Anh nói rõ ràng. Các ngôn ngữ khác và lời nói pha trộn, như tiếng Hindi lẫn tiếng Anh, thường bị sai, nên hãy kiểm tra văn bản trước khi dùng.",
     "ws.chooseMedia": "Chọn một tệp âm thanh hoặc video",
@@ -3242,15 +3244,15 @@
     },
     "convert-audio": {
       "name": "Chuyển đổi âm thanh",
-      "summary": "Chuyển WAV, OPUS, OGG, WebM hoặc FLAC thành tệp M4A nhẹ, phát được mọi nơi.",
+      "summary": "Chuyển WAV, OPUS, OGG, WebM hoặc FLAC thành M4A hoặc MP3.",
       "action": "Chuyển đổi âm thanh",
-      "title": "Chuyển Âm Thanh Sang M4A Miễn Phí — WAV, OPUS, OGG | Fizzdoc",
-      "description": "Chuyển WAV, tin nhắn thoại OPUS của WhatsApp, OGG, WebM hoặc FLAC sang M4A. Nghe thử. Không tải lên. Miễn phí.",
-      "h1": "Chuyển âm thanh sang M4A ngay trong trình duyệt",
-      "lede": "Biến bản ghi WAV, tin nhắn thoại WhatsApp hoặc tệp FLAC thành tệp M4A nhẹ, phát được mọi nơi. Bản ghi được chuyển đổi trên thiết bị của bạn, không bao giờ tải lên.",
+      "title": "Chuyển Âm Thanh Sang MP3 hoặc M4A Miễn Phí — WAV, OPUS | Fizzdoc",
+      "description": "Chuyển WAV, tin nhắn thoại OPUS của WhatsApp, OGG, WebM hoặc FLAC sang M4A hoặc MP3. Nghe thử. Không tải lên. Miễn phí.",
+      "h1": "Chuyển âm thanh sang M4A hoặc MP3 ngay trong trình duyệt",
+      "lede": "Biến bản ghi WAV, tin nhắn thoại WhatsApp hoặc tệp FLAC thành M4A hoặc MP3. Bản ghi được chuyển đổi trên thiết bị của bạn, không bao giờ tải lên.",
       "steps": [
         "Thêm một tệp âm thanh: WAV, OPUS, OGG, WebM, FLAC, AAC, MP3 hoặc M4A.",
-        "Chọn chất lượng. 192 kbps nghe rõ với giọng nói và nhạc.",
+        "Chọn M4A hoặc MP3 rồi chọn chất lượng. 192 kbps nghe rõ với giọng nói và nhạc.",
         "Bấm “Chuyển đổi âm thanh”, nghe thử kết quả rồi tải về."
       ],
       "faq": [
@@ -3260,11 +3262,11 @@
         ],
         [
           "Vì sao báo rằng trình duyệt của tôi không tạo được M4A?",
-          "Để tạo M4A, trình duyệt cần có bộ mã hóa AAC. Chrome, Edge và Safari có; một số trình duyệt khác thì không. Mở trang này bằng một trong số đó và chính tệp ấy sẽ chuyển đổi được."
+          "Để tạo M4A, trình duyệt cần có bộ mã hóa AAC. Chrome, Edge và Safari có; một số trình duyệt khác thì không. MP3 vẫn tạo được trong cả hai trường hợp, nên hãy chọn MP3 ở đó."
         ],
         [
           "Chuyển đổi có làm giảm chất lượng âm thanh không?",
-          "M4A là định dạng nén, nên tệp WAV hoặc FLAC mất đi một chút chi tiết mà hầu hết mọi người không nghe ra ở 192 kbps. Chuyển lại tệp MP3 hoặc OPUS không thể lấy lại chất lượng."
+          "M4A và MP3 là định dạng nén, nên tệp WAV hoặc FLAC mất đi một chút chi tiết mà hầu hết mọi người không nghe ra ở 192 kbps. Chuyển lại tệp MP3 hoặc OPUS không thể lấy lại chất lượng."
         ],
         [
           "Fizzdoc có miễn phí không?",
@@ -3272,9 +3274,9 @@
         ]
       ],
       "keywords": [
-        "chuyển file ghi âm whatsapp sang m4a",
+        "chuyển file ghi âm whatsapp sang mp3",
         "chuyển wav sang m4a miễn phí",
-        "đổi opus sang m4a không tải lên",
+        "đổi opus sang mp3 không tải lên",
         "công cụ chuyển ogg sang m4a",
         "chuyển flac sang m4a trên trình duyệt"
       ]

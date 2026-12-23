@@ -398,6 +398,7 @@
     "error.AUDIO_DECODE": "Bu dosya ses olarak okunamadı. WAV, OPUS, OGG, WebM, FLAC, AAC, MP3 veya M4A deneyin.",
     "error.AUDIO_AAC_UNSUPPORTED": "Tarayıcınız M4A (AAC) ses oluşturamıyor. Chrome, Edge ve Safari oluşturabilir; bunlardan birini deneyin.",
     "error.AUDIO_TOO_LONG": "Bu kayıt iki saatten uzun, bir tarayıcı sekmesinde dönüştürmek için fazla. Önce bölün, sonra parçaları dönüştürün.",
+    "error.AUDIO_MP3_UNSUPPORTED": "Bu tarayıcıda MP3 oluşturulamadı. Bunun yerine M4A’yı seçin veya Chrome, Edge ya da Safari’yi deneyin.",
     "sum.file": "dosya",
     "sum.files": "dosya",
     "au.trim": "Kırp",
@@ -431,6 +432,7 @@
     "ws.fmtSrt": "Altyazı (.srt)",
     "ws.fmtVtt": "Web altyazısı (.vtt)",
     "ws.fmtM4a": "M4A — küçük, her yerde çalar",
+    "ws.fmtMp3": "MP3 — her cihazda çalar",
     "ws.speechModel": "İlk seferde tarayıcınız konuşma modelini ({mb} MB) bir kez indirir ve saklar. Sonrasında saniyeler içinde başlar, çevrimdışıyken bile.",
     "ws.speechEnglish": "En iyi sonucu net konuşulan İngilizcede verir. Diğer diller ve Hintçe ile İngilizce gibi karışık konuşma çoğu zaman hatalı çıkar, bu yüzden metni kullanmadan önce kontrol edin.",
     "ws.chooseMedia": "Bir ses veya video dosyası seçin",
@@ -3242,15 +3244,15 @@
     },
     "convert-audio": {
       "name": "Ses Dönüştür",
-      "summary": "WAV, OPUS, OGG, WebM veya FLAC dosyasını her yerde çalan küçük bir M4A’ya çevirin.",
+      "summary": "WAV, OPUS, OGG, WebM veya FLAC dosyasını M4A ya da MP3’e çevirin.",
       "action": "Sesi dönüştür",
-      "title": "Ses Dosyasını M4A Yapma Ücretsiz — WAV, OPUS, Yüklemesiz | Fizzdoc",
-      "description": "WAV, WhatsApp OPUS sesli mesajı, OGG, WebM veya FLAC dosyasını M4A yapın. Önce dinleyin. Yükleme yok. Ücretsiz.",
-      "h1": "Sesi tarayıcınızda M4A’ya dönüştürün",
-      "lede": "WAV kaydını, WhatsApp sesli mesajını veya FLAC dosyasını her yerde çalan küçük bir M4A’ya çevirin. Kaydınız cihazınızda dönüştürülür, hiçbir yere yüklenmez.",
+      "title": "Ses Dosyasını MP3 veya M4A Yapma Ücretsiz, Yüklemesiz | Fizzdoc",
+      "description": "WAV, WhatsApp OPUS sesli mesajı, OGG, WebM veya FLAC dosyasını M4A ya da MP3 yapın. Önce dinleyin. Yükleme yok. Ücretsiz.",
+      "h1": "Sesi tarayıcınızda M4A veya MP3’e dönüştürün",
+      "lede": "WAV kaydını, WhatsApp sesli mesajını veya FLAC dosyasını M4A ya da MP3’e çevirin. Kaydınız cihazınızda dönüştürülür, hiçbir yere yüklenmez.",
       "steps": [
         "Bir ses dosyası ekleyin: WAV, OPUS, OGG, WebM, FLAC, AAC, MP3 veya M4A.",
-        "Bir kalite seçin. 192 kbps konuşma ve müzik için net duyulur.",
+        "M4A veya MP3’ü ve bir kalite seçin. 192 kbps konuşma ve müzik için net duyulur.",
         "“Sesi dönüştür”e tıklayın, sonucu dinleyin ve indirin."
       ],
       "faq": [
@@ -3260,11 +3262,11 @@
         ],
         [
           "Neden tarayıcımın M4A oluşturamadığı yazıyor?",
-          "M4A oluşturmak için tarayıcıda bir AAC kodlayıcı gerekir. Chrome, Edge ve Safari’de vardır, bazı tarayıcılarda yoktur. Bu sayfayı bunlardan birinde açın, aynı dosya dönüşecektir."
+          "M4A oluşturmak için tarayıcıda bir AAC kodlayıcı gerekir. Chrome, Edge ve Safari’de vardır, bazı tarayıcılarda yoktur. MP3 her iki durumda da çalışır, o tarayıcılarda MP3’ü seçin."
         ],
         [
           "Dönüştürmek ses kalitesini düşürür mü?",
-          "M4A sıkıştırılmış bir biçimdir, bu yüzden WAV veya FLAC dosyası 192 kbps’de çoğu kulağın duymayacağı küçük bir ayrıntı kaybeder. MP3 veya OPUS dosyasını yeniden dönüştürmek kaliteyi geri getirmez."
+          "M4A ve MP3 sıkıştırılmış biçimlerdir, bu yüzden WAV veya FLAC dosyası 192 kbps’de çoğu kulağın duymayacağı küçük bir ayrıntı kaybeder. MP3 veya OPUS dosyasını yeniden dönüştürmek kaliteyi geri getirmez."
         ],
         [
           "Fizzdoc ücretsiz mi?",
@@ -3272,9 +3274,9 @@
         ]
       ],
       "keywords": [
-        "whatsapp ses kaydını m4a yapma",
+        "whatsapp ses kaydını mp3 yapma",
         "wav m4a çevirme ücretsiz",
-        "yüklemeden opus m4a dönüştürme",
+        "yüklemeden opus mp3 dönüştürme",
         "ogg m4a dönüştürücü",
         "tarayıcıda flac m4a çevirme"
       ]

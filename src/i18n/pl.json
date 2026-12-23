@@ -398,6 +398,7 @@
     "error.AUDIO_DECODE": "Nie udało się odczytać tego pliku jako dźwięku. Spróbuj WAV, OPUS, OGG, WebM, FLAC, AAC, MP3 lub M4A.",
     "error.AUDIO_AAC_UNSUPPORTED": "Twoja przeglądarka nie potrafi tworzyć dźwięku M4A (AAC). Potrafią to Chrome, Edge i Safari; spróbuj w jednej z nich.",
     "error.AUDIO_TOO_LONG": "To nagranie trwa ponad dwie godziny, to za dużo, by przekonwertować je w karcie przeglądarki. Najpierw je podziel, a potem przekonwertuj części.",
+    "error.AUDIO_MP3_UNSUPPORTED": "Nie udało się utworzyć MP3 w tej przeglądarce. Wybierz zamiast tego M4A albo spróbuj w Chrome, Edge lub Safari.",
     "sum.file": "plik",
     "sum.files": "pliki",
     "au.trim": "Przytnij",
@@ -431,6 +432,7 @@
     "ws.fmtSrt": "Napisy (.srt)",
     "ws.fmtVtt": "Napisy internetowe (.vtt)",
     "ws.fmtM4a": "M4A — mały, odtwarza się wszędzie",
+    "ws.fmtMp3": "MP3 — odtwarza się na wszystkim",
     "ws.speechModel": "Za pierwszym razem przeglądarka jednorazowo pobierze model mowy ({mb} MB) i go zachowa. Potem uruchamia się w kilka sekund, nawet offline.",
     "ws.speechEnglish": "Działa najlepiej z wyraźnie mówionym angielskim. Inne języki i mowa mieszana, np. hindi z angielskim, często wychodzą błędnie, więc sprawdź tekst przed użyciem.",
     "ws.chooseMedia": "Wybierz plik audio lub wideo",
@@ -3242,15 +3244,15 @@
     },
     "convert-audio": {
       "name": "Konwertuj audio",
-      "summary": "Zamień WAV, OPUS, OGG, WebM lub FLAC na mały plik M4A, który odtworzysz wszędzie.",
+      "summary": "Zamień WAV, OPUS, OGG, WebM lub FLAC na M4A lub MP3.",
       "action": "Konwertuj audio",
-      "title": "Konwerter Audio na M4A za Darmo — WAV, OPUS, OGG Online | Fizzdoc",
-      "description": "Zamień WAV, głosówki OPUS z WhatsAppa, OGG, WebM lub FLAC na M4A. Posłuchaj przed zapisem. Bez wysyłania. Za darmo.",
-      "h1": "Konwertuj audio na M4A w przeglądarce",
-      "lede": "Zamień nagranie WAV, głosówkę z WhatsAppa lub plik FLAC na mały M4A, który odtworzysz wszędzie. Konwersja odbywa się na Twoim urządzeniu, nic nie jest wysyłane.",
+      "title": "Konwerter Audio na MP3 lub M4A za Darmo — WAV, OPUS | Fizzdoc",
+      "description": "Zamień WAV, głosówki OPUS z WhatsAppa, OGG, WebM lub FLAC na M4A lub MP3. Posłuchaj przed zapisem. Bez wysyłania. Za darmo.",
+      "h1": "Konwertuj audio na M4A lub MP3 w przeglądarce",
+      "lede": "Zamień nagranie WAV, głosówkę z WhatsAppa lub plik FLAC na M4A lub MP3. Konwersja odbywa się na Twoim urządzeniu, nic nie jest wysyłane.",
       "steps": [
         "Dodaj jeden plik audio: WAV, OPUS, OGG, WebM, FLAC, AAC, MP3 lub M4A.",
-        "Wybierz jakość. 192 kbps brzmi wyraźnie dla mowy i muzyki.",
+        "Wybierz M4A lub MP3 i jakość. 192 kbps brzmi wyraźnie dla mowy i muzyki.",
         "Kliknij „Konwertuj audio”, odsłuchaj wynik i pobierz go."
       ],
       "faq": [
@@ -3260,11 +3262,11 @@
         ],
         [
           "Dlaczego pojawia się komunikat, że przeglądarka nie potrafi tworzyć M4A?",
-          "Do tworzenia M4A przeglądarka potrzebuje kodera AAC. Chrome, Edge i Safari go mają, niektóre inne przeglądarki nie. Otwórz tę stronę w jednej z nich, a ten sam plik się przekonwertuje."
+          "Do tworzenia M4A przeglądarka potrzebuje kodera AAC. Chrome, Edge i Safari go mają, niektóre inne przeglądarki nie. MP3 działa w obu przypadkach, więc wybierz tam MP3."
         ],
         [
           "Czy konwersja obniża jakość dźwięku?",
-          "M4A to format stratny, więc plik WAV lub FLAC traci trochę szczegółów, których większość osób nie słyszy przy 192 kbps. Ponowna konwersja pliku MP3 lub OPUS nie przywróci jakości."
+          "M4A i MP3 to formaty stratne, więc plik WAV lub FLAC traci trochę szczegółów, których większość osób nie słyszy przy 192 kbps. Ponowna konwersja pliku MP3 lub OPUS nie przywróci jakości."
         ],
         [
           "Czy Fizzdoc jest darmowy?",
@@ -3272,9 +3274,9 @@
         ]
       ],
       "keywords": [
-        "zamiana audio z whatsappa na m4a",
+        "zamiana audio z whatsappa na mp3",
         "wav na m4a za darmo",
-        "opus na m4a bez wysyłania",
+        "opus na mp3 bez wysyłania",
         "konwerter ogg na m4a",
         "flac na m4a w przeglądarce"
       ]
