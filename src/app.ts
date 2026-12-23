@@ -142,7 +142,13 @@ function setUp(op: ToolOp) {
         style: o.style === 'page-of' ? 'page-of' : 'number',
       }),
     'watermark-pdf': async (f, o) =>
-      (await import('./engine/stamp')).watermarkPdf(f[0], { text: o.text ?? '', opacity: (number(o.opacity) ?? 20) / 100 }),
+      (await import('./engine/stamp')).watermarkPdf(f[0], {
+        text: o.text ?? '',
+        opacity: (number(o.opacity) ?? 20) / 100,
+        position: o.position === 'center' || o.position === 'top' || o.position === 'bottom' ? o.position : 'diagonal',
+        color: o.color === 'red' || o.color === 'blue' ? o.color : 'grey',
+        size: o.size === 'small' || o.size === 'large' ? o.size : 'auto',
+      }),
     'office-clean': async (f) => (await import('./engine/local')).cleanOffice(f[0]),
     'office-images': async (f) => (await import('./engine/local')).extractOfficeImages(f[0]),
     'compress-pdf': async (f, o) => {
