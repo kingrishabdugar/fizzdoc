@@ -27,7 +27,7 @@
   <a href="docs/readme/README.vi.md">Tiếng Việt</a>
 </p>
 
-<h3 align="center">Free, private PDF, photo, audio and Office tools that never see your files.</h3>
+<h1 align="center">Fizzdoc: free, private PDF, photo, audio and Office tools that never see your files</h1>
 
 <p align="center">
   100 tools to compress, convert, edit, redact, merge, split, OCR and transcribe PDFs, photos, Office files, audio and video. They run entirely in your browser, so your files never leave your device.<br>
@@ -180,6 +180,9 @@ fizzdoc mcp                   # the same tools as an MCP server for AI agents
 | [npm](https://www.npmjs.com/package/fizzdoc) | `npm install -g fizzdoc` |
 | [PyPI](https://pypi.org/project/fizzdoc/) | `pip install fizzdoc` |
 | [Snap Store](https://snapcraft.io/fizzdoc) | `sudo snap install fizzdoc` |
+| Arch (AUR) | `yay -S fizzdoc-bin` |
+| Debian, Ubuntu (apt) | `curl -1sLf https://dl.cloudsmith.io/public/fizzdoc/fizzdoc/setup.deb.sh \| sudo -E bash` then `sudo apt install fizzdoc` |
+| Fedora, RHEL (dnf) | `curl -1sLf https://dl.cloudsmith.io/public/fizzdoc/fizzdoc/setup.rpm.sh \| sudo -E bash` then `sudo dnf install fizzdoc` |
 | [Chocolatey](https://community.chocolatey.org/packages/fizzdoc) | `choco install fizzdoc` (also adds the `fizzdoc-mcp` command) |
 | Scoop | `scoop install https://github.com/kingrishabdugar/fizzdoc/releases/latest/download/fizzdoc.json` |
 | [GitHub Releases](https://github.com/kingrishabdugar/fizzdoc/releases/latest) | Single file for Windows, macOS and Linux, plus `.deb` and `.rpm` |
@@ -330,7 +333,6 @@ Fizzdoc is built to be easy to contribute to: **you don't need to know anything 
 - **Translate**: add or improve a language by editing one JSON file. [How →](CONTRIBUTING.md#-translate-fizzdoc-no-coding-needed)
 - **Add a tool**: a new tool is one registry entry, one engine function and a test. [How →](CONTRIBUTING.md#-add-a-new-tool)
 - **Good first issues**: issues labelled [`good first issue`](https://github.com/kingrishabdugar/fizzdoc/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) are scoped and ready to pick up, all year round. [Guidelines →](CONTRIBUTING.md#-hacktoberfest-and-good-first-issues)
-- **Fix a bug**: every issue labelled [`good first issue`](https://github.com/kingrishabdugar/fizzdoc/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) is scoped for a first PR.
 - **Ideas**: open a [feature request](https://github.com/kingrishabdugar/fizzdoc/issues/new/choose) for the tool you wish existed.
 - **Questions**: ask in [Discussions Q&A](https://github.com/kingrishabdugar/fizzdoc/discussions/categories/q-a), or share how you use Fizzdoc in [Show and tell](https://github.com/kingrishabdugar/fizzdoc/discussions/categories/show-and-tell).
 
@@ -427,5 +429,3 @@ Familiar interface patterns, such as a grid of tools per format, drag-and-drop u
 ## License
 
 [Apache-2.0](LICENSE) © [Rishab Dugar](https://rishabdugarjain.in). You're free to use, modify and share Fizzdoc, including commercially, as long as you keep the copyright and the [NOTICE](NOTICE) file crediting the original project in every copy or derivative. Fizzdoc stands on the shoulders of the projects listed in [Credits](#credits). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Product names mentioned in this README are trademarks of their owners and are used only for comparison.
-
-<p align="center"><sub>Keywords: free PDF editor online, merge PDF without uploading, compress PDF free, PDF to Word, redact PDF, OCR, compress image without losing quality, reduce photo size to 50 KB, image resizer, JPG to PNG, WebP to JPG, cut MP3 online free, merge MP3, audio trimmer, Word to PDF, Word to HTML, Word to Markdown, Excel to PDF, Excel to CSV, Excel to JSON, JSON to Excel, Mermaid to PNG, Mermaid to SVG, Mermaid diagram examples, remove metadata, speech to text, edit PDF same font, private file converter, no upload, free forever, open-source, WebAssembly, client-side.</sub></p>
