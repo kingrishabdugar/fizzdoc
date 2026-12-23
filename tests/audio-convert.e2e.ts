@@ -27,13 +27,12 @@ test('converts a WAV recording to M4A with the same duration', async ({ page }) 
   await page.goto('/convert-audio/');
   const canEncodeAac = await page.evaluate(async () => {
     if (typeof AudioEncoder === 'undefined') return false;
-    const support = await AudioEncoder.isConfigSupported({
-      codec: 'mp4a.40.2',
-      sampleRate: 16000,
-      numberOfChannels: 1,
-      bitrate: 96_000,
-    }).catch(() => null);
-    return Boolean(support?.supported);
+    // Same order as the tool: the file's own 16 kHz first, then 44.1 kHz (Chrome on Windows needs the second).
+    for (const [sampleRate, bitrate] of [[16000, 96_000], [44100, 192_000]]) {
+      const support = await AudioEncoder.isConfigSupported({ codec: 'mp4a.40.2', sampleRate, numberOfChannels: 1, bitrate }).catch(() => null);
+      if (support?.supported) return true;
+    }
+    return false;
   });
   await page.locator('#file-input').setInputFiles(file('speech.wav'));
   await expect(page.locator('#file-list')).toContainText('0:11');

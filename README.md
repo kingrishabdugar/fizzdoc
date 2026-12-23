@@ -30,7 +30,7 @@
 <h3 align="center">Free, private PDF, photo, audio and Office tools that never see your files.</h3>
 
 <p align="center">
-  96 tools to compress, convert, edit, redact, merge, split, OCR and transcribe PDFs, photos, Office files, audio and video. They run entirely in your browser, so your files never leave your device.<br>
+  97 tools to compress, convert, edit, redact, merge, split, OCR and transcribe PDFs, photos, Office files, audio and video. They run entirely in your browser, so your files never leave your device.<br>
   <strong>No upload, no sign-up, no watermark, no limits. 19 languages.</strong>
 </p>
 
@@ -73,7 +73,7 @@ Most free online file tools ask you to upload your contract, payslip, bank state
 | What you get | |
 |---|---|
 | **Your file stays on your device** | No upload endpoint exists, and the CSP blocks connections to any other site |
-| **96 tools in one place** | PDF, Word, Excel, PowerPoint, images, audio, video, JSON and Mermaid |
+| **97 tools in one place** | PDF, Word, Excel, PowerPoint, images, audio, video, JSON and Mermaid |
 | **Edit PDF text in its own font** | Changed lines are rewritten inside the PDF with its embedded font, size and colour |
 | **Speech to text on the device** | Whisper runs in the browser: TXT, SRT or VTT, offline after a one-time download |
 | **Free forever** | No account, no daily limits, no watermark, no premium tier |
@@ -124,6 +124,7 @@ Most free online file tools ask you to upload your contract, payslip, bank state
 | **Compress images without losing quality**, JPG, PNG or WebP, in bulk | [Compress Image](https://fizzdoc.com/compress-image/) |
 | **Cut an MP3**, trim a song or make a ringtone, with no quality loss | [Cut & Split Audio](https://fizzdoc.com/split-audio/) |
 | **Join MP3 or M4A** files or voice notes into one track | [Merge Audio](https://fizzdoc.com/merge-audio/) |
+| **Turn a WAV, WhatsApp voice note (OPUS), OGG or FLAC into M4A** | [Convert Audio](https://fizzdoc.com/convert-audio/) |
 | **Turn a recording, voice note or video into text**, privately | [Audio to Text](https://fizzdoc.com/audio-to-text/) |
 | **Make SRT subtitles** for a video, without uploading it | [Subtitle Generator](https://fizzdoc.com/subtitle-generator/) |
 | **Cut, compress or join videos**, shrink one to 16 MB for WhatsApp, or make it 9:16 for Reels | [Video Editor](https://fizzdoc.com/video-editor/) · [Compress Video](https://fizzdoc.com/compress-video/) · [Merge Videos](https://fizzdoc.com/merge-videos/) · [Video for Reels](https://fizzdoc.com/video-for-reels/) |
@@ -145,7 +146,7 @@ Most free online file tools ask you to upload your contract, payslip, bank state
 | Export a **Mermaid diagram as PNG or SVG** for slides, docs or a README | [Mermaid to PNG](https://fizzdoc.com/mermaid-to-png/) · [Mermaid to SVG](https://fizzdoc.com/mermaid-to-svg/) |
 | **Remove hidden author and company names** before sharing an Office file or PDF | [Word](https://fizzdoc.com/remove-word-metadata/) · [Excel](https://fizzdoc.com/remove-excel-metadata/) · [PowerPoint](https://fizzdoc.com/remove-powerpoint-metadata/) · [PDF](https://fizzdoc.com/remove-pdf-metadata/) |
 
-## All 96 tools
+## All 97 tools
 
 | Format | Tools |
 |---|---|
@@ -155,7 +156,7 @@ Most free online file tools ask you to upload your contract, payslip, bank state
 | **Excel** | [Excel → PDF](https://fizzdoc.com/excel-to-pdf/) · [Excel → CSV](https://fizzdoc.com/excel-to-csv/) · [CSV → Excel](https://fizzdoc.com/csv-to-excel/) · [Excel → JSON](https://fizzdoc.com/excel-to-json/) · [JSON → Excel](https://fizzdoc.com/json-to-excel/) · [Compress](https://fizzdoc.com/compress-excel/) · [Remove metadata](https://fizzdoc.com/remove-excel-metadata/) · [Extract images](https://fizzdoc.com/extract-images-from-excel/) |
 | **PowerPoint** | [Compress](https://fizzdoc.com/compress-powerpoint/) · [Remove metadata](https://fizzdoc.com/remove-powerpoint-metadata/) · [Extract images](https://fizzdoc.com/extract-images-from-powerpoint/) |
 | **Images** | [QR Code Generator](https://fizzdoc.com/qr-code-generator/) (logo, colours, frames; for [UPI](https://fizzdoc.com/upi-qr-code-generator/), [Wi-Fi](https://fizzdoc.com/wifi-qr-code-generator/), [WhatsApp](https://fizzdoc.com/whatsapp-qr-code-generator/), [contact cards](https://fizzdoc.com/vcard-qr-code-generator/); never expires) · [QR & Barcode Scanner](https://fizzdoc.com/qr-code-scanner/) (camera, photo or screenshot, offline) · [Remove background](https://fizzdoc.com/remove-background/) (AI on your device, full resolution) · [White background](https://fizzdoc.com/make-background-white/) · [Blur background](https://fizzdoc.com/blur-background/) · [Remove GIF background](https://fizzdoc.com/remove-gif-background/) · [Remove video background](https://fizzdoc.com/remove-video-background/) (no green screen, sound kept) · [WhatsApp sticker maker](https://fizzdoc.com/whatsapp-sticker-maker/) (text in fun fonts and emoji you drag into place) · [Photo editor](https://fizzdoc.com/photo-editor/) (crop to square or story size, turn, light and colour, looks, text and emoji) · [Collage maker](https://fizzdoc.com/collage-maker/) (2 to 9 photos, square, story or A4) · [Passport & ID photo maker](https://fizzdoc.com/passport-photo-maker/) (35×45 mm, 2×2 in, white background, 300 DPI 4×6/A4 sheet, KB limit) · [Compress](https://fizzdoc.com/compress-image/) (to [20 KB](https://fizzdoc.com/compress-image-to-20kb/), [50 KB](https://fizzdoc.com/compress-image-to-50kb/), [100 KB](https://fizzdoc.com/compress-image-to-100kb/) for forms) · [Resize](https://fizzdoc.com/resize-image/) (larger or smaller) · [Convert](https://fizzdoc.com/convert-image/) · [PNG → JPG](https://fizzdoc.com/png-to-jpg/) · [JPG → PNG](https://fizzdoc.com/jpg-to-png/) · [WebP → JPG](https://fizzdoc.com/webp-to-jpg/) · [JPG → WebP](https://fizzdoc.com/jpg-to-webp/) · [Image → Text](https://fizzdoc.com/image-to-text/) (select text right on the photo, like Live Text) · [Mermaid → PNG](https://fizzdoc.com/mermaid-to-png/) · [Mermaid → SVG](https://fizzdoc.com/mermaid-to-svg/) (diagrams from code, with a preview and ready-to-use examples) · [Passport & ID Photo Maker](https://fizzdoc.com/passport-photo-maker/) (35 × 45 mm, 2 × 2 in, print sheets) · [EXIF Viewer & Remover](https://fizzdoc.com/exif-viewer-remover/) (GPS, camera, date) · [Redact Image](https://fizzdoc.com/redact-image/) (black box or blur) |
-| **Audio** | [Cut & Split Audio](https://fizzdoc.com/split-audio/) (trim or split an MP3/M4A on a waveform, preview every part) · [Merge Audio](https://fizzdoc.com/merge-audio/) (listen before you download). No re-encoding, so no quality loss · [Audio to Text](https://fizzdoc.com/audio-to-text/) · [MP3 to Text](https://fizzdoc.com/mp3-to-text/) · [Video to Text](https://fizzdoc.com/video-to-text/) · [Subtitle Generator](https://fizzdoc.com/subtitle-generator/) (SRT/VTT): speech to text with OpenAI's Whisper running on your device; the model downloads once, then works offline |
+| **Audio** | [Cut & Split Audio](https://fizzdoc.com/split-audio/) (trim or split an MP3/M4A on a waveform, preview every part) · [Merge Audio](https://fizzdoc.com/merge-audio/) (listen before you download). No re-encoding, so no quality loss · [Convert Audio](https://fizzdoc.com/convert-audio/) (WAV, OPUS, OGG, WebM or FLAC to M4A) · [Audio to Text](https://fizzdoc.com/audio-to-text/) · [MP3 to Text](https://fizzdoc.com/mp3-to-text/) · [Video to Text](https://fizzdoc.com/video-to-text/) · [Subtitle Generator](https://fizzdoc.com/subtitle-generator/) (SRT/VTT): speech to text with OpenAI's Whisper running on your device; the model downloads once, then works offline |
 | **Video** | [Video Editor](https://fizzdoc.com/video-editor/) (cut, mute, louder, rotate) · [Compress Video](https://fizzdoc.com/compress-video/) (16 MB for WhatsApp) · [Extract Audio](https://fizzdoc.com/extract-audio-from-video/) · [Merge Videos](https://fizzdoc.com/merge-videos/) (speed, reverse) · [Video for Reels](https://fizzdoc.com/video-for-reels/) (9:16, 1:1, 4:5) · [Add Text](https://fizzdoc.com/add-text-to-video/) · [Add Music](https://fizzdoc.com/add-music-to-video/) · [Filters & Effects](https://fizzdoc.com/video-filters-effects/) (stickers, picture in picture) · [Voice-over](https://fizzdoc.com/video-voiceover/) (voice changer) |
 
 **Google Docs, Sheets and Slides** work too: download as .docx / .xlsx / .pptx and use the matching tool. Nothing is sent to Google.
