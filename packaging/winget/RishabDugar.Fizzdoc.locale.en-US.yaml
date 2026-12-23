@@ -4,6 +4,7 @@ PackageVersion: "@VERSION@"
 PackageLocale: en-US
 Publisher: Rishab Dugar
 PublisherUrl: https://github.com/kingrishabdugar
+PublisherSupportUrl: https://github.com/kingrishabdugar/fizzdoc/issues
 PackageName: Fizzdoc
 PackageUrl: https://fizzdoc.com
 License: Apache-2.0
