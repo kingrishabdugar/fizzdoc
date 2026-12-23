@@ -61,3 +61,26 @@ test('says plainly when the file is not audio', async ({ page }) => {
   });
   await expect(page.locator('#status')).toContainText('could not be read as audio');
 });
+
+test('converts a WAV recording to MP3, loading the encoder only when picked', async ({ page }) => {
+  const vendor: string[] = [];
+  const outside: string[] = [];
+  page.on('request', (r) => {
+    if (r.url().includes('/vendor/')) vendor.push(r.url());
+    if (!/^(http:\/\/localhost[:/]|blob:|data:)/.test(r.url())) outside.push(r.url());
+  });
+  await page.goto('/convert-audio/');
+  await page.locator('#file-input').setInputFiles(file('speech.wav'));
+  await expect(page.locator('#file-list')).toContainText('0:11');
+  expect(vendor).toEqual([]);
+  await page.getByLabel('Save as').selectOption('mp3');
+  await page.getByRole('button', { name: 'Convert audio' }).click();
+  await expect(page.locator('#result audio')).toBeVisible();
+  const out = await downloadBytes(page);
+  expect(out.name).toBe('speech.mp3');
+  const opened = await inspect(out.bytes);
+  expect(opened.codec).toBe('mp3');
+  expect(opened.duration).toBeCloseTo(11, 0);
+  expect(vendor.some((url) => url.endsWith('/mp3.wasm'))).toBe(true);
+  expect(outside).toEqual([]);
+});

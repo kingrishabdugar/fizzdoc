@@ -19,6 +19,7 @@ The deployed site ships these third-party components in `assets/`:
 | Whisper tiny speech model (OpenAI; ONNX conversion by onnx-community) and Transformers.js 4.3.0 with ONNX Runtime Web (Audio to Text pages only), bundling @huggingface/jinja, @huggingface/tokenizers, protobufjs, flatbuffers, long, guid-typescript, platform | Apache-2.0 (model, Transformers.js, tokenizers, flatbuffers, long); MIT (ONNX Runtime, jinja, platform); BSD-3-Clause (protobufjs); ISC (guid-typescript) | https://github.com/openai/whisper, https://github.com/huggingface/transformers.js, https://github.com/microsoft/onnxruntime |
 | BiRefNet-lite background model (ZhengPeng7/BiRefNet; 512 px ONNX export by studioludens and 1024 px export by onnx-community, weights stored as 16-bit) and U²-Net small (xuebinqin/U-2-Net; ONNX by BritishWerewolf), run with ONNX Runtime Web's WebGPU build (Remove Background page only) | MIT (BiRefNet, ONNX Runtime); Apache-2.0 (U²-Net) | https://github.com/ZhengPeng7/BiRefNet, https://github.com/xuebinqin/U-2-Net, https://github.com/microsoft/onnxruntime |
 | gifuct-js 2.1.2 and gifenc 1.0.3 (Remove GIF Background page only); Mediabunny 1.61.3 (Remove Video Background page only) | MIT (gifuct-js, gifenc); MPL-2.0 (Mediabunny, used unmodified) | https://github.com/matt-way/gifuct-js, https://github.com/mattdesl/gifenc, https://github.com/Vanilagy/mediabunny |
+| LAME 3.100 MP3 encoder (`public/vendor/wasm-media-encoders-0.7.0/mp3.wasm`, unmodified, loaded only when MP3 is picked on the Convert Audio page) with the wasm-media-encoders 0.7.0 loader (`WasmMediaEncoder.min.js`, unmodified) | LGPL-2.0-or-later (LAME); MIT (loader) | https://sourceforge.net/projects/lame/files/lame/3.100/ , https://github.com/arseneyr/wasm-media-encoders/tree/v0.7.0 |
 | Inter typeface (@fontsource-variable/inter) | SIL Open Font License 1.1 | https://rsms.me/inter |
 | Bangers typeface (@fontsource/bangers, WhatsApp Sticker Maker text) | SIL Open Font License 1.1 | https://github.com/googlefonts/bangers |
 | Baloo 2 typeface (@fontsource-variable/baloo-2, WhatsApp Sticker Maker text) | SIL Open Font License 1.1 | https://github.com/EkType/Baloo2 |
@@ -26,6 +27,15 @@ The deployed site ships these third-party components in `assets/`:
 | Teko typeface (@fontsource/teko, WhatsApp Sticker Maker text) | SIL Open Font License 1.1 | https://github.com/googlefonts/teko |
 | Archify (generator and runtime of `public/architecture.html`) | MIT | https://github.com/tt-a1i/archify |
 | JetBrains Mono typeface (embedded in `public/architecture.html`) | SIL Open Font License 1.1 | https://github.com/JetBrains/JetBrainsMono |
+
+The command-line program, the `fizzdoc` library and the `fizzdoc-mcp` server also include, for image compression in Node (not shipped to the site):
+
+| Component | License | Source |
+|---|---|---|
+| jSquash (@jsquash/jpeg, png, webp, resize) | Apache-2.0 | https://github.com/jamsinclair/jSquash |
+| MozJPEG (compiled into @jsquash/jpeg) | IJG, BSD-3-Clause and zlib | https://github.com/mozilla/mozjpeg |
+| libwebp (compiled into @jsquash/webp) | BSD-3-Clause | https://chromium.googlesource.com/webm/libwebp |
+| Squoosh PNG and resize codecs (Rust `png` and `resize` crates, compiled into @jsquash/png and @jsquash/resize) | Apache-2.0 (Squoosh); MIT or Apache-2.0 (crates) | https://github.com/GoogleChromeLabs/squoosh |
 
 The full copyright notices and license texts ship with the site at [`/third-party-licenses.txt`](public/third-party-licenses.txt).
 

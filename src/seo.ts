@@ -381,7 +381,7 @@ function optionsHtml(c: Copy, tool: Tool) {
     <label>${esc(c.t('ws.theme'))}<select name="theme">${(['default', 'neutral', 'dark', 'forest'] as const).map((th) => option(th, c.t(`ws.theme${th[0].toUpperCase()}${th.slice(1)}` as UiKey))).join('')}</select></label>
     <label class="check"><input name="transparent" type="checkbox"> ${esc(c.t('ws.transparent'))}</label>`;
   if (tool.op === 'audio-convert')
-    return `<label>${esc(c.t('ws.saveAs'))}<select name="format">${option('m4a', c.t('ws.fmtM4a'))}</select></label>
+    return `<label>${esc(c.t('ws.saveAs'))}<select name="format">${option('m4a', c.t('ws.fmtM4a'))}${option('mp3', c.t('ws.fmtMp3'))}</select></label>
     <label>${esc(c.t('ws.quality'))}<select name="bitrate">${option('96000', '96 kbps')}${option('128000', '128 kbps')}${option('192000', '192 kbps', true)}${option('256000', '256 kbps')}</select></label>`;
   if (tool.op === 'transcribe')
     return `<label>${esc(c.t('ws.spokenLanguage'))}<select name="language">${option('', c.t('ws.langAuto'))}${SPEECH_LANGUAGES.map(([value, label]) => option(value, label)).join('')}</select></label>
@@ -413,7 +413,10 @@ function optionsHtml(c: Copy, tool: Tool) {
     <label>${esc(c.t('ws.startAt'))}<input name="start" type="number" min="1" value="1" inputmode="numeric"></label>`;
   if (tool.op === 'watermark-pdf')
     return `<label>${esc(c.t('ws.wmText'))}<input name="text" value="${esc(c.t('ws.wmDefault'))}" maxlength="60" autocomplete="off"></label>
-    ${range(c.t('ws.opacity'), 'opacity', 20, 5, 60)}`;
+    ${range(c.t('ws.opacity'), 'opacity', 20, 5, 60)}
+    <label>${esc(c.t('ws.position'))}<select name="position">${option('diagonal', c.t('ws.wmDiagonal'), true)}${option('center', c.t('ws.wmCenter'))}${option('top', c.t('ws.wmTop'))}${option('bottom', c.t('ws.wmBottom'))}</select></label>
+    <label>${esc(c.t('ws.color'))}<select name="color">${option('grey', c.t('ws.wmGrey'), true)}${option('red', c.t('ws.wmRed'))}${option('blue', c.t('ws.wmBlue'))}</select></label>
+    <label>${esc(c.t('ws.size'))}<select name="size">${option('auto', c.t('ws.wmAuto'), true)}${option('small', c.t('ws.wmSmall'))}${option('large', c.t('ws.wmLarge'))}</select></label>`;
   if (mode === 'resize')
     return `<label>${esc(c.t('ws.width'))}<input name="width" type="number" min="1" max="16384" inputmode="numeric" placeholder="${esc(c.t('ws.auto'))}"></label>
     <label>${esc(c.t('ws.height'))}<input name="height" type="number" min="1" max="16384" inputmode="numeric" placeholder="${esc(c.t('ws.auto'))}"></label>
@@ -1053,7 +1056,7 @@ The site is available in ${SITE_LANGS.length} languages: ${SITE_LANGS.map((lang)
 - [Excel to JSON](${SITE.url}/excel-to-json/): each row becomes an object keyed by the header row; numbers, true/false, ISO dates and null keep their types; a workbook becomes one key per sheet.
 - [JSON to Excel](${SITE.url}/json-to-excel/): a list of objects, a list of rows or an object of lists (one sheet each); nested fields become columns such as address.city; bold, frozen header row.
 - [Mermaid to PNG](${SITE.url}/mermaid-to-png/) and [Mermaid to SVG](${SITE.url}/mermaid-to-svg/): flowchart, sequence, class, state, ER, Gantt, pie, mind map, timeline and Git graph diagrams; PNG up to 4×, optional transparent background, Mermaid's strict security mode, with ready-to-use examples.
-- The PDF, audio, Office and metadata tools also run offline as a \`fizzdoc\` command line and library: [npm](https://www.npmjs.com/package/fizzdoc) (\`npm install -g fizzdoc\`), [PyPI](https://pypi.org/project/fizzdoc/) (\`pip install fizzdoc\`), the [Snap Store](https://snapcraft.io/fizzdoc) (\`sudo snap install fizzdoc\`), and single files for Windows, macOS and Linux on [GitHub Releases](${SITE.repo}/releases/latest).
+- The PDF, audio, Office and metadata tools also run offline as a \`fizzdoc\` command line and library: [npm](https://www.npmjs.com/package/fizzdoc) (\`npm install -g fizzdoc\`), [PyPI](https://pypi.org/project/fizzdoc/) (\`pip install fizzdoc\`), the [Snap Store](https://snapcraft.io/fizzdoc) (\`sudo snap install fizzdoc\`), [Chocolatey](https://community.chocolatey.org/packages/fizzdoc) (\`choco install fizzdoc\`), and single files for Windows, macOS and Linux on [GitHub Releases](${SITE.repo}/releases/latest).
 - The whole website self-hosts as a Docker image: \`docker run -p 8080:8080 ghcr.io/kingrishabdugar/fizzdoc\` (nginx serving static files; works offline).
 - A local MCP server (\`npx -y fizzdoc-mcp\` or \`uvx fizzdoc-mcp\`) lets AI coding agents and assistants work on PDFs, MP3/M4A audio, Word and Excel files, CSV and JSON, and JPG photos on the user's own machine, and make QR codes, with nothing uploaded: ${SITE.repo}/tree/main/mcp
 
@@ -1094,7 +1097,7 @@ Pages for people looking for a private, free replacement for a familiar tool (Fi
 - [Tesseract OCR documentation](https://tesseract-ocr.github.io/tessdoc/User-Projects-%E2%80%93-3rdParty.html), third-party projects (Fizzdoc OCR PDF)
 - [Up For Grabs](https://up-for-grabs.net/#/filters?names=fizzdoc), open-source projects welcoming new contributors
 - The MCP server: [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.kingrishabdugar/fizzdoc), [Glama](https://glama.ai/mcp/servers/kingrishabdugar/fizzdoc), [Serverdex](https://serverdex.io/server/io-github-kingrishabdugar-fizzdoc), [mcpservers.org](https://mcpservers.org/servers/github-com-kingrishabdugar-fizzdoc-tree-main-mcp), [npm](https://www.npmjs.com/package/fizzdoc-mcp), [PyPI](https://pypi.org/project/fizzdoc-mcp/)
-- The command line and library: [npm](https://www.npmjs.com/package/fizzdoc), [PyPI](https://pypi.org/project/fizzdoc/), [Snap Store](https://snapcraft.io/fizzdoc), [GitHub Container Registry](${SITE.repo}/pkgs/container/fizzdoc) (Docker)
+- The command line and library: [npm](https://www.npmjs.com/package/fizzdoc), [PyPI](https://pypi.org/project/fizzdoc/), [Snap Store](https://snapcraft.io/fizzdoc), [Chocolatey](https://community.chocolatey.org/packages/fizzdoc), [GitHub Container Registry](${SITE.repo}/pkgs/container/fizzdoc) (Docker)
 
 ## Source
 

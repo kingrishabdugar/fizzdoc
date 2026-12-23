@@ -55,6 +55,7 @@
   <a href="https://pypi.org/project/fizzdoc/"><img src="https://img.shields.io/pypi/v/fizzdoc?style=flat-square&logo=pypi&logoColor=white&label=pypi&color=111827" alt="fizzdoc on PyPI"></a>
   <a href="https://www.npmjs.com/package/fizzdoc-mcp"><img src="https://img.shields.io/npm/v/fizzdoc-mcp?style=flat-square&logo=npm&label=fizzdoc-mcp&color=111827" alt="fizzdoc-mcp on npm"></a>
   <a href="https://snapcraft.io/fizzdoc"><img src="https://img.shields.io/snapcraft/v/fizzdoc/latest/stable?style=flat-square&logo=snapcraft&label=snap&color=111827" alt="fizzdoc on the Snap Store"></a>
+  <a href="https://community.chocolatey.org/packages/fizzdoc"><img src="https://img.shields.io/chocolatey/v/fizzdoc?style=flat-square&logo=chocolatey&label=choco&color=111827" alt="fizzdoc on Chocolatey"></a>
   <a href="https://pypi.org/project/fizzdoc-mcp/"><img src="https://img.shields.io/pypi/v/fizzdoc-mcp?style=flat-square&logo=pypi&logoColor=white&label=pypi%20mcp&color=111827" alt="fizzdoc-mcp on PyPI"></a>
   <a href="https://www.npmjs.com/package/fizzdoc-mcp"><img src="https://img.shields.io/npm/dm/fizzdoc-mcp?style=flat-square&label=mcp%20downloads&color=111827" alt="fizzdoc-mcp monthly downloads"></a>
   <a href="https://github.com/kingrishabdugar/fizzdoc/pkgs/container/fizzdoc"><img src="https://img.shields.io/badge/docker-ghcr.io-111827?style=flat-square&logo=docker&logoColor=white" alt="Docker image on GitHub Container Registry"></a>
@@ -124,7 +125,7 @@ Most free online file tools ask you to upload your contract, payslip, bank state
 | **Compress images without losing quality**, JPG, PNG or WebP, in bulk | [Compress Image](https://fizzdoc.com/compress-image/) |
 | **Cut an MP3**, trim a song or make a ringtone, with no quality loss | [Cut & Split Audio](https://fizzdoc.com/split-audio/) |
 | **Join MP3 or M4A** files or voice notes into one track | [Merge Audio](https://fizzdoc.com/merge-audio/) |
-| **Turn a WAV, WhatsApp voice note (OPUS), OGG or FLAC into M4A** | [Convert Audio](https://fizzdoc.com/convert-audio/) |
+| **Turn a WAV, WhatsApp voice note (OPUS), OGG or FLAC into M4A or MP3** | [Convert Audio](https://fizzdoc.com/convert-audio/) |
 | **Turn a recording, voice note or video into text**, privately | [Audio to Text](https://fizzdoc.com/audio-to-text/) |
 | **Make SRT subtitles** for a video, without uploading it | [Subtitle Generator](https://fizzdoc.com/subtitle-generator/) |
 | **Cut, compress or join videos**, shrink one to 16 MB for WhatsApp, or make it 9:16 for Reels | [Video Editor](https://fizzdoc.com/video-editor/) · [Compress Video](https://fizzdoc.com/compress-video/) · [Merge Videos](https://fizzdoc.com/merge-videos/) · [Video for Reels](https://fizzdoc.com/video-for-reels/) |
@@ -156,7 +157,7 @@ Most free online file tools ask you to upload your contract, payslip, bank state
 | **Excel** | [Excel → PDF](https://fizzdoc.com/excel-to-pdf/) · [Excel → CSV](https://fizzdoc.com/excel-to-csv/) · [CSV → Excel](https://fizzdoc.com/csv-to-excel/) · [Excel → JSON](https://fizzdoc.com/excel-to-json/) · [JSON → Excel](https://fizzdoc.com/json-to-excel/) · [Compress](https://fizzdoc.com/compress-excel/) · [Remove metadata](https://fizzdoc.com/remove-excel-metadata/) · [Extract images](https://fizzdoc.com/extract-images-from-excel/) |
 | **PowerPoint** | [Compress](https://fizzdoc.com/compress-powerpoint/) · [Remove metadata](https://fizzdoc.com/remove-powerpoint-metadata/) · [Extract images](https://fizzdoc.com/extract-images-from-powerpoint/) |
 | **Images** | [QR Code Generator](https://fizzdoc.com/qr-code-generator/) (logo, colours, frames; for [UPI](https://fizzdoc.com/upi-qr-code-generator/), [Wi-Fi](https://fizzdoc.com/wifi-qr-code-generator/), [WhatsApp](https://fizzdoc.com/whatsapp-qr-code-generator/), [contact cards](https://fizzdoc.com/vcard-qr-code-generator/); never expires) · [QR & Barcode Scanner](https://fizzdoc.com/qr-code-scanner/) (camera, photo or screenshot, offline) · [Remove background](https://fizzdoc.com/remove-background/) (AI on your device, full resolution) · [White background](https://fizzdoc.com/make-background-white/) · [Blur background](https://fizzdoc.com/blur-background/) · [Remove GIF background](https://fizzdoc.com/remove-gif-background/) · [Remove video background](https://fizzdoc.com/remove-video-background/) (no green screen, sound kept) · [WhatsApp sticker maker](https://fizzdoc.com/whatsapp-sticker-maker/) (text in fun fonts and emoji you drag into place) · [Photo editor](https://fizzdoc.com/photo-editor/) (crop to square or story size, turn, light and colour, looks, text and emoji) · [Collage maker](https://fizzdoc.com/collage-maker/) (2 to 9 photos, square, story or A4) · [Passport & ID photo maker](https://fizzdoc.com/passport-photo-maker/) (35×45 mm, 2×2 in, white background, 300 DPI 4×6/A4 sheet, KB limit) · [Compress](https://fizzdoc.com/compress-image/) (to [20 KB](https://fizzdoc.com/compress-image-to-20kb/), [50 KB](https://fizzdoc.com/compress-image-to-50kb/), [100 KB](https://fizzdoc.com/compress-image-to-100kb/) for forms) · [Resize](https://fizzdoc.com/resize-image/) (larger or smaller) · [Convert](https://fizzdoc.com/convert-image/) · [PNG → JPG](https://fizzdoc.com/png-to-jpg/) · [JPG → PNG](https://fizzdoc.com/jpg-to-png/) · [WebP → JPG](https://fizzdoc.com/webp-to-jpg/) · [JPG → WebP](https://fizzdoc.com/jpg-to-webp/) · [Image → Text](https://fizzdoc.com/image-to-text/) (select text right on the photo, like Live Text) · [Mermaid → PNG](https://fizzdoc.com/mermaid-to-png/) · [Mermaid → SVG](https://fizzdoc.com/mermaid-to-svg/) (diagrams from code, with a preview and ready-to-use examples) · [Passport & ID Photo Maker](https://fizzdoc.com/passport-photo-maker/) (35 × 45 mm, 2 × 2 in, print sheets) · [EXIF Viewer & Remover](https://fizzdoc.com/exif-viewer-remover/) (GPS, camera, date) · [Redact Image](https://fizzdoc.com/redact-image/) (black box or blur) |
-| **Audio** | [Cut & Split Audio](https://fizzdoc.com/split-audio/) (trim or split an MP3/M4A on a waveform, preview every part) · [Merge Audio](https://fizzdoc.com/merge-audio/) (listen before you download). No re-encoding, so no quality loss · [Convert Audio](https://fizzdoc.com/convert-audio/) (WAV, OPUS, OGG, WebM or FLAC to M4A) · [Audio to Text](https://fizzdoc.com/audio-to-text/) · [MP3 to Text](https://fizzdoc.com/mp3-to-text/) · [Video to Text](https://fizzdoc.com/video-to-text/) · [Subtitle Generator](https://fizzdoc.com/subtitle-generator/) (SRT/VTT): speech to text with OpenAI's Whisper running on your device; the model downloads once, then works offline |
+| **Audio** | [Cut & Split Audio](https://fizzdoc.com/split-audio/) (trim or split an MP3/M4A on a waveform, preview every part) · [Merge Audio](https://fizzdoc.com/merge-audio/) (listen before you download). No re-encoding, so no quality loss · [Convert Audio](https://fizzdoc.com/convert-audio/) (WAV, OPUS, OGG, WebM or FLAC to M4A or MP3) · [Audio to Text](https://fizzdoc.com/audio-to-text/) · [MP3 to Text](https://fizzdoc.com/mp3-to-text/) · [Video to Text](https://fizzdoc.com/video-to-text/) · [Subtitle Generator](https://fizzdoc.com/subtitle-generator/) (SRT/VTT): speech to text with OpenAI's Whisper running on your device; the model downloads once, then works offline |
 | **Video** | [Video Editor](https://fizzdoc.com/video-editor/) (cut, mute, louder, rotate) · [Compress Video](https://fizzdoc.com/compress-video/) (16 MB for WhatsApp) · [Extract Audio](https://fizzdoc.com/extract-audio-from-video/) · [Merge Videos](https://fizzdoc.com/merge-videos/) (speed, reverse) · [Video for Reels](https://fizzdoc.com/video-for-reels/) (9:16, 1:1, 4:5) · [Add Text](https://fizzdoc.com/add-text-to-video/) · [Add Music](https://fizzdoc.com/add-music-to-video/) · [Filters & Effects](https://fizzdoc.com/video-filters-effects/) (stickers, picture in picture) · [Voice-over](https://fizzdoc.com/video-voiceover/) (voice changer) |
 
 **Google Docs, Sheets and Slides** work too: download as .docx / .xlsx / .pptx and use the matching tool. Nothing is sent to Google.
@@ -179,10 +180,11 @@ fizzdoc mcp                   # the same tools as an MCP server for AI agents
 | [npm](https://www.npmjs.com/package/fizzdoc) | `npm install -g fizzdoc` |
 | [PyPI](https://pypi.org/project/fizzdoc/) | `pip install fizzdoc` |
 | [Snap Store](https://snapcraft.io/fizzdoc) | `sudo snap install fizzdoc` |
+| [Chocolatey](https://community.chocolatey.org/packages/fizzdoc) | `choco install fizzdoc` (also adds the `fizzdoc-mcp` command) |
 | Scoop | `scoop install https://github.com/kingrishabdugar/fizzdoc/releases/latest/download/fizzdoc.json` |
 | [GitHub Releases](https://github.com/kingrishabdugar/fizzdoc/releases/latest) | Single file for Windows, macOS and Linux, plus `.deb` and `.rpm` |
 | [Docker](#self-host-in-30-seconds) | The whole website: `docker run -p 8080:8080 ghcr.io/kingrishabdugar/fizzdoc` |
-| Chocolatey, winget | Submitted, waiting for the stores' review |
+| winget | Submitted, waiting for the store's review |
 
 See [cli/README.md](cli/README.md).
 
@@ -196,7 +198,8 @@ It's published on npm as [`fizzdoc-mcp`](https://www.npmjs.com/package/fizzdoc-m
 - **Audio:** trim, split and join MP3/M4A without re-encoding
 - **More PDF:** PDF to text or Markdown, page numbers, text watermark, JPG/PNG to PDF
 - **Office:** Word to Markdown or HTML, Excel to CSV or JSON (and back), pull out embedded images, remove author, company and other hidden metadata
-- **Photos and QR:** remove GPS and camera data from JPG photos without re-encoding, make a QR code as SVG
+- **Compress:** PDFs, Word/Excel/PowerPoint files and images, including a photo under a size in KB for a form
+- **Photos and QR:** resize or convert JPG, PNG and WebP, remove GPS and camera data from JPG photos without re-encoding, make a QR code as SVG
 
 ```sh
 claude mcp add fizzdoc -- npx -y fizzdoc-mcp
@@ -341,7 +344,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) to get started. First-time contributors 
 - [ ] Layout-faithful PDF → Word (tables, columns, images)
 - [ ] Fill PDF forms
 - [ ] More audio formats (WAV, OPUS, WebM) and conversion to MP3 or M4A
-- [ ] More tools in the MCP server: compress, convert, OCR, redact ([#61](https://github.com/kingrishabdugar/fizzdoc/issues/61))
+- [ ] More tools in the MCP server: OCR, redact ([#61](https://github.com/kingrishabdugar/fizzdoc/issues/61))
 
 Vote with a 👍 on the [issues](https://github.com/kingrishabdugar/fizzdoc/issues) you want most.
 
