@@ -39,6 +39,7 @@ beforeAll(async () => {
     'user-password.pdf',
     'tone.mp3',
     'tone.m4a',
+    'tone.opus',
     'tone-48k.mp3',
     'report.docx',
     'text-only.pdf',
@@ -180,7 +181,7 @@ describe('fizzdoc MCP server', () => {
     expect(range.saved).toEqual([]);
   });
 
-  it('trims and splits MP3 and M4A without re-encoding', async () => {
+  it('trims, splits and joins MP3, M4A and OPUS without re-encoding', async () => {
     const info = JSON.parse((await call('audio_info', { file: at('tone.mp3') })).text);
     expect(info.format).toBe('mp3');
     const full = info.seconds as number;
@@ -193,6 +194,11 @@ describe('fizzdoc MCP server', () => {
     const lengths = await Promise.all(parts.saved.map(duration));
     expect(lengths.reduce((a, b) => a + b, 0)).toBeCloseTo(await duration(at('tone.m4a')), 1);
     expect(full).toBeGreaterThan(3);
+
+    const opus = await call('split_audio', { file: at('tone.opus'), at: ['2.5'] });
+    expect(opus.saved.map((p) => p.endsWith('.opus'))).toEqual([true, true]);
+    const joined = await call('merge_audio', { files: opus.saved, output: at('joined.opus') });
+    expect(await duration(joined.saved[0])).toBeCloseTo(6, 1);
   });
 
   it('joins audio files and refuses mismatched sample rates', async () => {

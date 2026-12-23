@@ -1082,7 +1082,7 @@ Pages for people looking for a private, free replacement for a familiar tool (Fi
 ## Limits (be accurate)
 
 - OCR recognizes English only; the engine (about 6 MB) downloads once on first use.
-- Audio tools cut and join MP3 and M4A (AAC) only, without re-encoding.
+- Audio tools cut and join MP3, M4A (AAC) and OPUS only, without re-encoding.
 - Audio to Text uses Whisper tiny: clear English is transcribed well, other languages and noisy recordings less so. The model (about ${SPEECH_MODEL_MB} MB) downloads once on first use and then works offline; long recordings take a while, faster on a laptop than a phone.
 - Remove Background uses BiRefNet-lite (about 100 MB, downloaded once and cached; phones use the 4.6 MB U²-Net small model instead, so they stay fast and don't run out of memory). It is fastest on a device with a graphics chip and WebGPU. Videos are processed frame by frame on the device, so long clips take time; see-through video is saved as a green screen (MP4 or WebM), and GIF edges are hard because GIF has no partial transparency.
 - Word, text and Markdown to PDF use the browser's own "Save as PDF" print dialog.
