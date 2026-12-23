@@ -8,6 +8,7 @@ name: Release
 #   AUR AUR_SSH_PRIVATE_KEY · official MCP Registry (GitHub OIDC, no secret; runs after npm)
 # The release also carries the Scoop manifest (fizzdoc.json), .deb, .rpm and SHA256SUMS; Docker (GHCR)
 # is started by the same run.
+# No free Mac machine? release-retry.yml re-runs the failed jobs by itself.
 on:
   workflow_dispatch:
     inputs:
@@ -146,8 +147,8 @@ jobs:
 
   # The official MCP Registry entry follows the npm release: same version, GitHub OIDC login (no secret).
   registry:
-    needs: npm
-    if: always() && (needs.npm.result == 'success' || needs.npm.result == 'skipped') && (inputs.only == '' || contains(format(',{0},', inputs.only), ',registry,'))
+    needs: [release, npm]
+    if: always() && needs.release.result == 'success' && (needs.npm.result == 'success' || needs.npm.result == 'skipped') && (inputs.only == '' || contains(format(',{0},', inputs.only), ',registry,'))
     runs-on: ubuntu-latest
     permissions:
       contents: read

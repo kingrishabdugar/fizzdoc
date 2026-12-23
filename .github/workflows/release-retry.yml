@@ -1,0 +1,45 @@
+name: Release retry
+
+# GitHub sometimes has no free Mac machine and cancels the job after 15 minutes. This re-runs only the
+# jobs that failed, waiting longer each time (5, 10, 20, 40, 60, 60 minutes; about 5 hours in all).
+# Any other failure, or a run cancelled by hand, is left alone.
+on:
+  workflow_run:
+    workflows: [Release]
+    types: [completed]
+
+permissions:
+  actions: write
+  checks: read
+
+jobs:
+  retry:
+    # One job follows the run through all its re-runs, so only the first attempt starts it.
+    if: github.event.workflow_run.conclusion != 'success' && github.event.workflow_run.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN: ${{ github.event.workflow_run.id }}
+    steps:
+      - name: Re-run until a machine is free
+        run: |
+          finished() { [ "$(gh api "repos/$GH_REPO/actions/runs/$RUN" --jq .status)" = completed ]; }
+          no_machine() {
+            gh api "repos/$GH_REPO/actions/runs/$RUN/jobs?per_page=100" \
+              --jq '.jobs[] | select(.conclusion == "cancelled" or .conclusion == "failure") | .id' |
+              while read -r id; do gh api "repos/$GH_REPO/check-runs/$id/annotations" --jq '.[].message'; done |
+              grep 'not acquired by Runner' > /dev/null
+          }
+          for minutes in 5 10 20 40 60 60; do
+            no_machine || { echo "Nothing to retry: no job is waiting for a machine."; exit 0; }
+            echo "No machine was free. Trying again in $minutes minutes."
+            sleep "${minutes}m"
+            gh run rerun "$RUN" --failed || echo "Could not re-run; it may already be running."
+            sleep 30
+            until finished; do sleep 30; done
+          done
+          no_machine || exit 0
+          echo "::error::Still no free machine. Open the Release run and click Re-run failed jobs."
+          exit 1
