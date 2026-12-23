@@ -485,11 +485,11 @@ export const TOOLS: Tool[] = [
     format: 'audio',
     slug: 'split-audio',
     name: 'Cut & Split Audio',
-    summary: 'Trim an MP3 or M4A, or cut it into parts. Listen before you save.',
+    summary: 'Trim an MP3, M4A or OPUS file, or cut it into parts. Listen before you save.',
     action: 'Save audio',
     title: 'Cut MP3 & Split Audio Free — Trim Online, No Upload | Fizzdoc',
     description:
-      'Trim an MP3 or M4A, or split it into parts at exact times. See the waveform, listen to each part, then save. No re-encoding, no upload. Free.',
+      'Trim an MP3, M4A or WhatsApp voice note (OPUS), or split it into parts at exact times. Listen, then save. No re-encoding, no upload. Free.',
     h1: 'Cut, trim and split audio in your browser',
     lede: 'Drag the handles on the waveform or type exact times, listen to what you picked, and save. Cuts are made without re-encoding, so the sound quality stays exactly the same.',
     steps: [
@@ -516,13 +516,13 @@ export const TOOLS: Tool[] = [
     format: 'audio',
     slug: 'merge-audio',
     name: 'Merge Audio',
-    summary: 'Join MP3 or M4A files into one, in the order you choose.',
+    summary: 'Join MP3, M4A or OPUS files into one, in the order you choose.',
     action: 'Merge audio',
     title: 'Merge MP3 & M4A Free — Join Audio Online, No Upload | Fizzdoc',
     description:
-      'Join MP3 or M4A files into one track in the order you choose, then listen before you download. No re-encoding, no upload, no sign-up. Free.',
+      'Join MP3 or M4A files, or WhatsApp voice notes (OPUS), into one track in the order you choose. Listen first. No re-encoding, no upload. Free.',
     h1: 'Merge audio files into one',
-    lede: 'Add your MP3 or M4A files, put them in order and join them into one track. Listen to the result before you download it; nothing is re-encoded or uploaded.',
+    lede: 'Add your MP3, M4A or OPUS files, put them in order and join them into one track. Listen to the result before you download it; nothing is re-encoded or uploaded.',
     steps: [
       'Add two or more files of the same type: all MP3, all M4A or all OPUS.',
       'Put them in order with the ↑ and ↓ buttons.',

@@ -3222,10 +3222,10 @@
     },
     "split-audio": {
       "name": "Cắt âm thanh",
-      "summary": "Cắt gọn một tệp MP3 hoặc M4A, hoặc chia thành nhiều đoạn. Nghe thử trước khi lưu.",
+      "summary": "Cắt gọn một tệp MP3, M4A hoặc OPUS, hoặc chia thành nhiều đoạn. Nghe thử trước khi lưu.",
       "action": "Lưu âm thanh",
       "title": "Cắt MP3 & Tách Âm Thanh Miễn Phí | Fizzdoc",
-      "description": "Cắt gọn một tệp MP3 hoặc M4A, hoặc chia thành nhiều đoạn tại đúng thời điểm. Xem dạng sóng, nghe từng đoạn, rồi lưu. Không mã hóa lại, không tải lên. Miễn phí.",
+      "description": "Cắt gọn MP3, M4A hoặc tin nhắn thoại WhatsApp (OPUS), hoặc chia tại đúng thời điểm. Nghe rồi lưu. Không mã hóa lại, không tải lên. Miễn phí.",
       "h1": "Cắt, gọt và chia âm thanh ngay trong trình duyệt",
       "lede": "Kéo các tay cầm trên dạng sóng hoặc gõ đúng thời điểm, nghe thử đoạn đã chọn, rồi lưu lại. Việc cắt được thực hiện mà không mã hóa lại, nên chất lượng âm thanh giữ nguyên như cũ.",
       "steps": [
@@ -3261,12 +3261,12 @@
     },
     "merge-audio": {
       "name": "Ghép âm thanh",
-      "summary": "Ghép các tệp MP3 hoặc M4A thành một, theo thứ tự bạn chọn.",
+      "summary": "Ghép các tệp MP3, M4A hoặc OPUS thành một, theo thứ tự bạn chọn.",
       "action": "Ghép âm thanh",
       "title": "Ghép MP3 & M4A Miễn Phí — Nối Âm Thanh | Fizzdoc",
-      "description": "Ghép các tệp MP3 hoặc M4A thành một bản theo thứ tự bạn chọn, rồi nghe thử trước khi tải xuống. Không mã hóa lại, không tải lên, không cần đăng ký. Miễn phí.",
+      "description": "Ghép tệp MP3, M4A hoặc tin nhắn thoại WhatsApp (OPUS) thành một bản theo thứ tự bạn chọn. Nghe thử trước. Không mã hóa lại, không tải lên. Miễn phí.",
       "h1": "Ghép các tệp âm thanh thành một",
-      "lede": "Thêm các tệp MP3 hoặc M4A của bạn, sắp xếp thứ tự rồi ghép thành một bản. Nghe thử kết quả trước khi tải xuống; không có gì bị mã hóa lại hay tải lên.",
+      "lede": "Thêm các tệp MP3, M4A hoặc OPUS của bạn, sắp xếp thứ tự rồi ghép thành một bản. Nghe thử kết quả trước khi tải xuống; không có gì bị mã hóa lại hay tải lên.",
       "steps": [
         "Thêm từ hai tệp cùng một định dạng trở lên: tất cả MP3, tất cả M4A hoặc tất cả OPUS.",
         "Sắp xếp thứ tự bằng các nút ↑ và ↓.",

@@ -3222,10 +3222,10 @@
     },
     "split-audio": {
       "name": "Przytnij audio",
-      "summary": "Przytnij plik MP3 lub M4A albo podziel go na części. Odsłuchaj przed zapisaniem.",
+      "summary": "Przytnij plik MP3, M4A lub OPUS albo podziel go na części. Odsłuchaj przed zapisaniem.",
       "action": "Zapisz audio",
       "title": "Przytnij MP3 za Darmo — Podziel Audio Online | Fizzdoc",
-      "description": "Przytnij plik MP3 lub M4A albo podziel go na części w dokładnych momentach. Zobacz przebieg fali i zapisz. Bez ponownego kodowania, bez przesyłania. Za darmo.",
+      "description": "Przytnij lub dokładnie podziel MP3, M4A albo wiadomość głosową z WhatsApp (OPUS). Odsłuchaj, zapisz. Bez ponownego kodowania i przesyłania. Za darmo.",
       "h1": "Przycinaj i dziel audio w przeglądarce",
       "lede": "Przeciągaj uchwyty na przebiegu fali albo wpisuj dokładne czasy, odsłuchaj wybrany fragment i zapisz. Cięcia wykonywane są bez ponownego kodowania, więc jakość dźwięku pozostaje dokładnie taka sama.",
       "steps": [
@@ -3261,12 +3261,12 @@
     },
     "merge-audio": {
       "name": "Połącz audio",
-      "summary": "Połącz pliki MP3 lub M4A w jeden, w wybranej przez Ciebie kolejności.",
+      "summary": "Połącz pliki MP3, M4A lub OPUS w jeden, w wybranej przez Ciebie kolejności.",
       "action": "Połącz audio",
       "title": "Połącz MP3 i M4A za Darmo — Scal Audio | Fizzdoc",
-      "description": "Połącz pliki MP3 lub M4A w jeden utwór w wybranej kolejności, a potem odsłuchaj przed pobraniem. Bez ponownego kodowania, bez przesyłania. Za darmo.",
+      "description": "Połącz MP3, M4A lub wiadomości głosowe z WhatsApp (OPUS) w jeden utwór w wybranej kolejności. Odsłuchaj. Bez ponownego kodowania i przesyłania. Za darmo.",
       "h1": "Połącz pliki audio w jeden",
-      "lede": "Dodaj pliki MP3 lub M4A, ustaw ich kolejność i połącz je w jeden utwór. Odsłuchaj wynik przed pobraniem; nic nie jest ponownie kodowane ani przesyłane.",
+      "lede": "Dodaj pliki MP3, M4A lub OPUS, ustaw ich kolejność i połącz je w jeden utwór. Odsłuchaj wynik przed pobraniem; nic nie jest ponownie kodowane ani przesyłane.",
       "steps": [
         "Dodaj co najmniej dwa pliki tego samego typu: wszystkie MP3, wszystkie M4A albo wszystkie OPUS.",
         "Ustaw ich kolejność strzałkami ↑ i ↓.",

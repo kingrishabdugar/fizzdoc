@@ -3222,10 +3222,10 @@
     },
     "split-audio": {
       "name": "Couper un audio",
-      "summary": "Recadrez un MP3 ou M4A, ou découpez-le en plusieurs parties. Écoutez avant d’enregistrer.",
+      "summary": "Recadrez un fichier MP3, M4A ou OPUS, ou découpez-le en plusieurs parties. Écoutez avant d’enregistrer.",
       "action": "Enregistrer l’audio",
       "title": "Couper un MP3 Gratuit — Découper un Audio Sans Envoi | Fizzdoc",
-      "description": "Recadrez un MP3 ou M4A, ou découpez-le en parties à des instants précis. Écoutez chaque partie, puis enregistrez. Sans réencodage, sans envoi. Gratuit.",
+      "description": "Recadrez un MP3, M4A ou un message vocal WhatsApp (OPUS), ou découpez-le à des instants précis. Écoutez, enregistrez. Sans réencodage, sans envoi. Gratuit.",
       "h1": "Coupez, recadrez et découpez l’audio dans votre navigateur",
       "lede": "Faites glisser les poignées sur la forme d’onde ou saisissez des instants précis, écoutez votre sélection, puis enregistrez. Les découpes se font sans réencodage, la qualité du son reste donc exactement la même.",
       "steps": [
@@ -3261,12 +3261,12 @@
     },
     "merge-audio": {
       "name": "Fusionner des audios",
-      "summary": "Assemblez des fichiers MP3 ou M4A en un seul, dans l’ordre de votre choix.",
+      "summary": "Assemblez des fichiers MP3, M4A ou OPUS en un seul, dans l’ordre de votre choix.",
       "action": "Fusionner l’audio",
       "title": "Fusionner MP3 et M4A Gratuit — Sans Envoi | Fizzdoc",
-      "description": "Assemblez des fichiers MP3 ou M4A en une seule piste, dans l’ordre choisi, puis écoutez avant de télécharger. Sans réencodage, sans envoi. Gratuit.",
+      "description": "Assemblez des MP3, M4A ou messages vocaux WhatsApp (OPUS) en une piste, dans l’ordre choisi. Écoutez d’abord. Sans réencodage, sans envoi. Gratuit.",
       "h1": "Fusionnez des fichiers audio en un seul",
-      "lede": "Ajoutez vos fichiers MP3 ou M4A, classez-les et assemblez-les en une seule piste. Écoutez le résultat avant de le télécharger ; rien n’est réencodé ni envoyé.",
+      "lede": "Ajoutez vos fichiers MP3, M4A ou OPUS, classez-les et assemblez-les en une seule piste. Écoutez le résultat avant de le télécharger ; rien n’est réencodé ni envoyé.",
       "steps": [
         "Ajoutez deux fichiers ou plus du même type : tous en MP3, tous en M4A ou tous en OPUS.",
         "Classez-les avec les boutons ↑ et ↓.",

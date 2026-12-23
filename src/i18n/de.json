@@ -3222,10 +3222,10 @@
     },
     "split-audio": {
       "name": "Audio schneiden",
-      "summary": "MP3 oder M4A zuschneiden oder in Teile zerlegen. Vor dem Speichern anhören.",
+      "summary": "MP3-, M4A- oder OPUS-Datei zuschneiden oder in Teile zerlegen. Vor dem Speichern anhören.",
       "action": "Audio speichern",
       "title": "MP3 Schneiden Kostenlos — Audio Kürzen, Ohne Upload | Fizzdoc",
-      "description": "MP3 oder M4A zuschneiden oder in Teile mit genauen Zeiten zerlegen. Jeden Teil anhören, dann speichern. Ohne Neucodierung, ohne Upload. Kostenlos.",
+      "description": "MP3, M4A oder WhatsApp-Sprachnachricht (OPUS) zuschneiden oder zeitgenau teilen. Anhören, speichern. Ohne Neucodierung, ohne Upload. Kostenlos.",
       "h1": "Audio im Browser schneiden, zuschneiden und teilen",
       "lede": "Ziehen Sie die Griffe auf der Wellenform oder geben Sie genaue Zeiten ein, hören Sie sich die Auswahl an und speichern Sie. Die Schnitte erfolgen ohne Neucodierung, die Klangqualität bleibt also exakt erhalten.",
       "steps": [
@@ -3261,12 +3261,12 @@
     },
     "merge-audio": {
       "name": "Audio zusammenfügen",
-      "summary": "MP3- oder M4A-Dateien in der gewünschten Reihenfolge zu einer zusammenfügen.",
+      "summary": "MP3-, M4A- oder OPUS-Dateien in der gewünschten Reihenfolge zu einer zusammenfügen.",
       "action": "Audio zusammenfügen",
       "title": "MP3 und M4A Zusammenfügen Kostenlos, Ohne Upload | Fizzdoc",
-      "description": "MP3- oder M4A-Dateien in der gewünschten Reihenfolge zu einer Spur zusammenfügen, dann vor dem Download anhören. Ohne Neucodierung, ohne Upload. Kostenlos.",
+      "description": "MP3-, M4A-Dateien oder WhatsApp-Sprachnachrichten (OPUS) in Wunschreihenfolge zusammenfügen. Erst anhören. Ohne Neucodierung, ohne Upload. Kostenlos.",
       "h1": "Audiodateien zu einer zusammenfügen",
-      "lede": "Fügen Sie Ihre MP3- oder M4A-Dateien hinzu, bringen Sie sie in die gewünschte Reihenfolge und fügen Sie sie zu einer Spur zusammen. Hören Sie sich das Ergebnis vor dem Herunterladen an; nichts wird neu codiert oder hochgeladen.",
+      "lede": "Fügen Sie Ihre MP3-, M4A- oder OPUS-Dateien hinzu, bringen Sie sie in die gewünschte Reihenfolge und fügen Sie sie zu einer Spur zusammen. Hören Sie sich das Ergebnis vor dem Herunterladen an; nichts wird neu codiert oder hochgeladen.",
       "steps": [
         "Zwei oder mehr Dateien desselben Typs hinzufügen: alle MP3, alle M4A oder alle OPUS.",
         "Mit den Pfeilen ↑ und ↓ in die gewünschte Reihenfolge bringen.",

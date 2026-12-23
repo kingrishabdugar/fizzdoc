@@ -3222,10 +3222,10 @@
     },
     "split-audio": {
       "name": "Potong audio",
-      "summary": "Potong MP3 atau M4A, atau bagi menjadi beberapa bagian. Dengarkan sebelum menyimpan.",
+      "summary": "Potong file MP3, M4A, atau OPUS, atau bagi menjadi beberapa bagian. Dengarkan sebelum menyimpan.",
       "action": "Simpan Audio",
       "title": "Potong MP3 & Pisah Audio Gratis, Tanpa Upload | Fizzdoc",
-      "description": "Pangkas MP3 atau M4A, atau bagi menjadi beberapa bagian pada waktu yang tepat. Lihat gelombang suara, lalu simpan. Tanpa re-encoding, tanpa unggah. Gratis.",
+      "description": "Pangkas MP3, M4A, atau pesan suara WhatsApp (OPUS), atau bagi pada waktu yang tepat. Dengarkan, lalu simpan. Tanpa re-encoding, tanpa unggah. Gratis.",
       "h1": "Potong, pangkas, dan bagi audio di browser Anda",
       "lede": "Seret gagang pada gelombang suara atau ketik waktu yang tepat, dengarkan bagian yang dipilih, lalu simpan. Pemotongan dilakukan tanpa re-encoding, sehingga kualitas suara tetap sama persis.",
       "steps": [
@@ -3261,12 +3261,12 @@
     },
     "merge-audio": {
       "name": "Gabung audio",
-      "summary": "Gabungkan file MP3 atau M4A menjadi satu, sesuai urutan yang Anda pilih.",
+      "summary": "Gabungkan file MP3, M4A, atau OPUS menjadi satu, sesuai urutan yang Anda pilih.",
       "action": "Gabungkan Audio",
       "title": "Gabung MP3 & M4A Gratis — Satukan Audio | Fizzdoc",
-      "description": "Gabungkan file MP3 atau M4A menjadi satu trek sesuai urutan pilihan Anda, lalu dengarkan sebelum mengunduh. Tanpa re-encoding, tanpa unggah. Gratis.",
+      "description": "Gabungkan MP3, M4A, atau pesan suara WhatsApp (OPUS) menjadi satu trek sesuai urutan Anda. Dengarkan dulu. Tanpa re-encoding, tanpa unggah. Gratis.",
       "h1": "Gabungkan file audio menjadi satu",
-      "lede": "Tambahkan file MP3 atau M4A Anda, urutkan, lalu gabungkan menjadi satu trek. Dengarkan hasilnya sebelum mengunduh; tidak ada yang di-encode ulang atau diunggah.",
+      "lede": "Tambahkan file MP3, M4A, atau OPUS Anda, urutkan, lalu gabungkan menjadi satu trek. Dengarkan hasilnya sebelum mengunduh; tidak ada yang di-encode ulang atau diunggah.",
       "steps": [
         "Tambahkan dua atau lebih file dengan jenis yang sama: semua MP3, semua M4A, atau semua OPUS.",
         "Urutkan dengan tombol ↑ dan ↓.",

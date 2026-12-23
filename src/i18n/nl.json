@@ -3222,10 +3222,10 @@
     },
     "split-audio": {
       "name": "Audio knippen",
-      "summary": "Knip een MP3 of M4A bij, of splits het in delen. Luister voordat je opslaat.",
+      "summary": "Knip een MP3-, M4A- of OPUS-bestand bij, of splits het in delen. Luister voordat je opslaat.",
       "action": "Audio opslaan",
       "title": "MP3 Knippen & Splitsen Gratis — Geen Upload | Fizzdoc",
-      "description": "Snijd een MP3 of M4A bij, of splits het op exacte tijden in delen. Bekijk de golfvorm, luister elk deel, en sla op. Geen her-encoding, geen upload. Gratis.",
+      "description": "Snijd een MP3, M4A of WhatsApp-spraakbericht (OPUS) bij, of splits op exacte tijden. Luister en sla op. Geen her-encoding, geen upload. Gratis.",
       "h1": "Audio knippen, bijsnijden en splitsen in je browser",
       "lede": "Sleep de handvatten op de golfvorm of typ exacte tijden, luister naar wat je koos, en sla op. Knippen gebeurt zonder her-encoding, dus de geluidskwaliteit blijft precies hetzelfde.",
       "steps": [
@@ -3261,12 +3261,12 @@
     },
     "merge-audio": {
       "name": "Audio samenvoegen",
-      "summary": "Voeg MP3- of M4A-bestanden samen tot één, in de volgorde die je kiest.",
+      "summary": "Voeg MP3-, M4A- of OPUS-bestanden samen tot één, in de volgorde die je kiest.",
       "action": "Audio samenvoegen",
       "title": "MP3 & M4A Samenvoegen Gratis — Geen Upload | Fizzdoc",
-      "description": "Voeg MP3- of M4A-bestanden samen tot één track, in de volgorde die je kiest, en luister voordat je downloadt. Geen her-encoding, geen upload. Gratis.",
+      "description": "Voeg MP3, M4A of WhatsApp-spraakberichten (OPUS) samen tot één track, in jouw volgorde. Luister eerst. Geen her-encoding, geen upload. Gratis.",
       "h1": "Audiobestanden samenvoegen tot één",
-      "lede": "Voeg je MP3- of M4A-bestanden toe, zet ze in de juiste volgorde en voeg ze samen tot één track. Luister naar het resultaat voordat je downloadt; er wordt niets opnieuw gecodeerd of geüpload.",
+      "lede": "Voeg je MP3-, M4A- of OPUS-bestanden toe, zet ze in de juiste volgorde en voeg ze samen tot één track. Luister naar het resultaat voordat je downloadt; er wordt niets opnieuw gecodeerd of geüpload.",
       "steps": [
         "Voeg twee of meer bestanden van hetzelfde type toe: allemaal MP3, allemaal M4A of allemaal OPUS.",
         "Zet ze in de juiste volgorde met de ↑ en ↓ knoppen.",

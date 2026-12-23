@@ -3222,10 +3222,10 @@
     },
     "split-audio": {
       "name": "Ses kes",
-      "summary": "Bir MP3 veya M4A'yı kırpın ya da parçalara bölün. Kaydetmeden önce dinleyin.",
+      "summary": "Bir MP3, M4A veya OPUS dosyasını kırpın ya da parçalara bölün. Kaydetmeden önce dinleyin.",
       "action": "Sesi Kaydet",
       "title": "MP3 Kes ve Böl Ücretsiz — Online, Yüklemesiz | Fizzdoc",
-      "description": "Bir MP3 veya M4A'yı kırpın ya da tam zamanlarda parçalara bölün. Dalga formunu görün, dinleyin, sonra kaydedin. Yeniden kodlama yok, yükleme yok. Ücretsiz.",
+      "description": "MP3, M4A veya WhatsApp sesli mesajını (OPUS) kırpın ya da tam zamanlarda bölün. Dinleyip kaydedin. Yeniden kodlama yok, yükleme yok. Ücretsiz.",
       "h1": "Tarayıcınızda ses kesin, kırpın ve bölün",
       "lede": "Dalga formundaki tutamaçları sürükleyin ya da tam zamanlar yazın, seçtiğinizi dinleyin ve kaydedin. Kesimler yeniden kodlama yapılmadan gerçekleştirilir, bu yüzden ses kalitesi tıpatıp aynı kalır.",
       "steps": [
@@ -3261,12 +3261,12 @@
     },
     "merge-audio": {
       "name": "Ses birleştir",
-      "summary": "MP3 veya M4A dosyalarını seçtiğiniz sırayla tek dosyada birleştirin.",
+      "summary": "MP3, M4A veya OPUS dosyalarını seçtiğiniz sırayla tek dosyada birleştirin.",
       "action": "Sesi Birleştir",
       "title": "MP3 ve M4A Birleştir Ücretsiz — Ses Birleştir | Fizzdoc",
-      "description": "MP3 veya M4A dosyalarını seçtiğiniz sırayla tek bir parçada birleştirin, indirmeden önce dinleyin. Yeniden kodlama yok, yükleme yok, kayıt yok. Ücretsiz.",
+      "description": "MP3, M4A dosyalarını ya da WhatsApp sesli mesajlarını (OPUS) istediğiniz sırayla birleştirin. Önce dinleyin. Yeniden kodlama yok, yükleme yok. Ücretsiz.",
       "h1": "Ses dosyalarını tek dosyada birleştirin",
-      "lede": "MP3 veya M4A dosyalarınızı ekleyin, sıraya koyun ve tek bir parçada birleştirin. İndirmeden önce sonucu dinleyin; hiçbir şey yeniden kodlanmaz veya yüklenmez.",
+      "lede": "MP3, M4A veya OPUS dosyalarınızı ekleyin, sıraya koyun ve tek bir parçada birleştirin. İndirmeden önce sonucu dinleyin; hiçbir şey yeniden kodlanmaz veya yüklenmez.",
       "steps": [
         "Aynı türden iki veya daha fazla dosya ekleyin: hepsi MP3, hepsi M4A ya da hepsi OPUS.",
         "↑ ve ↓ düğmeleriyle sıraya koyun.",

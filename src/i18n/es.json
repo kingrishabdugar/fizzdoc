@@ -3222,10 +3222,10 @@
     },
     "split-audio": {
       "name": "Cortar audio",
-      "summary": "Recorta un MP3 o M4A, o córtalo en varias partes. Escúchalo antes de guardar.",
+      "summary": "Recorta un archivo MP3, M4A u OPUS, o córtalo en varias partes. Escúchalo antes de guardar.",
       "action": "Guardar audio",
       "title": "Cortar MP3 Gratis — Recortar Audio Online, Sin Subir | Fizzdoc",
-      "description": "Recorta un MP3 o M4A, o divídelo en partes en momentos exactos. Mira la forma de onda, escucha cada parte y guarda. Sin recodificar, sin subir. Gratis.",
+      "description": "Recorta un MP3, M4A o una nota de voz de WhatsApp (OPUS), o divídelo en momentos exactos. Escucha y guarda. Sin recodificar, sin subir. Gratis.",
       "h1": "Corta, recorta y divide audio en tu navegador",
       "lede": "Arrastra los tiradores sobre la forma de onda o escribe tiempos exactos, escucha lo que elegiste y guarda. Los cortes se hacen sin recodificar, así que la calidad del sonido se mantiene exactamente igual.",
       "steps": [
@@ -3261,12 +3261,12 @@
     },
     "merge-audio": {
       "name": "Unir audio",
-      "summary": "Une archivos MP3 o M4A en uno solo, en el orden que elijas.",
+      "summary": "Une archivos MP3, M4A u OPUS en uno solo, en el orden que elijas.",
       "action": "Unir audio",
       "title": "Unir MP3 y M4A Gratis — Juntar Audio Online, Sin Subir | Fizzdoc",
-      "description": "Une archivos MP3 o M4A en una sola pista en el orden que elijas, y escúchala antes de descargar. Sin recodificar, sin subir, sin registro. Gratis.",
+      "description": "Une archivos MP3 o M4A, o notas de voz de WhatsApp (OPUS), en una sola pista y en el orden que elijas. Escucha antes. Sin recodificar, sin subir. Gratis.",
       "h1": "Une archivos de audio en uno solo",
-      "lede": "Añade tus archivos MP3 o M4A, ponlos en orden y únelos en una sola pista. Escucha el resultado antes de descargarlo; nada se recodifica ni se sube.",
+      "lede": "Añade tus archivos MP3, M4A u OPUS, ponlos en orden y únelos en una sola pista. Escucha el resultado antes de descargarlo; nada se recodifica ni se sube.",
       "steps": [
         "Añade dos o más archivos del mismo tipo: todos MP3, todos M4A o todos OPUS.",
         "Ordénalos con las flechas ↑ y ↓.",

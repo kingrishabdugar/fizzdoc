@@ -3222,10 +3222,10 @@
     },
     "split-audio": {
       "name": "Tagliare audio",
-      "summary": "Ritaglia un MP3 o M4A, o dividilo in parti. Ascolta prima di salvare.",
+      "summary": "Ritaglia un file MP3, M4A o OPUS, o dividilo in parti. Ascolta prima di salvare.",
       "action": "Salva audio",
       "title": "Tagliare MP3 Gratis — Ritagliare Audio Senza Upload | Fizzdoc",
-      "description": "Ritaglia un MP3 o M4A, o dividilo in parti a tempi esatti. Guarda la forma d’onda, ascolta ogni parte, poi salva. Senza ricodifica, senza upload. Gratis.",
+      "description": "Ritaglia un MP3, M4A o un messaggio vocale WhatsApp (OPUS), o dividilo a tempi esatti. Ascolta, poi salva. Senza ricodifica, senza upload. Gratis.",
       "h1": "Taglia, ritaglia e dividi audio nel browser",
       "lede": "Trascina le maniglie sulla forma d’onda o digita tempi esatti, ascolta ciò che hai scelto e salva. I tagli vengono fatti senza ricodifica, quindi la qualità del suono resta esattamente la stessa.",
       "steps": [
@@ -3261,12 +3261,12 @@
     },
     "merge-audio": {
       "name": "Unire audio",
-      "summary": "Unisci file MP3 o M4A in uno solo, nell’ordine che preferisci.",
+      "summary": "Unisci file MP3, M4A o OPUS in uno solo, nell’ordine che preferisci.",
       "action": "Unisci audio",
       "title": "Unire MP3 e M4A Gratis — Audio Online, Senza Upload | Fizzdoc",
-      "description": "Unisci file MP3 o M4A in un’unica traccia nell’ordine scelto, poi ascolta prima di scaricare. Senza ricodifica, senza upload, senza registrazione. Gratis.",
+      "description": "Unisci file MP3 o M4A, o messaggi vocali WhatsApp (OPUS), in un’unica traccia nell’ordine scelto. Prima ascolta. Senza ricodifica né upload. Gratis.",
       "h1": "Unisci file audio in uno solo",
-      "lede": "Aggiungi i tuoi file MP3 o M4A, mettili in ordine e uniscili in un’unica traccia. Ascolta il risultato prima di scaricarlo; niente viene ricodificato o caricato.",
+      "lede": "Aggiungi i tuoi file MP3, M4A o OPUS, mettili in ordine e uniscili in un’unica traccia. Ascolta il risultato prima di scaricarlo; niente viene ricodificato o caricato.",
       "steps": [
         "Aggiungi due o più file dello stesso tipo: tutti MP3, tutti M4A o tutti OPUS.",
         "Mettili in ordine con le frecce ↑ e ↓.",
