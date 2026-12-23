@@ -82,11 +82,11 @@ jobs:
           sed -e "s/@VERSION@/$VERSION/" -e "s/@ARCH@/${{ matrix.deb }}/" packaging/linux/nfpm.yaml > cli/out/nfpm.yaml
           cp packaging/linux/fizzdoc-mcp cli/out/
           cd cli/out && nfpm pkg -f nfpm.yaml -p deb -t ../../dist/ && nfpm pkg -f nfpm.yaml -p rpm -t ../../dist/
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         with:
           name: release-${{ matrix.name }}
           path: dist/*
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         with:
           name: wheel-${{ matrix.name }}
           path: wheels/*.whl
