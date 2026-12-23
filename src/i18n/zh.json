@@ -510,6 +510,7 @@
     "qr.o.bitcoin": "比特币",
     "qr.o.ethereum": "以太坊",
     "qr.o.litecoin": "莱特币",
+    "qr.o.nano": "Nano (XNO)",
     "qr.templates": "模板",
     "qr.t.classic": "经典",
     "qr.t.rounded": "圆角",
