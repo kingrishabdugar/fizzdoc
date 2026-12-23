@@ -244,8 +244,11 @@ jobs:
       - uses: actions/checkout@v7
         if: env.TOKEN != ''
       # Opens the pull request to microsoft/winget-pkgs from the token owner's fork (new package or update).
+      # Their review can take weeks, so an open one is left to finish instead of adding another.
       - if: env.TOKEN != ''
         run: |
+          open=$(gh pr list -R microsoft/winget-pkgs --search "RishabDugar.Fizzdoc in:title" --json url --jq '.[].url')
+          if [ -n "$open" ]; then echo "::notice::winget skipped: already waiting for review: $open"; exit 0; fi
           gh release download "v$VERSION" -p SHA256SUMS
           bash packaging/fill.sh "$VERSION" SHA256SUMS pkg
           curl -sSL -o wingetcreate.exe https://aka.ms/wingetcreate/latest
