@@ -78,10 +78,10 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@modelcontextprotocol/client": "^2.5.0",
-    "@playwright/test": "1.66.0",
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@playwright/test": "1.66.1",
     "@types/node": "^22.20.8",
-    "typescript": "^7.0.2",
+    "typescript": "^7.1.2",
     "vite": "^8.4.4",
     "vitest": "^5.1.2"
   },
