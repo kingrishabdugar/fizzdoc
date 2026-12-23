@@ -398,6 +398,7 @@
     "error.AUDIO_DECODE": "Impossible de lire ce fichier comme un fichier audio. Essayez WAV, OPUS, OGG, WebM, FLAC, AAC, MP3 ou M4A.",
     "error.AUDIO_AAC_UNSUPPORTED": "Votre navigateur ne peut pas créer d’audio M4A (AAC). Chrome, Edge et Safari le peuvent ; essayez l’un d’eux.",
     "error.AUDIO_TOO_LONG": "Cet enregistrement dure plus de deux heures, c’est trop pour le convertir dans un onglet de navigateur. Découpez-le d’abord, puis convertissez les parties.",
+    "error.AUDIO_MP3_UNSUPPORTED": "Impossible de créer un MP3 dans ce navigateur. Choisissez plutôt M4A, ou essayez Chrome, Edge ou Safari.",
     "sum.file": "fichier",
     "sum.files": "fichiers",
     "au.trim": "Recadrer",
@@ -431,6 +432,7 @@
     "ws.fmtSrt": "Sous-titres (.srt)",
     "ws.fmtVtt": "Sous-titres web (.vtt)",
     "ws.fmtM4a": "M4A : léger, lisible partout",
+    "ws.fmtMp3": "MP3 : lisible sur tous les appareils",
     "ws.speechModel": "La première fois, votre navigateur télécharge une seule fois le modèle vocal ({mb} Mo) et le conserve. Ensuite, il démarre en quelques secondes, même hors ligne.",
     "ws.speechEnglish": "Fonctionne mieux avec de l’anglais parlé clairement. Les autres langues et la parole mélangée, comme l’hindi avec l’anglais, sont souvent mal transcrites : relisez le texte avant de l’utiliser.",
     "ws.chooseMedia": "Choisissez un fichier audio ou vidéo",
@@ -3242,15 +3244,15 @@
     },
     "convert-audio": {
       "name": "Convertir un audio",
-      "summary": "Transformez un WAV, OPUS, OGG, WebM ou FLAC en un petit M4A lisible partout.",
+      "summary": "Transformez un WAV, OPUS, OGG, WebM ou FLAC en M4A ou MP3.",
       "action": "Convertir l’audio",
-      "title": "Convertir en M4A Gratuit : WAV, OPUS, OGG, Sans Envoi | Fizzdoc",
-      "description": "Convertissez WAV, notes vocales OPUS de WhatsApp, OGG, WebM ou FLAC en M4A. Écoutez avant. Sans envoi. Gratuit.",
-      "h1": "Convertissez un audio en M4A dans votre navigateur",
-      "lede": "Transformez un enregistrement WAV, une note vocale WhatsApp ou un fichier FLAC en un petit M4A lisible partout. La conversion se fait sur votre appareil, rien n’est envoyé.",
+      "title": "Convertir en MP3 ou M4A Gratuit : WAV, OPUS, Sans Envoi | Fizzdoc",
+      "description": "Convertissez WAV, notes vocales OPUS de WhatsApp, OGG, WebM ou FLAC en M4A ou MP3. Écoutez avant. Sans envoi. Gratuit.",
+      "h1": "Convertissez un audio en M4A ou MP3 dans votre navigateur",
+      "lede": "Transformez un enregistrement WAV, une note vocale WhatsApp ou un fichier FLAC en M4A ou MP3. La conversion se fait sur votre appareil, rien n’est envoyé.",
       "steps": [
         "Ajoutez un fichier audio : WAV, OPUS, OGG, WebM, FLAC, AAC, MP3 ou M4A.",
-        "Choisissez une qualité. 192 kbps donne un son clair pour la voix et la musique.",
+        "Choisissez M4A ou MP3, puis une qualité. 192 kbps donne un son clair pour la voix et la musique.",
         "Cliquez sur « Convertir l’audio », écoutez le résultat et téléchargez-le."
       ],
       "faq": [
@@ -3260,11 +3262,11 @@
         ],
         [
           "Pourquoi le message dit-il que mon navigateur ne peut pas créer de M4A ?",
-          "Créer un M4A demande un encodeur AAC dans le navigateur. Chrome, Edge et Safari en ont un, certains autres navigateurs non. Ouvrez cette page dans l’un d’eux et le même fichier sera converti."
+          "Créer un M4A demande un encodeur AAC dans le navigateur. Chrome, Edge et Safari en ont un, certains autres navigateurs non. Le MP3 fonctionne dans les deux cas : choisissez alors MP3."
         ],
         [
           "La conversion fait-elle perdre en qualité ?",
-          "Le M4A est un format compressé : un fichier WAV ou FLAC perd donc un peu de détail que la plupart des oreilles n’entendent pas à 192 kbps. Reconvertir un MP3 ou un OPUS ne peut pas rendre de la qualité."
+          "Le M4A et le MP3 sont des formats compressés : un fichier WAV ou FLAC perd donc un peu de détail que la plupart des oreilles n’entendent pas à 192 kbps. Reconvertir un MP3 ou un OPUS ne peut pas rendre de la qualité."
         ],
         [
           "Est-ce que Fizzdoc est gratuit ?",
@@ -3272,9 +3274,9 @@
         ]
       ],
       "keywords": [
-        "convertir un audio whatsapp en m4a",
+        "convertir un audio whatsapp en mp3",
         "convertir wav en m4a gratuit",
-        "opus en m4a sans envoi",
+        "opus en mp3 sans envoi",
         "convertisseur ogg en m4a",
         "flac en m4a dans le navigateur"
       ]

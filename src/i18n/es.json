@@ -398,6 +398,7 @@
     "error.AUDIO_DECODE": "No se pudo leer este archivo como audio. Prueba con WAV, OPUS, OGG, WebM, FLAC, AAC, MP3 o M4A.",
     "error.AUDIO_AAC_UNSUPPORTED": "Tu navegador no puede crear audio M4A (AAC). Chrome, Edge y Safari sí pueden; prueba con uno de ellos.",
     "error.AUDIO_TOO_LONG": "Esa grabación dura más de dos horas, demasiado para convertirla en una pestaña del navegador. Divídela primero y luego convierte las partes.",
+    "error.AUDIO_MP3_UNSUPPORTED": "No se pudo crear el MP3 en este navegador. Elige M4A o prueba con Chrome, Edge o Safari.",
     "sum.file": "archivo",
     "sum.files": "archivos",
     "au.trim": "Recortar",
@@ -431,6 +432,7 @@
     "ws.fmtSrt": "Subtítulos (.srt)",
     "ws.fmtVtt": "Subtítulos web (.vtt)",
     "ws.fmtM4a": "M4A: pequeño, se reproduce en todas partes",
+    "ws.fmtMp3": "MP3: se reproduce en cualquier aparato",
     "ws.speechModel": "La primera vez, tu navegador descarga el modelo de voz ({mb} MB) una sola vez y lo conserva. Después arranca en segundos, incluso sin conexión.",
     "ws.speechEnglish": "Funciona mejor con inglés hablado con claridad. Otros idiomas y el habla mezclada, como hindi con inglés, suelen salir mal, así que revisa el texto antes de usarlo.",
     "ws.chooseMedia": "Elige un archivo de audio o vídeo",
@@ -3242,15 +3244,15 @@
     },
     "convert-audio": {
       "name": "Convertir audio",
-      "summary": "Convierte WAV, OPUS, OGG, WebM o FLAC en un M4A pequeño que se reproduce en todas partes.",
+      "summary": "Convierte WAV, OPUS, OGG, WebM o FLAC a M4A o MP3.",
       "action": "Convertir audio",
-      "title": "Convertir Audio a M4A Gratis: WAV, OPUS, OGG, Sin Subir | Fizzdoc",
-      "description": "Convierte WAV, notas de voz OPUS de WhatsApp, OGG, WebM o FLAC a M4A. Escucha antes. Sin subir. Gratis.",
-      "h1": "Convierte audio a M4A en tu navegador",
-      "lede": "Convierte una grabación WAV, una nota de voz de WhatsApp o un archivo FLAC en un M4A pequeño que se reproduce en todas partes. La grabación se convierte en tu dispositivo y nunca se sube.",
+      "title": "Convertir Audio a MP3 o M4A Gratis: WAV, OPUS, Sin Subir | Fizzdoc",
+      "description": "Convierte WAV, notas de voz OPUS de WhatsApp, OGG, WebM o FLAC a M4A o MP3. Escucha antes. Sin subir. Gratis.",
+      "h1": "Convierte audio a M4A o MP3 en tu navegador",
+      "lede": "Convierte una grabación WAV, una nota de voz de WhatsApp o un archivo FLAC en M4A o MP3. La grabación se convierte en tu dispositivo y nunca se sube.",
       "steps": [
         "Añade un archivo de audio: WAV, OPUS, OGG, WebM, FLAC, AAC, MP3 o M4A.",
-        "Elige la calidad. 192 kbps suena claro para voz y música.",
+        "Elige M4A o MP3 y la calidad. 192 kbps suena claro para voz y música.",
         "Haz clic en «Convertir audio», escucha el resultado y descárgalo."
       ],
       "faq": [
@@ -3260,11 +3262,11 @@
         ],
         [
           "¿Por qué dice que mi navegador no puede crear M4A?",
-          "Para crear M4A, el navegador necesita un codificador AAC. Chrome, Edge y Safari lo tienen; algunos otros navegadores no. Abre esta página en uno de ellos y el mismo archivo se convertirá."
+          "Para crear M4A, el navegador necesita un codificador AAC. Chrome, Edge y Safari lo tienen; algunos otros navegadores no. MP3 funciona en ambos casos, así que elige MP3 allí."
         ],
         [
           "¿La conversión baja la calidad del sonido?",
-          "M4A es un formato comprimido, así que un archivo WAV o FLAC pierde un poco de detalle que la mayoría de los oídos no percibe a 192 kbps. Volver a convertir un MP3 u OPUS no puede recuperar calidad."
+          "M4A y MP3 son formatos comprimidos, así que un archivo WAV o FLAC pierde un poco de detalle que la mayoría de los oídos no percibe a 192 kbps. Volver a convertir un MP3 u OPUS no puede recuperar calidad."
         ],
         [
           "¿Es gratis Fizzdoc?",
@@ -3272,9 +3274,9 @@
         ]
       ],
       "keywords": [
-        "convertir audio de whatsapp a m4a",
+        "convertir audio de whatsapp a mp3",
         "convertir wav a m4a gratis",
-        "opus a m4a sin subir archivos",
+        "opus a mp3 sin subir archivos",
         "convertidor de ogg a m4a",
         "flac a m4a en el navegador"
       ]

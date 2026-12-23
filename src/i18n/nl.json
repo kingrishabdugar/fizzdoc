@@ -398,6 +398,7 @@
     "error.AUDIO_DECODE": "Dit bestand kon niet als audio worden gelezen. Probeer WAV, OPUS, OGG, WebM, FLAC, AAC, MP3 of M4A.",
     "error.AUDIO_AAC_UNSUPPORTED": "Je browser kan geen M4A-audio (AAC) maken. Chrome, Edge en Safari kunnen dat wel; probeer een van die.",
     "error.AUDIO_TOO_LONG": "Die opname duurt langer dan twee uur, dat is te veel om in een browsertabblad om te zetten. Splits hem eerst en zet dan de delen om.",
+    "error.AUDIO_MP3_UNSUPPORTED": "MP3 kon niet worden gemaakt in deze browser. Kies in plaats daarvan M4A, of probeer Chrome, Edge of Safari.",
     "sum.file": "bestand",
     "sum.files": "bestanden",
     "au.trim": "Bijsnijden",
@@ -431,6 +432,7 @@
     "ws.fmtSrt": "Ondertitels (.srt)",
     "ws.fmtVtt": "Webondertitels (.vtt)",
     "ws.fmtM4a": "M4A — klein, speelt overal af",
+    "ws.fmtMp3": "MP3 — speelt op alles af",
     "ws.speechModel": "De eerste keer downloadt je browser eenmalig het spraakmodel ({mb} MB) en bewaart dat. Daarna start het binnen een paar seconden, ook offline.",
     "ws.speechEnglish": "Werkt het best met duidelijk gesproken Engels. Andere talen en gemengde spraak, zoals Hindi met Engels, gaan vaak mis, dus controleer de tekst voordat je hem gebruikt.",
     "ws.chooseMedia": "Kies een audio- of videobestand",
@@ -3242,15 +3244,15 @@
     },
     "convert-audio": {
       "name": "Audio Converteren",
-      "summary": "Maak van WAV, OPUS, OGG, WebM of FLAC een kleine M4A die overal afspeelt.",
+      "summary": "Maak van WAV, OPUS, OGG, WebM of FLAC een M4A of MP3.",
       "action": "Audio converteren",
-      "title": "Audio naar M4A Omzetten Gratis — WAV, OPUS, Geen Upload | Fizzdoc",
-      "description": "Zet WAV, WhatsApp-spraakberichten (OPUS), OGG, WebM of FLAC om naar M4A. Eerst beluisteren. Geen upload. Gratis.",
-      "h1": "Zet audio om naar M4A in je browser",
-      "lede": "Maak van een WAV-opname, een WhatsApp-spraakbericht of een FLAC-bestand een kleine M4A die overal afspeelt. Je opname wordt op je apparaat omgezet en nooit geüpload.",
+      "title": "Audio naar MP3 of M4A Omzetten Gratis — Geen Upload | Fizzdoc",
+      "description": "Zet WAV, WhatsApp-spraakberichten (OPUS), OGG, WebM of FLAC om naar M4A of MP3. Eerst beluisteren. Geen upload. Gratis.",
+      "h1": "Zet audio om naar M4A of MP3 in je browser",
+      "lede": "Maak van een WAV-opname, een WhatsApp-spraakbericht of een FLAC-bestand een M4A of MP3. Je opname wordt op je apparaat omgezet en nooit geüpload.",
       "steps": [
         "Voeg één audiobestand toe: WAV, OPUS, OGG, WebM, FLAC, AAC, MP3 of M4A.",
-        "Kies een kwaliteit. 192 kbps klinkt helder voor spraak en muziek.",
+        "Kies M4A of MP3 en een kwaliteit. 192 kbps klinkt helder voor spraak en muziek.",
         "Klik op “Audio converteren”, beluister het resultaat en download het."
       ],
       "faq": [
@@ -3260,11 +3262,11 @@
         ],
         [
           "Waarom staat er dat mijn browser geen M4A kan maken?",
-          "Om M4A te maken heeft de browser een AAC-encoder nodig. Chrome, Edge en Safari hebben die, sommige andere browsers niet. Open deze pagina in een van die browsers en hetzelfde bestand wordt omgezet."
+          "Om M4A te maken heeft de browser een AAC-encoder nodig. Chrome, Edge en Safari hebben die, sommige andere browsers niet. MP3 werkt in beide gevallen, dus kies daar MP3."
         ],
         [
           "Gaat de geluidskwaliteit achteruit door het omzetten?",
-          "M4A is een gecomprimeerd formaat, dus een WAV- of FLAC-bestand verliest wat detail dat de meeste oren bij 192 kbps niet horen. Een MP3 of OPUS opnieuw omzetten kan geen kwaliteit terughalen."
+          "M4A en MP3 zijn gecomprimeerde formaten, dus een WAV- of FLAC-bestand verliest wat detail dat de meeste oren bij 192 kbps niet horen. Een MP3 of OPUS opnieuw omzetten kan geen kwaliteit terughalen."
         ],
         [
           "Is Fizzdoc gratis?",
@@ -3272,9 +3274,9 @@
         ]
       ],
       "keywords": [
-        "whatsapp audio omzetten naar m4a",
+        "whatsapp audio omzetten naar mp3",
         "wav naar m4a gratis",
-        "opus naar m4a zonder upload",
+        "opus naar mp3 zonder upload",
         "ogg naar m4a converter",
         "flac naar m4a in de browser"
       ]
