@@ -144,6 +144,18 @@
     "ws.wmText": "Nội dung watermark",
     "ws.wmDefault": "CONFIDENTIAL",
     "ws.opacity": "Độ mờ",
+    "ws.color": "Màu",
+    "ws.size": "Kích thước",
+    "ws.wmDiagonal": "Chéo",
+    "ws.wmCenter": "Giữa",
+    "ws.wmTop": "Trên",
+    "ws.wmBottom": "Dưới",
+    "ws.wmGrey": "Xám",
+    "ws.wmRed": "Đỏ",
+    "ws.wmBlue": "Xanh dương",
+    "ws.wmAuto": "Tự động",
+    "ws.wmSmall": "Nhỏ",
+    "ws.wmLarge": "Lớn",
     "pw.title": "Tệp PDF này được bảo vệ bằng mật khẩu",
     "pw.titleFile": "“{file}” được bảo vệ bằng mật khẩu",
     "pw.hint": "Nhập mật khẩu của tệp. Mật khẩu chỉ ở lại trên thiết bị này.",
@@ -383,6 +395,9 @@
     "error.AUDIO_MIXED": "Chỉ ghép các tệp cùng một định dạng trong một lần: tất cả MP3 hoặc tất cả M4A.",
     "error.AUDIO_MISMATCH": "Các tệp này dùng thông số âm thanh khác nhau (ví dụ 44,1 kHz và 48 kHz), nên chưa thể ghép mà không mã hóa lại.",
     "error.AUDIO_EMPTY": "Hãy giữ lại ít nhất một đoạn có chứa âm thanh.",
+    "error.AUDIO_DECODE": "Không đọc được tệp này dưới dạng âm thanh. Hãy thử WAV, OPUS, OGG, WebM, FLAC, AAC, MP3 hoặc M4A.",
+    "error.AUDIO_AAC_UNSUPPORTED": "Trình duyệt của bạn không tạo được âm thanh M4A (AAC). Chrome, Edge và Safari làm được; hãy thử một trong số đó.",
+    "error.AUDIO_TOO_LONG": "Bản ghi này dài hơn hai giờ, quá lớn để chuyển đổi trong một tab trình duyệt. Hãy tách ra trước rồi chuyển đổi từng phần.",
     "sum.file": "tệp",
     "sum.files": "tệp",
     "au.trim": "Cắt gọn",
@@ -415,6 +430,7 @@
     "ws.fmtTxt": "Văn bản (.txt)",
     "ws.fmtSrt": "Phụ đề (.srt)",
     "ws.fmtVtt": "Phụ đề web (.vtt)",
+    "ws.fmtM4a": "M4A — nhẹ, phát được mọi nơi",
     "ws.speechModel": "Lần đầu, trình duyệt sẽ tải mô hình giọng nói ({mb} MB) một lần rồi lưu lại. Sau đó nó khởi động trong vài giây, kể cả khi ngoại tuyến.",
     "ws.speechEnglish": "Hoạt động tốt nhất với tiếng Anh nói rõ ràng. Các ngôn ngữ khác và lời nói pha trộn, như tiếng Hindi lẫn tiếng Anh, thường bị sai, nên hãy kiểm tra văn bản trước khi dùng.",
     "ws.chooseMedia": "Chọn một tệp âm thanh hoặc video",
@@ -3225,17 +3241,42 @@
       ]
     },
     "convert-audio": {
-      "name": "Convert Audio",
-      "summary": "Turn WAV, OPUS, OGG, WebM or FLAC into a small M4A that plays everywhere.",
-      "action": "Convert audio",
-      "title": "Convert Audio to M4A Free — WAV, OPUS, OGG, No Upload | Fizzdoc",
-      "description": "Convert WAV, WhatsApp OPUS voice notes, OGG, WebM or FLAC to M4A. Listen first. No upload. Free.",
+      "name": "Chuyển đổi âm thanh",
+      "summary": "Chuyển WAV, OPUS, OGG, WebM hoặc FLAC thành tệp M4A nhẹ, phát được mọi nơi.",
+      "action": "Chuyển đổi âm thanh",
+      "title": "Chuyển Âm Thanh Sang M4A Miễn Phí — WAV, OPUS, OGG | Fizzdoc",
+      "description": "Chuyển WAV, tin nhắn thoại OPUS của WhatsApp, OGG, WebM hoặc FLAC sang M4A. Nghe thử. Không tải lên. Miễn phí.",
+      "h1": "Chuyển âm thanh sang M4A ngay trong trình duyệt",
+      "lede": "Biến bản ghi WAV, tin nhắn thoại WhatsApp hoặc tệp FLAC thành tệp M4A nhẹ, phát được mọi nơi. Bản ghi được chuyển đổi trên thiết bị của bạn, không bao giờ tải lên.",
+      "steps": [
+        "Thêm một tệp âm thanh: WAV, OPUS, OGG, WebM, FLAC, AAC, MP3 hoặc M4A.",
+        "Chọn chất lượng. 192 kbps nghe rõ với giọng nói và nhạc.",
+        "Bấm “Chuyển đổi âm thanh”, nghe thử kết quả rồi tải về."
+      ],
+      "faq": [
+        [
+          "Tệp của tôi có được tải lên đâu không?",
+          "Không. Fizzdoc xử lý mọi thứ ngay trong tab trình duyệt của bạn, sử dụng các engine mã nguồn mở được biên dịch sang WebAssembly và JavaScript. Tệp của bạn được đọc từ thiết bị, xử lý cục bộ, rồi kết quả được lưu thẳng trở lại thiết bị. Bạn có thể tự kiểm chứng: mở công cụ dành cho nhà phát triển của trình duyệt, vào tab Network và thực hiện một thao tác — sẽ không có yêu cầu nào mang theo tệp của bạn."
+        ],
+        [
+          "Vì sao báo rằng trình duyệt của tôi không tạo được M4A?",
+          "Để tạo M4A, trình duyệt cần có bộ mã hóa AAC. Chrome, Edge và Safari có; một số trình duyệt khác thì không. Mở trang này bằng một trong số đó và chính tệp ấy sẽ chuyển đổi được."
+        ],
+        [
+          "Chuyển đổi có làm giảm chất lượng âm thanh không?",
+          "M4A là định dạng nén, nên tệp WAV hoặc FLAC mất đi một chút chi tiết mà hầu hết mọi người không nghe ra ở 192 kbps. Chuyển lại tệp MP3 hoặc OPUS không thể lấy lại chất lượng."
+        ],
+        [
+          "Fizzdoc có miễn phí không?",
+          "Có, và sẽ luôn miễn phí: không cần đăng ký, không watermark, không giới hạn hằng ngày và không có gói trả phí. Fizzdoc là mã nguồn mở theo giấy phép Apache-2.0, nên ai cũng có thể tự chạy một bản sao của riêng mình."
+        ]
+      ],
       "keywords": [
-        "convert whatsapp audio to m4a",
-        "wav to m4a free",
-        "opus to m4a no upload",
-        "ogg to m4a converter",
-        "flac to m4a browser"
+        "chuyển file ghi âm whatsapp sang m4a",
+        "chuyển wav sang m4a miễn phí",
+        "đổi opus sang m4a không tải lên",
+        "công cụ chuyển ogg sang m4a",
+        "chuyển flac sang m4a trên trình duyệt"
       ]
     },
     "audio-to-text": {
