@@ -1722,6 +1722,37 @@
       "description": "Mở và đọc miễn phí tệp PDF, Word, Excel, CSV, ảnh, văn bản hoặc Markdown ngay trong trình duyệt. Không tải lên, không đăng ký, không cần cài ứng dụng.",
       "h1": "Mở mọi tệp ngay trong trình duyệt",
       "lede": "Chọn một tệp và nó mở ngay trên trang: PDF, Word, Excel, CSV, ảnh, văn bản và Markdown. Không cần cài gì, và tệp không bao giờ rời khỏi thiết bị của bạn.",
+      "steps": [
+        "Chọn một tệp, hoặc thả tệp vào trang.",
+        "Đọc ngay tại đó. PDF dài và trang tính lớn được tải dần khi bạn cuộn.",
+        "Chọn tệp khác để mở thay thế."
+      ],
+      "faq": [
+        [
+          "Tệp của tôi có được tải lên đâu không?",
+          "Không. Fizzdoc xử lý mọi thứ ngay trong tab trình duyệt của bạn, sử dụng các engine mã nguồn mở được biên dịch sang WebAssembly và JavaScript. Tệp của bạn được đọc từ thiết bị, xử lý cục bộ, rồi kết quả được lưu thẳng trở lại thiết bị. Bạn có thể tự kiểm chứng: mở công cụ dành cho nhà phát triển của trình duyệt, vào tab Network và thực hiện một thao tác — sẽ không có yêu cầu nào mang theo tệp của bạn."
+        ],
+        [
+          "Tôi mở được những tệp nào?",
+          "PDF, Word (.docx), Excel (.xlsx), CSV, ảnh (JPG, PNG, WebP, GIF, SVG và nhiều loại khác), văn bản thuần, JSON và Markdown. PowerPoint sẽ có tiếp theo."
+        ],
+        [
+          "Tệp Word có hiển thị giống hệt trong Word không?",
+          "Gần giống, nhưng không hoàn toàn. Văn bản, tiêu đề, danh sách, bảng và hình ảnh được hiển thị; ngắt trang và một số chi tiết bố cục có thể khác. Để giữ đúng giao diện, hãy lưu tài liệu thành PDF trong Word trước."
+        ],
+        [
+          "Mở tệp người khác gửi có an toàn không?",
+          "Tệp chỉ được hiển thị. Không có gì bên trong chạy được: tài liệu hiển thị trong một khung khóa đã tắt script, và trang không thể gửi bất cứ gì đi đâu."
+        ],
+        [
+          "Tôi có thể chỉnh sửa tệp không?",
+          "Trang này chỉ hiển thị tệp. Để thay đổi PDF hãy dùng Chỉnh sửa PDF, còn ảnh hãy dùng Chỉnh sửa ảnh."
+        ],
+        [
+          "Fizzdoc có miễn phí không?",
+          "Có, và sẽ luôn miễn phí: không cần đăng ký, không watermark, không giới hạn hằng ngày và không có gói trả phí. Fizzdoc là mã nguồn mở theo giấy phép Apache-2.0, nên ai cũng có thể tự chạy một bản sao của riêng mình."
+        ]
+      ],
       "keywords": [
         "trình xem tệp online",
         "mở pdf online",
@@ -1840,14 +1871,38 @@
       ]
     },
     "excel-to-pdf": {
-      "title": "Excel to PDF Free — XLSX to PDF, No Upload | Fizzdoc",
-      "description": "Convert every sheet in an Excel workbook to a printable PDF in your browser. Each sheet gets its own page; nothing is uploaded. Free.",
+      "name": "Excel sang PDF",
+      "summary": "In mọi trang tính của sổ làm việc Excel ra PDF.",
+      "action": "Chuyển sang PDF",
+      "title": "Chuyển Excel sang PDF Miễn Phí — XLSX, Không Tải Lên | Fizzdoc",
+      "description": "Chuyển mọi trang tính trong sổ làm việc Excel thành PDF in được ngay trong trình duyệt. Mỗi trang tính một trang riêng; không tải gì lên. Miễn phí.",
+      "h1": "Chuyển Excel sang PDF",
+      "lede": "In mọi trang tính trong sổ làm việc .xlsx ra PDF. Mỗi trang tính có tiêu đề riêng và bắt đầu ở trang mới; bảng tính vẫn nằm trên thiết bị của bạn.",
+      "steps": [
+        "Thêm một sổ làm việc .xlsx.",
+        "Bấm “Chuyển sang PDF”.",
+        "Chọn “Lưu dưới dạng PDF” trong cửa sổ mở ra và bấm Lưu."
+      ],
+      "faq": [
+        [
+          "Tệp của tôi có được tải lên đâu không?",
+          "Không. Fizzdoc xử lý mọi thứ ngay trong tab trình duyệt của bạn, sử dụng các engine mã nguồn mở được biên dịch sang WebAssembly và JavaScript. Tệp của bạn được đọc từ thiết bị, xử lý cục bộ, rồi kết quả được lưu thẳng trở lại thiết bị. Bạn có thể tự kiểm chứng: mở công cụ dành cho nhà phát triển của trình duyệt, vào tab Network và thực hiện một thao tác — sẽ không có yêu cầu nào mang theo tệp của bạn."
+        ],
+        [
+          "Tại sao cửa sổ in lại mở ra?",
+          "Trình duyệt của bạn có sẵn bộ tạo PDF xử lý hoàn hảo mọi ngôn ngữ và phông chữ. Fizzdoc chuẩn bị tài liệu rồi giao cho bộ tạo đó: chọn “Lưu dưới dạng PDF” làm đích và bấm Lưu. Không có gì được in ra hay gửi đi đâu."
+        ],
+        [
+          "Fizzdoc có miễn phí không?",
+          "Có, và sẽ luôn miễn phí: không cần đăng ký, không watermark, không giới hạn hằng ngày và không có gói trả phí. Fizzdoc là mã nguồn mở theo giấy phép Apache-2.0, nên ai cũng có thể tự chạy một bản sao của riêng mình."
+        ]
+      ],
       "keywords": [
-        "convert XLSX to PDF",
-        "print Excel workbook to PDF",
-        "save Excel sheets as PDF",
-        "Google Sheets to PDF",
-        "Excel PDF converter free"
+        "chuyển XLSX sang PDF",
+        "in sổ làm việc Excel ra PDF",
+        "lưu trang tính Excel thành PDF",
+        "Google Sheets sang PDF",
+        "chuyển Excel sang PDF miễn phí"
       ]
     },
     "excel-to-csv": {
@@ -2436,7 +2491,7 @@
         "tách nền ảnh miễn phí",
         "đổi nền ảnh sang màu trắng",
         "xóa nền không cần tải ảnh lên",
-        "remove bg"
+        "xóa bg ảnh"
       ]
     },
     "png-to-jpg": {
@@ -3629,7 +3684,7 @@
         "đổi nền video",
         "xóa phông video không cần phông xanh",
         "tách nền video online",
-        "remove video background"
+        "xóa nền video"
       ]
     },
     "remove-gif-background": {
@@ -3668,7 +3723,7 @@
         "tạo gif trong suốt",
         "xóa nền gif động miễn phí",
         "đổi nền gif",
-        "remove gif background"
+        "xóa nền gif"
       ]
     },
     "make-background-white": {
@@ -4153,264 +4208,486 @@
       ]
     },
     "passport-photo-maker": {
-      "name": "Passport & ID Photo Maker",
-      "summary": "Make 35×45 mm or 2×2 in passport photos with white background and print sheet.",
-      "action": "Download photo",
-      "title": "Free Passport Size Photo Maker — 35x45, 2x2, No Upload | Fizzdoc",
-      "description": "Make a free passport, visa or ID photo in your browser: 35x45 mm India/UK/Schengen, 2x2 in US/OCI, white background, 300 DPI print sheet and KB cap. No upload.",
-      "h1": "Make a passport or ID photo without uploading it",
-      "lede": "Crop to exact passport and visa sizes, switch to a plain white or light-blue background on your device, and export a 300 DPI photo or 4×6 / A4 print sheet.",
+      "name": "Tạo ảnh hộ chiếu & ảnh thẻ",
+      "summary": "Tạo ảnh hộ chiếu 35×45 mm hoặc 2×2 in với nền trắng và tờ in.",
+      "action": "Tải ảnh xuống",
+      "title": "Làm Ảnh Hộ Chiếu Miễn Phí — 35x45, 2x2, Không Tải Lên | Fizzdoc",
+      "description": "Làm ảnh hộ chiếu, visa, ảnh thẻ miễn phí trong trình duyệt: 35x45 mm India/UK/Schengen, 2x2 in US/OCI, nền trắng, tờ in 300 DPI, giới hạn KB. Không tải lên.",
+      "h1": "Làm ảnh hộ chiếu hoặc ảnh thẻ mà không cần tải lên",
+      "lede": "Cắt đúng kích thước hộ chiếu và visa, đổi sang nền trắng trơn hoặc xanh nhạt ngay trên thiết bị, rồi xuất ảnh 300 DPI hoặc tờ in 4×6 / A4.",
       "steps": [
-        "Choose a clear front-facing photo from your phone or computer.",
-        "Pick your country preset, align your head inside the guide, and optionally remove the background to white.",
-        "Choose a single photo (with an optional 20–100 KB limit) or a 4×6 / A4 print sheet, then click “Download photo”."
+        "Chọn một ảnh rõ, nhìn thẳng, từ điện thoại hoặc máy tính.",
+        "Chọn mẫu theo quốc gia, canh đầu vào trong khung hướng dẫn, và nếu muốn thì xóa nền thành màu trắng.",
+        "Chọn một ảnh (có thể giới hạn 20–100 KB) hoặc tờ in 4×6 / A4, rồi nhấp “Tải ảnh xuống”."
       ],
       "faq": [
         [
-          "Are my files uploaded to a server?",
-          "No. Everything runs locally in your browser."
+          "Tệp của tôi có được tải lên đâu không?",
+          "Không. Fizzdoc xử lý mọi thứ ngay trong tab trình duyệt của bạn, sử dụng các engine mã nguồn mở được biên dịch sang WebAssembly và JavaScript. Tệp của bạn được đọc từ thiết bị, xử lý cục bộ, rồi kết quả được lưu thẳng trở lại thiết bị. Bạn có thể tự kiểm chứng: mở công cụ dành cho nhà phát triển của trình duyệt, vào tab Network và thực hiện một thao tác — sẽ không có yêu cầu nào mang theo tệp của bạn."
         ],
         [
-          "Which passport and visa sizes are included?",
-          "India Passport (35 × 45 mm), US Passport & Visa (2 × 2 in), UK & Schengen Visa (35 × 45 mm), India OCI (2 × 2 in) and India PAN / form photos (25 × 35 mm), all exported at 300 DPI."
+          "Có những kích thước hộ chiếu và visa nào?",
+          "Hộ chiếu Ấn Độ (35 × 45 mm), hộ chiếu & visa Mỹ (2 × 2 in), visa Anh & Schengen (35 × 45 mm), OCI Ấn Độ (2 × 2 in) và ảnh PAN / biểu mẫu Ấn Độ (25 × 35 mm), tất cả xuất ở 300 DPI."
         ],
         [
-          "Can I print multiple copies on one sheet?",
-          "Yes. Switch Output layout to a 4 × 6 inch or A4 sheet to tile multiple copies at 300 DPI with light cutting lines."
+          "Tôi có thể in nhiều bản trên một tờ không?",
+          "Được. Đổi Bố cục sang tờ 4 × 6 inch hoặc A4 để xếp nhiều bản ở 300 DPI kèm đường cắt mờ."
         ],
         [
-          "Can I keep the JPG under 20 KB or 50 KB for online forms?",
-          "Yes. Pick Under 20 KB, Under 50 KB or Under 100 KB on a single photo to fit strict government form upload limits."
+          "Tôi có thể giữ JPG dưới 20 KB hoặc 50 KB cho biểu mẫu trực tuyến không?",
+          "Được. Chọn Dưới 20 KB, Dưới 50 KB hoặc Dưới 100 KB cho một ảnh để vừa giới hạn tải lên nghiêm ngặt của biểu mẫu nhà nước."
         ],
         [
-          "Is Fizzdoc really free?",
-          "Yes, completely free with no watermark and no sign-up."
+          "Fizzdoc có miễn phí không?",
+          "Có, và sẽ luôn miễn phí: không cần đăng ký, không watermark, không giới hạn hằng ngày và không có gói trả phí. Fizzdoc là mã nguồn mở theo giấy phép Apache-2.0, nên ai cũng có thể tự chạy một bản sao của riêng mình."
         ]
       ],
       "keywords": [
-        "passport size photo online free",
-        "35x45 photo maker",
-        "passport photo white background",
-        "indian passport photo maker",
-        "2x2 visa photo maker free"
+        "làm ảnh hộ chiếu online miễn phí",
+        "tạo ảnh 35x45",
+        "ảnh hộ chiếu nền trắng",
+        "tạo ảnh hộ chiếu ấn độ",
+        "tạo ảnh visa 2x2 miễn phí"
       ]
     },
     "exif-viewer-remover": {
-      "name": "EXIF Viewer & Remover",
-      "summary": "Inspect camera, date and GPS location tags, then strip all metadata.",
-      "action": "Remove metadata",
-      "title": "Free EXIF Viewer & Metadata Remover — No Upload | Fizzdoc",
-      "description": "View and remove EXIF, GPS location, camera model and date metadata from JPG, PNG and WebP photos free in your browser. Batch supported, nothing uploaded.",
-      "h1": "View and remove photo EXIF and GPS data without uploading",
-      "lede": "Inspect hidden camera, date and GPS location tags in plain words, then strip all metadata losslessly from one photo or a whole batch.",
+      "name": "Xem & xóa EXIF",
+      "summary": "Xem thẻ máy ảnh, ngày và vị trí GPS, rồi xóa toàn bộ siêu dữ liệu.",
+      "action": "Xóa siêu dữ liệu",
+      "title": "Xem EXIF & Xóa Siêu Dữ Liệu Miễn Phí — Không Tải Lên | Fizzdoc",
+      "description": "Xem và xóa siêu dữ liệu EXIF, vị trí GPS, mẫu máy ảnh, ngày chụp của ảnh JPG, PNG, WebP miễn phí trong trình duyệt. Xử lý hàng loạt, không tải gì lên.",
+      "h1": "Xem và xóa dữ liệu EXIF, GPS của ảnh mà không tải lên",
+      "lede": "Xem các thẻ ẩn về máy ảnh, ngày và vị trí GPS bằng lời dễ hiểu, rồi xóa toàn bộ siêu dữ liệu không mất chất lượng, cho một ảnh hoặc cả loạt.",
       "steps": [
-        "Select one or more photos from your phone or computer.",
-        "Review any camera, date or GPS location tags found (no external map is loaded).",
-        "Click “Remove metadata” to download clean copies with all EXIF and GPS stripped."
+        "Chọn một hoặc nhiều ảnh từ điện thoại hoặc máy tính.",
+        "Xem lại các thẻ máy ảnh, ngày hoặc vị trí GPS tìm thấy (không tải bản đồ bên ngoài nào).",
+        "Nhấp “Xóa siêu dữ liệu” để tải bản sao sạch đã gỡ hết EXIF và GPS."
       ],
       "faq": [
         [
-          "Are my files uploaded to a server?",
-          "No. Everything runs locally in your browser."
+          "Tệp của tôi có được tải lên đâu không?",
+          "Không. Fizzdoc xử lý mọi thứ ngay trong tab trình duyệt của bạn, sử dụng các engine mã nguồn mở được biên dịch sang WebAssembly và JavaScript. Tệp của bạn được đọc từ thiết bị, xử lý cục bộ, rồi kết quả được lưu thẳng trở lại thiết bị. Bạn có thể tự kiểm chứng: mở công cụ dành cho nhà phát triển của trình duyệt, vào tab Network và thực hiện một thao tác — sẽ không có yêu cầu nào mang theo tệp của bạn."
         ],
         [
-          "Does removing EXIF lower JPEG quality?",
-          "No. For JPEG files, Fizzdoc strips only metadata (EXIF, XMP, IPTC, comments and MPF, the extra pictures some phones store inside a photo) and keeps the main picture untouched."
+          "Xóa EXIF có làm giảm chất lượng JPEG không?",
+          "Không. Với tệp JPEG, Fizzdoc chỉ gỡ siêu dữ liệu (EXIF, XMP, IPTC, ghi chú và MPF, tức các ảnh phụ mà một số điện thoại lưu bên trong ảnh) và giữ nguyên ảnh chính."
         ],
         [
-          "Can I clean multiple photos at once?",
-          "Yes. Select several photos to strip metadata from all of them and download a single ZIP file."
+          "Tôi có thể làm sạch nhiều ảnh cùng lúc không?",
+          "Được. Chọn nhiều ảnh để gỡ siêu dữ liệu khỏi tất cả và tải xuống một tệp ZIP."
         ],
         [
-          "Is Fizzdoc really free?",
-          "Yes, completely free with no watermark and no sign-up."
+          "Fizzdoc có miễn phí không?",
+          "Có, và sẽ luôn miễn phí: không cần đăng ký, không watermark, không giới hạn hằng ngày và không có gói trả phí. Fizzdoc là mã nguồn mở theo giấy phép Apache-2.0, nên ai cũng có thể tự chạy một bản sao của riêng mình."
         ]
       ],
       "keywords": [
-        "exif viewer online free",
-        "remove exif data from photo",
-        "strip gps metadata image",
-        "photo metadata remover",
-        "view image exif without upload"
+        "xem exif online miễn phí",
+        "xóa dữ liệu exif khỏi ảnh",
+        "xóa siêu dữ liệu gps của ảnh",
+        "công cụ xóa metadata ảnh",
+        "xem exif ảnh không cần tải lên"
       ]
     },
     "redact-image": {
-      "name": "Redact Image",
-      "summary": "Black out or blur faces, text and sensitive areas permanently.",
-      "action": "Download redacted image",
-      "title": "Free Image Redactor — Blur or Black Out Areas, No Upload | Fizzdoc",
-      "description": "Permanently blur or black out faces, license plates, addresses and private details in a photo free in your browser. Keyboard accessible, nothing uploaded.",
-      "h1": "Blur or black out parts of an image without uploading it",
-      "lede": "Draw solid black boxes or permanent blur over sensitive areas on your device. Pixels are flattened on export and EXIF metadata is removed.",
+      "name": "Che ảnh",
+      "summary": "Bôi đen hoặc làm mờ vĩnh viễn khuôn mặt, chữ và vùng nhạy cảm.",
+      "action": "Tải ảnh đã che xuống",
+      "title": "Che Ảnh Miễn Phí — Làm Mờ Hoặc Bôi Đen, Không Tải Lên | Fizzdoc",
+      "description": "Làm mờ hoặc bôi đen vĩnh viễn khuôn mặt, biển số, địa chỉ, thông tin riêng trong ảnh miễn phí trên trình duyệt. Dùng được bàn phím, không tải gì lên.",
+      "h1": "Làm mờ hoặc bôi đen một phần ảnh mà không tải lên",
+      "lede": "Vẽ khung đen đặc hoặc làm mờ vĩnh viễn lên vùng nhạy cảm ngay trên thiết bị. Điểm ảnh được gộp phẳng khi xuất và siêu dữ liệu EXIF bị xóa.",
       "steps": [
-        "Choose a photo from your device.",
-        "Pick Black box or Blur, then drag over sensitive areas (or press Add box and move with arrow keys).",
-        "Click “Download redacted image” to save a permanently flattened copy."
+        "Chọn một ảnh từ thiết bị của bạn.",
+        "Chọn Khung đen hoặc Làm mờ, rồi kéo lên vùng nhạy cảm (hoặc nhấn Thêm khung và di chuyển bằng phím mũi tên).",
+        "Nhấp “Tải ảnh đã che xuống” để lưu bản sao đã gộp phẳng vĩnh viễn."
       ],
       "faq": [
         [
-          "Are my files uploaded to a server?",
-          "No. Everything runs locally in your browser."
+          "Tệp của tôi có được tải lên đâu không?",
+          "Không. Fizzdoc xử lý mọi thứ ngay trong tab trình duyệt của bạn, sử dụng các engine mã nguồn mở được biên dịch sang WebAssembly và JavaScript. Tệp của bạn được đọc từ thiết bị, xử lý cục bộ, rồi kết quả được lưu thẳng trở lại thiết bị. Bạn có thể tự kiểm chứng: mở công cụ dành cho nhà phát triển của trình duyệt, vào tab Network và thực hiện một thao tác — sẽ không có yêu cầu nào mang theo tệp của bạn."
         ],
         [
-          "Can someone undo the blur or black box later?",
-          "No. Fizzdoc flattens the redactions directly into the exported image pixels and removes EXIF metadata."
+          "Sau này có ai gỡ được vùng mờ hay khung đen không?",
+          "Không. Fizzdoc gộp phần che trực tiếp vào điểm ảnh của ảnh xuất ra và xóa siêu dữ liệu EXIF."
         ],
         [
-          "Can I use the image redactor with a keyboard?",
-          "Yes. Click Add box, then use arrow keys (Shift for bigger steps), + / - to resize, and Delete to remove a box."
+          "Tôi có thể dùng công cụ che ảnh bằng bàn phím không?",
+          "Được. Nhấp Thêm khung, rồi dùng phím mũi tên (Shift để bước lớn hơn), + / - để đổi kích thước, và Delete để xóa khung."
         ],
         [
-          "Is Fizzdoc really free?",
-          "Yes, completely free with no watermark and no sign-up."
+          "Fizzdoc có miễn phí không?",
+          "Có, và sẽ luôn miễn phí: không cần đăng ký, không watermark, không giới hạn hằng ngày và không có gói trả phí. Fizzdoc là mã nguồn mở theo giấy phép Apache-2.0, nên ai cũng có thể tự chạy một bản sao của riêng mình."
         ]
       ],
       "keywords": [
-        "redact image online free",
-        "blur face in photo free",
-        "black out text in image",
-        "censor photo without upload",
-        "hide sensitive info image"
+        "che ảnh online miễn phí",
+        "làm mờ mặt trong ảnh miễn phí",
+        "bôi đen chữ trong ảnh",
+        "che ảnh không cần tải lên",
+        "ẩn thông tin nhạy cảm trên ảnh"
       ]
     },
     "document-scanner": {
-      "name": "Document Scanner",
-      "summary": "Scan paper pages with your camera or photos, flatten corners, apply filters, and save as PDF.",
-      "action": "Download PDF",
-      "title": "Document Scanner Free — Photo to Clean PDF in Browser | Fizzdoc",
-      "description": "Scan paper documents from your camera or photos into a clean multi-page PDF with perspective fix and filters. Free, offline, no upload.",
+      "name": "Quét tài liệu",
+      "summary": "Quét trang giấy bằng camera hoặc ảnh, nắn phẳng góc, áp bộ lọc và lưu thành PDF.",
+      "action": "Tải PDF xuống",
+      "title": "Quét Tài Liệu Miễn Phí — Ảnh Thành PDF Sạch Đẹp | Fizzdoc",
+      "description": "Quét tài liệu giấy từ camera hoặc ảnh thành PDF nhiều trang sạch đẹp, có chỉnh phối cảnh và bộ lọc. Miễn phí, dùng được ngoại tuyến, không tải lên.",
+      "h1": "Quét tài liệu giấy thành PDF mà không tải lên",
+      "lede": "Chụp trang bằng camera hoặc chọn ảnh, chỉnh 4 góc trang, nắn phối cảnh, áp bộ lọc Màu thông minh, Đen trắng hoặc Thang xám, rồi ghép các trang thành một PDF ngay trên thiết bị.",
+      "steps": [
+        "Chạm “Mở máy ảnh” để chụp một trang, hoặc nhấp “Chọn ảnh” để lấy ảnh có sẵn.",
+        "Chỉnh 4 góc được tự động phát hiện nếu cần, chọn bộ lọc (Màu thông minh, Đen trắng hoặc Thang xám), rồi nhấp “Thêm trang”.",
+        "Lặp lại cho các trang khác, rồi nhấp “Tải PDF xuống” để lưu tài liệu nhiều trang."
+      ],
+      "faq": [
+        [
+          "Trình quét có gửi ảnh chụp của tôi lên máy chủ không?",
+          "Không. Việc chụp ảnh, phát hiện góc, nắn phối cảnh, lọc và tạo PDF đều diễn ra trong tab trình duyệt của bạn."
+        ],
+        [
+          "Tôi nên chọn bộ lọc nào?",
+          "Màu thông minh làm trắng giấy và làm nét chữ, đồng thời giữ con dấu và chữ ký màu. Đen trắng dùng ngưỡng thích ứng để cho bản quét sắc nét kiểu photocopy."
+        ],
+        [
+          "Tệp của tôi có được tải lên đâu không?",
+          "Không. Fizzdoc xử lý mọi thứ ngay trong tab trình duyệt của bạn, sử dụng các engine mã nguồn mở được biên dịch sang WebAssembly và JavaScript. Tệp của bạn được đọc từ thiết bị, xử lý cục bộ, rồi kết quả được lưu thẳng trở lại thiết bị. Bạn có thể tự kiểm chứng: mở công cụ dành cho nhà phát triển của trình duyệt, vào tab Network và thực hiện một thao tác — sẽ không có yêu cầu nào mang theo tệp của bạn."
+        ],
+        [
+          "Fizzdoc có miễn phí không?",
+          "Có, và sẽ luôn miễn phí: không cần đăng ký, không watermark, không giới hạn hằng ngày và không có gói trả phí. Fizzdoc là mã nguồn mở theo giấy phép Apache-2.0, nên ai cũng có thể tự chạy một bản sao của riêng mình."
+        ]
+      ],
       "keywords": [
-        "free document scanner online",
-        "photo to pdf scanner no upload",
-        "scan paper to pdf in browser",
-        "perspective crop document pdf",
-        "camscanner alternative free"
+        "quét tài liệu online miễn phí",
+        "quét ảnh thành pdf không tải lên",
+        "quét giấy thành pdf trên trình duyệt",
+        "cắt chỉnh phối cảnh tài liệu pdf",
+        "thay thế camscanner miễn phí"
       ]
     },
     "video-editor": {
-      "name": "Video Editor",
-      "summary": "Trim, mute, boost volume, rotate, extract audio, or compress MP4 and WebM clips.",
-      "action": "Export video",
-      "title": "Free Video Editor — Trim, Mute, Rotate, Compress Online | Fizzdoc",
-      "description": "Trim, mute, boost volume, rotate, extract audio, or compress MP4 and WebM videos in your browser. Free, offline, no upload, no watermark.",
+      "name": "Chỉnh sửa video",
+      "summary": "Cắt, tắt tiếng, tăng âm lượng, xoay, tách âm thanh hoặc nén clip MP4 và WebM.",
+      "action": "Xuất video",
+      "title": "Chỉnh Sửa Video Miễn Phí — Cắt, Tắt Tiếng, Xoay, Nén | Fizzdoc",
+      "description": "Cắt, tắt tiếng, tăng âm lượng, xoay, tách âm thanh hoặc nén video MP4 và WebM trong trình duyệt. Miễn phí, ngoại tuyến, không tải lên, không watermark.",
+      "h1": "Chỉnh sửa video trong trình duyệt mà không tải lên",
+      "lede": "Cắt, tắt tiếng, tăng âm lượng, xoay, tách âm thanh hoặc thu nhỏ clip MP4 và WebM trên chính thiết bị của bạn bằng WebCodecs. Không tải lên, không watermark, không đăng ký.",
+      "steps": [
+        "Chọn một tệp video (MP4, MOV, WebM hoặc MKV).",
+        "Chọn thao tác: cắt thời điểm đầu và cuối, xoay, tắt tiếng hoặc tăng âm lượng, nén cho WhatsApp, hoặc tách âm thanh.",
+        "Nhấp “Xuất video” và tải tệp hoàn chỉnh ngay từ trình duyệt."
+      ],
+      "faq": [
+        [
+          "Hỗ trợ những trình duyệt và định dạng nào?",
+          "Mọi trình duyệt hiện đại có WebCodecs (Chrome, Edge, Safari và Firefox mới). Công cụ mở tệp MP4, MOV, WebM, MKV và lưu ra MP4 H.264 hoặc WebM VP9."
+        ],
+        [
+          "Video 1080p dài có làm điện thoại của tôi bị treo không?",
+          "Clip lớn cần nhiều bộ nhớ để mã hóa lại trong trình duyệt điện thoại. Fizzdoc cảnh báo trước khi bắt đầu và cho bạn giới hạn độ phân giải đầu ra ở 720p hoặc 480p, hoặc cắt một đoạn ngắn hơn."
+        ],
+        [
+          "Tệp của tôi có được tải lên đâu không?",
+          "Không. Fizzdoc xử lý mọi thứ ngay trong tab trình duyệt của bạn, sử dụng các engine mã nguồn mở được biên dịch sang WebAssembly và JavaScript. Tệp của bạn được đọc từ thiết bị, xử lý cục bộ, rồi kết quả được lưu thẳng trở lại thiết bị. Bạn có thể tự kiểm chứng: mở công cụ dành cho nhà phát triển của trình duyệt, vào tab Network và thực hiện một thao tác — sẽ không có yêu cầu nào mang theo tệp của bạn."
+        ],
+        [
+          "Fizzdoc có miễn phí không?",
+          "Có, và sẽ luôn miễn phí: không cần đăng ký, không watermark, không giới hạn hằng ngày và không có gói trả phí. Fizzdoc là mã nguồn mở theo giấy phép Apache-2.0, nên ai cũng có thể tự chạy một bản sao của riêng mình."
+        ]
+      ],
       "keywords": [
-        "free video editor no upload",
-        "trim video online free",
-        "mute video in browser",
-        "rotate mp4 video free",
-        "boost video volume online"
+        "chỉnh sửa video miễn phí không tải lên",
+        "cắt video online miễn phí",
+        "tắt tiếng video trên trình duyệt",
+        "xoay video mp4 miễn phí",
+        "tăng âm lượng video online"
       ]
     },
     "compress-video": {
-      "name": "Compress Video",
-      "summary": "Shrink an MP4, MOV, or WebM video to fit 16 MB for WhatsApp or any target size.",
-      "action": "Compress video",
-      "title": "Compress Video Free — Shrink MP4 to 16 MB for WhatsApp | Fizzdoc",
-      "description": "Shrink MP4, MOV, and WebM videos to fit 16 MB for WhatsApp or any target size right in your browser. Free, private, no upload, no watermark.",
+      "name": "Nén video",
+      "summary": "Thu nhỏ video MP4, MOV hoặc WebM cho vừa 16 MB để gửi WhatsApp hoặc bất kỳ dung lượng nào.",
+      "action": "Nén video",
+      "title": "Nén Video Miễn Phí — MP4 Còn 16 MB Cho WhatsApp | Fizzdoc",
+      "description": "Thu nhỏ video MP4, MOV và WebM cho vừa 16 MB để gửi WhatsApp hoặc dung lượng bất kỳ ngay trong trình duyệt. Miễn phí, riêng tư, không tải lên, không watermark.",
+      "h1": "Nén video cho WhatsApp mà không tải lên",
+      "lede": "Chọn dung lượng mục tiêu như 16 MB cho WhatsApp, tùy chọn giới hạn độ phân giải ở 720p hoặc 480p, và mã hóa lại ngay trong trình duyệt.",
+      "steps": [
+        "Chọn video MP4, MOV hoặc WebM từ thiết bị.",
+        "Đặt dung lượng mục tiêu theo MB (mặc định 16 MB cho WhatsApp) và giới hạn độ phân giải nếu muốn.",
+        "Nhấp “Nén video” và tải tệp nhỏ hơn."
+      ],
+      "faq": [
+        [
+          "Chế độ 16 MB cho WhatsApp hoạt động thế nào?",
+          "Fizzdoc tính bitrate video và âm thanh an toàn theo độ dài clip để MP4 hoàn chỉnh dưới 16 MB, tự hạ xuống 720p hoặc 480p với clip dài hơn."
+        ],
+        [
+          "Tệp của tôi có được tải lên đâu không?",
+          "Không. Fizzdoc xử lý mọi thứ ngay trong tab trình duyệt của bạn, sử dụng các engine mã nguồn mở được biên dịch sang WebAssembly và JavaScript. Tệp của bạn được đọc từ thiết bị, xử lý cục bộ, rồi kết quả được lưu thẳng trở lại thiết bị. Bạn có thể tự kiểm chứng: mở công cụ dành cho nhà phát triển của trình duyệt, vào tab Network và thực hiện một thao tác — sẽ không có yêu cầu nào mang theo tệp của bạn."
+        ],
+        [
+          "Fizzdoc có miễn phí không?",
+          "Có, và sẽ luôn miễn phí: không cần đăng ký, không watermark, không giới hạn hằng ngày và không có gói trả phí. Fizzdoc là mã nguồn mở theo giấy phép Apache-2.0, nên ai cũng có thể tự chạy một bản sao của riêng mình."
+        ]
+      ],
       "keywords": [
-        "compress video for whatsapp",
-        "compress mp4 to 16mb free",
-        "shrink video file size online",
-        "video compressor no upload",
-        "reduce video size in browser"
+        "nén video gửi whatsapp",
+        "nén mp4 xuống 16mb miễn phí",
+        "giảm dung lượng video online",
+        "nén video không cần tải lên",
+        "giảm kích thước video trên trình duyệt"
       ]
     },
     "extract-audio-from-video": {
-      "name": "Extract Audio from Video",
-      "summary": "Pull the sound track out of an MP4, MOV, or WebM video as M4A, MP3, or WAV.",
-      "action": "Extract audio",
-      "title": "Extract Audio from Video Free — MP4 to M4A, MP3 or WAV | Fizzdoc",
-      "description": "Pull the audio track out of an MP4, WebM, or MOV video as M4A, MP3, or WAV inside your browser. Free, private, no upload, works offline.",
+      "name": "Tách âm thanh từ video",
+      "summary": "Lấy phần âm thanh của video MP4, MOV hoặc WebM thành M4A, MP3 hoặc WAV.",
+      "action": "Tách âm thanh",
+      "title": "Tách Âm Thanh Video Miễn Phí — MP4 sang M4A, MP3, WAV | Fizzdoc",
+      "description": "Lấy phần âm thanh của video MP4, WebM hoặc MOV thành M4A, MP3 hoặc WAV ngay trong trình duyệt. Miễn phí, riêng tư, không tải lên, dùng được ngoại tuyến.",
+      "h1": "Tách âm thanh từ video mà không tải lên",
+      "lede": "Lưu phần âm thanh của video MP4, MOV hoặc WebM thành M4A, MP3 hoặc WAV ngay trên thiết bị, có thể cắt và tăng âm lượng.",
+      "steps": [
+        "Chọn tệp video có rãnh âm thanh.",
+        "Chọn M4A, MP3 hoặc WAV, và nếu muốn thì cắt thời điểm đầu, cuối hoặc chỉnh âm lượng.",
+        "Nhấp “Tách âm thanh” và tải tệp âm thanh."
+      ],
+      "faq": [
+        [
+          "Tôi nên chọn định dạng âm thanh nào?",
+          "M4A (AAC) gọn nhẹ và phát được trên điện thoại, máy tính xách tay. Chọn WAV để chỉnh sửa không mất chất lượng, hoặc MP3 nếu trình duyệt hỗ trợ mã hóa MP3 bằng WebCodecs."
+        ],
+        [
+          "Tệp của tôi có được tải lên đâu không?",
+          "Không. Fizzdoc xử lý mọi thứ ngay trong tab trình duyệt của bạn, sử dụng các engine mã nguồn mở được biên dịch sang WebAssembly và JavaScript. Tệp của bạn được đọc từ thiết bị, xử lý cục bộ, rồi kết quả được lưu thẳng trở lại thiết bị. Bạn có thể tự kiểm chứng: mở công cụ dành cho nhà phát triển của trình duyệt, vào tab Network và thực hiện một thao tác — sẽ không có yêu cầu nào mang theo tệp của bạn."
+        ],
+        [
+          "Fizzdoc có miễn phí không?",
+          "Có, và sẽ luôn miễn phí: không cần đăng ký, không watermark, không giới hạn hằng ngày và không có gói trả phí. Fizzdoc là mã nguồn mở theo giấy phép Apache-2.0, nên ai cũng có thể tự chạy một bản sao của riêng mình."
+        ]
+      ],
       "keywords": [
-        "extract audio from video free",
-        "mp4 to mp3 no upload",
-        "video to m4a converter free",
-        "strip audio from mp4 browser",
-        "save sound from video online"
+        "tách âm thanh từ video miễn phí",
+        "mp4 sang mp3 không tải lên",
+        "chuyển video sang m4a miễn phí",
+        "tách nhạc từ mp4 trên trình duyệt",
+        "lưu âm thanh từ video online"
       ]
     },
     "merge-videos": {
-      "name": "Merge Videos",
-      "summary": "Join multiple MP4, MOV, or WebM clips, change speed, reverse playback, or resize to 9:16.",
-      "action": "Merge & export",
-      "title": "Merge Videos Free — Join MP4 Clips, Speed, Reverse | Fizzdoc",
-      "description": "Merge multiple MP4, MOV, or WebM clips, change video speed, reverse playback, or resize to 9:16 for Reels and Shorts in your browser. Free, no upload.",
+      "name": "Ghép video",
+      "summary": "Ghép nhiều clip MP4, MOV hoặc WebM, đổi tốc độ, phát ngược hoặc đổi kích thước sang 9:16.",
+      "action": "Ghép và xuất",
+      "title": "Ghép Video Miễn Phí — Nối Clip MP4, Tốc Độ, Đảo Ngược | Fizzdoc",
+      "description": "Ghép nhiều clip MP4, MOV, WebM, đổi tốc độ video, phát ngược hoặc đổi sang 9:16 cho Reels và Shorts ngay trong trình duyệt. Miễn phí, không tải lên.",
+      "h1": "Ghép video và đổi tốc độ mà không tải lên",
+      "lede": "Ghép clip theo thứ tự bất kỳ, tăng hoặc giảm tốc độ phát (0.25x đến 4x), phát ngược clip ngắn, hoặc đổi khung cho Reels và Shorts ngay trong trình duyệt.",
+      "steps": [
+        "Thêm một hoặc nhiều clip video MP4, MOV hoặc WebM và sắp xếp thứ tự.",
+        "Chọn tỷ lệ khung hình (Giống clip đầu tiên, Reels 9:16, Vuông 1:1), tốc độ, hoặc phát ngược.",
+        "Nhấp “Ghép và xuất” để dựng và tải video hoàn chỉnh ngay trên máy."
+      ],
+      "faq": [
+        [
+          "Tôi có thể ghép video khác độ phân giải không?",
+          "Được. Fizzdoc đưa mọi clip vào cùng một khung bằng cách cắt cho đầy hoặc thêm viền cho vừa, nên clip khác kích thước vẫn nối mượt."
+        ],
+        [
+          "Tại sao phát ngược bị giới hạn với clip dài?",
+          "Phát ngược cần lưu tạm các khung hình đã giải mã trong bộ nhớ. Hãy giữ clip đảo ngược ngắn (dưới 20 giây) và dùng 720p trên điện thoại để tránh hết bộ nhớ."
+        ],
+        [
+          "Tệp của tôi có được tải lên đâu không?",
+          "Không. Fizzdoc xử lý mọi thứ ngay trong tab trình duyệt của bạn, sử dụng các engine mã nguồn mở được biên dịch sang WebAssembly và JavaScript. Tệp của bạn được đọc từ thiết bị, xử lý cục bộ, rồi kết quả được lưu thẳng trở lại thiết bị. Bạn có thể tự kiểm chứng: mở công cụ dành cho nhà phát triển của trình duyệt, vào tab Network và thực hiện một thao tác — sẽ không có yêu cầu nào mang theo tệp của bạn."
+        ],
+        [
+          "Fizzdoc có miễn phí không?",
+          "Có, và sẽ luôn miễn phí: không cần đăng ký, không watermark, không giới hạn hằng ngày và không có gói trả phí. Fizzdoc là mã nguồn mở theo giấy phép Apache-2.0, nên ai cũng có thể tự chạy một bản sao của riêng mình."
+        ]
+      ],
       "keywords": [
-        "merge videos online free no upload",
-        "join mp4 clips in browser",
-        "change video speed online free",
-        "reverse video online no watermark",
-        "combine video files locally"
+        "ghép video online miễn phí không tải lên",
+        "nối clip mp4 trên trình duyệt",
+        "thay đổi tốc độ video online miễn phí",
+        "đảo ngược video online không watermark",
+        "ghép tệp video ngay trên máy"
       ]
     },
     "video-for-reels": {
-      "name": "Resize Video for Reels",
-      "summary": "Reframe MP4, MOV, or WebM clips to 9:16 for Reels and Shorts or 1:1 square with crop or pad.",
-      "action": "Export video",
-      "title": "Resize Video for Reels Free — 9:16 Shorts and 1:1 | Fizzdoc",
-      "description": "Reframe MP4, MOV, or WebM videos to 9:16 for Reels and Shorts or 1:1 square with crop or pad right in your browser. Free, offline, no upload.",
+      "name": "Đổi kích thước video cho Reels",
+      "summary": "Đổi khung clip MP4, MOV hoặc WebM sang 9:16 cho Reels và Shorts hoặc vuông 1:1 bằng cách cắt hoặc thêm viền.",
+      "action": "Xuất video",
+      "title": "Đổi Kích Thước Video Reels Miễn Phí — 9:16 và 1:1 | Fizzdoc",
+      "description": "Đổi khung video MP4, MOV, WebM sang 9:16 cho Reels và Shorts hoặc vuông 1:1 bằng cắt hoặc thêm viền trong trình duyệt. Miễn phí, ngoại tuyến, không tải lên.",
+      "h1": "Đổi video sang 9:16 cho Reels và Shorts mà không tải lên",
+      "lede": "Chuyển clip ngang hoặc vuông thành Reels và YouTube Shorts dọc 9:16, vuông 1:1 hoặc dọc 4:5 bằng cách cắt gọn hoặc thêm viền màu ngay trên thiết bị.",
+      "steps": [
+        "Chọn một hoặc nhiều clip video từ thiết bị.",
+        "Chọn Reels / Shorts 9:16, Vuông 1:1 hoặc Dọc 4:5, rồi chọn Lấp đầy khung hoặc Hiện tất cả với viền nền.",
+        "Nhấp “Xuất video” để lưu clip đã đổi khung, không watermark."
+      ],
+      "faq": [
+        [
+          "Cắt và Thêm viền khác nhau thế nào?",
+          "Cắt lấp đầy toàn bộ khung 9:16 bằng cách xén hai bên video ngang. Thêm viền giữ nguyên toàn bộ khung hình gốc và thêm màu nền đặc ở trên và dưới."
+        ],
+        [
+          "Tệp của tôi có được tải lên đâu không?",
+          "Không. Fizzdoc xử lý mọi thứ ngay trong tab trình duyệt của bạn, sử dụng các engine mã nguồn mở được biên dịch sang WebAssembly và JavaScript. Tệp của bạn được đọc từ thiết bị, xử lý cục bộ, rồi kết quả được lưu thẳng trở lại thiết bị. Bạn có thể tự kiểm chứng: mở công cụ dành cho nhà phát triển của trình duyệt, vào tab Network và thực hiện một thao tác — sẽ không có yêu cầu nào mang theo tệp của bạn."
+        ],
+        [
+          "Fizzdoc có miễn phí không?",
+          "Có, và sẽ luôn miễn phí: không cần đăng ký, không watermark, không giới hạn hằng ngày và không có gói trả phí. Fizzdoc là mã nguồn mở theo giấy phép Apache-2.0, nên ai cũng có thể tự chạy một bản sao của riêng mình."
+        ]
+      ],
       "keywords": [
-        "resize video to 9:16 free",
-        "make video for reels online",
-        "convert landscape video to shorts",
-        "crop video to 1:1 square free",
-        "aspect ratio video converter browser"
+        "đổi video sang 9:16 miễn phí",
+        "làm video cho reels online",
+        "chuyển video ngang sang shorts",
+        "cắt video vuông 1:1 miễn phí",
+        "đổi tỷ lệ khung hình video trên trình duyệt"
       ]
     },
     "add-text-to-video": {
-      "name": "Add Text to Video",
-      "summary": "Add timed captions or titles, fade in and out, and mix background music into MP4 or WebM.",
-      "action": "Export video",
-      "title": "Add Text to Video Free — Timed Captions, Fade, Music | Fizzdoc",
-      "description": "Add timed text overlays, fade in and out, or background music to MP4, MOV, and WebM videos in your browser. Free, offline, no upload, no watermark.",
+      "name": "Thêm chữ vào video",
+      "summary": "Thêm phụ đề hoặc tiêu đề theo thời gian, hiệu ứng mờ dần vào ra và trộn nhạc nền vào MP4 hoặc WebM.",
+      "action": "Xuất video",
+      "title": "Thêm Chữ Vào Video Miễn Phí — Phụ Đề, Mờ Dần, Nhạc | Fizzdoc",
+      "description": "Thêm chữ theo thời gian, mờ dần vào ra hoặc nhạc nền cho video MP4, MOV, WebM trong trình duyệt. Miễn phí, ngoại tuyến, không tải lên, không watermark.",
+      "h1": "Thêm chữ và hiệu ứng mờ dần vào video mà không tải lên",
+      "lede": "Đặt phụ đề hoặc tiêu đề theo thời gian ở trên, giữa hoặc dưới clip, thêm mờ dần vào và ra mượt mà, và nếu muốn thì trộn nhạc nền ngay trên máy.",
+      "steps": [
+        "Chọn video MP4, MOV hoặc WebM từ thiết bị.",
+        "Thêm một hoặc nhiều dòng chữ theo thời gian với giây bắt đầu/kết thúc, vị trí và màu, cùng nhạc và hiệu ứng mờ dần tùy chọn.",
+        "Nhấp “Xuất video” để dựng và tải clip hoàn chỉnh, không watermark."
+      ],
+      "faq": [
+        [
+          "Tôi có thể thêm nhiều phụ đề ở các mốc thời gian khác nhau không?",
+          "Được. Nhấp “+ Thêm chữ” để tạo bao nhiêu phụ đề theo thời gian tùy ý, mỗi cái có thời điểm bắt đầu, kết thúc, vị trí và màu riêng."
+        ],
+        [
+          "Tệp của tôi có được tải lên đâu không?",
+          "Không. Fizzdoc xử lý mọi thứ ngay trong tab trình duyệt của bạn, sử dụng các engine mã nguồn mở được biên dịch sang WebAssembly và JavaScript. Tệp của bạn được đọc từ thiết bị, xử lý cục bộ, rồi kết quả được lưu thẳng trở lại thiết bị. Bạn có thể tự kiểm chứng: mở công cụ dành cho nhà phát triển của trình duyệt, vào tab Network và thực hiện một thao tác — sẽ không có yêu cầu nào mang theo tệp của bạn."
+        ],
+        [
+          "Fizzdoc có miễn phí không?",
+          "Có, và sẽ luôn miễn phí: không cần đăng ký, không watermark, không giới hạn hằng ngày và không có gói trả phí. Fizzdoc là mã nguồn mở theo giấy phép Apache-2.0, nên ai cũng có thể tự chạy một bản sao của riêng mình."
+        ]
+      ],
       "keywords": [
-        "add text to video free no watermark",
-        "timed text overlay video browser",
-        "video fade in fade out online",
-        "put caption on mp4 no upload",
-        "add title to video locally"
+        "chèn chữ vào video miễn phí không watermark",
+        "chèn chữ theo thời gian trên trình duyệt",
+        "hiệu ứng mờ dần video online",
+        "chèn phụ đề vào mp4 không tải lên",
+        "thêm tiêu đề vào video ngay trên máy"
       ]
     },
     "add-music-to-video": {
-      "name": "Add Music to Video",
-      "summary": "Mix background music into an MP4, MOV, or WebM video with per-track volume sliders and fades.",
-      "action": "Export video",
-      "title": "Add Music to Video Free — Mix Audio, Volume and Fade | Fizzdoc",
-      "description": "Mix background music into an MP4, MOV, or WebM video with per-track volume sliders and smooth fade in and out right in your browser. Free, no upload.",
+      "name": "Thêm nhạc vào video",
+      "summary": "Trộn nhạc nền vào video MP4, MOV hoặc WebM với thanh âm lượng cho từng rãnh và hiệu ứng mờ dần.",
+      "action": "Xuất video",
+      "title": "Thêm Nhạc Vào Video Miễn Phí — Trộn Âm, Âm Lượng, Mờ Dần | Fizzdoc",
+      "description": "Trộn nhạc nền vào video MP4, MOV, WebM với thanh âm lượng từng rãnh và mờ dần vào ra mượt mà ngay trong trình duyệt. Miễn phí, không tải lên.",
+      "h1": "Thêm nhạc nền vào video mà không tải lên",
+      "lede": "Chồng nhạc MP3, M4A hoặc WAV lên video, cân âm lượng video gốc và âm lượng nhạc riêng biệt, lặp bản nhạc ngắn và thêm mờ dần mượt mà.",
+      "steps": [
+        "Chọn tệp video của bạn (MP4, MOV hoặc WebM).",
+        "Chọn tệp nhạc nền, chỉnh thanh trượt Âm thanh video và Nhạc, rồi đặt số giây mờ dần vào/ra.",
+        "Nhấp “Xuất video” để lưu video đã trộn ngay từ trình duyệt."
+      ],
+      "faq": [
+        [
+          "Nếu bản nhạc ngắn hơn video thì sao?",
+          "Cứ để đánh dấu “Lặp lại nhạc nếu ngắn hơn video”, Fizzdoc sẽ lặp bản nhạc liền mạch để phủ hết clip."
+        ],
+        [
+          "Tệp của tôi có được tải lên đâu không?",
+          "Không. Fizzdoc xử lý mọi thứ ngay trong tab trình duyệt của bạn, sử dụng các engine mã nguồn mở được biên dịch sang WebAssembly và JavaScript. Tệp của bạn được đọc từ thiết bị, xử lý cục bộ, rồi kết quả được lưu thẳng trở lại thiết bị. Bạn có thể tự kiểm chứng: mở công cụ dành cho nhà phát triển của trình duyệt, vào tab Network và thực hiện một thao tác — sẽ không có yêu cầu nào mang theo tệp của bạn."
+        ],
+        [
+          "Fizzdoc có miễn phí không?",
+          "Có, và sẽ luôn miễn phí: không cần đăng ký, không watermark, không giới hạn hằng ngày và không có gói trả phí. Fizzdoc là mã nguồn mở theo giấy phép Apache-2.0, nên ai cũng có thể tự chạy một bản sao của riêng mình."
+        ]
+      ],
       "keywords": [
-        "add music to video online free",
-        "mix background audio into mp4",
-        "add song to video no watermark",
-        "adjust video and music volume free",
-        "put mp3 on video in browser"
+        "thêm nhạc vào video online miễn phí",
+        "trộn âm thanh nền vào mp4",
+        "chèn bài hát vào video không watermark",
+        "chỉnh âm lượng video và nhạc miễn phí",
+        "ghép mp3 vào video trên trình duyệt"
       ]
     },
     "video-filters-effects": {
-      "name": "Video Filters & Effects",
-      "summary": "Apply colour filters, transitions, stickers, picture-in-picture, voice-over, and voice effects.",
-      "action": "Export video",
-      "title": "Video Filters and Effects Free — PiP, Stickers, Voice | Fizzdoc",
-      "description": "Apply video filters, transitions, stickers, picture-in-picture, voice-over, and voice changer effects to MP4 and WebM in your browser. Free, no upload.",
+      "name": "Bộ lọc & hiệu ứng video",
+      "summary": "Áp bộ lọc màu, chuyển cảnh, nhãn dán, hình trong hình, lồng tiếng và hiệu ứng giọng nói.",
+      "action": "Xuất video",
+      "title": "Bộ Lọc và Hiệu Ứng Video Miễn Phí — PiP, Nhãn Dán, Giọng | Fizzdoc",
+      "description": "Áp bộ lọc video, chuyển cảnh, nhãn dán, hình trong hình, lồng tiếng và hiệu ứng đổi giọng cho MP4 và WebM trong trình duyệt. Miễn phí, không tải lên.",
+      "h1": "Thêm bộ lọc, nhãn dán và PiP vào video mà không tải lên",
+      "lede": "Tạo phong cách cho clip MP4, MOV hoặc WebM bằng bộ lọc màu, chuyển cảnh mờ dần/quét/phóng to, nhãn dán, hình trong hình, lồng tiếng và đổi giọng ngay trên máy.",
+      "steps": [
+        "Chọn một tệp video (MP4, MOV hoặc WebM).",
+        "Chọn bộ lọc màu, chuyển cảnh, nhãn dán, hình trong hình, hoặc ghi lời lồng tiếng với hiệu ứng giọng.",
+        "Nhấp “Xuất video” để dựng và tải clip của bạn, không watermark."
+      ],
+      "faq": [
+        [
+          "Tôi có thể chèn ảnh hoặc video thứ hai dạng hình trong hình không?",
+          "Được. Chọn tệp ảnh hoặc video bất kỳ trong ô chọn Hình trong hình và chọn góc muốn đặt."
+        ],
+        [
+          "Tệp của tôi có được tải lên đâu không?",
+          "Không. Fizzdoc xử lý mọi thứ ngay trong tab trình duyệt của bạn, sử dụng các engine mã nguồn mở được biên dịch sang WebAssembly và JavaScript. Tệp của bạn được đọc từ thiết bị, xử lý cục bộ, rồi kết quả được lưu thẳng trở lại thiết bị. Bạn có thể tự kiểm chứng: mở công cụ dành cho nhà phát triển của trình duyệt, vào tab Network và thực hiện một thao tác — sẽ không có yêu cầu nào mang theo tệp của bạn."
+        ],
+        [
+          "Fizzdoc có miễn phí không?",
+          "Có, và sẽ luôn miễn phí: không cần đăng ký, không watermark, không giới hạn hằng ngày và không có gói trả phí. Fizzdoc là mã nguồn mở theo giấy phép Apache-2.0, nên ai cũng có thể tự chạy một bản sao của riêng mình."
+        ]
+      ],
       "keywords": [
-        "video filters online free no upload",
-        "picture in picture video editor browser",
-        "add stickers to video no watermark",
-        "video transitions online free",
-        "cinematic filter mp4 locally"
+        "bộ lọc video online miễn phí không tải lên",
+        "chỉnh video hình trong hình trên trình duyệt",
+        "thêm nhãn dán vào video không watermark",
+        "chuyển cảnh video online miễn phí",
+        "bộ lọc điện ảnh cho mp4 ngay trên máy"
       ]
     },
     "video-voiceover": {
-      "name": "Video Voice-over & Changer",
-      "summary": "Record or add a voice-over to MP4/WebM with built-in chipmunk, deep, robot, and echo voice effects.",
-      "action": "Export video",
-      "title": "Add Voiceover to Video Free — Record and Voice Changer | Fizzdoc",
-      "description": "Record a voice-over or add audio to MP4 and WebM videos with built-in voice changer effects (deep, chipmunk, robot, echo) in your browser. Free, no upload.",
+      "name": "Lồng tiếng & đổi giọng video",
+      "summary": "Ghi âm hoặc thêm lời lồng tiếng vào MP4/WebM với hiệu ứng giọng sóc chuột, trầm, robot và vang có sẵn.",
+      "action": "Xuất video",
+      "title": "Lồng Tiếng Video Miễn Phí — Ghi Âm và Đổi Giọng | Fizzdoc",
+      "description": "Ghi lời lồng tiếng hoặc thêm âm thanh vào video MP4, WebM với hiệu ứng đổi giọng (trầm, sóc chuột, robot, vang) trong trình duyệt. Miễn phí, không tải lên.",
+      "h1": "Ghi lời lồng tiếng và đổi giọng video ngay trên máy",
+      "lede": "Ghi thuyết minh trực tiếp từ micrô hoặc tải tệp âm thanh vào, áp hiệu ứng giọng sóc chuột, trầm, robot hoặc vang, và lưu video mới mà không tải lên.",
+      "steps": [
+        "Chọn video MP4, MOV hoặc WebM từ thiết bị.",
+        "Nhấp “Ghi âm lời thuyết minh” (hoặc chọn tệp âm thanh) và chọn kiểu đổi giọng nếu muốn.",
+        "Nhấp “Xuất video” để trộn và tải video đã có thuyết minh."
+      ],
+      "faq": [
+        [
+          "Bản ghi micrô của tôi có bị tải lên đâu không?",
+          "Không. Lời lồng tiếng nằm trong bộ nhớ trình duyệt, được trộn ngay trên máy bằng WebCodecs và bị xóa ngay khi bạn đóng tab."
+        ],
+        [
+          "Tệp của tôi có được tải lên đâu không?",
+          "Không. Fizzdoc xử lý mọi thứ ngay trong tab trình duyệt của bạn, sử dụng các engine mã nguồn mở được biên dịch sang WebAssembly và JavaScript. Tệp của bạn được đọc từ thiết bị, xử lý cục bộ, rồi kết quả được lưu thẳng trở lại thiết bị. Bạn có thể tự kiểm chứng: mở công cụ dành cho nhà phát triển của trình duyệt, vào tab Network và thực hiện một thao tác — sẽ không có yêu cầu nào mang theo tệp của bạn."
+        ],
+        [
+          "Fizzdoc có miễn phí không?",
+          "Có, và sẽ luôn miễn phí: không cần đăng ký, không watermark, không giới hạn hằng ngày và không có gói trả phí. Fizzdoc là mã nguồn mở theo giấy phép Apache-2.0, nên ai cũng có thể tự chạy một bản sao của riêng mình."
+        ]
+      ],
       "keywords": [
-        "add voiceover to video online free",
-        "video voice changer in browser",
-        "record narration over mp4 no upload",
-        "chipmunk deep robot voice video free",
-        "dub video locally no watermark"
+        "lồng tiếng cho video online miễn phí",
+        "đổi giọng video trên trình duyệt",
+        "thu lời thuyết minh cho mp4 không tải lên",
+        "video giọng sóc chuột trầm robot miễn phí",
+        "lồng tiếng video ngay trên máy không watermark"
       ]
     },
     "notepad": {

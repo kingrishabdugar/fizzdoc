@@ -1722,6 +1722,37 @@
       "description": "PDF, Word, Excel, CSV, görsel, metin veya Markdown dosyasını tarayıcıda ücretsiz açın ve okuyun. Yükleme yok, kayıt yok, uygulama kurmak yok.",
       "h1": "Herhangi bir dosyayı tarayıcınızda açın",
       "lede": "Bir dosya seçin, sayfada açılsın: PDF, Word, Excel, CSV, görseller, metin ve Markdown. Kurulacak bir şey yok ve dosya cihazınızdan hiç çıkmaz.",
+      "steps": [
+        "Bir dosya seçin veya sayfaya bırakın.",
+        "Hemen orada okuyun. Uzun PDF'ler ve büyük sayfalar kaydırdıkça yüklenir.",
+        "Onun yerine açmak için başka bir dosya seçin."
+      ],
+      "faq": [
+        [
+          "Dosyalarım herhangi bir yere yükleniyor mu?",
+          "Hayır. Fizzdoc, WebAssembly ve JavaScript'e derlenmiş açık kaynaklı motorları kullanarak işlemi tarayıcı sekmenizin içinde yapar. Dosyanız cihazınızdan okunur, yerel olarak işlenir ve sonuç doğrudan cihazınıza kaydedilir. Bunu kendiniz de kontrol edebilirsiniz: tarayıcınızın geliştirici araçlarını açın, Ağ (Network) sekmesine gidin ve bir işlem çalıştırın — hiçbir istek dosyanızı taşımaz."
+        ],
+        [
+          "Hangi dosyaları açabilirim?",
+          "PDF, Word (.docx), Excel (.xlsx), CSV, görseller (JPG, PNG, WebP, GIF, SVG ve fazlası), düz metin, JSON ve Markdown. Sırada PowerPoint var."
+        ],
+        [
+          "Word dosyası tam olarak Word'deki gibi mi görünür?",
+          "Yakın ama birebir değil. Metin, başlıklar, listeler, tablolar ve resimler gösterilir; sayfa sonları ve bazı düzen ayrıntıları farklı olabilir. Görünümü aynen korumak için belgeyi önce Word'de PDF olarak kaydedin."
+        ],
+        [
+          "Birinin gönderdiği dosyayı açmak güvenli mi?",
+          "Dosya yalnızca gösterilir. İçindeki hiçbir şey çalışamaz: belgeler, betikleri kapatılmış kilitli bir çerçevede görüntülenir ve sayfa hiçbir yere bir şey gönderemez."
+        ],
+        [
+          "Dosyayı düzenleyebilir miyim?",
+          "Bu sayfa yalnızca gösterir. PDF değiştirmek için PDF Düzenle'yi, fotoğraflar için Fotoğraf Düzenleyici'yi kullanın."
+        ],
+        [
+          "Fizzdoc ücretsiz mi?",
+          "Evet, ve ücretsiz kalacak: kayıt yok, filigran yok, günlük limit yok, ücretli katman yok. Fizzdoc, Apache-2.0 lisansıyla açık kaynaktır, bu yüzden herkes kendi kopyasını çalıştırabilir."
+        ]
+      ],
       "keywords": [
         "çevrimiçi dosya görüntüleyici",
         "pdf çevrimiçi aç",
@@ -1840,14 +1871,38 @@
       ]
     },
     "excel-to-pdf": {
-      "title": "Excel to PDF Free — XLSX to PDF, No Upload | Fizzdoc",
-      "description": "Convert every sheet in an Excel workbook to a printable PDF in your browser. Each sheet gets its own page; nothing is uploaded. Free.",
+      "name": "Excel'den PDF'e",
+      "summary": "Excel çalışma kitabındaki her sayfayı PDF olarak yazdırın.",
+      "action": "PDF'e Dönüştür",
+      "title": "Excel'den PDF'e Ücretsiz — XLSX'ten PDF'e, Yüklemesiz | Fizzdoc",
+      "description": "Excel çalışma kitabındaki her sayfayı tarayıcınızda yazdırılabilir PDF'e dönüştürün. Her sayfa ayrı bir sayfaya gelir; hiçbir şey yüklenmez. Ücretsiz.",
+      "h1": "Excel'i PDF'e dönüştürün",
+      "lede": "Bir .xlsx çalışma kitabındaki her sayfayı PDF olarak yazdırın. Her sayfanın kendi başlığı olur ve yeni bir sayfadan başlar; tablonuz cihazınızda kalır.",
+      "steps": [
+        "Bir .xlsx çalışma kitabı ekleyin.",
+        "“PDF'e Dönüştür”e tıklayın.",
+        "Açılan pencerede “PDF olarak kaydet”i seçin ve Kaydet'e tıklayın."
+      ],
+      "faq": [
+        [
+          "Dosyalarım herhangi bir yere yükleniyor mu?",
+          "Hayır. Fizzdoc, WebAssembly ve JavaScript'e derlenmiş açık kaynaklı motorları kullanarak işlemi tarayıcı sekmenizin içinde yapar. Dosyanız cihazınızdan okunur, yerel olarak işlenir ve sonuç doğrudan cihazınıza kaydedilir. Bunu kendiniz de kontrol edebilirsiniz: tarayıcınızın geliştirici araçlarını açın, Ağ (Network) sekmesine gidin ve bir işlem çalıştırın — hiçbir istek dosyanızı taşımaz."
+        ],
+        [
+          "Neden yazdırma penceresi açılıyor?",
+          "Tarayıcınızda her dili ve yazı tipini kusursuz işleyen yerleşik bir PDF yazıcı vardır. Fizzdoc belgeyi hazırlayıp ona verir: hedef olarak “PDF olarak kaydet”i seçin ve Kaydet'e tıklayın. Hiçbir şey yazıcıdan basılmaz veya bir yere gönderilmez."
+        ],
+        [
+          "Fizzdoc ücretsiz mi?",
+          "Evet, ve ücretsiz kalacak: kayıt yok, filigran yok, günlük limit yok, ücretli katman yok. Fizzdoc, Apache-2.0 lisansıyla açık kaynaktır, bu yüzden herkes kendi kopyasını çalıştırabilir."
+        ]
+      ],
       "keywords": [
-        "convert XLSX to PDF",
-        "print Excel workbook to PDF",
-        "save Excel sheets as PDF",
-        "Google Sheets to PDF",
-        "Excel PDF converter free"
+        "XLSX'i PDF'e dönüştürme",
+        "Excel çalışma kitabını PDF olarak yazdırma",
+        "Excel sayfalarını PDF olarak kaydetme",
+        "Google Sheets'ten PDF'e",
+        "ücretsiz Excel PDF dönüştürücü"
       ]
     },
     "excel-to-csv": {
@@ -2436,7 +2491,7 @@
         "arka plan silme ücretsiz",
         "fotoğraf arka planını beyaz yapma",
         "yüklemeden arka plan silme",
-        "remove bg"
+        "arka plan kaldırma"
       ]
     },
     "png-to-jpg": {
@@ -3629,7 +3684,7 @@
         "video arka planı değiştirme",
         "yeşil ekransız arka plan silme",
         "videodan arka plan kaldırma",
-        "remove video background"
+        "videodan arka plan silme"
       ]
     },
     "remove-gif-background": {
@@ -3668,7 +3723,7 @@
         "şeffaf gif yapma",
         "hareketli gif arka planı silme",
         "gif arka planı değiştirme",
-        "remove gif background"
+        "gif arka planı kaldırma"
       ]
     },
     "make-background-white": {
@@ -4153,264 +4208,486 @@
       ]
     },
     "passport-photo-maker": {
-      "name": "Passport & ID Photo Maker",
-      "summary": "Make 35×45 mm or 2×2 in passport photos with white background and print sheet.",
-      "action": "Download photo",
-      "title": "Free Passport Size Photo Maker — 35x45, 2x2, No Upload | Fizzdoc",
-      "description": "Make a free passport, visa or ID photo in your browser: 35x45 mm India/UK/Schengen, 2x2 in US/OCI, white background, 300 DPI print sheet and KB cap. No upload.",
-      "h1": "Make a passport or ID photo without uploading it",
-      "lede": "Crop to exact passport and visa sizes, switch to a plain white or light-blue background on your device, and export a 300 DPI photo or 4×6 / A4 print sheet.",
+      "name": "Vesikalık ve Pasaport Fotoğrafı",
+      "summary": "Beyaz arka planlı, baskı sayfalı 35×45 mm veya 2×2 inç pasaport fotoğrafı hazırlayın.",
+      "action": "Fotoğrafı indir",
+      "title": "Vesikalık Fotoğraf Yapma — 35x45, 2x2, Yükleme Yok | Fizzdoc",
+      "description": "Tarayıcıda ücretsiz pasaport, vize, kimlik fotoğrafı: 35x45 mm India/UK/Schengen, 2x2 inç US/OCI, beyaz fon, 300 DPI baskı sayfası, KB sınırı. Yükleme yok.",
+      "h1": "Pasaport veya kimlik fotoğrafını yüklemeden hazırlayın",
+      "lede": "Tam pasaport ve vize ölçülerine kırpın, arka planı cihazınızda düz beyaz veya açık maviye çevirin ve 300 DPI fotoğraf ya da 4×6 / A4 baskı sayfası olarak dışa aktarın.",
       "steps": [
-        "Choose a clear front-facing photo from your phone or computer.",
-        "Pick your country preset, align your head inside the guide, and optionally remove the background to white.",
-        "Choose a single photo (with an optional 20–100 KB limit) or a 4×6 / A4 print sheet, then click “Download photo”."
+        "Telefonunuzdan veya bilgisayarınızdan önden çekilmiş net bir fotoğraf seçin.",
+        "Ülkenizin şablonunu seçin, başınızı kılavuzun içine hizalayın ve isterseniz arka planı silip beyaz yapın.",
+        "Tek fotoğraf (isteğe bağlı 20–100 KB sınırıyla) veya 4×6 / A4 baskı sayfası seçin, sonra “Fotoğrafı indir”e tıklayın."
       ],
       "faq": [
         [
-          "Are my files uploaded to a server?",
-          "No. Everything runs locally in your browser."
+          "Dosyalarım herhangi bir yere yükleniyor mu?",
+          "Hayır. Fizzdoc, WebAssembly ve JavaScript'e derlenmiş açık kaynaklı motorları kullanarak işlemi tarayıcı sekmenizin içinde yapar. Dosyanız cihazınızdan okunur, yerel olarak işlenir ve sonuç doğrudan cihazınıza kaydedilir. Bunu kendiniz de kontrol edebilirsiniz: tarayıcınızın geliştirici araçlarını açın, Ağ (Network) sekmesine gidin ve bir işlem çalıştırın — hiçbir istek dosyanızı taşımaz."
         ],
         [
-          "Which passport and visa sizes are included?",
-          "India Passport (35 × 45 mm), US Passport & Visa (2 × 2 in), UK & Schengen Visa (35 × 45 mm), India OCI (2 × 2 in) and India PAN / form photos (25 × 35 mm), all exported at 300 DPI."
+          "Hangi pasaport ve vize ölçüleri var?",
+          "Hindistan pasaportu (35 × 45 mm), ABD pasaportu ve vizesi (2 × 2 inç), Birleşik Krallık ve Schengen vizesi (35 × 45 mm), Hindistan OCI (2 × 2 inç) ve Hindistan PAN / form fotoğrafları (25 × 35 mm); hepsi 300 DPI olarak dışa aktarılır."
         ],
         [
-          "Can I print multiple copies on one sheet?",
-          "Yes. Switch Output layout to a 4 × 6 inch or A4 sheet to tile multiple copies at 300 DPI with light cutting lines."
+          "Tek sayfaya birden fazla kopya basabilir miyim?",
+          "Evet. Düzen ayarını 4 × 6 inç veya A4 sayfaya alın; kopyalar 300 DPI ve ince kesim çizgileriyle yan yana dizilir."
         ],
         [
-          "Can I keep the JPG under 20 KB or 50 KB for online forms?",
-          "Yes. Pick Under 20 KB, Under 50 KB or Under 100 KB on a single photo to fit strict government form upload limits."
+          "Çevrimiçi formlar için JPG'yi 20 KB veya 50 KB altında tutabilir miyim?",
+          "Evet. Katı resmi form yükleme sınırlarına uymak için tek fotoğrafta 20 KB altı, 50 KB altı veya 100 KB altı seçeneğini seçin."
         ],
         [
-          "Is Fizzdoc really free?",
-          "Yes, completely free with no watermark and no sign-up."
+          "Fizzdoc ücretsiz mi?",
+          "Evet, ve ücretsiz kalacak: kayıt yok, filigran yok, günlük limit yok, ücretli katman yok. Fizzdoc, Apache-2.0 lisansıyla açık kaynaktır, bu yüzden herkes kendi kopyasını çalıştırabilir."
         ]
       ],
       "keywords": [
-        "passport size photo online free",
-        "35x45 photo maker",
-        "passport photo white background",
-        "indian passport photo maker",
-        "2x2 visa photo maker free"
+        "vesikalık fotoğraf yapma online ücretsiz",
+        "35x45 fotoğraf yapma",
+        "beyaz fonlu pasaport fotoğrafı",
+        "hindistan pasaport fotoğrafı yapma",
+        "2x2 vize fotoğrafı ücretsiz"
       ]
     },
     "exif-viewer-remover": {
-      "name": "EXIF Viewer & Remover",
-      "summary": "Inspect camera, date and GPS location tags, then strip all metadata.",
-      "action": "Remove metadata",
-      "title": "Free EXIF Viewer & Metadata Remover — No Upload | Fizzdoc",
-      "description": "View and remove EXIF, GPS location, camera model and date metadata from JPG, PNG and WebP photos free in your browser. Batch supported, nothing uploaded.",
-      "h1": "View and remove photo EXIF and GPS data without uploading",
-      "lede": "Inspect hidden camera, date and GPS location tags in plain words, then strip all metadata losslessly from one photo or a whole batch.",
+      "name": "EXIF Görüntüleyici ve Silici",
+      "summary": "Kamera, tarih ve GPS konum bilgilerini inceleyin, sonra tüm meta verileri silin.",
+      "action": "Meta Veriyi Kaldır",
+      "title": "EXIF Görüntüleme ve Silme Ücretsiz — Yükleme Yok | Fizzdoc",
+      "description": "JPG, PNG ve WebP fotoğraflardaki EXIF, GPS konumu, kamera modeli ve tarih bilgilerini tarayıcıda ücretsiz görün ve silin. Toplu işlem var, yükleme yok.",
+      "h1": "Fotoğraftaki EXIF ve GPS verilerini yüklemeden görün ve silin",
+      "lede": "Gizli kamera, tarih ve GPS konum bilgilerini sade bir dille inceleyin, sonra tek bir fotoğraftan veya toplu olarak tüm meta verileri kayıpsız silin.",
       "steps": [
-        "Select one or more photos from your phone or computer.",
-        "Review any camera, date or GPS location tags found (no external map is loaded).",
-        "Click “Remove metadata” to download clean copies with all EXIF and GPS stripped."
+        "Telefonunuzdan veya bilgisayarınızdan bir ya da daha fazla fotoğraf seçin.",
+        "Bulunan kamera, tarih veya GPS konum bilgilerini gözden geçirin (harici harita yüklenmez).",
+        "Tüm EXIF ve GPS verileri silinmiş temiz kopyaları indirmek için “Meta Veriyi Kaldır”a tıklayın."
       ],
       "faq": [
         [
-          "Are my files uploaded to a server?",
-          "No. Everything runs locally in your browser."
+          "Dosyalarım herhangi bir yere yükleniyor mu?",
+          "Hayır. Fizzdoc, WebAssembly ve JavaScript'e derlenmiş açık kaynaklı motorları kullanarak işlemi tarayıcı sekmenizin içinde yapar. Dosyanız cihazınızdan okunur, yerel olarak işlenir ve sonuç doğrudan cihazınıza kaydedilir. Bunu kendiniz de kontrol edebilirsiniz: tarayıcınızın geliştirici araçlarını açın, Ağ (Network) sekmesine gidin ve bir işlem çalıştırın — hiçbir istek dosyanızı taşımaz."
         ],
         [
-          "Does removing EXIF lower JPEG quality?",
-          "No. For JPEG files, Fizzdoc strips only metadata (EXIF, XMP, IPTC, comments and MPF, the extra pictures some phones store inside a photo) and keeps the main picture untouched."
+          "EXIF silmek JPEG kalitesini düşürür mü?",
+          "Hayır. Fizzdoc, JPEG dosyalarında yalnızca meta verileri (EXIF, XMP, IPTC, yorumlar ve bazı telefonların fotoğrafın içine kaydettiği ek resimler olan MPF) siler; ana resme dokunmaz."
         ],
         [
-          "Can I clean multiple photos at once?",
-          "Yes. Select several photos to strip metadata from all of them and download a single ZIP file."
+          "Birden fazla fotoğrafı aynı anda temizleyebilir miyim?",
+          "Evet. Birkaç fotoğraf seçip hepsinin meta verilerini silin ve tek bir ZIP dosyası indirin."
         ],
         [
-          "Is Fizzdoc really free?",
-          "Yes, completely free with no watermark and no sign-up."
+          "Fizzdoc ücretsiz mi?",
+          "Evet, ve ücretsiz kalacak: kayıt yok, filigran yok, günlük limit yok, ücretli katman yok. Fizzdoc, Apache-2.0 lisansıyla açık kaynaktır, bu yüzden herkes kendi kopyasını çalıştırabilir."
         ]
       ],
       "keywords": [
-        "exif viewer online free",
-        "remove exif data from photo",
-        "strip gps metadata image",
-        "photo metadata remover",
-        "view image exif without upload"
+        "exif görüntüleyici online ücretsiz",
+        "fotoğraftan exif bilgisi silme",
+        "resimden gps bilgisi silme",
+        "fotoğraf meta veri silici",
+        "yüklemeden exif bilgisi görme"
       ]
     },
     "redact-image": {
-      "name": "Redact Image",
-      "summary": "Black out or blur faces, text and sensitive areas permanently.",
-      "action": "Download redacted image",
-      "title": "Free Image Redactor — Blur or Black Out Areas, No Upload | Fizzdoc",
-      "description": "Permanently blur or black out faces, license plates, addresses and private details in a photo free in your browser. Keyboard accessible, nothing uploaded.",
-      "h1": "Blur or black out parts of an image without uploading it",
-      "lede": "Draw solid black boxes or permanent blur over sensitive areas on your device. Pixels are flattened on export and EXIF metadata is removed.",
+      "name": "Görsel Karartma",
+      "summary": "Yüzleri, yazıları ve hassas alanları kalıcı olarak karartın veya bulanıklaştırın.",
+      "action": "Karartılmış görseli indir",
+      "title": "Resim Sansürleme — Bulanıklaştır, Karart, Yüklemesiz | Fizzdoc",
+      "description": "Fotoğraftaki yüz, plaka, adres ve özel bilgileri tarayıcıda ücretsiz, kalıcı olarak bulanıklaştırın veya karartın. Klavyeyle kullanılır, yükleme yok.",
+      "h1": "Resmin bir kısmını yüklemeden bulanıklaştırın veya karartın",
+      "lede": "Hassas alanların üzerine cihazınızda düz siyah kutular veya kalıcı bulanıklık çizin. Dışa aktarırken pikseller düzleştirilir ve EXIF meta verileri silinir.",
       "steps": [
-        "Choose a photo from your device.",
-        "Pick Black box or Blur, then drag over sensitive areas (or press Add box and move with arrow keys).",
-        "Click “Download redacted image” to save a permanently flattened copy."
+        "Cihazınızdan bir fotoğraf seçin.",
+        "Siyah kutu veya Bulanıklaştır'ı seçip hassas alanların üzerinde sürükleyin (ya da Kutu ekle'ye basıp ok tuşlarıyla taşıyın).",
+        "Kalıcı olarak düzleştirilmiş kopyayı kaydetmek için “Karartılmış görseli indir”e tıklayın."
       ],
       "faq": [
         [
-          "Are my files uploaded to a server?",
-          "No. Everything runs locally in your browser."
+          "Dosyalarım herhangi bir yere yükleniyor mu?",
+          "Hayır. Fizzdoc, WebAssembly ve JavaScript'e derlenmiş açık kaynaklı motorları kullanarak işlemi tarayıcı sekmenizin içinde yapar. Dosyanız cihazınızdan okunur, yerel olarak işlenir ve sonuç doğrudan cihazınıza kaydedilir. Bunu kendiniz de kontrol edebilirsiniz: tarayıcınızın geliştirici araçlarını açın, Ağ (Network) sekmesine gidin ve bir işlem çalıştırın — hiçbir istek dosyanızı taşımaz."
         ],
         [
-          "Can someone undo the blur or black box later?",
-          "No. Fizzdoc flattens the redactions directly into the exported image pixels and removes EXIF metadata."
+          "Biri bulanıklığı veya siyah kutuyu sonradan geri alabilir mi?",
+          "Hayır. Fizzdoc karartmaları doğrudan dışa aktarılan görselin piksellerine işler ve EXIF meta verilerini siler."
         ],
         [
-          "Can I use the image redactor with a keyboard?",
-          "Yes. Click Add box, then use arrow keys (Shift for bigger steps), + / - to resize, and Delete to remove a box."
+          "Görsel karartma aracını klavyeyle kullanabilir miyim?",
+          "Evet. Kutu ekle'ye tıklayın, ardından ok tuşlarını (büyük adımlar için Shift), boyut için + / - tuşlarını ve kutuyu silmek için Delete'i kullanın."
         ],
         [
-          "Is Fizzdoc really free?",
-          "Yes, completely free with no watermark and no sign-up."
+          "Fizzdoc ücretsiz mi?",
+          "Evet, ve ücretsiz kalacak: kayıt yok, filigran yok, günlük limit yok, ücretli katman yok. Fizzdoc, Apache-2.0 lisansıyla açık kaynaktır, bu yüzden herkes kendi kopyasını çalıştırabilir."
         ]
       ],
       "keywords": [
-        "redact image online free",
-        "blur face in photo free",
-        "black out text in image",
-        "censor photo without upload",
-        "hide sensitive info image"
+        "resim sansürleme online ücretsiz",
+        "fotoğrafta yüz bulanıklaştırma ücretsiz",
+        "resimdeki yazıyı karalama",
+        "yüklemeden fotoğraf sansürleme",
+        "resimde hassas bilgileri gizleme"
       ]
     },
     "document-scanner": {
-      "name": "Document Scanner",
-      "summary": "Scan paper pages with your camera or photos, flatten corners, apply filters, and save as PDF.",
-      "action": "Download PDF",
-      "title": "Document Scanner Free — Photo to Clean PDF in Browser | Fizzdoc",
-      "description": "Scan paper documents from your camera or photos into a clean multi-page PDF with perspective fix and filters. Free, offline, no upload.",
+      "name": "Belge Tarayıcı",
+      "summary": "Kâğıt sayfaları kamerayla veya fotoğraflardan tarayın, köşeleri düzeltin, filtre uygulayın ve PDF kaydedin.",
+      "action": "PDF indir",
+      "title": "Belge Tarama Ücretsiz — Fotoğraftan Temiz PDF | Fizzdoc",
+      "description": "Kâğıt belgeleri kamerayla veya fotoğraflardan tarayıp perspektif düzeltme ve filtrelerle çok sayfalı temiz PDF yapın. Ücretsiz, çevrimdışı, yükleme yok.",
+      "h1": "Kâğıt belgeleri yüklemeden PDF olarak tarayın",
+      "lede": "Sayfaları kamerayla çekin veya fotoğraf seçin, 4 sayfa köşesini ayarlayın, perspektifi düzeltin, Sihirli renk, Siyah beyaz veya Gri tonlama filtresi uygulayın ve sayfaları cihazınızda tek PDF'de birleştirin.",
+      "steps": [
+        "Sayfa çekmek için “Kamerayı aç”a dokunun veya mevcut bir görsel için “Fotoğraf seçin”e tıklayın.",
+        "Gerekirse otomatik bulunan 4 köşeyi ayarlayın, bir filtre (Sihirli renk, Siyah beyaz veya Gri tonlama) seçin ve “Sayfa ekle”ye tıklayın.",
+        "Diğer sayfalar için tekrarlayın, sonra çok sayfalı belgenizi kaydetmek için “PDF’yi indir”e tıklayın."
+      ],
+      "faq": [
+        [
+          "Tarayıcı kamera fotoğraflarımı bir sunucuya gönderiyor mu?",
+          "Hayır. Çekim, köşe algılama, perspektif düzeltme, filtreleme ve PDF oluşturma tarayıcı sekmenizin içinde yapılır."
+        ],
+        [
+          "Hangi filtreyi seçmeliyim?",
+          "Sihirli renk, renkli kaşe ve imzaları korurken kâğıdı beyazlatır ve yazıyı netleştirir. Siyah beyaz, fotokopi gibi net taramalar için uyarlamalı eşikleme kullanır."
+        ],
+        [
+          "Dosyalarım herhangi bir yere yükleniyor mu?",
+          "Hayır. Fizzdoc, WebAssembly ve JavaScript'e derlenmiş açık kaynaklı motorları kullanarak işlemi tarayıcı sekmenizin içinde yapar. Dosyanız cihazınızdan okunur, yerel olarak işlenir ve sonuç doğrudan cihazınıza kaydedilir. Bunu kendiniz de kontrol edebilirsiniz: tarayıcınızın geliştirici araçlarını açın, Ağ (Network) sekmesine gidin ve bir işlem çalıştırın — hiçbir istek dosyanızı taşımaz."
+        ],
+        [
+          "Fizzdoc ücretsiz mi?",
+          "Evet, ve ücretsiz kalacak: kayıt yok, filigran yok, günlük limit yok, ücretli katman yok. Fizzdoc, Apache-2.0 lisansıyla açık kaynaktır, bu yüzden herkes kendi kopyasını çalıştırabilir."
+        ]
+      ],
       "keywords": [
-        "free document scanner online",
-        "photo to pdf scanner no upload",
-        "scan paper to pdf in browser",
-        "perspective crop document pdf",
-        "camscanner alternative free"
+        "ücretsiz belge tarayıcı online",
+        "yüklemeden fotoğrafı pdf olarak tarama",
+        "tarayıcıda kâğıdı pdf olarak tarama",
+        "belge perspektif düzeltme pdf",
+        "ücretsiz camscanner alternatifi"
       ]
     },
     "video-editor": {
-      "name": "Video Editor",
-      "summary": "Trim, mute, boost volume, rotate, extract audio, or compress MP4 and WebM clips.",
-      "action": "Export video",
-      "title": "Free Video Editor — Trim, Mute, Rotate, Compress Online | Fizzdoc",
-      "description": "Trim, mute, boost volume, rotate, extract audio, or compress MP4 and WebM videos in your browser. Free, offline, no upload, no watermark.",
+      "name": "Video Düzenleyici",
+      "summary": "MP4 ve WebM klipleri kırpın, sesini kapatın veya yükseltin, döndürün, sesini çıkarın ya da sıkıştırın.",
+      "action": "Videoyu dışa aktar",
+      "title": "Ücretsiz Video Düzenleyici — Kırp, Döndür, Sıkıştır | Fizzdoc",
+      "description": "MP4 ve WebM videoları tarayıcıda kırpın, sessize alın, sesini yükseltin, döndürün, sesini çıkarın, sıkıştırın. Ücretsiz, çevrimdışı, yüklemesiz, filigransız.",
+      "h1": "Videoları yüklemeden tarayıcınızda düzenleyin",
+      "lede": "MP4 ve WebM klipleri WebCodecs ile kendi cihazınızda kırpın, sesini kapatın veya yükseltin, döndürün, sesini çıkarın ya da küçültün. Yükleme, filigran ve kayıt yok.",
+      "steps": [
+        "Bir video dosyası seçin (MP4, MOV, WebM veya MKV).",
+        "İşleminizi seçin: başlangıç ve bitişi kırpın, döndürün, sesi kapatın veya yükseltin, WhatsApp için sıkıştırın ya da sesi çıkarın.",
+        "“Videoyu dışa aktar”a tıklayın ve hazır dosyayı doğrudan tarayıcınızdan indirin."
+      ],
+      "faq": [
+        [
+          "Hangi tarayıcılar ve formatlar destekleniyor?",
+          "WebCodecs destekleyen her modern tarayıcı (Chrome, Edge, Safari ve güncel Firefox). MP4, MOV, WebM ve MKV dosyalarını açar; H.264 MP4 veya VP9 WebM olarak kaydeder."
+        ],
+        [
+          "Uzun bir 1080p video telefonumu çökertir mi?",
+          "Büyük kliplerin telefon tarayıcısında yeniden kodlanması çok bellek ister. Fizzdoc başlamadan önce sizi uyarır; çıktı çözünürlüğünü 720p veya 480p ile sınırlamanıza ya da daha kısa bir bölüm kırpmanıza olanak tanır."
+        ],
+        [
+          "Dosyalarım herhangi bir yere yükleniyor mu?",
+          "Hayır. Fizzdoc, WebAssembly ve JavaScript'e derlenmiş açık kaynaklı motorları kullanarak işlemi tarayıcı sekmenizin içinde yapar. Dosyanız cihazınızdan okunur, yerel olarak işlenir ve sonuç doğrudan cihazınıza kaydedilir. Bunu kendiniz de kontrol edebilirsiniz: tarayıcınızın geliştirici araçlarını açın, Ağ (Network) sekmesine gidin ve bir işlem çalıştırın — hiçbir istek dosyanızı taşımaz."
+        ],
+        [
+          "Fizzdoc ücretsiz mi?",
+          "Evet, ve ücretsiz kalacak: kayıt yok, filigran yok, günlük limit yok, ücretli katman yok. Fizzdoc, Apache-2.0 lisansıyla açık kaynaktır, bu yüzden herkes kendi kopyasını çalıştırabilir."
+        ]
+      ],
       "keywords": [
-        "free video editor no upload",
-        "trim video online free",
-        "mute video in browser",
-        "rotate mp4 video free",
-        "boost video volume online"
+        "yüklemesiz ücretsiz video düzenleyici",
+        "online video kırpma ücretsiz",
+        "tarayıcıda videonun sesini kapatma",
+        "mp4 video döndürme ücretsiz",
+        "online video sesi yükseltme"
       ]
     },
     "compress-video": {
-      "name": "Compress Video",
-      "summary": "Shrink an MP4, MOV, or WebM video to fit 16 MB for WhatsApp or any target size.",
-      "action": "Compress video",
-      "title": "Compress Video Free — Shrink MP4 to 16 MB for WhatsApp | Fizzdoc",
-      "description": "Shrink MP4, MOV, and WebM videos to fit 16 MB for WhatsApp or any target size right in your browser. Free, private, no upload, no watermark.",
+      "name": "Video Sıkıştır",
+      "summary": "MP4, MOV veya WebM videoyu WhatsApp için 16 MB'a ya da istediğiniz boyuta küçültün.",
+      "action": "Videoyu sıkıştır",
+      "title": "Video Sıkıştırma Ücretsiz — WhatsApp İçin MP4 16 MB | Fizzdoc",
+      "description": "MP4, MOV ve WebM videoları tarayıcınızda WhatsApp için 16 MB'a veya istediğiniz boyuta küçültün. Ücretsiz, gizli, yükleme yok, filigran yok.",
+      "h1": "WhatsApp için videoyu yüklemeden sıkıştırın",
+      "lede": "WhatsApp için 16 MB gibi bir hedef dosya boyutu seçin, isterseniz çözünürlüğü 720p veya 480p ile sınırlayın ve doğrudan tarayıcınızda yeniden kodlayın.",
+      "steps": [
+        "Cihazınızdan bir MP4, MOV veya WebM video seçin.",
+        "Hedef boyutu MB olarak (WhatsApp için varsayılan 16 MB) ve isterseniz çözünürlük sınırını belirleyin.",
+        "“Videoyu sıkıştır”a tıklayın ve küçülen dosyayı indirin."
+      ],
+      "faq": [
+        [
+          "16 MB WhatsApp ayarı nasıl çalışır?",
+          "Fizzdoc, hazır MP4 16 MB altında kalsın diye klip süresine göre güvenli bir video ve ses bit hızı hesaplar; uzun kliplerde otomatik olarak 720p veya 480p'ye iner."
+        ],
+        [
+          "Dosyalarım herhangi bir yere yükleniyor mu?",
+          "Hayır. Fizzdoc, WebAssembly ve JavaScript'e derlenmiş açık kaynaklı motorları kullanarak işlemi tarayıcı sekmenizin içinde yapar. Dosyanız cihazınızdan okunur, yerel olarak işlenir ve sonuç doğrudan cihazınıza kaydedilir. Bunu kendiniz de kontrol edebilirsiniz: tarayıcınızın geliştirici araçlarını açın, Ağ (Network) sekmesine gidin ve bir işlem çalıştırın — hiçbir istek dosyanızı taşımaz."
+        ],
+        [
+          "Fizzdoc ücretsiz mi?",
+          "Evet, ve ücretsiz kalacak: kayıt yok, filigran yok, günlük limit yok, ücretli katman yok. Fizzdoc, Apache-2.0 lisansıyla açık kaynaktır, bu yüzden herkes kendi kopyasını çalıştırabilir."
+        ]
+      ],
       "keywords": [
-        "compress video for whatsapp",
-        "compress mp4 to 16mb free",
-        "shrink video file size online",
-        "video compressor no upload",
-        "reduce video size in browser"
+        "whatsapp için video sıkıştırma",
+        "mp4 16mb'a sıkıştırma ücretsiz",
+        "online video boyutu küçültme",
+        "yüklemesiz video sıkıştırıcı",
+        "tarayıcıda video boyutu küçültme"
       ]
     },
     "extract-audio-from-video": {
-      "name": "Extract Audio from Video",
-      "summary": "Pull the sound track out of an MP4, MOV, or WebM video as M4A, MP3, or WAV.",
-      "action": "Extract audio",
-      "title": "Extract Audio from Video Free — MP4 to M4A, MP3 or WAV | Fizzdoc",
-      "description": "Pull the audio track out of an MP4, WebM, or MOV video as M4A, MP3, or WAV inside your browser. Free, private, no upload, works offline.",
+      "name": "Videodan Ses Çıkarma",
+      "summary": "MP4, MOV veya WebM videonun ses parçasını M4A, MP3 ya da WAV olarak alın.",
+      "action": "Sesi çıkar",
+      "title": "Videodan Ses Çıkarma Ücretsiz — MP4'ten M4A, MP3, WAV | Fizzdoc",
+      "description": "MP4, WebM veya MOV videonun ses parçasını tarayıcınızda M4A, MP3 ya da WAV olarak alın. Ücretsiz, gizli, yükleme yok, çevrimdışı çalışır.",
+      "h1": "Videodaki sesi yüklemeden çıkarın",
+      "lede": "Herhangi bir MP4, MOV veya WebM videonun ses parçasını, isteğe bağlı kırpma ve ses yükseltmeyle doğrudan cihazınızda M4A, MP3 ya da WAV olarak kaydedin.",
+      "steps": [
+        "Ses parçası olan bir video dosyası seçin.",
+        "M4A, MP3 veya WAV seçin; isterseniz başlangıç ve bitişi kırpın ya da sesi ayarlayın.",
+        "“Sesi çıkar”a tıklayın ve ses dosyasını indirin."
+      ],
+      "faq": [
+        [
+          "Hangi ses formatını seçmeliyim?",
+          "M4A (AAC) az yer kaplar, telefon ve dizüstü bilgisayarlarda çalar. Kayıpsız düzenleme için WAV'ı, tarayıcınız WebCodecs ile MP3 kodlamayı destekliyorsa MP3'ü seçin."
+        ],
+        [
+          "Dosyalarım herhangi bir yere yükleniyor mu?",
+          "Hayır. Fizzdoc, WebAssembly ve JavaScript'e derlenmiş açık kaynaklı motorları kullanarak işlemi tarayıcı sekmenizin içinde yapar. Dosyanız cihazınızdan okunur, yerel olarak işlenir ve sonuç doğrudan cihazınıza kaydedilir. Bunu kendiniz de kontrol edebilirsiniz: tarayıcınızın geliştirici araçlarını açın, Ağ (Network) sekmesine gidin ve bir işlem çalıştırın — hiçbir istek dosyanızı taşımaz."
+        ],
+        [
+          "Fizzdoc ücretsiz mi?",
+          "Evet, ve ücretsiz kalacak: kayıt yok, filigran yok, günlük limit yok, ücretli katman yok. Fizzdoc, Apache-2.0 lisansıyla açık kaynaktır, bu yüzden herkes kendi kopyasını çalıştırabilir."
+        ]
+      ],
       "keywords": [
-        "extract audio from video free",
-        "mp4 to mp3 no upload",
-        "video to m4a converter free",
-        "strip audio from mp4 browser",
-        "save sound from video online"
+        "videodan ses çıkarma ücretsiz",
+        "yüklemeden mp4 mp3 dönüştürme",
+        "ücretsiz video m4a dönüştürücü",
+        "tarayıcıda mp4'ten ses ayırma",
+        "online videodaki sesi kaydetme"
       ]
     },
     "merge-videos": {
-      "name": "Merge Videos",
-      "summary": "Join multiple MP4, MOV, or WebM clips, change speed, reverse playback, or resize to 9:16.",
-      "action": "Merge & export",
-      "title": "Merge Videos Free — Join MP4 Clips, Speed, Reverse | Fizzdoc",
-      "description": "Merge multiple MP4, MOV, or WebM clips, change video speed, reverse playback, or resize to 9:16 for Reels and Shorts in your browser. Free, no upload.",
+      "name": "Video Birleştir",
+      "summary": "Birden fazla MP4, MOV veya WebM klibi birleştirin, hızını değiştirin, tersine oynatın ya da 9:16 yapın.",
+      "action": "Birleştir ve dışa aktar",
+      "title": "Video Birleştirme Ücretsiz — MP4, Hız, Tersten Oynatma | Fizzdoc",
+      "description": "MP4, MOV veya WebM klipleri tarayıcıda birleştirin, video hızını değiştirin, tersine çevirin ya da Reels ve Shorts için 9:16 yapın. Ücretsiz, yüklemesiz.",
+      "h1": "Videoları yüklemeden birleştirin ve hızını değiştirin",
+      "lede": "Klipleri istediğiniz sırayla birleştirin, oynatmayı hızlandırın veya yavaşlatın (0,25x – 4x), kısa klipleri tersine çevirin ya da doğrudan tarayıcınızda Reels ve Shorts için yeniden kadrajlayın.",
+      "steps": [
+        "Bir veya daha fazla MP4, MOV ya da WebM klip ekleyip sıralayın.",
+        "Bir şekil (İlk klip gibi, 9:16 Reels, 1:1 Kare), hız veya geriye doğru oynatmayı seçin.",
+        "Videonuzu cihazınızda oluşturup indirmek için “Birleştir ve dışa aktar”a tıklayın."
+      ],
+      "faq": [
+        [
+          "Farklı çözünürlükteki videoları birleştirebilir miyim?",
+          "Evet. Fizzdoc her klibi, kırparak doldurma veya kenar ekleyerek sığdırma ile tek bir tuvale yerleştirir; böylece farklı boyutlu klipler sorunsuz birleşir."
+        ],
+        [
+          "Uzun kliplerde tersine oynatma neden sınırlı?",
+          "Tersine çevirme, çözülen karelerin bellekte tutulmasını gerektirir. Bellek dolmasın diye ters çevrilecek klipleri kısa tutun (20 saniyenin altında) ve telefonda 720p kullanın."
+        ],
+        [
+          "Dosyalarım herhangi bir yere yükleniyor mu?",
+          "Hayır. Fizzdoc, WebAssembly ve JavaScript'e derlenmiş açık kaynaklı motorları kullanarak işlemi tarayıcı sekmenizin içinde yapar. Dosyanız cihazınızdan okunur, yerel olarak işlenir ve sonuç doğrudan cihazınıza kaydedilir. Bunu kendiniz de kontrol edebilirsiniz: tarayıcınızın geliştirici araçlarını açın, Ağ (Network) sekmesine gidin ve bir işlem çalıştırın — hiçbir istek dosyanızı taşımaz."
+        ],
+        [
+          "Fizzdoc ücretsiz mi?",
+          "Evet, ve ücretsiz kalacak: kayıt yok, filigran yok, günlük limit yok, ücretli katman yok. Fizzdoc, Apache-2.0 lisansıyla açık kaynaktır, bu yüzden herkes kendi kopyasını çalıştırabilir."
+        ]
+      ],
       "keywords": [
-        "merge videos online free no upload",
-        "join mp4 clips in browser",
-        "change video speed online free",
-        "reverse video online no watermark",
-        "combine video files locally"
+        "yüklemeden online video birleştirme ücretsiz",
+        "tarayıcıda mp4 klip birleştirme",
+        "online video hızı değiştirme ücretsiz",
+        "filigransız online video ters çevirme",
+        "video dosyalarını cihazda birleştirme"
       ]
     },
     "video-for-reels": {
-      "name": "Resize Video for Reels",
-      "summary": "Reframe MP4, MOV, or WebM clips to 9:16 for Reels and Shorts or 1:1 square with crop or pad.",
-      "action": "Export video",
-      "title": "Resize Video for Reels Free — 9:16 Shorts and 1:1 | Fizzdoc",
-      "description": "Reframe MP4, MOV, or WebM videos to 9:16 for Reels and Shorts or 1:1 square with crop or pad right in your browser. Free, offline, no upload.",
+      "name": "Reels İçin Video Boyutlandırma",
+      "summary": "MP4, MOV veya WebM klipleri kırparak ya da kenar ekleyerek Reels ve Shorts için 9:16 veya 1:1 kare yapın.",
+      "action": "Videoyu dışa aktar",
+      "title": "Reels Video Boyutlandırma Ücretsiz — 9:16 ve 1:1 | Fizzdoc",
+      "description": "MP4, MOV veya WebM videoları tarayıcıda kırparak ya da kenar ekleyerek Reels ve Shorts için 9:16 veya 1:1 kare yapın. Ücretsiz, çevrimdışı, yüklemesiz.",
+      "h1": "Videoyu yüklemeden Reels ve Shorts için 9:16 yapın",
+      "lede": "Yatay veya kare klipleri kendi cihazınızda temiz kırpma ya da renkli kenarla dikey 9:16 Reels ve YouTube Shorts, 1:1 kare veya 4:5 dikey formata çevirin.",
+      "steps": [
+        "Cihazınızdan bir veya daha fazla video klip seçin.",
+        "Reels ve Shorts (9:16), Kare (1:1) veya Dikey (4:5) seçin; ardından Kareyi doldur ya da Hepsini göster (şerit ekle) seçeneğini belirleyin.",
+        "Yeniden kadrajlanan klibi filigransız kaydetmek için “Videoyu dışa aktar”a tıklayın."
+      ],
+      "faq": [
+        [
+          "Kırpma ile kenar ekleme arasındaki fark nedir?",
+          "Kırpma, geniş videonun yanlarını keserek 9:16 karenin tamamını doldurur. Kenar ekleme ise orijinal görüntünün tamamını korur ve üste ve alta düz renkli arka plan ekler."
+        ],
+        [
+          "Dosyalarım herhangi bir yere yükleniyor mu?",
+          "Hayır. Fizzdoc, WebAssembly ve JavaScript'e derlenmiş açık kaynaklı motorları kullanarak işlemi tarayıcı sekmenizin içinde yapar. Dosyanız cihazınızdan okunur, yerel olarak işlenir ve sonuç doğrudan cihazınıza kaydedilir. Bunu kendiniz de kontrol edebilirsiniz: tarayıcınızın geliştirici araçlarını açın, Ağ (Network) sekmesine gidin ve bir işlem çalıştırın — hiçbir istek dosyanızı taşımaz."
+        ],
+        [
+          "Fizzdoc ücretsiz mi?",
+          "Evet, ve ücretsiz kalacak: kayıt yok, filigran yok, günlük limit yok, ücretli katman yok. Fizzdoc, Apache-2.0 lisansıyla açık kaynaktır, bu yüzden herkes kendi kopyasını çalıştırabilir."
+        ]
+      ],
       "keywords": [
-        "resize video to 9:16 free",
-        "make video for reels online",
-        "convert landscape video to shorts",
-        "crop video to 1:1 square free",
-        "aspect ratio video converter browser"
+        "videoyu 9:16 yapma ücretsiz",
+        "online reels videosu yapma",
+        "yatay videoyu shorts yapma",
+        "videoyu 1:1 kare kırpma ücretsiz",
+        "tarayıcıda video en boy oranı değiştirme"
       ]
     },
     "add-text-to-video": {
-      "name": "Add Text to Video",
-      "summary": "Add timed captions or titles, fade in and out, and mix background music into MP4 or WebM.",
-      "action": "Export video",
-      "title": "Add Text to Video Free — Timed Captions, Fade, Music | Fizzdoc",
-      "description": "Add timed text overlays, fade in and out, or background music to MP4, MOV, and WebM videos in your browser. Free, offline, no upload, no watermark.",
+      "name": "Videoya Yazı Ekleme",
+      "summary": "MP4 veya WebM'e zamanlı altyazı ya da başlık, açılma ve kararma efekti ve fon müziği ekleyin.",
+      "action": "Videoyu dışa aktar",
+      "title": "Videoya Yazı Ekleme Ücretsiz — Altyazı, Geçiş, Müzik | Fizzdoc",
+      "description": "MP4, MOV ve WebM videolara tarayıcıda zamanlı yazı, açılma ve kararma efekti veya fon müziği ekleyin. Ücretsiz, çevrimdışı, yüklemesiz, filigransız.",
+      "h1": "Videoya yüklemeden yazı ve geçiş efekti ekleyin",
+      "lede": "Klibinizin üstüne, ortasına veya altına zamanlı altyazı ya da başlık yerleştirin, yumuşak açılma ve kararma ekleyin ve isterseniz cihazınızda fon müziği karıştırın.",
+      "steps": [
+        "Cihazınızdan bir MP4, MOV veya WebM video seçin.",
+        "Başlangıç/bitiş saniyesi, konum ve rengiyle bir veya daha fazla zamanlı yazı, isterseniz müzik ve geçiş efekti ekleyin.",
+        "Hazır klibi filigransız oluşturup indirmek için “Videoyu dışa aktar”a tıklayın."
+      ],
+      "faq": [
+        [
+          "Farklı zamanlara birden fazla altyazı ekleyebilir miyim?",
+          "Evet. Her biri kendi başlangıç, bitiş, konum ve rengine sahip istediğiniz kadar zamanlı altyazı oluşturmak için “Metin ekle”ye tıklayın."
+        ],
+        [
+          "Dosyalarım herhangi bir yere yükleniyor mu?",
+          "Hayır. Fizzdoc, WebAssembly ve JavaScript'e derlenmiş açık kaynaklı motorları kullanarak işlemi tarayıcı sekmenizin içinde yapar. Dosyanız cihazınızdan okunur, yerel olarak işlenir ve sonuç doğrudan cihazınıza kaydedilir. Bunu kendiniz de kontrol edebilirsiniz: tarayıcınızın geliştirici araçlarını açın, Ağ (Network) sekmesine gidin ve bir işlem çalıştırın — hiçbir istek dosyanızı taşımaz."
+        ],
+        [
+          "Fizzdoc ücretsiz mi?",
+          "Evet, ve ücretsiz kalacak: kayıt yok, filigran yok, günlük limit yok, ücretli katman yok. Fizzdoc, Apache-2.0 lisansıyla açık kaynaktır, bu yüzden herkes kendi kopyasını çalıştırabilir."
+        ]
+      ],
       "keywords": [
-        "add text to video free no watermark",
-        "timed text overlay video browser",
-        "video fade in fade out online",
-        "put caption on mp4 no upload",
-        "add title to video locally"
+        "filigransız videoya yazı ekleme ücretsiz",
+        "tarayıcıda videoya zamanlı yazı ekleme",
+        "online video açılma ve kararma efekti",
+        "yüklemeden mp4'e altyazı yazma",
+        "videoya cihazda başlık ekleme"
       ]
     },
     "add-music-to-video": {
-      "name": "Add Music to Video",
-      "summary": "Mix background music into an MP4, MOV, or WebM video with per-track volume sliders and fades.",
-      "action": "Export video",
-      "title": "Add Music to Video Free — Mix Audio, Volume and Fade | Fizzdoc",
-      "description": "Mix background music into an MP4, MOV, or WebM video with per-track volume sliders and smooth fade in and out right in your browser. Free, no upload.",
+      "name": "Videoya Müzik Ekleme",
+      "summary": "MP4, MOV veya WebM videoya parça başına ses ayarı ve geçiş efektleriyle fon müziği karıştırın.",
+      "action": "Videoyu dışa aktar",
+      "title": "Videoya Müzik Ekleme Ücretsiz — Ses Ayarı ve Geçiş | Fizzdoc",
+      "description": "MP4, MOV veya WebM videoya tarayıcıda parça başına ses ayarı ve yumuşak açılma ve kapanmayla fon müziği karıştırın. Ücretsiz, yükleme yok.",
+      "h1": "Videoya yüklemeden fon müziği ekleyin",
+      "lede": "Videonuzun üzerine MP3, M4A veya WAV müzik ekleyin, videonun kendi sesi ile müzik sesini ayrı ayrı ayarlayın, kısa parçaları tekrarlatın ve yumuşak geçişler ekleyin.",
+      "steps": [
+        "Video dosyanızı seçin (MP4, MOV veya WebM).",
+        "Bir fon müziği dosyası seçin, Video sesi ve Müzik kaydırıcılarını ayarlayın, açılma ve kapanma saniyelerini belirleyin.",
+        "Karıştırılan videoyu doğrudan tarayıcınızdan kaydetmek için “Videoyu dışa aktar”a tıklayın."
+      ],
+      "faq": [
+        [
+          "Müziğim videodan kısaysa ne olur?",
+          "“Müzik videodan kısaysa tekrarla” seçeneğini işaretli bırakın; Fizzdoc tüm klibi kaplayana kadar parçayı kesintisiz tekrarlar."
+        ],
+        [
+          "Dosyalarım herhangi bir yere yükleniyor mu?",
+          "Hayır. Fizzdoc, WebAssembly ve JavaScript'e derlenmiş açık kaynaklı motorları kullanarak işlemi tarayıcı sekmenizin içinde yapar. Dosyanız cihazınızdan okunur, yerel olarak işlenir ve sonuç doğrudan cihazınıza kaydedilir. Bunu kendiniz de kontrol edebilirsiniz: tarayıcınızın geliştirici araçlarını açın, Ağ (Network) sekmesine gidin ve bir işlem çalıştırın — hiçbir istek dosyanızı taşımaz."
+        ],
+        [
+          "Fizzdoc ücretsiz mi?",
+          "Evet, ve ücretsiz kalacak: kayıt yok, filigran yok, günlük limit yok, ücretli katman yok. Fizzdoc, Apache-2.0 lisansıyla açık kaynaktır, bu yüzden herkes kendi kopyasını çalıştırabilir."
+        ]
+      ],
       "keywords": [
-        "add music to video online free",
-        "mix background audio into mp4",
-        "add song to video no watermark",
-        "adjust video and music volume free",
-        "put mp3 on video in browser"
+        "online videoya müzik ekleme ücretsiz",
+        "mp4'e fon sesi karıştırma",
+        "filigransız videoya şarkı ekleme",
+        "video ve müzik sesini ayarlama ücretsiz",
+        "tarayıcıda videoya mp3 ekleme"
       ]
     },
     "video-filters-effects": {
-      "name": "Video Filters & Effects",
-      "summary": "Apply colour filters, transitions, stickers, picture-in-picture, voice-over, and voice effects.",
-      "action": "Export video",
-      "title": "Video Filters and Effects Free — PiP, Stickers, Voice | Fizzdoc",
-      "description": "Apply video filters, transitions, stickers, picture-in-picture, voice-over, and voice changer effects to MP4 and WebM in your browser. Free, no upload.",
+      "name": "Video Filtreleri ve Efektleri",
+      "summary": "Renk filtreleri, geçişler, çıkartmalar, resim içinde resim, seslendirme ve ses efektleri uygulayın.",
+      "action": "Videoyu dışa aktar",
+      "title": "Video Filtre ve Efekt Ücretsiz — PiP, Çıkartma, Ses | Fizzdoc",
+      "description": "MP4 ve WebM videolara tarayıcıda filtre, geçiş, çıkartma, resim içinde resim, seslendirme ve ses değiştirme efektleri uygulayın. Ücretsiz, yüklemesiz.",
+      "h1": "Videoya yüklemeden filtre, çıkartma ve PiP ekleyin",
+      "lede": "MP4, MOV veya WebM klipleri cihazınızda renk filtreleri, solma/silme/zoom geçişleri, çıkartmalar, resim içinde resim, seslendirme ve ses değiştirme efektleriyle süsleyin.",
+      "steps": [
+        "Bir video dosyası seçin (MP4, MOV veya WebM).",
+        "Renk filtresi, geçiş, çıkartma veya resim içinde resim seçin ya da ses efektli bir seslendirme kaydedin.",
+        "Klibinizi filigransız oluşturup indirmek için “Videoyu dışa aktar”a tıklayın."
+      ],
+      "faq": [
+        [
+          "Fotoğraf veya ikinci bir videoyu resim içinde resim olarak ekleyebilir miyim?",
+          "Evet. Resim içinde resim seçicisinden herhangi bir görsel veya video dosyası seçin ve hangi köşeye yerleşeceğini belirleyin."
+        ],
+        [
+          "Dosyalarım herhangi bir yere yükleniyor mu?",
+          "Hayır. Fizzdoc, WebAssembly ve JavaScript'e derlenmiş açık kaynaklı motorları kullanarak işlemi tarayıcı sekmenizin içinde yapar. Dosyanız cihazınızdan okunur, yerel olarak işlenir ve sonuç doğrudan cihazınıza kaydedilir. Bunu kendiniz de kontrol edebilirsiniz: tarayıcınızın geliştirici araçlarını açın, Ağ (Network) sekmesine gidin ve bir işlem çalıştırın — hiçbir istek dosyanızı taşımaz."
+        ],
+        [
+          "Fizzdoc ücretsiz mi?",
+          "Evet, ve ücretsiz kalacak: kayıt yok, filigran yok, günlük limit yok, ücretli katman yok. Fizzdoc, Apache-2.0 lisansıyla açık kaynaktır, bu yüzden herkes kendi kopyasını çalıştırabilir."
+        ]
+      ],
       "keywords": [
-        "video filters online free no upload",
-        "picture in picture video editor browser",
-        "add stickers to video no watermark",
-        "video transitions online free",
-        "cinematic filter mp4 locally"
+        "yüklemeden online video filtresi ücretsiz",
+        "tarayıcıda resim içinde resim video düzenleyici",
+        "filigransız videoya çıkartma ekleme",
+        "online video geçiş efekti ücretsiz",
+        "mp4 sinematik filtre cihazda"
       ]
     },
     "video-voiceover": {
-      "name": "Video Voice-over & Changer",
-      "summary": "Record or add a voice-over to MP4/WebM with built-in chipmunk, deep, robot, and echo voice effects.",
-      "action": "Export video",
-      "title": "Add Voiceover to Video Free — Record and Voice Changer | Fizzdoc",
-      "description": "Record a voice-over or add audio to MP4 and WebM videos with built-in voice changer effects (deep, chipmunk, robot, echo) in your browser. Free, no upload.",
+      "name": "Video Seslendirme ve Ses Değiştirme",
+      "summary": "MP4/WebM videoya sincap, kalın, robot ve yankı ses efektleriyle seslendirme kaydedin veya ekleyin.",
+      "action": "Videoyu dışa aktar",
+      "title": "Videoya Seslendirme Ücretsiz — Kayıt ve Ses Değiştirme | Fizzdoc",
+      "description": "MP4 ve WebM videolara tarayıcıda seslendirme kaydedin veya ses ekleyin; hazır efektler: kalın, sincap, robot, yankı. Ücretsiz, yükleme yok.",
+      "h1": "Videoya cihazınızda seslendirme kaydedin ve sesi değiştirin",
+      "lede": "Anlatımı doğrudan mikrofonunuzdan kaydedin veya ses dosyası yükleyin, sincap, kalın, robot ya da yankı efekti uygulayın ve hiçbir şey yüklemeden yeni videoyu kaydedin.",
+      "steps": [
+        "Cihazınızdan bir MP4, MOV veya WebM video seçin.",
+        "“Seslendirme kaydet”e tıklayın (veya bir ses dosyası seçin) ve isterseniz bir ses değiştirme efekti belirleyin.",
+        "Seslendirmeli videonuzu karıştırıp indirmek için “Videoyu dışa aktar”a tıklayın."
+      ],
+      "faq": [
+        [
+          "Mikrofon kaydım bir yere yükleniyor mu?",
+          "Hayır. Seslendirmeniz tarayıcı belleğinde kalır, cihazınızda WebCodecs ile karıştırılır ve sekmeyi kapatır kapatmaz silinir."
+        ],
+        [
+          "Dosyalarım herhangi bir yere yükleniyor mu?",
+          "Hayır. Fizzdoc, WebAssembly ve JavaScript'e derlenmiş açık kaynaklı motorları kullanarak işlemi tarayıcı sekmenizin içinde yapar. Dosyanız cihazınızdan okunur, yerel olarak işlenir ve sonuç doğrudan cihazınıza kaydedilir. Bunu kendiniz de kontrol edebilirsiniz: tarayıcınızın geliştirici araçlarını açın, Ağ (Network) sekmesine gidin ve bir işlem çalıştırın — hiçbir istek dosyanızı taşımaz."
+        ],
+        [
+          "Fizzdoc ücretsiz mi?",
+          "Evet, ve ücretsiz kalacak: kayıt yok, filigran yok, günlük limit yok, ücretli katman yok. Fizzdoc, Apache-2.0 lisansıyla açık kaynaktır, bu yüzden herkes kendi kopyasını çalıştırabilir."
+        ]
+      ],
       "keywords": [
-        "add voiceover to video online free",
-        "video voice changer in browser",
-        "record narration over mp4 no upload",
-        "chipmunk deep robot voice video free",
-        "dub video locally no watermark"
+        "online videoya seslendirme ekleme ücretsiz",
+        "tarayıcıda video ses değiştirici",
+        "yüklemeden mp4 üzerine anlatım kaydetme",
+        "videoda sincap kalın robot sesi ücretsiz",
+        "filigransız cihazda video dublajı"
       ]
     },
     "notepad": {

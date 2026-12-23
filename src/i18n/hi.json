@@ -1722,6 +1722,37 @@
       "description": "PDF, Word, Excel, CSV, इमेज, टेक्स्ट या Markdown फ़ाइल ब्राउज़र में फ्री में खोलें और पढ़ें। कोई अपलोड नहीं, कोई साइन-अप नहीं, कोई ऐप इंस्टॉल नहीं।",
       "h1": "कोई भी फ़ाइल अपने ब्राउज़र में खोलें",
       "lede": "फ़ाइल चुनें और वह पेज पर खुल जाती है: PDF, Word, Excel, CSV, इमेज, टेक्स्ट और Markdown। कुछ इंस्टॉल नहीं करना है, और फ़ाइल आपके डिवाइस से बाहर नहीं जाती।",
+      "steps": [
+        "कोई फ़ाइल चुनें, या उसे पेज पर छोड़ें।",
+        "उसे वहीं पढ़ें। लंबी PDF और बड़ी शीट स्क्रॉल करने पर लोड होती जाती हैं।",
+        "कोई दूसरी फ़ाइल खोलने के लिए उसे चुनें।"
+      ],
+      "faq": [
+        [
+          "क्या मेरी फ़ाइलें कहीं अपलोड होती हैं?",
+          "नहीं। Fizzdoc यह काम आपके ब्राउज़र टैब के अंदर ही करता है, ओपन-सोर्स इंजन की मदद से जो WebAssembly और JavaScript में कंपाइल किए गए हैं। आपकी फ़ाइल आपके डिवाइस से पढ़ी जाती है, लोकली प्रोसेस होती है, और नतीजा सीधे आपके डिवाइस पर सेव हो जाता है। आप खुद चेक कर सकते हैं: अपने ब्राउज़र के डेवलपर टूल्स खोलें, Network टैब पर जाएँ और कोई काम चलाएँ — कोई भी रिक्वेस्ट आपकी फ़ाइल नहीं ले जाती।"
+        ],
+        [
+          "मैं कौन-सी फ़ाइलें खोल सकता हूँ?",
+          "PDF, Word (.docx), Excel (.xlsx), CSV, इमेज (JPG, PNG, WebP, GIF, SVG वगैरह), प्लेन टेक्स्ट, JSON और Markdown। PowerPoint जल्द आने वाला है।"
+        ],
+        [
+          "क्या Word फ़ाइल बिल्कुल वैसी ही दिखती है जैसी Word में?",
+          "करीब-करीब, पर हूबहू नहीं। टेक्स्ट, हेडिंग, सूचियाँ, टेबल और तस्वीरें दिखती हैं; पेज ब्रेक और लेआउट की कुछ बारीकियाँ अलग हो सकती हैं। हूबहू लुक रखने के लिए पहले Word में डॉक्यूमेंट को PDF के रूप में सेव करें।"
+        ],
+        [
+          "किसी की भेजी हुई फ़ाइल खोलना क्या सुरक्षित है?",
+          "फ़ाइल सिर्फ़ दिखाई जाती है। उसके अंदर की कोई चीज़ चल नहीं सकती: डॉक्यूमेंट स्क्रिप्ट बंद रखकर एक लॉक्ड फ़्रेम में दिखाए जाते हैं, और पेज कहीं कुछ भेज नहीं सकता।"
+        ],
+        [
+          "क्या मैं फ़ाइल एडिट कर सकता हूँ?",
+          "यह पेज सिर्फ़ फ़ाइल दिखाता है। PDF बदलने के लिए “PDF एडिट करें” इस्तेमाल करें, और फ़ोटो के लिए “फ़ोटो एडिटर”।"
+        ],
+        [
+          "क्या Fizzdoc मुफ़्त है?",
+          "हाँ, और यह हमेशा फ्री रहेगा: कोई साइन-अप नहीं, कोई वॉटरमार्क नहीं, कोई डेली लिमिट नहीं और कोई प्रीमियम प्लान नहीं। Fizzdoc, Apache-2.0 लाइसेंस के तहत ओपन सोर्स है, इसलिए कोई भी अपनी खुद की कॉपी चला सकता है।"
+        ]
+      ],
       "keywords": [
         "फ़ाइल व्यूअर ऑनलाइन",
         "PDF ऑनलाइन खोलें",
@@ -1840,14 +1871,38 @@
       ]
     },
     "excel-to-pdf": {
-      "title": "Excel to PDF Free — XLSX to PDF, No Upload | Fizzdoc",
-      "description": "Convert every sheet in an Excel workbook to a printable PDF in your browser. Each sheet gets its own page; nothing is uploaded. Free.",
+      "name": "Excel से PDF",
+      "summary": "Excel वर्कबुक की हर शीट को PDF में प्रिंट करें।",
+      "action": "PDF में बदलें",
+      "title": "Excel से PDF फ्री — XLSX से PDF, बिना अपलोड | Fizzdoc",
+      "description": "अपने ब्राउज़र में Excel वर्कबुक की हर शीट को प्रिंट करने लायक PDF में बदलें। हर शीट अलग पेज पर आती है; कुछ भी अपलोड नहीं होता। फ्री।",
+      "h1": "Excel को PDF में बदलें",
+      "lede": ".xlsx वर्कबुक की हर शीट को PDF में प्रिंट करें। हर शीट की अपनी हेडिंग होती है और वह नए पेज से शुरू होती है; आपकी स्प्रेडशीट आपके डिवाइस पर ही रहती है।",
+      "steps": [
+        "एक .xlsx वर्कबुक जोड़ें।",
+        "“PDF में बदलें” पर क्लिक करें।",
+        "खुलने वाली विंडो में “PDF के रूप में सेव करें” चुनें और Save पर क्लिक करें।"
+      ],
+      "faq": [
+        [
+          "क्या मेरी फ़ाइलें कहीं अपलोड होती हैं?",
+          "नहीं। Fizzdoc यह काम आपके ब्राउज़र टैब के अंदर ही करता है, ओपन-सोर्स इंजन की मदद से जो WebAssembly और JavaScript में कंपाइल किए गए हैं। आपकी फ़ाइल आपके डिवाइस से पढ़ी जाती है, लोकली प्रोसेस होती है, और नतीजा सीधे आपके डिवाइस पर सेव हो जाता है। आप खुद चेक कर सकते हैं: अपने ब्राउज़र के डेवलपर टूल्स खोलें, Network टैब पर जाएँ और कोई काम चलाएँ — कोई भी रिक्वेस्ट आपकी फ़ाइल नहीं ले जाती।"
+        ],
+        [
+          "प्रिंट विंडो क्यों खुलती है?",
+          "आपके ब्राउज़र में एक बिल्ट-इन PDF राइटर होता है जो हर भाषा और फ़ॉन्ट को सही तरह हैंडल करता है। Fizzdoc डॉक्यूमेंट तैयार करके उसी राइटर को सौंप देता है: डेस्टिनेशन में “PDF के रूप में सेव करें” चुनें और Save पर क्लिक करें। कुछ भी न प्रिंट होता है, न कहीं भेजा जाता है।"
+        ],
+        [
+          "क्या Fizzdoc मुफ़्त है?",
+          "हाँ, और यह हमेशा फ्री रहेगा: कोई साइन-अप नहीं, कोई वॉटरमार्क नहीं, कोई डेली लिमिट नहीं और कोई प्रीमियम प्लान नहीं। Fizzdoc, Apache-2.0 लाइसेंस के तहत ओपन सोर्स है, इसलिए कोई भी अपनी खुद की कॉपी चला सकता है।"
+        ]
+      ],
       "keywords": [
-        "convert XLSX to PDF",
-        "print Excel workbook to PDF",
-        "save Excel sheets as PDF",
-        "Google Sheets to PDF",
-        "Excel PDF converter free"
+        "XLSX को PDF में बदलें",
+        "Excel वर्कबुक को PDF में प्रिंट करें",
+        "Excel शीट को PDF में सेव करें",
+        "Google Sheets से PDF कैसे बनाएँ",
+        "फ्री Excel to PDF कन्वर्टर"
       ]
     },
     "excel-to-csv": {
@@ -2436,7 +2491,7 @@
         "बैकग्राउंड रिमूव फ्री",
         "फोटो का बैकग्राउंड सफेद करें",
         "बिना अपलोड बैकग्राउंड हटाएँ",
-        "remove bg"
+        "bg हटाने वाला"
       ]
     },
     "png-to-jpg": {
@@ -3629,7 +3684,7 @@
         "वीडियो बैकग्राउंड बदलें",
         "बिना ग्रीन स्क्रीन वीडियो बैकग्राउंड",
         "वीडियो बैकग्राउंड रिमूव फ्री",
-        "remove video background"
+        "वीडियो का बैकग्राउंड हटाएँ"
       ]
     },
     "remove-gif-background": {
@@ -3668,7 +3723,7 @@
         "पारदर्शी GIF बनाएँ",
         "GIF बैकग्राउंड रिमूव फ्री",
         "एनिमेटेड GIF बैकग्राउंड बदलें",
-        "remove gif background"
+        "gif का बैकग्राउंड हटाएँ"
       ]
     },
     "make-background-white": {
@@ -4157,264 +4212,486 @@
       ]
     },
     "passport-photo-maker": {
-      "name": "Passport & ID Photo Maker",
-      "summary": "Make 35×45 mm or 2×2 in passport photos with white background and print sheet.",
-      "action": "Download photo",
-      "title": "Free Passport Size Photo Maker — 35x45, 2x2, No Upload | Fizzdoc",
-      "description": "Make a free passport, visa or ID photo in your browser: 35x45 mm India/UK/Schengen, 2x2 in US/OCI, white background, 300 DPI print sheet and KB cap. No upload.",
-      "h1": "Make a passport or ID photo without uploading it",
-      "lede": "Crop to exact passport and visa sizes, switch to a plain white or light-blue background on your device, and export a 300 DPI photo or 4×6 / A4 print sheet.",
+      "name": "पासपोर्ट और ID फ़ोटो मेकर",
+      "summary": "सफ़ेद बैकग्राउंड और प्रिंट शीट के साथ 35×45 mm या 2×2 इंच की पासपोर्ट फ़ोटो बनाएँ।",
+      "action": "फ़ोटो डाउनलोड करें",
+      "title": "फ्री पासपोर्ट साइज़ फोटो मेकर — 35x45, 2x2, बिना अपलोड | Fizzdoc",
+      "description": "ब्राउज़र में फ्री पासपोर्ट, वीज़ा या ID फ़ोटो: 35x45 mm भारत/UK/शेनगेन, 2x2 इंच US/OCI, सफ़ेद बैकग्राउंड, 300 DPI प्रिंट शीट और KB सीमा। बिना अपलोड।",
+      "h1": "बिना अपलोड किए पासपोर्ट या ID फ़ोटो बनाएँ",
+      "lede": "पासपोर्ट और वीज़ा के सटीक साइज़ में क्रॉप करें, अपने डिवाइस पर ही बैकग्राउंड को सादा सफ़ेद या हल्का नीला करें, और 300 DPI फ़ोटो या 4×6 / A4 प्रिंट शीट एक्सपोर्ट करें।",
       "steps": [
-        "Choose a clear front-facing photo from your phone or computer.",
-        "Pick your country preset, align your head inside the guide, and optionally remove the background to white.",
-        "Choose a single photo (with an optional 20–100 KB limit) or a 4×6 / A4 print sheet, then click “Download photo”."
+        "अपने फ़ोन या कंप्यूटर से सामने की ओर देखती हुई एक साफ़ फ़ोटो चुनें।",
+        "अपने देश का प्रीसेट चुनें, सिर को गाइड के अंदर सीधा रखें, और चाहें तो बैकग्राउंड हटाकर सफ़ेद करें।",
+        "एक अकेली फ़ोटो (चाहें तो 20–100 KB की सीमा के साथ) या 4×6 / A4 प्रिंट शीट चुनें, फिर “फ़ोटो डाउनलोड करें” पर क्लिक करें।"
       ],
       "faq": [
         [
-          "Are my files uploaded to a server?",
-          "No. Everything runs locally in your browser."
+          "क्या मेरी फ़ाइलें कहीं अपलोड होती हैं?",
+          "नहीं। Fizzdoc यह काम आपके ब्राउज़र टैब के अंदर ही करता है, ओपन-सोर्स इंजन की मदद से जो WebAssembly और JavaScript में कंपाइल किए गए हैं। आपकी फ़ाइल आपके डिवाइस से पढ़ी जाती है, लोकली प्रोसेस होती है, और नतीजा सीधे आपके डिवाइस पर सेव हो जाता है। आप खुद चेक कर सकते हैं: अपने ब्राउज़र के डेवलपर टूल्स खोलें, Network टैब पर जाएँ और कोई काम चलाएँ — कोई भी रिक्वेस्ट आपकी फ़ाइल नहीं ले जाती।"
         ],
         [
-          "Which passport and visa sizes are included?",
-          "India Passport (35 × 45 mm), US Passport & Visa (2 × 2 in), UK & Schengen Visa (35 × 45 mm), India OCI (2 × 2 in) and India PAN / form photos (25 × 35 mm), all exported at 300 DPI."
+          "कौन-कौन से पासपोर्ट और वीज़ा साइज़ शामिल हैं?",
+          "भारत पासपोर्ट (35 × 45 mm), US पासपोर्ट और वीज़ा (2 × 2 इंच), UK और शेनगेन वीज़ा (35 × 45 mm), भारत OCI (2 × 2 इंच) और भारत PAN / फ़ॉर्म फ़ोटो (25 × 35 mm), सभी 300 DPI पर एक्सपोर्ट होती हैं।"
         ],
         [
-          "Can I print multiple copies on one sheet?",
-          "Yes. Switch Output layout to a 4 × 6 inch or A4 sheet to tile multiple copies at 300 DPI with light cutting lines."
+          "क्या मैं एक शीट पर कई कॉपी प्रिंट कर सकता हूँ?",
+          "हाँ। 300 DPI पर हल्की कटिंग लाइनों के साथ कई कॉपी लगाने के लिए लेआउट को 4 × 6 इंच या A4 शीट पर बदलें।"
         ],
         [
-          "Can I keep the JPG under 20 KB or 50 KB for online forms?",
-          "Yes. Pick Under 20 KB, Under 50 KB or Under 100 KB on a single photo to fit strict government form upload limits."
+          "क्या मैं ऑनलाइन फ़ॉर्म के लिए JPG को 20 KB या 50 KB से कम रख सकता हूँ?",
+          "हाँ। सरकारी फ़ॉर्म की सख़्त अपलोड सीमा में फ़िट करने के लिए अकेली फ़ोटो पर “20 KB से कम”, “50 KB से कम” या “100 KB से कम” चुनें।"
         ],
         [
-          "Is Fizzdoc really free?",
-          "Yes, completely free with no watermark and no sign-up."
+          "क्या Fizzdoc मुफ़्त है?",
+          "हाँ, और यह हमेशा फ्री रहेगा: कोई साइन-अप नहीं, कोई वॉटरमार्क नहीं, कोई डेली लिमिट नहीं और कोई प्रीमियम प्लान नहीं। Fizzdoc, Apache-2.0 लाइसेंस के तहत ओपन सोर्स है, इसलिए कोई भी अपनी खुद की कॉपी चला सकता है।"
         ]
       ],
       "keywords": [
-        "passport size photo online free",
-        "35x45 photo maker",
-        "passport photo white background",
-        "indian passport photo maker",
-        "2x2 visa photo maker free"
+        "पासपोर्ट साइज़ फोटो ऑनलाइन फ्री",
+        "35x45 फोटो मेकर",
+        "पासपोर्ट फोटो सफ़ेद बैकग्राउंड",
+        "इंडियन पासपोर्ट फोटो मेकर",
+        "2x2 वीज़ा फोटो मेकर फ्री"
       ]
     },
     "exif-viewer-remover": {
-      "name": "EXIF Viewer & Remover",
-      "summary": "Inspect camera, date and GPS location tags, then strip all metadata.",
-      "action": "Remove metadata",
-      "title": "Free EXIF Viewer & Metadata Remover — No Upload | Fizzdoc",
-      "description": "View and remove EXIF, GPS location, camera model and date metadata from JPG, PNG and WebP photos free in your browser. Batch supported, nothing uploaded.",
-      "h1": "View and remove photo EXIF and GPS data without uploading",
-      "lede": "Inspect hidden camera, date and GPS location tags in plain words, then strip all metadata losslessly from one photo or a whole batch.",
+      "name": "EXIF व्यूअर और रिमूवर",
+      "summary": "कैमरा, तारीख़ और GPS लोकेशन टैग देखें, फिर सारा मेटाडेटा हटाएँ।",
+      "action": "मेटाडेटा हटाएँ",
+      "title": "फ्री EXIF व्यूअर और मेटाडेटा रिमूवर — बिना अपलोड | Fizzdoc",
+      "description": "JPG, PNG और WebP फ़ोटो का EXIF, GPS लोकेशन, कैमरा मॉडल और तारीख़ वाला मेटाडेटा ब्राउज़र में फ्री देखें और हटाएँ। बैच सपोर्ट, कुछ अपलोड नहीं होता।",
+      "h1": "बिना अपलोड किए फ़ोटो का EXIF और GPS डेटा देखें और हटाएँ",
+      "lede": "छिपे हुए कैमरा, तारीख़ और GPS लोकेशन टैग आसान शब्दों में देखें, फिर एक फ़ोटो या पूरे बैच से क्वालिटी खोए बिना सारा मेटाडेटा हटाएँ।",
       "steps": [
-        "Select one or more photos from your phone or computer.",
-        "Review any camera, date or GPS location tags found (no external map is loaded).",
-        "Click “Remove metadata” to download clean copies with all EXIF and GPS stripped."
+        "अपने फ़ोन या कंप्यूटर से एक या ज़्यादा फ़ोटो चुनें।",
+        "मिले हुए कैमरा, तारीख़ या GPS लोकेशन टैग देखें (कोई बाहरी मैप लोड नहीं होता)।",
+        "“मेटाडेटा हटाएँ” पर क्लिक करके साफ़ कॉपी डाउनलोड करें, जिनसे सारा EXIF और GPS हटा दिया गया है।"
       ],
       "faq": [
         [
-          "Are my files uploaded to a server?",
-          "No. Everything runs locally in your browser."
+          "क्या मेरी फ़ाइलें कहीं अपलोड होती हैं?",
+          "नहीं। Fizzdoc यह काम आपके ब्राउज़र टैब के अंदर ही करता है, ओपन-सोर्स इंजन की मदद से जो WebAssembly और JavaScript में कंपाइल किए गए हैं। आपकी फ़ाइल आपके डिवाइस से पढ़ी जाती है, लोकली प्रोसेस होती है, और नतीजा सीधे आपके डिवाइस पर सेव हो जाता है। आप खुद चेक कर सकते हैं: अपने ब्राउज़र के डेवलपर टूल्स खोलें, Network टैब पर जाएँ और कोई काम चलाएँ — कोई भी रिक्वेस्ट आपकी फ़ाइल नहीं ले जाती।"
         ],
         [
-          "Does removing EXIF lower JPEG quality?",
-          "No. For JPEG files, Fizzdoc strips only metadata (EXIF, XMP, IPTC, comments and MPF, the extra pictures some phones store inside a photo) and keeps the main picture untouched."
+          "क्या EXIF हटाने से JPEG की क्वालिटी घटती है?",
+          "नहीं। JPEG फ़ाइलों से Fizzdoc सिर्फ़ मेटाडेटा (EXIF, XMP, IPTC, कमेंट और MPF, यानी वे अतिरिक्त तस्वीरें जो कुछ फ़ोन एक फ़ोटो के अंदर रखते हैं) हटाता है और मुख्य तस्वीर को जस का तस रखता है।"
         ],
         [
-          "Can I clean multiple photos at once?",
-          "Yes. Select several photos to strip metadata from all of them and download a single ZIP file."
+          "क्या मैं एक साथ कई फ़ोटो साफ़ कर सकता हूँ?",
+          "हाँ। कई फ़ोटो चुनकर सबका मेटाडेटा हटाएँ और एक ही ZIP फ़ाइल डाउनलोड करें।"
         ],
         [
-          "Is Fizzdoc really free?",
-          "Yes, completely free with no watermark and no sign-up."
+          "क्या Fizzdoc मुफ़्त है?",
+          "हाँ, और यह हमेशा फ्री रहेगा: कोई साइन-अप नहीं, कोई वॉटरमार्क नहीं, कोई डेली लिमिट नहीं और कोई प्रीमियम प्लान नहीं। Fizzdoc, Apache-2.0 लाइसेंस के तहत ओपन सोर्स है, इसलिए कोई भी अपनी खुद की कॉपी चला सकता है।"
         ]
       ],
       "keywords": [
-        "exif viewer online free",
-        "remove exif data from photo",
-        "strip gps metadata image",
-        "photo metadata remover",
-        "view image exif without upload"
+        "exif व्यूअर ऑनलाइन फ्री",
+        "फोटो से exif डेटा कैसे हटाएँ",
+        "इमेज से gps मेटाडेटा हटाएँ",
+        "फोटो मेटाडेटा रिमूवर",
+        "बिना अपलोड इमेज exif देखें"
       ]
     },
     "redact-image": {
-      "name": "Redact Image",
-      "summary": "Black out or blur faces, text and sensitive areas permanently.",
-      "action": "Download redacted image",
-      "title": "Free Image Redactor — Blur or Black Out Areas, No Upload | Fizzdoc",
-      "description": "Permanently blur or black out faces, license plates, addresses and private details in a photo free in your browser. Keyboard accessible, nothing uploaded.",
-      "h1": "Blur or black out parts of an image without uploading it",
-      "lede": "Draw solid black boxes or permanent blur over sensitive areas on your device. Pixels are flattened on export and EXIF metadata is removed.",
+      "name": "इमेज रिडैक्ट करें",
+      "summary": "चेहरे, टेक्स्ट और संवेदनशील हिस्सों को हमेशा के लिए काला या धुंधला करें।",
+      "action": "रिडैक्ट की गई इमेज डाउनलोड करें",
+      "title": "फ्री इमेज रिडैक्टर — हिस्से धुंधले या काले करें, बिना अपलोड | Fizzdoc",
+      "description": "फ़ोटो में चेहरे, नंबर प्लेट, पते और निजी जानकारी को अपने ब्राउज़र में हमेशा के लिए धुंधला या काला करें। फ्री, कीबोर्ड से चलता है, कुछ अपलोड नहीं होता।",
+      "h1": "बिना अपलोड किए इमेज के हिस्से धुंधले या काले करें",
+      "lede": "अपने डिवाइस पर ही संवेदनशील हिस्सों पर ठोस काले बॉक्स या स्थायी ब्लर लगाएँ। एक्सपोर्ट करते समय पिक्सेल फ़्लैटन हो जाते हैं और EXIF मेटाडेटा हटा दिया जाता है।",
       "steps": [
-        "Choose a photo from your device.",
-        "Pick Black box or Blur, then drag over sensitive areas (or press Add box and move with arrow keys).",
-        "Click “Download redacted image” to save a permanently flattened copy."
+        "अपने डिवाइस से एक फ़ोटो चुनें।",
+        "“काला बॉक्स” या “धुंधला” चुनें, फिर संवेदनशील हिस्सों पर खींचें (या “बॉक्स जोड़ें” दबाएँ और एरो की से खिसकाएँ)।",
+        "हमेशा के लिए फ़्लैटन की हुई कॉपी सेव करने के लिए “रिडैक्ट की गई इमेज डाउनलोड करें” पर क्लिक करें।"
       ],
       "faq": [
         [
-          "Are my files uploaded to a server?",
-          "No. Everything runs locally in your browser."
+          "क्या मेरी फ़ाइलें कहीं अपलोड होती हैं?",
+          "नहीं। Fizzdoc यह काम आपके ब्राउज़र टैब के अंदर ही करता है, ओपन-सोर्स इंजन की मदद से जो WebAssembly और JavaScript में कंपाइल किए गए हैं। आपकी फ़ाइल आपके डिवाइस से पढ़ी जाती है, लोकली प्रोसेस होती है, और नतीजा सीधे आपके डिवाइस पर सेव हो जाता है। आप खुद चेक कर सकते हैं: अपने ब्राउज़र के डेवलपर टूल्स खोलें, Network टैब पर जाएँ और कोई काम चलाएँ — कोई भी रिक्वेस्ट आपकी फ़ाइल नहीं ले जाती।"
         ],
         [
-          "Can someone undo the blur or black box later?",
-          "No. Fizzdoc flattens the redactions directly into the exported image pixels and removes EXIF metadata."
+          "क्या कोई बाद में ब्लर या काला बॉक्स हटा सकता है?",
+          "नहीं। Fizzdoc रिडैक्शन को सीधे एक्सपोर्ट की गई इमेज के पिक्सेल में मिला देता है और EXIF मेटाडेटा हटा देता है।"
         ],
         [
-          "Can I use the image redactor with a keyboard?",
-          "Yes. Click Add box, then use arrow keys (Shift for bigger steps), + / - to resize, and Delete to remove a box."
+          "क्या मैं इमेज रिडैक्टर को कीबोर्ड से इस्तेमाल कर सकता हूँ?",
+          "हाँ। “बॉक्स जोड़ें” पर क्लिक करें, फिर एरो की इस्तेमाल करें (बड़े कदमों के लिए Shift), साइज़ बदलने के लिए + / -, और बॉक्स हटाने के लिए Delete दबाएँ।"
         ],
         [
-          "Is Fizzdoc really free?",
-          "Yes, completely free with no watermark and no sign-up."
+          "क्या Fizzdoc मुफ़्त है?",
+          "हाँ, और यह हमेशा फ्री रहेगा: कोई साइन-अप नहीं, कोई वॉटरमार्क नहीं, कोई डेली लिमिट नहीं और कोई प्रीमियम प्लान नहीं। Fizzdoc, Apache-2.0 लाइसेंस के तहत ओपन सोर्स है, इसलिए कोई भी अपनी खुद की कॉपी चला सकता है।"
         ]
       ],
       "keywords": [
-        "redact image online free",
-        "blur face in photo free",
-        "black out text in image",
-        "censor photo without upload",
-        "hide sensitive info image"
+        "इमेज रिडैक्ट ऑनलाइन फ्री",
+        "फोटो में चेहरा ब्लर करें फ्री",
+        "इमेज में लिखा हुआ टेक्स्ट काला करें",
+        "बिना अपलोड फोटो सेंसर करें",
+        "इमेज में निजी जानकारी छिपाएँ"
       ]
     },
     "document-scanner": {
-      "name": "Document Scanner",
-      "summary": "Scan paper pages with your camera or photos, flatten corners, apply filters, and save as PDF.",
-      "action": "Download PDF",
-      "title": "Document Scanner Free — Photo to Clean PDF in Browser | Fizzdoc",
-      "description": "Scan paper documents from your camera or photos into a clean multi-page PDF with perspective fix and filters. Free, offline, no upload.",
+      "name": "डॉक्यूमेंट स्कैनर",
+      "summary": "कैमरे या फ़ोटो से काग़ज़ के पेज स्कैन करें, कोने सीधे करें, फ़िल्टर लगाएँ और PDF के रूप में सेव करें।",
+      "action": "PDF डाउनलोड करें",
+      "title": "डॉक्यूमेंट स्कैनर फ्री — ब्राउज़र में फ़ोटो से साफ़ PDF | Fizzdoc",
+      "description": "कैमरे या फ़ोटो से काग़ज़ी दस्तावेज़ स्कैन करके पर्सपेक्टिव सुधार और फ़िल्टर के साथ साफ़ मल्टी-पेज PDF बनाएँ। फ्री, ऑफ़लाइन, बिना अपलोड।",
+      "h1": "बिना अपलोड किए काग़ज़ी दस्तावेज़ PDF में स्कैन करें",
+      "lede": "कैमरे से पेज खींचें या फ़ोटो चुनें, पेज के 4 कोने ठीक करें, पर्सपेक्टिव सीधा करें, मैजिक कलर, ब्लैक-व्हाइट या ग्रेस्केल फ़िल्टर लगाएँ, और अपने डिवाइस पर ही सारे पेज एक PDF में जोड़ें।",
+      "steps": [
+        "पेज खींचने के लिए “कैमरा खोलें” पर टैप करें, या मौजूदा इमेज चुनने के लिए “फ़ोटो चुनें” पर क्लिक करें।",
+        "ज़रूरत हो तो अपने-आप पहचाने गए 4 कोने ठीक करें, एक फ़िल्टर (मैजिक कलर, ब्लैक-व्हाइट या ग्रेस्केल) चुनें और “पेज जोड़ें” पर क्लिक करें।",
+        "और पेजों के लिए यही दोहराएँ, फिर अपना कई पेज वाला डॉक्यूमेंट सेव करने के लिए “PDF डाउनलोड करें” पर क्लिक करें।"
+      ],
+      "faq": [
+        [
+          "क्या स्कैनर मेरे कैमरे की फ़ोटो किसी सर्वर पर भेजता है?",
+          "नहीं। कैमरे से फ़ोटो लेना, कोने पहचानना, पर्सपेक्टिव सीधा करना, फ़िल्टर लगाना और PDF बनाना, सब आपके ब्राउज़र टैब के अंदर होता है।"
+        ],
+        [
+          "मुझे कौन-सा फ़िल्टर चुनना चाहिए?",
+          "मैजिक कलर काग़ज़ को सफ़ेद करता है और टेक्स्ट को साफ़ उभारता है, साथ ही रंगीन मोहर और हस्ताक्षर बनाए रखता है। ब्लैक-व्हाइट अडैप्टिव थ्रेशोल्डिंग से फ़ोटोकॉपी जैसा साफ़ स्कैन देता है।"
+        ],
+        [
+          "क्या मेरी फ़ाइलें कहीं अपलोड होती हैं?",
+          "नहीं। Fizzdoc यह काम आपके ब्राउज़र टैब के अंदर ही करता है, ओपन-सोर्स इंजन की मदद से जो WebAssembly और JavaScript में कंपाइल किए गए हैं। आपकी फ़ाइल आपके डिवाइस से पढ़ी जाती है, लोकली प्रोसेस होती है, और नतीजा सीधे आपके डिवाइस पर सेव हो जाता है। आप खुद चेक कर सकते हैं: अपने ब्राउज़र के डेवलपर टूल्स खोलें, Network टैब पर जाएँ और कोई काम चलाएँ — कोई भी रिक्वेस्ट आपकी फ़ाइल नहीं ले जाती।"
+        ],
+        [
+          "क्या Fizzdoc मुफ़्त है?",
+          "हाँ, और यह हमेशा फ्री रहेगा: कोई साइन-अप नहीं, कोई वॉटरमार्क नहीं, कोई डेली लिमिट नहीं और कोई प्रीमियम प्लान नहीं। Fizzdoc, Apache-2.0 लाइसेंस के तहत ओपन सोर्स है, इसलिए कोई भी अपनी खुद की कॉपी चला सकता है।"
+        ]
+      ],
       "keywords": [
-        "free document scanner online",
-        "photo to pdf scanner no upload",
-        "scan paper to pdf in browser",
-        "perspective crop document pdf",
-        "camscanner alternative free"
+        "फ्री डॉक्यूमेंट स्कैनर ऑनलाइन",
+        "फोटो से PDF स्कैनर बिना अपलोड",
+        "ब्राउज़र में पेपर स्कैन करके PDF बनाएँ",
+        "डॉक्यूमेंट PDF सीधा करके क्रॉप करें",
+        "camscanner का फ्री विकल्प"
       ]
     },
     "video-editor": {
-      "name": "Video Editor",
-      "summary": "Trim, mute, boost volume, rotate, extract audio, or compress MP4 and WebM clips.",
-      "action": "Export video",
-      "title": "Free Video Editor — Trim, Mute, Rotate, Compress Online | Fizzdoc",
-      "description": "Trim, mute, boost volume, rotate, extract audio, or compress MP4 and WebM videos in your browser. Free, offline, no upload, no watermark.",
+      "name": "वीडियो एडिटर",
+      "summary": "MP4 और WebM क्लिप को ट्रिम, म्यूट, घुमाएँ, आवाज़ बढ़ाएँ, ऑडियो निकालें या कंप्रेस करें।",
+      "action": "वीडियो एक्सपोर्ट करें",
+      "title": "फ्री वीडियो एडिटर — ऑनलाइन ट्रिम, म्यूट, रोटेट, कंप्रेस | Fizzdoc",
+      "description": "अपने ब्राउज़र में MP4 और WebM वीडियो ट्रिम, म्यूट, रोटेट करें, आवाज़ बढ़ाएँ, ऑडियो निकालें या कंप्रेस करें। फ्री, ऑफ़लाइन, बिना अपलोड, बिना वॉटरमार्क।",
+      "h1": "बिना अपलोड किए अपने ब्राउज़र में वीडियो एडिट करें",
+      "lede": "WebCodecs की मदद से अपने ही डिवाइस पर MP4 और WebM क्लिप ट्रिम, म्यूट, रोटेट करें, आवाज़ बढ़ाएँ, ऑडियो निकालें या छोटा करें। न अपलोड, न वॉटरमार्क, न साइन-अप।",
+      "steps": [
+        "एक वीडियो फ़ाइल चुनें (MP4, MOV, WebM या MKV)।",
+        "अपना काम चुनें: शुरू और आख़िरी समय ट्रिम करें, रोटेट करें, म्यूट करें या आवाज़ बढ़ाएँ, WhatsApp के लिए कंप्रेस करें, या ऑडियो निकालें।",
+        "“वीडियो एक्सपोर्ट करें” पर क्लिक करें और तैयार फ़ाइल सीधे अपने ब्राउज़र से डाउनलोड करें।"
+      ],
+      "faq": [
+        [
+          "कौन-से ब्राउज़र और फ़ॉर्मेट सपोर्टेड हैं?",
+          "WebCodecs वाला कोई भी आधुनिक ब्राउज़र (Chrome, Edge, Safari और नया Firefox)। यह MP4, MOV, WebM और MKV फ़ाइलें खोलता है और H.264 MP4 या VP9 WebM सेव करता है।"
+        ],
+        [
+          "क्या लंबे 1080p वीडियो से मेरा फ़ोन क्रैश हो जाएगा?",
+          "फ़ोन के ब्राउज़र में बड़ी क्लिप को दोबारा एन्कोड करने में बहुत मेमोरी लगती है। Fizzdoc शुरू करने से पहले आपको चेतावनी देता है, और आप आउटपुट रिज़ॉल्यूशन 720p या 480p तक सीमित कर सकते हैं या छोटा हिस्सा काट सकते हैं।"
+        ],
+        [
+          "क्या मेरी फ़ाइलें कहीं अपलोड होती हैं?",
+          "नहीं। Fizzdoc यह काम आपके ब्राउज़र टैब के अंदर ही करता है, ओपन-सोर्स इंजन की मदद से जो WebAssembly और JavaScript में कंपाइल किए गए हैं। आपकी फ़ाइल आपके डिवाइस से पढ़ी जाती है, लोकली प्रोसेस होती है, और नतीजा सीधे आपके डिवाइस पर सेव हो जाता है। आप खुद चेक कर सकते हैं: अपने ब्राउज़र के डेवलपर टूल्स खोलें, Network टैब पर जाएँ और कोई काम चलाएँ — कोई भी रिक्वेस्ट आपकी फ़ाइल नहीं ले जाती।"
+        ],
+        [
+          "क्या Fizzdoc मुफ़्त है?",
+          "हाँ, और यह हमेशा फ्री रहेगा: कोई साइन-अप नहीं, कोई वॉटरमार्क नहीं, कोई डेली लिमिट नहीं और कोई प्रीमियम प्लान नहीं। Fizzdoc, Apache-2.0 लाइसेंस के तहत ओपन सोर्स है, इसलिए कोई भी अपनी खुद की कॉपी चला सकता है।"
+        ]
+      ],
       "keywords": [
-        "free video editor no upload",
-        "trim video online free",
-        "mute video in browser",
-        "rotate mp4 video free",
-        "boost video volume online"
+        "फ्री वीडियो एडिटर बिना अपलोड",
+        "वीडियो ट्रिम ऑनलाइन फ्री",
+        "ब्राउज़र में वीडियो म्यूट करें",
+        "mp4 वीडियो रोटेट करें फ्री",
+        "वीडियो की आवाज़ बढ़ाएँ ऑनलाइन"
       ]
     },
     "compress-video": {
-      "name": "Compress Video",
-      "summary": "Shrink an MP4, MOV, or WebM video to fit 16 MB for WhatsApp or any target size.",
-      "action": "Compress video",
-      "title": "Compress Video Free — Shrink MP4 to 16 MB for WhatsApp | Fizzdoc",
-      "description": "Shrink MP4, MOV, and WebM videos to fit 16 MB for WhatsApp or any target size right in your browser. Free, private, no upload, no watermark.",
+      "name": "वीडियो कंप्रेस करें",
+      "summary": "MP4, MOV या WebM वीडियो को छोटा करें ताकि वह WhatsApp के लिए 16 MB या किसी भी तय साइज़ में आ जाए।",
+      "action": "वीडियो कंप्रेस करें",
+      "title": "वीडियो कंप्रेस फ्री — WhatsApp के लिए MP4 को 16 MB करें | Fizzdoc",
+      "description": "MP4, MOV और WebM वीडियो को अपने ब्राउज़र में ही WhatsApp के लिए 16 MB या किसी भी तय साइज़ तक छोटा करें। फ्री, प्राइवेट, बिना अपलोड, बिना वॉटरमार्क।",
+      "h1": "बिना अपलोड किए WhatsApp के लिए वीडियो कंप्रेस करें",
+      "lede": "फ़ाइल का टारगेट साइज़ चुनें, जैसे WhatsApp के लिए 16 MB, चाहें तो रिज़ॉल्यूशन 720p या 480p तक सीमित करें, और सीधे अपने ब्राउज़र में दोबारा एन्कोड करें।",
+      "steps": [
+        "अपने डिवाइस से एक MP4, MOV या WebM वीडियो चुनें।",
+        "अपना टारगेट साइज़ MB में सेट करें (WhatsApp के लिए डिफ़ॉल्ट 16 MB) और चाहें तो रिज़ॉल्यूशन सीमा।",
+        "“वीडियो कंप्रेस करें” पर क्लिक करें और छोटी फ़ाइल डाउनलोड करें।"
+      ],
+      "faq": [
+        [
+          "WhatsApp का 16 MB प्रीसेट कैसे काम करता है?",
+          "Fizzdoc आपकी क्लिप की लंबाई से सुरक्षित वीडियो और ऑडियो बिटरेट निकालता है, ताकि तैयार MP4 16 MB से कम रहे, और लंबी क्लिप के लिए अपने-आप 720p या 480p पर आ जाता है।"
+        ],
+        [
+          "क्या मेरी फ़ाइलें कहीं अपलोड होती हैं?",
+          "नहीं। Fizzdoc यह काम आपके ब्राउज़र टैब के अंदर ही करता है, ओपन-सोर्स इंजन की मदद से जो WebAssembly और JavaScript में कंपाइल किए गए हैं। आपकी फ़ाइल आपके डिवाइस से पढ़ी जाती है, लोकली प्रोसेस होती है, और नतीजा सीधे आपके डिवाइस पर सेव हो जाता है। आप खुद चेक कर सकते हैं: अपने ब्राउज़र के डेवलपर टूल्स खोलें, Network टैब पर जाएँ और कोई काम चलाएँ — कोई भी रिक्वेस्ट आपकी फ़ाइल नहीं ले जाती।"
+        ],
+        [
+          "क्या Fizzdoc मुफ़्त है?",
+          "हाँ, और यह हमेशा फ्री रहेगा: कोई साइन-अप नहीं, कोई वॉटरमार्क नहीं, कोई डेली लिमिट नहीं और कोई प्रीमियम प्लान नहीं। Fizzdoc, Apache-2.0 लाइसेंस के तहत ओपन सोर्स है, इसलिए कोई भी अपनी खुद की कॉपी चला सकता है।"
+        ]
+      ],
       "keywords": [
-        "compress video for whatsapp",
-        "compress mp4 to 16mb free",
-        "shrink video file size online",
-        "video compressor no upload",
-        "reduce video size in browser"
+        "WhatsApp के लिए वीडियो कंप्रेस करें",
+        "mp4 को 16mb तक कंप्रेस करें फ्री",
+        "वीडियो का साइज़ कैसे कम करें ऑनलाइन",
+        "वीडियो कंप्रेसर बिना अपलोड",
+        "ब्राउज़र में वीडियो साइज़ घटाएँ"
       ]
     },
     "extract-audio-from-video": {
-      "name": "Extract Audio from Video",
-      "summary": "Pull the sound track out of an MP4, MOV, or WebM video as M4A, MP3, or WAV.",
-      "action": "Extract audio",
-      "title": "Extract Audio from Video Free — MP4 to M4A, MP3 or WAV | Fizzdoc",
-      "description": "Pull the audio track out of an MP4, WebM, or MOV video as M4A, MP3, or WAV inside your browser. Free, private, no upload, works offline.",
+      "name": "वीडियो से ऑडियो निकालें",
+      "summary": "MP4, MOV या WebM वीडियो का साउंड ट्रैक M4A, MP3 या WAV के रूप में निकालें।",
+      "action": "ऑडियो निकालें",
+      "title": "वीडियो से ऑडियो निकालें फ्री — MP4 से M4A, MP3, WAV | Fizzdoc",
+      "description": "MP4, WebM या MOV वीडियो का ऑडियो ट्रैक अपने ब्राउज़र के अंदर M4A, MP3 या WAV के रूप में निकालें। फ्री, प्राइवेट, बिना अपलोड, ऑफ़लाइन भी चलता है।",
+      "h1": "बिना अपलोड किए वीडियो से ऑडियो निकालें",
+      "lede": "किसी भी MP4, MOV या WebM वीडियो का साउंड ट्रैक सीधे अपने डिवाइस पर M4A, MP3 या WAV के रूप में सेव करें, चाहें तो ट्रिम करें और आवाज़ बढ़ाएँ।",
+      "steps": [
+        "ऑडियो ट्रैक वाली एक वीडियो फ़ाइल चुनें।",
+        "M4A, MP3 या WAV चुनें, और चाहें तो शुरू और आख़िरी समय ट्रिम करें या आवाज़ एडजस्ट करें।",
+        "“ऑडियो निकालें” पर क्लिक करें और ऑडियो फ़ाइल डाउनलोड करें।"
+      ],
+      "faq": [
+        [
+          "मुझे कौन-सा ऑडियो फ़ॉर्मेट चुनना चाहिए?",
+          "M4A (AAC) छोटा होता है और फ़ोन और लैपटॉप पर चलता है। बिना क्वालिटी खोए एडिटिंग के लिए WAV चुनें, या अगर आपका ब्राउज़र MP3 WebCodecs एन्कोडिंग सपोर्ट करता है तो MP3।"
+        ],
+        [
+          "क्या मेरी फ़ाइलें कहीं अपलोड होती हैं?",
+          "नहीं। Fizzdoc यह काम आपके ब्राउज़र टैब के अंदर ही करता है, ओपन-सोर्स इंजन की मदद से जो WebAssembly और JavaScript में कंपाइल किए गए हैं। आपकी फ़ाइल आपके डिवाइस से पढ़ी जाती है, लोकली प्रोसेस होती है, और नतीजा सीधे आपके डिवाइस पर सेव हो जाता है। आप खुद चेक कर सकते हैं: अपने ब्राउज़र के डेवलपर टूल्स खोलें, Network टैब पर जाएँ और कोई काम चलाएँ — कोई भी रिक्वेस्ट आपकी फ़ाइल नहीं ले जाती।"
+        ],
+        [
+          "क्या Fizzdoc मुफ़्त है?",
+          "हाँ, और यह हमेशा फ्री रहेगा: कोई साइन-अप नहीं, कोई वॉटरमार्क नहीं, कोई डेली लिमिट नहीं और कोई प्रीमियम प्लान नहीं। Fizzdoc, Apache-2.0 लाइसेंस के तहत ओपन सोर्स है, इसलिए कोई भी अपनी खुद की कॉपी चला सकता है।"
+        ]
+      ],
       "keywords": [
-        "extract audio from video free",
-        "mp4 to mp3 no upload",
-        "video to m4a converter free",
-        "strip audio from mp4 browser",
-        "save sound from video online"
+        "वीडियो से ऑडियो निकालें फ्री",
+        "mp4 से mp3 बिना अपलोड",
+        "वीडियो से m4a कन्वर्टर फ्री",
+        "ब्राउज़र में mp4 से ऑडियो अलग करें",
+        "वीडियो की आवाज़ सेव करें ऑनलाइन"
       ]
     },
     "merge-videos": {
-      "name": "Merge Videos",
-      "summary": "Join multiple MP4, MOV, or WebM clips, change speed, reverse playback, or resize to 9:16.",
-      "action": "Merge & export",
-      "title": "Merge Videos Free — Join MP4 Clips, Speed, Reverse | Fizzdoc",
-      "description": "Merge multiple MP4, MOV, or WebM clips, change video speed, reverse playback, or resize to 9:16 for Reels and Shorts in your browser. Free, no upload.",
+      "name": "वीडियो मर्ज करें",
+      "summary": "कई MP4, MOV या WebM क्लिप जोड़ें, स्पीड बदलें, उल्टा चलाएँ या 9:16 में रीसाइज़ करें।",
+      "action": "मर्ज और एक्सपोर्ट करें",
+      "title": "वीडियो मर्ज फ्री — MP4 क्लिप जोड़ें, स्पीड, रिवर्स | Fizzdoc",
+      "description": "अपने ब्राउज़र में कई MP4, MOV या WebM क्लिप मर्ज करें, वीडियो की स्पीड बदलें, उल्टा चलाएँ या Reels और Shorts के लिए 9:16 में रीसाइज़ करें। फ्री, बिना अपलोड।",
+      "h1": "बिना अपलोड किए वीडियो जोड़ें और स्पीड बदलें",
+      "lede": "क्लिप किसी भी क्रम में जोड़ें, प्लेबैक तेज़ या धीमा करें (0.25x से 4x), छोटी क्लिप उल्टी करें, या सीधे अपने ब्राउज़र में Reels और Shorts के लिए रीफ़्रेम करें।",
+      "steps": [
+        "एक या ज़्यादा MP4, MOV या WebM वीडियो क्लिप जोड़ें और उनका क्रम लगाएँ।",
+        "आस्पेक्ट रेशियो (पहली क्लिप जैसा, 9:16 Reels, 1:1 चौकोर), स्पीड या उल्टा प्लेबैक चुनें।",
+        "अपने डिवाइस पर तैयार वीडियो रेंडर और डाउनलोड करने के लिए “मर्ज और एक्सपोर्ट करें” पर क्लिक करें।"
+      ],
+      "faq": [
+        [
+          "क्या मैं अलग-अलग रिज़ॉल्यूशन वाले वीडियो मर्ज कर सकता हूँ?",
+          "हाँ। Fizzdoc हर क्लिप को क्रॉप करके फ़्रेम भरने या पैड के साथ फ़िट करने के तरीके से एक ही कैनवस पर रखता है, ताकि अलग साइज़ की क्लिप आसानी से जुड़ें।"
+        ],
+        [
+          "लंबी क्लिप पर उल्टा प्लेबैक सीमित क्यों है?",
+          "वीडियो उल्टा करने के लिए डिकोड किए फ़्रेम मेमोरी में रखने पड़ते हैं। उल्टी की जाने वाली क्लिप छोटी (20 सेकंड से कम) रखें और मेमोरी ख़त्म न हो इसलिए फ़ोन पर 720p इस्तेमाल करें।"
+        ],
+        [
+          "क्या मेरी फ़ाइलें कहीं अपलोड होती हैं?",
+          "नहीं। Fizzdoc यह काम आपके ब्राउज़र टैब के अंदर ही करता है, ओपन-सोर्स इंजन की मदद से जो WebAssembly और JavaScript में कंपाइल किए गए हैं। आपकी फ़ाइल आपके डिवाइस से पढ़ी जाती है, लोकली प्रोसेस होती है, और नतीजा सीधे आपके डिवाइस पर सेव हो जाता है। आप खुद चेक कर सकते हैं: अपने ब्राउज़र के डेवलपर टूल्स खोलें, Network टैब पर जाएँ और कोई काम चलाएँ — कोई भी रिक्वेस्ट आपकी फ़ाइल नहीं ले जाती।"
+        ],
+        [
+          "क्या Fizzdoc मुफ़्त है?",
+          "हाँ, और यह हमेशा फ्री रहेगा: कोई साइन-अप नहीं, कोई वॉटरमार्क नहीं, कोई डेली लिमिट नहीं और कोई प्रीमियम प्लान नहीं। Fizzdoc, Apache-2.0 लाइसेंस के तहत ओपन सोर्स है, इसलिए कोई भी अपनी खुद की कॉपी चला सकता है।"
+        ]
+      ],
       "keywords": [
-        "merge videos online free no upload",
-        "join mp4 clips in browser",
-        "change video speed online free",
-        "reverse video online no watermark",
-        "combine video files locally"
+        "वीडियो मर्ज ऑनलाइन फ्री बिना अपलोड",
+        "ब्राउज़र में mp4 क्लिप जोड़ें",
+        "वीडियो की स्पीड बदलें ऑनलाइन फ्री",
+        "वीडियो उल्टा करें बिना वॉटरमार्क",
+        "वीडियो फ़ाइलें डिवाइस पर ही जोड़ें"
       ]
     },
     "video-for-reels": {
-      "name": "Resize Video for Reels",
-      "summary": "Reframe MP4, MOV, or WebM clips to 9:16 for Reels and Shorts or 1:1 square with crop or pad.",
-      "action": "Export video",
-      "title": "Resize Video for Reels Free — 9:16 Shorts and 1:1 | Fizzdoc",
-      "description": "Reframe MP4, MOV, or WebM videos to 9:16 for Reels and Shorts or 1:1 square with crop or pad right in your browser. Free, offline, no upload.",
+      "name": "Reels के लिए वीडियो रीसाइज़ करें",
+      "summary": "MP4, MOV या WebM क्लिप को क्रॉप या पैड करके Reels और Shorts के लिए 9:16 या 1:1 स्क्वेयर में बदलें।",
+      "action": "वीडियो एक्सपोर्ट करें",
+      "title": "Reels के लिए वीडियो रीसाइज़ फ्री — 9:16 Shorts और 1:1 | Fizzdoc",
+      "description": "MP4, MOV या WebM वीडियो को अपने ब्राउज़र में ही क्रॉप या पैड करके Reels और Shorts के लिए 9:16 या 1:1 स्क्वेयर में बदलें। फ्री, ऑफ़लाइन, बिना अपलोड।",
+      "h1": "बिना अपलोड किए Reels और Shorts के लिए वीडियो को 9:16 में रीसाइज़ करें",
+      "lede": "लैंडस्केप या चौकोर क्लिप को अपने ही डिवाइस पर साफ़ क्रॉप या रंगीन पैडिंग के साथ वर्टिकल 9:16 Reels और YouTube Shorts, 1:1 चौकोर या 4:5 पोर्ट्रेट में बदलें।",
+      "steps": [
+        "अपने डिवाइस से एक या ज़्यादा वीडियो क्लिप चुनें।",
+        "9:16 Reels / Shorts, 1:1 चौकोर या 4:5 पोर्ट्रेट चुनें, और “फ़्रेम भरें (किनारे कटेंगे)” या “सब दिखाएँ (पट्टियाँ जुड़ेंगी)” चुनें।",
+        "रीफ़्रेम की हुई क्लिप बिना वॉटरमार्क सेव करने के लिए “वीडियो एक्सपोर्ट करें” पर क्लिक करें।"
+      ],
+      "faq": [
+        [
+          "क्रॉप और पैड में क्या फ़र्क है?",
+          "क्रॉप चौड़े वीडियो के किनारे काटकर पूरा 9:16 फ़्रेम भर देता है। पैड पूरा असली फ़्रेम दिखाता है और ऊपर-नीचे एक सादा बैकग्राउंड रंग जोड़ता है।"
+        ],
+        [
+          "क्या मेरी फ़ाइलें कहीं अपलोड होती हैं?",
+          "नहीं। Fizzdoc यह काम आपके ब्राउज़र टैब के अंदर ही करता है, ओपन-सोर्स इंजन की मदद से जो WebAssembly और JavaScript में कंपाइल किए गए हैं। आपकी फ़ाइल आपके डिवाइस से पढ़ी जाती है, लोकली प्रोसेस होती है, और नतीजा सीधे आपके डिवाइस पर सेव हो जाता है। आप खुद चेक कर सकते हैं: अपने ब्राउज़र के डेवलपर टूल्स खोलें, Network टैब पर जाएँ और कोई काम चलाएँ — कोई भी रिक्वेस्ट आपकी फ़ाइल नहीं ले जाती।"
+        ],
+        [
+          "क्या Fizzdoc मुफ़्त है?",
+          "हाँ, और यह हमेशा फ्री रहेगा: कोई साइन-अप नहीं, कोई वॉटरमार्क नहीं, कोई डेली लिमिट नहीं और कोई प्रीमियम प्लान नहीं। Fizzdoc, Apache-2.0 लाइसेंस के तहत ओपन सोर्स है, इसलिए कोई भी अपनी खुद की कॉपी चला सकता है।"
+        ]
+      ],
       "keywords": [
-        "resize video to 9:16 free",
-        "make video for reels online",
-        "convert landscape video to shorts",
-        "crop video to 1:1 square free",
-        "aspect ratio video converter browser"
+        "वीडियो को 9:16 में रीसाइज़ करें फ्री",
+        "Reels के लिए वीडियो बनाएँ ऑनलाइन",
+        "लैंडस्केप वीडियो को Shorts में बदलें",
+        "वीडियो को 1:1 स्क्वेयर में क्रॉप करें फ्री",
+        "ब्राउज़र में वीडियो का आस्पेक्ट रेशियो बदलें"
       ]
     },
     "add-text-to-video": {
-      "name": "Add Text to Video",
-      "summary": "Add timed captions or titles, fade in and out, and mix background music into MP4 or WebM.",
-      "action": "Export video",
-      "title": "Add Text to Video Free — Timed Captions, Fade, Music | Fizzdoc",
-      "description": "Add timed text overlays, fade in and out, or background music to MP4, MOV, and WebM videos in your browser. Free, offline, no upload, no watermark.",
+      "name": "वीडियो पर टेक्स्ट जोड़ें",
+      "summary": "MP4 या WebM में तय समय पर कैप्शन या टाइटल जोड़ें, फ़ेड इन और आउट करें और बैकग्राउंड म्यूज़िक मिलाएँ।",
+      "action": "वीडियो एक्सपोर्ट करें",
+      "title": "वीडियो पर टेक्स्ट जोड़ें फ्री — कैप्शन, फ़ेड, म्यूज़िक | Fizzdoc",
+      "description": "अपने ब्राउज़र में MP4, MOV और WebM वीडियो पर तय समय वाला टेक्स्ट, फ़ेड इन-आउट या बैकग्राउंड म्यूज़िक जोड़ें। फ्री, ऑफ़लाइन, बिना अपलोड, बिना वॉटरमार्क।",
+      "h1": "बिना अपलोड किए वीडियो पर टेक्स्ट और फ़ेड जोड़ें",
+      "lede": "क्लिप के ऊपर, बीच या नीचे तय समय वाले कैप्शन या टाइटल लगाएँ, स्मूद फ़ेड इन और आउट जोड़ें, और चाहें तो डिवाइस पर ही बैकग्राउंड म्यूज़िक मिलाएँ।",
+      "steps": [
+        "अपने डिवाइस से एक MP4, MOV या WebM वीडियो चुनें।",
+        "शुरू/आख़िरी सेकंड, जगह और रंग के साथ एक या ज़्यादा टेक्स्ट जोड़ें, और चाहें तो म्यूज़िक और फ़ेड भी।",
+        "तैयार क्लिप को बिना वॉटरमार्क रेंडर और डाउनलोड करने के लिए “वीडियो एक्सपोर्ट करें” पर क्लिक करें।"
+      ],
+      "faq": [
+        [
+          "क्या मैं अलग-अलग समय पर कई टेक्स्ट कैप्शन जोड़ सकता हूँ?",
+          "हाँ। जितने चाहें उतने कैप्शन बनाने के लिए “टेक्स्ट जोड़ें” पर क्लिक करें, हर एक का अपना शुरू होने का समय, ख़त्म होने का समय, जगह और रंग होता है।"
+        ],
+        [
+          "क्या मेरी फ़ाइलें कहीं अपलोड होती हैं?",
+          "नहीं। Fizzdoc यह काम आपके ब्राउज़र टैब के अंदर ही करता है, ओपन-सोर्स इंजन की मदद से जो WebAssembly और JavaScript में कंपाइल किए गए हैं। आपकी फ़ाइल आपके डिवाइस से पढ़ी जाती है, लोकली प्रोसेस होती है, और नतीजा सीधे आपके डिवाइस पर सेव हो जाता है। आप खुद चेक कर सकते हैं: अपने ब्राउज़र के डेवलपर टूल्स खोलें, Network टैब पर जाएँ और कोई काम चलाएँ — कोई भी रिक्वेस्ट आपकी फ़ाइल नहीं ले जाती।"
+        ],
+        [
+          "क्या Fizzdoc मुफ़्त है?",
+          "हाँ, और यह हमेशा फ्री रहेगा: कोई साइन-अप नहीं, कोई वॉटरमार्क नहीं, कोई डेली लिमिट नहीं और कोई प्रीमियम प्लान नहीं। Fizzdoc, Apache-2.0 लाइसेंस के तहत ओपन सोर्स है, इसलिए कोई भी अपनी खुद की कॉपी चला सकता है।"
+        ]
+      ],
       "keywords": [
-        "add text to video free no watermark",
-        "timed text overlay video browser",
-        "video fade in fade out online",
-        "put caption on mp4 no upload",
-        "add title to video locally"
+        "वीडियो पर टेक्स्ट कैसे लिखें फ्री बिना वॉटरमार्क",
+        "ब्राउज़र में वीडियो पर टाइम के साथ टेक्स्ट",
+        "वीडियो फ़ेड इन फ़ेड आउट ऑनलाइन",
+        "mp4 पर कैप्शन लगाएँ बिना अपलोड",
+        "वीडियो में टाइटल जोड़ें डिवाइस पर ही"
       ]
     },
     "add-music-to-video": {
-      "name": "Add Music to Video",
-      "summary": "Mix background music into an MP4, MOV, or WebM video with per-track volume sliders and fades.",
-      "action": "Export video",
-      "title": "Add Music to Video Free — Mix Audio, Volume and Fade | Fizzdoc",
-      "description": "Mix background music into an MP4, MOV, or WebM video with per-track volume sliders and smooth fade in and out right in your browser. Free, no upload.",
+      "name": "वीडियो में म्यूज़िक जोड़ें",
+      "summary": "हर ट्रैक के वॉल्यूम स्लाइडर और फ़ेड के साथ MP4, MOV या WebM वीडियो में बैकग्राउंड म्यूज़िक मिलाएँ।",
+      "action": "वीडियो एक्सपोर्ट करें",
+      "title": "वीडियो में म्यूज़िक जोड़ें फ्री — ऑडियो मिक्स, वॉल्यूम, फ़ेड | Fizzdoc",
+      "description": "अपने ब्राउज़र में ही MP4, MOV या WebM वीडियो में बैकग्राउंड म्यूज़िक मिलाएँ, हर ट्रैक के वॉल्यूम स्लाइडर और स्मूद फ़ेड इन-आउट के साथ। फ्री, बिना अपलोड।",
+      "h1": "बिना अपलोड किए वीडियो में बैकग्राउंड म्यूज़िक जोड़ें",
+      "lede": "अपने वीडियो पर MP3, M4A या WAV साउंडट्रैक लगाएँ, वीडियो की अपनी आवाज़ और म्यूज़िक की आवाज़ अलग-अलग सेट करें, छोटे ट्रैक को दोहराएँ और स्मूद फ़ेड जोड़ें।",
+      "steps": [
+        "अपनी वीडियो फ़ाइल चुनें (MP4, MOV या WebM)।",
+        "बैकग्राउंड म्यूज़िक फ़ाइल चुनें, “वीडियो की आवाज़” और “म्यूज़िक” के स्लाइडर एडजस्ट करें, और फ़ेड इन/आउट के सेकंड सेट करें।",
+        "मिक्स किया हुआ वीडियो सीधे अपने ब्राउज़र से सेव करने के लिए “वीडियो एक्सपोर्ट करें” पर क्लिक करें।"
+      ],
+      "faq": [
+        [
+          "अगर मेरा म्यूज़िक ट्रैक वीडियो से छोटा हो तो क्या होगा?",
+          "“म्यूज़िक वीडियो से छोटा हो तो दोहराएँ” पर टिक लगा रहने दें, Fizzdoc पूरी क्लिप भरने के लिए ट्रैक को बिना रुकावट दोहराता है।"
+        ],
+        [
+          "क्या मेरी फ़ाइलें कहीं अपलोड होती हैं?",
+          "नहीं। Fizzdoc यह काम आपके ब्राउज़र टैब के अंदर ही करता है, ओपन-सोर्स इंजन की मदद से जो WebAssembly और JavaScript में कंपाइल किए गए हैं। आपकी फ़ाइल आपके डिवाइस से पढ़ी जाती है, लोकली प्रोसेस होती है, और नतीजा सीधे आपके डिवाइस पर सेव हो जाता है। आप खुद चेक कर सकते हैं: अपने ब्राउज़र के डेवलपर टूल्स खोलें, Network टैब पर जाएँ और कोई काम चलाएँ — कोई भी रिक्वेस्ट आपकी फ़ाइल नहीं ले जाती।"
+        ],
+        [
+          "क्या Fizzdoc मुफ़्त है?",
+          "हाँ, और यह हमेशा फ्री रहेगा: कोई साइन-अप नहीं, कोई वॉटरमार्क नहीं, कोई डेली लिमिट नहीं और कोई प्रीमियम प्लान नहीं। Fizzdoc, Apache-2.0 लाइसेंस के तहत ओपन सोर्स है, इसलिए कोई भी अपनी खुद की कॉपी चला सकता है।"
+        ]
+      ],
       "keywords": [
-        "add music to video online free",
-        "mix background audio into mp4",
-        "add song to video no watermark",
-        "adjust video and music volume free",
-        "put mp3 on video in browser"
+        "वीडियो में म्यूज़िक जोड़ें ऑनलाइन फ्री",
+        "mp4 में बैकग्राउंड ऑडियो मिलाएँ",
+        "वीडियो में गाना जोड़ें बिना वॉटरमार्क",
+        "वीडियो और म्यूज़िक का वॉल्यूम एडजस्ट करें फ्री",
+        "ब्राउज़र में वीडियो पर mp3 लगाएँ"
       ]
     },
     "video-filters-effects": {
-      "name": "Video Filters & Effects",
-      "summary": "Apply colour filters, transitions, stickers, picture-in-picture, voice-over, and voice effects.",
-      "action": "Export video",
-      "title": "Video Filters and Effects Free — PiP, Stickers, Voice | Fizzdoc",
-      "description": "Apply video filters, transitions, stickers, picture-in-picture, voice-over, and voice changer effects to MP4 and WebM in your browser. Free, no upload.",
+      "name": "वीडियो फ़िल्टर और इफ़ेक्ट",
+      "summary": "कलर फ़िल्टर, ट्रांज़िशन, स्टिकर, पिक्चर-इन-पिक्चर, वॉयस-ओवर और वॉयस इफ़ेक्ट लगाएँ।",
+      "action": "वीडियो एक्सपोर्ट करें",
+      "title": "वीडियो फ़िल्टर और इफ़ेक्ट फ्री — PiP, स्टिकर, वॉयस | Fizzdoc",
+      "description": "अपने ब्राउज़र में MP4 और WebM पर वीडियो फ़िल्टर, ट्रांज़िशन, स्टिकर, पिक्चर-इन-पिक्चर, वॉयस-ओवर और वॉयस चेंजर इफ़ेक्ट लगाएँ। फ्री, बिना अपलोड।",
+      "h1": "बिना अपलोड किए वीडियो फ़िल्टर, स्टिकर और PiP जोड़ें",
+      "lede": "MP4, MOV या WebM क्लिप को डिवाइस पर ही कलर फ़िल्टर, फ़ेड/वाइप/ज़ूम ट्रांज़िशन, स्टिकर, पिक्चर-इन-पिक्चर, वॉयस-ओवर और वॉयस चेंजर इफ़ेक्ट से सजाएँ।",
+      "steps": [
+        "एक वीडियो फ़ाइल चुनें (MP4, MOV या WebM)।",
+        "कलर फ़िल्टर, ट्रांज़िशन, स्टिकर या पिक्चर-इन-पिक्चर चुनें, या वॉयस इफ़ेक्ट के साथ वॉयस-ओवर रिकॉर्ड करें।",
+        "क्लिप को बिना वॉटरमार्क रेंडर और डाउनलोड करने के लिए “वीडियो एक्सपोर्ट करें” पर क्लिक करें।"
+      ],
+      "faq": [
+        [
+          "क्या मैं कोई फ़ोटो या दूसरा वीडियो पिक्चर-इन-पिक्चर के रूप में लगा सकता हूँ?",
+          "हाँ। पिक्चर-इन-पिक्चर में कोई भी इमेज या वीडियो फ़ाइल चुनें और तय करें कि उसे किस कोने में रखना है।"
+        ],
+        [
+          "क्या मेरी फ़ाइलें कहीं अपलोड होती हैं?",
+          "नहीं। Fizzdoc यह काम आपके ब्राउज़र टैब के अंदर ही करता है, ओपन-सोर्स इंजन की मदद से जो WebAssembly और JavaScript में कंपाइल किए गए हैं। आपकी फ़ाइल आपके डिवाइस से पढ़ी जाती है, लोकली प्रोसेस होती है, और नतीजा सीधे आपके डिवाइस पर सेव हो जाता है। आप खुद चेक कर सकते हैं: अपने ब्राउज़र के डेवलपर टूल्स खोलें, Network टैब पर जाएँ और कोई काम चलाएँ — कोई भी रिक्वेस्ट आपकी फ़ाइल नहीं ले जाती।"
+        ],
+        [
+          "क्या Fizzdoc मुफ़्त है?",
+          "हाँ, और यह हमेशा फ्री रहेगा: कोई साइन-अप नहीं, कोई वॉटरमार्क नहीं, कोई डेली लिमिट नहीं और कोई प्रीमियम प्लान नहीं। Fizzdoc, Apache-2.0 लाइसेंस के तहत ओपन सोर्स है, इसलिए कोई भी अपनी खुद की कॉपी चला सकता है।"
+        ]
+      ],
       "keywords": [
-        "video filters online free no upload",
-        "picture in picture video editor browser",
-        "add stickers to video no watermark",
-        "video transitions online free",
-        "cinematic filter mp4 locally"
+        "वीडियो फ़िल्टर ऑनलाइन फ्री बिना अपलोड",
+        "पिक्चर इन पिक्चर वीडियो एडिटर ब्राउज़र",
+        "वीडियो पर स्टिकर लगाएँ बिना वॉटरमार्क",
+        "वीडियो ट्रांज़िशन ऑनलाइन फ्री",
+        "mp4 पर सिनेमैटिक फ़िल्टर डिवाइस पर ही"
       ]
     },
     "video-voiceover": {
-      "name": "Video Voice-over & Changer",
-      "summary": "Record or add a voice-over to MP4/WebM with built-in chipmunk, deep, robot, and echo voice effects.",
-      "action": "Export video",
-      "title": "Add Voiceover to Video Free — Record and Voice Changer | Fizzdoc",
-      "description": "Record a voice-over or add audio to MP4 and WebM videos with built-in voice changer effects (deep, chipmunk, robot, echo) in your browser. Free, no upload.",
+      "name": "वीडियो वॉयस-ओवर और चेंजर",
+      "summary": "चिपमंक, भारी, रोबोट और इको जैसे बिल्ट-इन वॉयस इफ़ेक्ट के साथ MP4/WebM पर वॉयस-ओवर रिकॉर्ड करें या जोड़ें।",
+      "action": "वीडियो एक्सपोर्ट करें",
+      "title": "वीडियो पर वॉयसओवर जोड़ें फ्री — रिकॉर्ड और वॉयस चेंजर | Fizzdoc",
+      "description": "अपने ब्राउज़र में MP4 और WebM वीडियो पर वॉयस-ओवर रिकॉर्ड करें या ऑडियो जोड़ें, वॉयस चेंजर इफ़ेक्ट (भारी, चिपमंक, रोबोट, इको) के साथ। फ्री, बिना अपलोड।",
+      "h1": "डिवाइस पर ही वीडियो में वॉयस-ओवर रिकॉर्ड करें और आवाज़ बदलें",
+      "lede": "सीधे माइक्रोफ़ोन से आवाज़ रिकॉर्ड करें या ऑडियो फ़ाइल डालें, चिपमंक, भारी, रोबोट या इको वॉयस इफ़ेक्ट लगाएँ और बिना अपलोड किए नया वीडियो सेव करें।",
+      "steps": [
+        "अपने डिवाइस से एक MP4, MOV या WebM वीडियो चुनें।",
+        "“वॉइस-ओवर रिकॉर्ड करें” पर क्लिक करें (या ऑडियो फ़ाइल चुनें) और चाहें तो वॉयस चेंजर प्रीसेट चुनें।",
+        "अपनी आवाज़ वाला वीडियो मिक्स और डाउनलोड करने के लिए “वीडियो एक्सपोर्ट करें” पर क्लिक करें।"
+      ],
+      "faq": [
+        [
+          "क्या मेरी माइक्रोफ़ोन रिकॉर्डिंग कहीं अपलोड होती है?",
+          "नहीं। आपका वॉयस-ओवर ब्राउज़र की मेमोरी में रहता है, WebCodecs से डिवाइस पर ही मिक्स होता है, और टैब बंद करते ही मिट जाता है।"
+        ],
+        [
+          "क्या मेरी फ़ाइलें कहीं अपलोड होती हैं?",
+          "नहीं। Fizzdoc यह काम आपके ब्राउज़र टैब के अंदर ही करता है, ओपन-सोर्स इंजन की मदद से जो WebAssembly और JavaScript में कंपाइल किए गए हैं। आपकी फ़ाइल आपके डिवाइस से पढ़ी जाती है, लोकली प्रोसेस होती है, और नतीजा सीधे आपके डिवाइस पर सेव हो जाता है। आप खुद चेक कर सकते हैं: अपने ब्राउज़र के डेवलपर टूल्स खोलें, Network टैब पर जाएँ और कोई काम चलाएँ — कोई भी रिक्वेस्ट आपकी फ़ाइल नहीं ले जाती।"
+        ],
+        [
+          "क्या Fizzdoc मुफ़्त है?",
+          "हाँ, और यह हमेशा फ्री रहेगा: कोई साइन-अप नहीं, कोई वॉटरमार्क नहीं, कोई डेली लिमिट नहीं और कोई प्रीमियम प्लान नहीं। Fizzdoc, Apache-2.0 लाइसेंस के तहत ओपन सोर्स है, इसलिए कोई भी अपनी खुद की कॉपी चला सकता है।"
+        ]
+      ],
       "keywords": [
-        "add voiceover to video online free",
-        "video voice changer in browser",
-        "record narration over mp4 no upload",
-        "chipmunk deep robot voice video free",
-        "dub video locally no watermark"
+        "वीडियो में वॉयसओवर जोड़ें ऑनलाइन फ्री",
+        "ब्राउज़र में वीडियो वॉयस चेंजर",
+        "mp4 पर आवाज़ रिकॉर्ड करें बिना अपलोड",
+        "वीडियो में चिपमंक भारी रोबोट आवाज़ फ्री",
+        "वीडियो डबिंग डिवाइस पर बिना वॉटरमार्क"
       ]
     },
     "notepad": {
