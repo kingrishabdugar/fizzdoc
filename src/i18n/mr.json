@@ -701,7 +701,7 @@
     "ex.model": "कॅमेरा मॉडेल",
     "ex.date": "फोटो काढल्याची तारीख",
     "ex.software": "सॉफ्टवेअर",
-    "ex.otherOnly": "कॅमेरा किंवा लोकेशनची माहिती नाही, पण इतर मेटाडेटा (XMP, IPTC किंवा कमेंट) काढता येतो.",
+    "ex.otherOnly": "कॅमेरा किंवा लोकेशनची माहिती नाही, पण इतर मेटाडेटा (XMP, IPTC, कमेंट किंवा MPF चे अतिरिक्त फोटो) काढता येतो.",
     "ex.none": "या चित्रात कॅमेरा किंवा लोकेशनची कोणतीही माहिती सापडली नाही.",
     "ri.hint": "एखादा भाग लपवण्यासाठी चित्रावर ओढा, किंवा “बॉक्स जोडा” दाबा आणि ॲरो की वापरा.",
     "ri.canvas": "रिडॅक्शन बॉक्स असलेले चित्र. ॲरो की निवडलेला बॉक्स हलवतात, + आणि − त्याचा आकार बदलतात, Delete तो काढतो.",
@@ -4219,7 +4219,7 @@
         ],
         [
           "Does removing EXIF lower JPEG quality?",
-          "No. For JPEG files, Fizzdoc strips only metadata segments (EXIF, XMP, IPTC and comments) and keeps the original image pixels untouched."
+          "No. For JPEG files, Fizzdoc strips only metadata (EXIF, XMP, IPTC, comments and MPF, the extra pictures some phones store inside a photo) and keeps the main picture untouched."
         ],
         [
           "Can I clean multiple photos at once?",

@@ -2152,7 +2152,7 @@ TOOLS.push(
       PRIVACY_FAQ[0],
       [
         'Does removing EXIF lower JPEG quality?',
-        'No. For JPEG files, Fizzdoc strips only metadata segments (EXIF, XMP, IPTC and comments) and keeps the original image pixels untouched.',
+        'No. For JPEG files, Fizzdoc strips only metadata (EXIF, XMP, IPTC, comments and MPF, the extra pictures some phones store inside a photo) and keeps the main picture untouched.',
       ],
       [
         'Can I clean multiple photos at once?',

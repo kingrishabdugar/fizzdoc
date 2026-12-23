@@ -701,7 +701,7 @@
     "ex.model": "Model kamera",
     "ex.date": "Tanggal pengambilan",
     "ex.software": "Perangkat lunak",
-    "ex.otherOnly": "Tidak ada detail kamera atau lokasi, tetapi metadata lain (XMP, IPTC, atau komentar) bisa dihapus.",
+    "ex.otherOnly": "Tidak ada detail kamera atau lokasi, tetapi metadata lain (XMP, IPTC, komentar, atau gambar tambahan MPF) bisa dihapus.",
     "ex.none": "Tidak ada detail kamera atau lokasi di gambar ini.",
     "ri.hint": "Seret di atas gambar untuk menyembunyikan area, atau tekan “Tambah kotak” lalu gunakan tombol panah.",
     "ri.canvas": "Gambar dengan kotak penyensor. Tombol panah menggeser kotak terpilih, + dan − mengubah ukurannya, Delete menghapusnya.",
@@ -4215,7 +4215,7 @@
         ],
         [
           "Does removing EXIF lower JPEG quality?",
-          "No. For JPEG files, Fizzdoc strips only metadata segments (EXIF, XMP, IPTC and comments) and keeps the original image pixels untouched."
+          "No. For JPEG files, Fizzdoc strips only metadata (EXIF, XMP, IPTC, comments and MPF, the extra pictures some phones store inside a photo) and keeps the main picture untouched."
         ],
         [
           "Can I clean multiple photos at once?",

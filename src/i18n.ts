@@ -754,7 +754,7 @@ export const UI = {
   'ex.model': 'Camera model',
   'ex.date': 'Date taken',
   'ex.software': 'Software',
-  'ex.otherOnly': 'No camera or location details, but other metadata (XMP, IPTC or a comment) can be removed.',
+  'ex.otherOnly': 'No camera or location details, but other metadata (XMP, IPTC, a comment or MPF extra pictures) can be removed.',
   'ex.none': 'No camera or location details found in this image.',
   'ri.hint': 'Drag on the picture to hide an area, or press “Add box” and use the arrow keys.',
   'ri.canvas': 'Picture with redaction boxes. Arrow keys move the selected box, + and − resize it, Delete removes it.',

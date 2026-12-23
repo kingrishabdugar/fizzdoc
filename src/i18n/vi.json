@@ -701,7 +701,7 @@
     "ex.model": "Mẫu máy ảnh",
     "ex.date": "Ngày chụp",
     "ex.software": "Phần mềm",
-    "ex.otherOnly": "Không có thông tin máy ảnh hay vị trí, nhưng vẫn có thể xóa siêu dữ liệu khác (XMP, IPTC hoặc ghi chú).",
+    "ex.otherOnly": "Không có thông tin máy ảnh hay vị trí, nhưng vẫn có thể xóa siêu dữ liệu khác (XMP, IPTC, ghi chú hoặc ảnh phụ MPF).",
     "ex.none": "Không tìm thấy thông tin máy ảnh hay vị trí trong ảnh này.",
     "ri.hint": "Kéo trên ảnh để che một vùng, hoặc nhấn “Thêm khung” rồi dùng các phím mũi tên.",
     "ri.canvas": "Ảnh có các khung che. Phím mũi tên di chuyển khung đang chọn, + và − đổi kích thước, Delete để xóa.",
@@ -4215,7 +4215,7 @@
         ],
         [
           "Does removing EXIF lower JPEG quality?",
-          "No. For JPEG files, Fizzdoc strips only metadata segments (EXIF, XMP, IPTC and comments) and keeps the original image pixels untouched."
+          "No. For JPEG files, Fizzdoc strips only metadata (EXIF, XMP, IPTC, comments and MPF, the extra pictures some phones store inside a photo) and keeps the main picture untouched."
         ],
         [
           "Can I clean multiple photos at once?",

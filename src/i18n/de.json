@@ -701,7 +701,7 @@
     "ex.model": "Kameramodell",
     "ex.date": "Aufnahmedatum",
     "ex.software": "Software",
-    "ex.otherOnly": "Keine Kamera- oder Ortsangaben, aber andere Metadaten (XMP, IPTC oder ein Kommentar) lassen sich entfernen.",
+    "ex.otherOnly": "Keine Kamera- oder Ortsangaben, aber andere Metadaten (XMP, IPTC, ein Kommentar oder zusätzliche MPF-Bilder) lassen sich entfernen.",
     "ex.none": "In diesem Bild wurden keine Kamera- oder Ortsangaben gefunden.",
     "ri.hint": "Ziehen Sie auf dem Bild, um einen Bereich zu verdecken, oder tippen Sie auf „Feld hinzufügen“ und nutzen Sie die Pfeiltasten.",
     "ri.canvas": "Bild mit Schwärzungsfeldern. Die Pfeiltasten verschieben das gewählte Feld, + und − ändern die Größe, Entf löscht es.",
@@ -4215,7 +4215,7 @@
         ],
         [
           "Does removing EXIF lower JPEG quality?",
-          "No. For JPEG files, Fizzdoc strips only metadata segments (EXIF, XMP, IPTC and comments) and keeps the original image pixels untouched."
+          "No. For JPEG files, Fizzdoc strips only metadata (EXIF, XMP, IPTC, comments and MPF, the extra pictures some phones store inside a photo) and keeps the main picture untouched."
         ],
         [
           "Can I clean multiple photos at once?",

@@ -701,7 +701,7 @@
     "ex.model": "Model aparatu",
     "ex.date": "Data wykonania",
     "ex.software": "Oprogramowanie",
-    "ex.otherOnly": "Brak danych o aparacie i lokalizacji, ale można usunąć inne metadane (XMP, IPTC lub komentarz).",
+    "ex.otherOnly": "Brak danych o aparacie i lokalizacji, ale można usunąć inne metadane (XMP, IPTC, komentarz lub dodatkowe zdjęcia MPF).",
     "ex.none": "W tym obrazie nie znaleziono danych o aparacie ani lokalizacji.",
     "ri.hint": "Przeciągnij po obrazie, aby zasłonić fragment, albo naciśnij „Dodaj ramkę” i użyj strzałek.",
     "ri.canvas": "Obraz z ramkami zasłaniającymi. Strzałki przesuwają zaznaczoną ramkę, + i − zmieniają jej rozmiar, Delete ją usuwa.",
@@ -4215,7 +4215,7 @@
         ],
         [
           "Does removing EXIF lower JPEG quality?",
-          "No. For JPEG files, Fizzdoc strips only metadata segments (EXIF, XMP, IPTC and comments) and keeps the original image pixels untouched."
+          "No. For JPEG files, Fizzdoc strips only metadata (EXIF, XMP, IPTC, comments and MPF, the extra pictures some phones store inside a photo) and keeps the main picture untouched."
         ],
         [
           "Can I clean multiple photos at once?",
