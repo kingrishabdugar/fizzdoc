@@ -549,7 +549,7 @@ export const TOOLS: Tool[] = [
     name: 'Convert Audio',
     summary: 'Turn WAV, OPUS, OGG, WebM or FLAC into M4A or MP3.',
     action: 'Convert audio',
-    title: 'Convert Audio to M4A & MP3 Free — WAV, OPUS, OGG, No Upload | Fizzdoc',
+    title: 'Convert Audio to MP3 or M4A Free: WAV, OPUS, OGG, No Upload | Fizzdoc',
     description:
       'Convert WAV, WhatsApp OPUS voice notes, OGG, WebM or FLAC to M4A or MP3. Listen first. No upload. Free.',
     h1: 'Convert audio to M4A or MP3 in your browser',
