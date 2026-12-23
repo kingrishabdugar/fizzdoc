@@ -154,7 +154,8 @@ h2 {
 .bar,
 main,
 .footer-grid,
-.footer-line {
+.footer-line,
+.footer-get {
   width: min(1120px, 100% - 32px);
   margin-inline: auto;
 }
@@ -631,9 +632,11 @@ main {
   height: 380px;
   user-select: none;
 }
-/* The tilted cards can poke past a narrow viewport; never let them add a sideways scroll. */
+/* The tilted cards can poke past a narrow viewport; never let them add a sideways scroll.
+   The margin keeps the focus ring of the buttons and links at the hero's edge. */
 .hero-home {
   overflow-x: clip;
+  overflow-clip-margin: 12px;
 }
 
 .file-card {
@@ -1752,6 +1755,10 @@ dialog p {
   accent-color: var(--accent);
   box-shadow: none;
 }
+.options input[type='range']:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
 .options output {
   color: var(--text);
   font-variant-numeric: tabular-nums;
@@ -2480,8 +2487,10 @@ dialog p {
   z-index: 5;
   display: flex;
   gap: 8px;
-  margin: 0 0 20px;
-  padding: 8px 0;
+  /* Side room for the focus ring of the first and last tab, which the scroller would clip. */
+  margin: 0 -4px 20px;
+  padding: 8px 4px;
+  scroll-padding-inline: 4px;
   overflow-x: auto;
   background: var(--bg);
   scrollbar-width: none;
