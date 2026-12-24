@@ -389,12 +389,13 @@
     "footer.compare": "常用工具的替代方案",
     "footer.privacy": "隐私",
     "format.audio": "音频",
-    "ws.chooseAudio": "选择 MP3、M4A 或 OPUS 文件",
-    "ws.chooseAudios": "选择 MP3、M4A 或 OPUS 文件",
-    "error.AUDIO_UNSUPPORTED": "无法把这个文件当作 MP3、M4A 或 OPUS 音频读取。WAV、WebM 等其他格式计划支持。",
-    "error.AUDIO_MIXED": "一次只能合并同一种类型的文件：全部是 MP3、全部是 M4A，或全部是 OPUS。",
+    "ws.chooseAudio": "选择 MP3、M4A、OPUS 或 WAV 文件",
+    "ws.chooseAudios": "选择 MP3、M4A、OPUS 或 WAV 文件",
+    "error.AUDIO_UNSUPPORTED": "无法把这个文件当作 MP3、M4A、OPUS 或 WAV 音频读取。WebM、FLAC 等其他格式计划支持。",
+    "error.AUDIO_MIXED": "一次只能合并同一种类型的文件：全部是 MP3、全部是 M4A、全部是 OPUS，或全部是 WAV。",
     "error.AUDIO_MISMATCH": "这些文件的音频参数不同（例如 44.1 kHz 和 48 kHz），目前不重新编码就无法拼接。",
     "error.AUDIO_CHANNELS": "这些文件有的是单声道，有的是立体声，目前不重新编码就无法拼接。",
+    "error.AUDIO_WAV_SIZE": "WAV 文件不能超过 4 GB。请一次少合并几个文件。",
     "error.AUDIO_EMPTY": "请至少保留一段有声音的部分。",
     "error.AUDIO_DECODE": "无法将此文件作为音频读取。请尝试 WAV、OPUS、OGG、WebM、FLAC、AAC、MP3 或 M4A。",
     "error.AUDIO_AAC_UNSUPPORTED": "你的浏览器无法生成 M4A (AAC) 音频。Chrome、Edge 和 Safari 可以，请换用其中之一。",
@@ -3224,14 +3225,14 @@
     },
     "split-audio": {
       "name": "剪切与分割音频",
-      "summary": "裁剪 MP3、M4A 或 OPUS 文件，或把它切成几段。保存前可以先试听。",
+      "summary": "裁剪 MP3、M4A、OPUS 或 WAV 文件，或把它切成几段。保存前可以先试听。",
       "action": "保存音频",
       "title": "免费MP3剪切：在线裁剪和分割音频，无需上传 | Fizzdoc",
       "description": "裁剪 MP3、M4A 或 WhatsApp 语音消息（OPUS），或按精确时间把它分成几段。试听后再保存。不重新编码，不上传，免费使用。手机和电脑上都能直接使用。没有广告，也没有水印。",
       "h1": "在浏览器里剪切、裁剪和分割音频",
       "lede": "拖动波形上的滑块，或输入精确时间，试听选中的部分，然后保存。剪切时不会重新编码，所以音质完全不变。",
       "steps": [
-        "添加一个 MP3、M4A 或 OPUS 文件。",
+        "添加一个 MP3、M4A、OPUS 或 WAV 文件。",
         "选择“裁剪”来保留一段，或选择“分割”把它切成多段。拖动滑块或输入 1:30.5 这样的时间，按“预览”试听。",
         "点击“保存音频”，下载你的文件，或把所有分段打包成一个 ZIP 下载。"
       ],
@@ -3246,7 +3247,7 @@
         ],
         [
           "支持哪些音频格式？",
-          "MP3、M4A 和 OPUS（包括 iPhone 的语音备忘录、WhatsApp 语音消息和大多数音乐文件）。如果 .ogg 文件里的声音是 Opus 而不是 Vorbis，也可以使用。WAV、WebM 等格式正在计划中，欢迎在 GitHub 上帮忙。"
+          "MP3、M4A、OPUS 和 WAV（包括 iPhone 的语音备忘录、WhatsApp 语音消息和大多数音乐文件）。如果 .ogg 文件里的声音是 Opus 而不是 Vorbis，也可以使用。WebM、FLAC 等格式正在计划中，欢迎在 GitHub 上帮忙。"
         ],
         [
           "Fizzdoc 免费吗？",
@@ -3263,14 +3264,14 @@
     },
     "merge-audio": {
       "name": "合并音频",
-      "summary": "把 MP3、M4A 或 OPUS 文件按你选的顺序合并成一个。",
+      "summary": "把 MP3、M4A、OPUS 或 WAV 文件按你选的顺序合并成一个。",
       "action": "合并音频",
       "title": "免费合并MP3和M4A：在线拼接音频，无需上传 | Fizzdoc",
       "description": "把 MP3、M4A 文件或 WhatsApp 语音消息（OPUS）按你选的顺序合并成一个音轨，可以先试听。不重新编码，不上传，免费使用。手机和电脑上都能直接使用。没有广告，也没有水印。",
       "h1": "把多个音频文件合并成一个",
-      "lede": "添加 MP3、M4A 或 OPUS 文件，排好顺序，合并成一个音轨。下载前先试听结果；不会重新编码，也不会上传。",
+      "lede": "添加 MP3、M4A、OPUS 或 WAV 文件，排好顺序，合并成一个音轨。下载前先试听结果；不会重新编码，也不会上传。",
       "steps": [
-        "添加两个或更多同一类型的文件：全部是 MP3、全部是 M4A，或全部是 OPUS。",
+        "添加两个或更多同一类型的文件：全部是 MP3、全部是 M4A、全部是 OPUS，或全部是 WAV。",
         "用 ↑ 和 ↓ 按钮调整顺序。",
         "点击“合并音频”，试听结果后下载。"
       ],

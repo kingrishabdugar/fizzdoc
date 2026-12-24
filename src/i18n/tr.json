@@ -389,12 +389,13 @@
     "footer.compare": "Bilinen araçlara alternatifler",
     "footer.privacy": "Gizlilik",
     "format.audio": "Ses",
-    "ws.chooseAudio": "Bir MP3, M4A veya OPUS dosyası seçin",
-    "ws.chooseAudios": "MP3, M4A veya OPUS dosyaları seçin",
-    "error.AUDIO_UNSUPPORTED": "Bu dosya MP3, M4A veya OPUS sesi olarak okunamadı. WAV ve WebM gibi diğer formatlar planlanıyor.",
-    "error.AUDIO_MIXED": "Aynı anda tek bir tür dosyayı birleştirin: hepsi MP3, hepsi M4A ya da hepsi OPUS.",
+    "ws.chooseAudio": "Bir MP3, M4A, OPUS veya WAV dosyası seçin",
+    "ws.chooseAudios": "MP3, M4A, OPUS veya WAV dosyaları seçin",
+    "error.AUDIO_UNSUPPORTED": "Bu dosya MP3, M4A, OPUS veya WAV sesi olarak okunamadı. WebM ve FLAC gibi diğer formatlar planlanıyor.",
+    "error.AUDIO_MIXED": "Aynı anda tek bir tür dosyayı birleştirin: hepsi MP3, hepsi M4A, hepsi OPUS ya da hepsi WAV.",
     "error.AUDIO_MISMATCH": "Bu dosyalar farklı ses ayarları kullanıyor (örneğin 44,1 kHz ve 48 kHz), bu yüzden henüz yeniden kodlama olmadan birleştirilemezler.",
     "error.AUDIO_CHANNELS": "Bu dosyaların bazıları mono, diğerleri stereo, bu yüzden henüz yeniden kodlama olmadan birleştirilemezler.",
+    "error.AUDIO_WAV_SIZE": "Bir WAV dosyası 4 GB’tan büyük olamaz. Tek seferde daha az dosya birleştirin.",
     "error.AUDIO_EMPTY": "İçinde biraz ses olan en az bir parça bırakın.",
     "error.AUDIO_DECODE": "Bu dosya ses olarak okunamadı. WAV, OPUS, OGG, WebM, FLAC, AAC, MP3 veya M4A deneyin.",
     "error.AUDIO_AAC_UNSUPPORTED": "Tarayıcınız M4A (AAC) ses oluşturamıyor. Chrome, Edge ve Safari oluşturabilir; bunlardan birini deneyin.",
@@ -3222,14 +3223,14 @@
     },
     "split-audio": {
       "name": "Ses kes",
-      "summary": "Bir MP3, M4A veya OPUS dosyasını kırpın ya da parçalara bölün. Kaydetmeden önce dinleyin.",
+      "summary": "Bir MP3, M4A, OPUS veya WAV dosyasını kırpın ya da parçalara bölün. Kaydetmeden önce dinleyin.",
       "action": "Sesi Kaydet",
       "title": "MP3 Kes ve Böl Ücretsiz — Online, Yüklemesiz | Fizzdoc",
       "description": "MP3, M4A veya WhatsApp sesli mesajını (OPUS) kırpın ya da tam zamanlarda bölün. Dinleyip kaydedin. Yeniden kodlama yok, yükleme yok. Ücretsiz.",
       "h1": "Tarayıcınızda ses kesin, kırpın ve bölün",
       "lede": "Dalga formundaki tutamaçları sürükleyin ya da tam zamanlar yazın, seçtiğinizi dinleyin ve kaydedin. Kesimler yeniden kodlama yapılmadan gerçekleştirilir, bu yüzden ses kalitesi tıpatıp aynı kalır.",
       "steps": [
-        "Bir MP3, M4A veya OPUS dosyası ekleyin.",
+        "Bir MP3, M4A, OPUS veya WAV dosyası ekleyin.",
         "Tek bir parçayı tutmak için Kırp'ı, birkaç parçaya bölmek için Böl'ü seçin. Tutamaçları sürükleyin ya da 1:30.5 gibi zamanlar yazın, dinlemek için Önizleme'ye basın.",
         "“Sesi Kaydet”e tıklayın ve dosyanızı, ya da tüm parçaları tek bir ZIP içinde indirin."
       ],
@@ -3244,7 +3245,7 @@
         ],
         [
           "Hangi ses formatları çalışır?",
-          "MP3, M4A ve OPUS (iPhone sesli notları, WhatsApp sesli mesajları ve çoğu müzik dosyası dahil). Bir .ogg dosyası, içindeki ses Vorbis değil Opus ise çalışır. WAV, WebM ve diğerleri planlanıyor, GitHub'da yardım bekleniyor."
+          "MP3, M4A, OPUS ve WAV (iPhone sesli notları, WhatsApp sesli mesajları ve çoğu müzik dosyası dahil). Bir .ogg dosyası, içindeki ses Vorbis değil Opus ise çalışır. WebM, FLAC ve diğerleri planlanıyor, GitHub'da yardım bekleniyor."
         ],
         [
           "Fizzdoc ücretsiz mi?",
@@ -3261,14 +3262,14 @@
     },
     "merge-audio": {
       "name": "Ses birleştir",
-      "summary": "MP3, M4A veya OPUS dosyalarını seçtiğiniz sırayla tek dosyada birleştirin.",
+      "summary": "MP3, M4A, OPUS veya WAV dosyalarını seçtiğiniz sırayla tek dosyada birleştirin.",
       "action": "Sesi Birleştir",
       "title": "MP3 ve M4A Birleştir Ücretsiz — Ses Birleştir | Fizzdoc",
       "description": "MP3, M4A dosyalarını ya da WhatsApp sesli mesajlarını (OPUS) istediğiniz sırayla birleştirin. Önce dinleyin. Yeniden kodlama yok, yükleme yok. Ücretsiz.",
       "h1": "Ses dosyalarını tek dosyada birleştirin",
-      "lede": "MP3, M4A veya OPUS dosyalarınızı ekleyin, sıraya koyun ve tek bir parçada birleştirin. İndirmeden önce sonucu dinleyin; hiçbir şey yeniden kodlanmaz veya yüklenmez.",
+      "lede": "MP3, M4A, OPUS veya WAV dosyalarınızı ekleyin, sıraya koyun ve tek bir parçada birleştirin. İndirmeden önce sonucu dinleyin; hiçbir şey yeniden kodlanmaz veya yüklenmez.",
       "steps": [
-        "Aynı türden iki veya daha fazla dosya ekleyin: hepsi MP3, hepsi M4A ya da hepsi OPUS.",
+        "Aynı türden iki veya daha fazla dosya ekleyin: hepsi MP3, hepsi M4A, hepsi OPUS ya da hepsi WAV.",
         "↑ ve ↓ düğmeleriyle sıraya koyun.",
         "“Sesi Birleştir”e tıklayın, sonucu dinleyin ve indirin."
       ],
