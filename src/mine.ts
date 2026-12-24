@@ -114,11 +114,16 @@ function homePage(tools: HTMLElement) {
   tabs.append(tab('all', t('home.all')), ...groups.map((group) => tab(group.id, [...group.querySelector('h3')!.childNodes].filter((n) => n.nodeType === Node.TEXT_NODE).map((n) => n.textContent).join('').trim())));
   tools.querySelector('.section-head')!.after(tabs);
   show(location.hash.slice(1) && groups.some((g) => g.id === location.hash.slice(1)) ? location.hash.slice(1) : 'all');
-  // The format links in the hero open their tab.
-  addEventListener('hashchange', () => {
-    const id = location.hash.slice(1);
-    if (groups.some((g) => g.id === id)) show(id);
+  // Links to a format open its tab. On a click that happens before the browser jumps: hiding the other
+  // groups while the page is already scrolling would move the target away.
+  const open = (hash: string) => {
+    if (groups.some((g) => `#${g.id}` === hash)) show(hash.slice(1));
+  };
+  document.addEventListener('click', (event) => {
+    const link = (event.target as Element).closest('a');
+    if (link?.pathname === location.pathname) open(link.hash);
   });
+  addEventListener('hashchange', () => open(location.hash));
 }
 
 export function setUpMine() {

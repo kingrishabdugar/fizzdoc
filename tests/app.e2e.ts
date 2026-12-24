@@ -1519,9 +1519,22 @@ test('finds a tool from the home page search without anything leaving the page',
 
   // The format chips jump to their group.
   await page.goto('/');
+  const audio = page.locator('#audio');
+  // Where the group is once the page has stopped scrolling; passing through the screen doesn't count.
+  const landed = async () => {
+    const before = await audio.boundingBox();
+    await page.waitForTimeout(250);
+    const after = await audio.boundingBox();
+    return !!after && after.y === before?.y && after.y >= 0 && after.y < page.viewportSize()!.height;
+  };
   await page.locator('.formats-row a[href="#audio"]').click();
   await expect(page).toHaveURL(/#audio$/);
-  await expect(page.locator('#audio')).toBeInViewport();
+  await expect.poll(landed).toBe(true);
+  // The same chip works again after another tab has hidden its group.
+  await page.locator('.filter-tabs button[data-id="pdf"]').click();
+  await expect(audio).toBeHidden();
+  await page.locator('.formats-row a[href="#audio"]').click();
+  await expect.poll(landed).toBe(true);
   expect(seen.violations).toEqual([]);
   expect(seen.requests.filter((r) => !r.url.startsWith(baseURL!) && !r.url.startsWith('data:'))).toEqual([]);
 });
