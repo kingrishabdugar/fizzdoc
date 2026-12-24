@@ -15,16 +15,17 @@ describe('parseAudio', () => {
     expect(m4a.duration).toBeCloseTo(6, 0);
     // Opus stores its exact length: the encoder's pre-skip and padding don't count.
     expect(load('tone.opus')).toMatchObject({ kind: 'opus', sampleRate: 48000, channels: 1, duration: 6 });
+    expect(load('speech.wav')).toMatchObject({ kind: 'wav', sampleRate: 16000, channels: 1, duration: 11 });
   });
 
-  it('rejects files that are not MP3, M4A or Opus', () => {
+  it('rejects files that are not MP3, M4A, Opus or WAV', () => {
     expect(() => parseAudio(new TextEncoder().encode('just some text, not audio at all'))).toThrow(AudioError);
     expect(() => parseAudio(new Uint8Array(readFileSync(new URL('./fixtures/photo.jpg', import.meta.url))))).toThrow(AudioError);
   });
 });
 
 describe('cutting and joining', () => {
-  for (const name of ['tone.mp3', 'tone.m4a', 'tone.opus']) {
+  for (const name of ['tone.mp3', 'tone.m4a', 'tone.opus', 'speech.wav']) {
     it(`cuts ${name} into pieces that add back up, without re-encoding`, async () => {
       const track = load(name);
       const first = await reparse(write([{ track, frames: framesBetween(track, 0, 2.5) }]));
@@ -260,6 +261,126 @@ describe('Opus in Ogg', () => {
       'no channels': edit((p) => void (p[0].body[9] = 0)),
       'only a page header': toBytes(good).subarray(0, 27),
       'only the magic word': toBytes(good).subarray(0, 4),
+    };
+    for (const [name, bytes] of Object.entries(cases)) expect(() => parseAudio(bytes), name).toThrow('AUDIO_UNSUPPORTED');
+  });
+});
+
+interface WavOptions {
+  tag?: number;
+  channels?: number;
+  rate?: number;
+  bits?: number;
+  /** For the extensible header: the real format and the speaker mask. */
+  real?: [number, number];
+  samples?: number;
+  /** What the data chunk says its size is, when that isn't true. */
+  says?: number;
+  before?: number[];
+  after?: number[];
+}
+
+/** A WAV file whose bytes count up, so a cut in the wrong place shows. */
+function wavFile({ tag = 1, channels = 1, rate = 8000, bits = 16, real, samples = 8000, says, before = [], after = [] }: WavOptions = {}) {
+  const le = (n: number, size: number) => Array.from({ length: size }, (_, i) => Math.floor(n / 256 ** i) % 256);
+  const align = channels * Math.ceil(bits / 8);
+  const guid = [0, 0, 0, 0, 0x10, 0, 0x80, 0, 0, 0xaa, 0, 0x38, 0x9b, 0x71];
+  const fmt = [...le(tag, 2), ...le(channels, 2), ...le(rate, 4), ...le(rate * align, 4), ...le(align, 2), ...le(bits, 2)];
+  if (real) fmt.push(...le(22, 2), ...le(bits, 2), ...le(real[1], 4), ...le(real[0], 2), ...guid);
+  const data = Array.from({ length: samples * align }, (_, i) => i % 251);
+  const body = [...Buffer.from('WAVE'), ...before, ...Buffer.from('fmt '), ...le(fmt.length, 4), ...fmt, ...Buffer.from('data'), ...le(says ?? data.length, 4), ...data, ...after];
+  return new Uint8Array([...Buffer.from('RIFF'), ...le(body.length, 4), ...body]);
+}
+const wav = (options?: WavOptions) => parseAudio(wavFile(options));
+const sound = (track: ReturnType<typeof wav>) => track.frames.flatMap((f) => [...track.bytes.subarray(f.offset, f.offset + f.size)]);
+
+describe('WAV', () => {
+  const kinds: Record<string, WavOptions> = {
+    '8-bit': { bits: 8 },
+    '16-bit stereo at 44.1 kHz': { channels: 2, rate: 44100 },
+    '20-bit in 3 bytes': { bits: 20 },
+    '24-bit extensible stereo': { tag: 0xfffe, real: [1, 3], channels: 2, bits: 24 },
+    '32-bit float': { tag: 3, bits: 32 },
+    'A-law': { tag: 6, bits: 8 },
+    'mu-law': { tag: 7, bits: 8 },
+    '5.1 at 11,025 Hz': { tag: 0xfffe, real: [1, 0x3f], channels: 6, bits: 24, rate: 11025 },
+  };
+  for (const [name, options] of Object.entries(kinds)) {
+    it(`cuts and rejoins ${name} without losing or moving a sample`, async () => {
+      // An odd number of samples, so 8-bit and 24-bit data ends on an odd byte.
+      const track = wav({ ...options, samples: 8001 });
+      const edges = [0, 0.013, 0.1, 0.333, track.duration];
+      const parts = [];
+      for (let i = 1; i < edges.length; i++) {
+        const frames = framesBetween(track, edges[i - 1], edges[i]);
+        if (frames.length) parts.push(await reparse(write([{ track, frames }])));
+      }
+      expect(parts.length).toBeGreaterThan(2);
+      const whole = await reparse(write(parts.map((t) => ({ track: t, frames: t.frames }))));
+      expect(whole).toMatchObject({ duration: track.duration, sampleRate: track.sampleRate, channels: track.channels });
+      expect(sound(whole)).toEqual(sound(track));
+    });
+  }
+
+  it('writes the plain header back exactly, and pads and counts where the format asks for it', async () => {
+    const bytes = async (options: WavOptions) => {
+      const track = wav(options);
+      const blob = write([{ track, frames: track.frames }]);
+      expect(blob.type).toBe('audio/wav');
+      return Buffer.from(await blob.arrayBuffer());
+    };
+    expect(await bytes({})).toEqual(Buffer.from(wavFile()));
+    const odd = await bytes({ bits: 8, samples: 801 });
+    expect(odd.length).toBe(44 + 801 + 1);
+    expect([odd.readUInt32LE(4), odd.readUInt32LE(40)]).toEqual([odd.length - 8, 801]);
+    const float = await bytes({ tag: 3, bits: 32, channels: 2, samples: 500 });
+    expect(float.toString('latin1', 36, 40)).toBe('fact');
+    expect(float.readUInt32LE(44)).toBe(500);
+  });
+
+  it('skips other chunks, and reads recordings that were stopped short', () => {
+    const list = [...Buffer.from('LIST'), 3, 0, 0, 0, 1, 2, 3, 0]; // an odd size, so one byte of padding
+    const plain = sound(wav());
+    expect(sound(wav({ before: list, after: list }))).toEqual(plain);
+    for (const says of [0, 0xffffffff, 999_999]) expect(sound(wav({ says })), `${says}`).toEqual(plain);
+    // Half a sample at the end is dropped.
+    expect(parseAudio(wavFile({ says: 0 }).subarray(0, -1)).duration).toBe(7999 / 8000);
+  });
+
+  it('joins files with the same format, and says why others can’t be joined', async () => {
+    const join = (...tracks: ReturnType<typeof wav>[]) => write(tracks.map((track) => ({ track, frames: track.frames })));
+    // The same sound format, written with the plain and the extensible header.
+    expect((await reparse(join(wav(), wav({ tag: 0xfffe, real: [1, 4] })))).duration).toBe(2);
+    expect(() => join(wav(), wav({ channels: 2 }))).toThrow('AUDIO_CHANNELS');
+    expect(() => join(wav(), wav({ rate: 16000 }))).toThrow('AUDIO_MISMATCH');
+    expect(() => join(wav(), wav({ bits: 24 }))).toThrow('AUDIO_MISMATCH');
+    expect(() => join(wav({ bits: 32 }), wav({ bits: 32, tag: 3 }))).toThrow('AUDIO_MISMATCH');
+    const four = (speakers: number) => wav({ tag: 0xfffe, real: [1, speakers], channels: 4 });
+    expect(() => join(four(0x33), four(0x107))).toThrow('AUDIO_MISMATCH');
+    expect(() => join(wav(), load('tone.mp3'))).toThrow('AUDIO_MIXED');
+    // 4 GB, as the same 64 MB block 64 times.
+    const track = { ...wav(), bytes: new Uint8Array(2 ** 26) };
+    expect(() => write([{ track, frames: Array(64).fill({ ...track.frames[0], offset: 0, size: 2 ** 26 }) }])).toThrow('AUDIO_WAV_SIZE');
+  });
+
+  it('still reads MP3 sound in a WAV wrapper', () => {
+    const mp3 = [...readFileSync(new URL('./fixtures/tone.mp3', import.meta.url))];
+    const wrapped = new Uint8Array([...wavFile({ tag: 0x55, bits: 0, samples: 0 }), ...mp3]);
+    expect(parseAudio(wrapped)).toMatchObject({ kind: 'mp3', duration: load('tone.mp3').duration });
+  });
+
+  it('refuses compressed and damaged files instead of writing something wrong', () => {
+    const cases: Record<string, Uint8Array> = {
+      adpcm: wavFile({ tag: 2, bits: 4 }),
+      'adpcm in the extensible header': wavFile({ tag: 0xfffe, real: [2, 4], bits: 4 }),
+      'an extensible header cut short': wavFile({ tag: 0xfffe }),
+      'no channels': wavFile({ channels: 0 }),
+      'no sample rate': wavFile({ rate: 0 }),
+      'no bits': wavFile({ bits: 0 }),
+      'no sound': wavFile({ samples: 0 }),
+      'no format': new Uint8Array([...wavFile().subarray(0, 12), ...wavFile().subarray(36)]),
+      'only the format': wavFile().subarray(0, 36),
+      'only the magic words': wavFile().subarray(0, 12),
     };
     for (const [name, bytes] of Object.entries(cases)) expect(() => parseAudio(bytes), name).toThrow('AUDIO_UNSUPPORTED');
   });

@@ -124,7 +124,7 @@ Most free online file tools ask you to upload your contract, payslip, bank state
 | Get a photo or signature **under 20 / 50 / 100 KB** for an exam, job or government form | [Compress image to 20 KB](https://fizzdoc.com/compress-image-to-20kb/) · [50 KB](https://fizzdoc.com/compress-image-to-50kb/) · [100 KB](https://fizzdoc.com/compress-image-to-100kb/) |
 | **Compress images without losing quality**, JPG, PNG or WebP, in bulk | [Compress Image](https://fizzdoc.com/compress-image/) |
 | **Cut an MP3**, trim a song or make a ringtone, with no quality loss | [Cut & Split Audio](https://fizzdoc.com/split-audio/) |
-| **Join MP3, M4A or OPUS** files or voice notes into one track | [Merge Audio](https://fizzdoc.com/merge-audio/) |
+| **Join MP3, M4A, OPUS or WAV** files or voice notes into one track | [Merge Audio](https://fizzdoc.com/merge-audio/) |
 | **Turn a WAV, WhatsApp voice note (OPUS), OGG or FLAC into M4A or MP3** | [Convert Audio](https://fizzdoc.com/convert-audio/) |
 | **Turn a recording, voice note or video into text**, privately | [Audio to Text](https://fizzdoc.com/audio-to-text/) |
 | **Make SRT subtitles** for a video, without uploading it | [Subtitle Generator](https://fizzdoc.com/subtitle-generator/) |
@@ -288,7 +288,7 @@ It works in any modern browser on phones, tablets and desktops. Open a tool once
 <details>
 <summary><strong>What doesn't it do (yet)?</strong></summary>
 
-OCR is English-only for now, speech to text works best on clear English, audio is cut and joined without re-encoding only for MP3, M4A and OPUS (Convert Audio turns WAV, OPUS, OGG, WebM and FLAC into MP3 or M4A), and PowerPoint → PDF and legacy .doc/.xls/.ppt aren't supported. Edit PDF can only use letters the PDF's font already contains; other lines are covered and redrawn in a standard font, so to hide text for good use [Redact PDF](https://fizzdoc.com/redact-pdf/). See the roadmap below.
+OCR is English-only for now, speech to text works best on clear English, audio is cut and joined without re-encoding only for MP3, M4A, OPUS and WAV (Convert Audio turns WAV, OPUS, OGG, WebM and FLAC into MP3 or M4A), and PowerPoint → PDF and legacy .doc/.xls/.ppt aren't supported. Edit PDF can only use letters the PDF's font already contains; other lines are covered and redrawn in a standard font, so to hide text for good use [Redact PDF](https://fizzdoc.com/redact-pdf/). See the roadmap below.
 </details>
 
 ## Self-host in 30 seconds
@@ -345,7 +345,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) to get started. First-time contributors 
 - [ ] OCR in more languages, downloaded on demand
 - [ ] Layout-faithful PDF → Word (tables, columns, images)
 - [ ] Fill PDF forms
-- [ ] More audio formats (WAV, WebM) and conversion to MP3 or M4A
+- [ ] More audio formats (WebM, FLAC) and conversion to MP3 or M4A
 - [ ] More tools in the MCP server: OCR, redact ([#61](https://github.com/kingrishabdugar/fizzdoc/issues/61))
 
 Vote with a 👍 on the [issues](https://github.com/kingrishabdugar/fizzdoc/issues) you want most.

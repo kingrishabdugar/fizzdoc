@@ -485,7 +485,7 @@ export const TOOLS: Tool[] = [
     format: 'audio',
     slug: 'split-audio',
     name: 'Cut & Split Audio',
-    summary: 'Trim an MP3, M4A or OPUS file, or cut it into parts. Listen before you save.',
+    summary: 'Trim an MP3, M4A, OPUS or WAV file, or cut it into parts. Listen before you save.',
     action: 'Save audio',
     title: 'Cut MP3 & Split Audio Free — Trim Online, No Upload | Fizzdoc',
     description:
@@ -493,7 +493,7 @@ export const TOOLS: Tool[] = [
     h1: 'Cut, trim and split audio in your browser',
     lede: 'Drag the handles on the waveform or type exact times, listen to what you picked, and save. Cuts are made without re-encoding, so the sound quality stays exactly the same.',
     steps: [
-      'Add one MP3, M4A or OPUS file.',
+      'Add one MP3, M4A, OPUS or WAV file.',
       'Choose Trim to keep one part, or Split to cut it into several. Drag the handles or type times like 1:30.5, and press Preview to listen.',
       'Click “Save audio” and download your file, or all the parts in one ZIP.',
     ],
@@ -505,26 +505,26 @@ export const TOOLS: Tool[] = [
       ],
       [
         'Which audio formats work?',
-        'MP3, M4A and OPUS (including iPhone voice memos, WhatsApp voice notes and most music files). An .ogg file works when the sound inside is Opus, not Vorbis. WAV, WebM and others are planned, and help is welcome on GitHub.',
+        'MP3, M4A, OPUS and WAV (including iPhone voice memos, WhatsApp voice notes and most music files). An .ogg file works when the sound inside is Opus, not Vorbis. WebM, FLAC and others are planned, and help is welcome on GitHub.',
       ],
       PRIVACY_FAQ[1],
     ],
-    input: { accept: '.mp3,.m4a,.opus,.ogg,.oga,audio/mpeg,audio/mp4,audio/x-m4a,audio/aac,audio/ogg,audio/opus' },
+    input: { accept: '.mp3,.m4a,.opus,.ogg,.oga,.wav,audio/mpeg,audio/mp4,audio/x-m4a,audio/aac,audio/ogg,audio/opus,audio/wav,audio/x-wav' },
   },
   {
     op: 'audio-merge',
     format: 'audio',
     slug: 'merge-audio',
     name: 'Merge Audio',
-    summary: 'Join MP3, M4A or OPUS files into one, in the order you choose.',
+    summary: 'Join MP3, M4A, OPUS or WAV files into one, in the order you choose.',
     action: 'Merge audio',
     title: 'Merge MP3 & M4A Free — Join Audio Online, No Upload | Fizzdoc',
     description:
       'Join MP3 or M4A files, or WhatsApp voice notes (OPUS), into one track in the order you choose. Listen first. No re-encoding, no upload. Free.',
     h1: 'Merge audio files into one',
-    lede: 'Add your MP3, M4A or OPUS files, put them in order and join them into one track. Listen to the result before you download it; nothing is re-encoded or uploaded.',
+    lede: 'Add your MP3, M4A, OPUS or WAV files, put them in order and join them into one track. Listen to the result before you download it; nothing is re-encoded or uploaded.',
     steps: [
-      'Add two or more files of the same type: all MP3, all M4A or all OPUS.',
+      'Add two or more files of the same type: all MP3, all M4A, all OPUS or all WAV.',
       'Put them in order with the ↑ and ↓ buttons.',
       'Click “Merge audio”, listen to the result and download it.',
     ],
@@ -540,7 +540,7 @@ export const TOOLS: Tool[] = [
       ],
       PRIVACY_FAQ[1],
     ],
-    input: { accept: '.mp3,.m4a,.opus,.ogg,.oga,audio/mpeg,audio/mp4,audio/x-m4a,audio/aac,audio/ogg,audio/opus', multiple: true },
+    input: { accept: '.mp3,.m4a,.opus,.ogg,.oga,.wav,audio/mpeg,audio/mp4,audio/x-m4a,audio/aac,audio/ogg,audio/opus,audio/wav,audio/x-wav', multiple: true },
   },
   {
     op: 'audio-convert',

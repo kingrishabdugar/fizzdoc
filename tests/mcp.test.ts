@@ -40,6 +40,7 @@ beforeAll(async () => {
     'tone.mp3',
     'tone.m4a',
     'tone.opus',
+    'speech.wav',
     'tone-48k.mp3',
     'report.docx',
     'text-only.pdf',
@@ -181,7 +182,7 @@ describe('fizzdoc MCP server', () => {
     expect(range.saved).toEqual([]);
   });
 
-  it('trims, splits and joins MP3, M4A and OPUS without re-encoding', async () => {
+  it('trims, splits and joins MP3, M4A, OPUS and WAV without re-encoding', async () => {
     const info = JSON.parse((await call('audio_info', { file: at('tone.mp3') })).text);
     expect(info.format).toBe('mp3');
     const full = info.seconds as number;
@@ -199,6 +200,11 @@ describe('fizzdoc MCP server', () => {
     expect(opus.saved.map((p) => p.endsWith('.opus'))).toEqual([true, true]);
     const joined = await call('merge_audio', { files: opus.saved, output: at('joined.opus') });
     expect(await duration(joined.saved[0])).toBeCloseTo(6, 1);
+
+    const wav = await call('split_audio', { file: at('speech.wav'), at: ['2.5'] });
+    expect(wav.saved.map((p) => p.endsWith('.wav'))).toEqual([true, true]);
+    const whole = await call('merge_audio', { files: wav.saved, output: at('joined.wav') });
+    expect(await readFile(whole.saved[0])).toEqual(await readFile(at('speech.wav')));
   });
 
   it('joins audio files and refuses mismatched sample rates', async () => {
