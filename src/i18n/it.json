@@ -389,12 +389,13 @@
     "footer.compare": "Alternative a strumenti noti",
     "footer.privacy": "Privacy",
     "format.audio": "Audio",
-    "ws.chooseAudio": "Scegli un file MP3, M4A o OPUS",
-    "ws.chooseAudios": "Scegli i file MP3, M4A o OPUS",
-    "error.AUDIO_UNSUPPORTED": "Questo file non è stato letto come audio MP3, M4A o OPUS. Altri formati come WAV e WebM sono previsti.",
-    "error.AUDIO_MIXED": "Unisci file di un solo tipo alla volta: tutti MP3, tutti M4A o tutti OPUS.",
+    "ws.chooseAudio": "Scegli un file MP3, M4A, OPUS o WAV",
+    "ws.chooseAudios": "Scegli i file MP3, M4A, OPUS o WAV",
+    "error.AUDIO_UNSUPPORTED": "Questo file non è stato letto come audio MP3, M4A, OPUS o WAV. Altri formati come WebM e FLAC sono previsti.",
+    "error.AUDIO_MIXED": "Unisci file di un solo tipo alla volta: tutti MP3, tutti M4A, tutti OPUS o tutti WAV.",
     "error.AUDIO_MISMATCH": "Questi file usano impostazioni audio diverse (per esempio 44.1 kHz e 48 kHz), quindi non possono ancora essere uniti senza ricodifica.",
     "error.AUDIO_CHANNELS": "Alcuni di questi file sono mono e altri stereo, quindi non possono ancora essere uniti senza ricodifica.",
+    "error.AUDIO_WAV_SIZE": "Un file WAV non può superare i 4 GB. Unisci meno file alla volta.",
     "error.AUDIO_EMPTY": "Mantieni almeno una parte con dell’audio al suo interno.",
     "error.AUDIO_DECODE": "Non è stato possibile leggere questo file come audio. Prova con WAV, OPUS, OGG, WebM, FLAC, AAC, MP3 o M4A.",
     "error.AUDIO_AAC_UNSUPPORTED": "Il tuo browser non può creare audio M4A (AAC). Chrome, Edge e Safari possono farlo: prova con uno di questi.",
@@ -3222,14 +3223,14 @@
     },
     "split-audio": {
       "name": "Tagliare audio",
-      "summary": "Ritaglia un file MP3, M4A o OPUS, o dividilo in parti. Ascolta prima di salvare.",
+      "summary": "Ritaglia un file MP3, M4A, OPUS o WAV, o dividilo in parti. Ascolta prima di salvare.",
       "action": "Salva audio",
       "title": "Tagliare MP3 Gratis — Ritagliare Audio Senza Upload | Fizzdoc",
       "description": "Ritaglia un MP3, M4A o un messaggio vocale WhatsApp (OPUS), o dividilo a tempi esatti. Ascolta, poi salva. Senza ricodifica, senza upload. Gratis.",
       "h1": "Taglia, ritaglia e dividi audio nel browser",
       "lede": "Trascina le maniglie sulla forma d’onda o digita tempi esatti, ascolta ciò che hai scelto e salva. I tagli vengono fatti senza ricodifica, quindi la qualità del suono resta esattamente la stessa.",
       "steps": [
-        "Aggiungi un file MP3, M4A o OPUS.",
+        "Aggiungi un file MP3, M4A, OPUS o WAV.",
         "Scegli Ritaglia per tenere una parte, o Dividi per tagliarlo in più parti. Trascina le maniglie o digita tempi come 1:30.5, e premi Anteprima per ascoltare.",
         "Clicca su “Salva audio” e scarica il file, oppure tutte le parti in uno ZIP."
       ],
@@ -3244,7 +3245,7 @@
         ],
         [
           "Quali formati audio funzionano?",
-          "MP3, M4A e OPUS (inclusi i promemoria vocali di iPhone, i messaggi vocali di WhatsApp e la maggior parte dei file musicali). Un file .ogg funziona se l’audio al suo interno è Opus, non Vorbis. WAV, WebM e altri sono previsti, e l’aiuto su GitHub è benvenuto."
+          "MP3, M4A, OPUS e WAV (inclusi i promemoria vocali di iPhone, i messaggi vocali di WhatsApp e la maggior parte dei file musicali). Un file .ogg funziona se l’audio al suo interno è Opus, non Vorbis. WebM, FLAC e altri sono previsti, e l’aiuto su GitHub è benvenuto."
         ],
         [
           "Fizzdoc è gratuito?",
@@ -3261,14 +3262,14 @@
     },
     "merge-audio": {
       "name": "Unire audio",
-      "summary": "Unisci file MP3, M4A o OPUS in uno solo, nell’ordine che preferisci.",
+      "summary": "Unisci file MP3, M4A, OPUS o WAV in uno solo, nell’ordine che preferisci.",
       "action": "Unisci audio",
       "title": "Unire MP3 e M4A Gratis — Audio Online, Senza Upload | Fizzdoc",
       "description": "Unisci file MP3 o M4A, o messaggi vocali WhatsApp (OPUS), in un’unica traccia nell’ordine scelto. Prima ascolta. Senza ricodifica né upload. Gratis.",
       "h1": "Unisci file audio in uno solo",
-      "lede": "Aggiungi i tuoi file MP3, M4A o OPUS, mettili in ordine e uniscili in un’unica traccia. Ascolta il risultato prima di scaricarlo; niente viene ricodificato o caricato.",
+      "lede": "Aggiungi i tuoi file MP3, M4A, OPUS o WAV, mettili in ordine e uniscili in un’unica traccia. Ascolta il risultato prima di scaricarlo; niente viene ricodificato o caricato.",
       "steps": [
-        "Aggiungi due o più file dello stesso tipo: tutti MP3, tutti M4A o tutti OPUS.",
+        "Aggiungi due o più file dello stesso tipo: tutti MP3, tutti M4A, tutti OPUS o tutti WAV.",
         "Mettili in ordine con le frecce ↑ e ↓.",
         "Clicca su “Unisci audio”, ascolta il risultato e scaricalo."
       ],

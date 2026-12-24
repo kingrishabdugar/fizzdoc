@@ -389,12 +389,13 @@
     "footer.compare": "Alternatives aux outils connus",
     "footer.privacy": "Confidentialité",
     "format.audio": "Audio",
-    "ws.chooseAudio": "Choisir un fichier MP3, M4A ou OPUS",
-    "ws.chooseAudios": "Choisir des fichiers MP3, M4A ou OPUS",
-    "error.AUDIO_UNSUPPORTED": "Ce fichier n’a pas pu être lu comme audio MP3, M4A ou OPUS. D’autres formats comme WAV et WebM sont prévus.",
-    "error.AUDIO_MIXED": "Fusionnez des fichiers d’un seul type à la fois : tous en MP3, tous en M4A ou tous en OPUS.",
+    "ws.chooseAudio": "Choisir un fichier MP3, M4A, OPUS ou WAV",
+    "ws.chooseAudios": "Choisir des fichiers MP3, M4A, OPUS ou WAV",
+    "error.AUDIO_UNSUPPORTED": "Ce fichier n’a pas pu être lu comme audio MP3, M4A, OPUS ou WAV. D’autres formats comme WebM et FLAC sont prévus.",
+    "error.AUDIO_MIXED": "Fusionnez des fichiers d’un seul type à la fois : tous en MP3, tous en M4A, tous en OPUS ou tous en WAV.",
     "error.AUDIO_MISMATCH": "Ces fichiers utilisent des réglages audio différents (par exemple 44.1 kHz et 48 kHz), ils ne peuvent donc pas encore être assemblés sans réencodage.",
     "error.AUDIO_CHANNELS": "Certains de ces fichiers sont en mono et d’autres en stéréo, ils ne peuvent donc pas encore être assemblés sans réencodage.",
+    "error.AUDIO_WAV_SIZE": "Un fichier WAV ne peut pas dépasser 4 Go. Fusionnez moins de fichiers à la fois.",
     "error.AUDIO_EMPTY": "Gardez au moins une partie contenant de l’audio.",
     "error.AUDIO_DECODE": "Impossible de lire ce fichier comme un fichier audio. Essayez WAV, OPUS, OGG, WebM, FLAC, AAC, MP3 ou M4A.",
     "error.AUDIO_AAC_UNSUPPORTED": "Votre navigateur ne peut pas créer d’audio M4A (AAC). Chrome, Edge et Safari le peuvent ; essayez l’un d’eux.",
@@ -3222,14 +3223,14 @@
     },
     "split-audio": {
       "name": "Couper un audio",
-      "summary": "Recadrez un fichier MP3, M4A ou OPUS, ou découpez-le en plusieurs parties. Écoutez avant d’enregistrer.",
+      "summary": "Recadrez un fichier MP3, M4A, OPUS ou WAV, ou découpez-le en plusieurs parties. Écoutez avant d’enregistrer.",
       "action": "Enregistrer l’audio",
       "title": "Couper un MP3 Gratuit — Découper un Audio Sans Envoi | Fizzdoc",
       "description": "Recadrez un MP3, M4A ou un message vocal WhatsApp (OPUS), ou découpez-le à des instants précis. Écoutez, enregistrez. Sans réencodage, sans envoi. Gratuit.",
       "h1": "Coupez, recadrez et découpez l’audio dans votre navigateur",
       "lede": "Faites glisser les poignées sur la forme d’onde ou saisissez des instants précis, écoutez votre sélection, puis enregistrez. Les découpes se font sans réencodage, la qualité du son reste donc exactement la même.",
       "steps": [
-        "Ajoutez un fichier MP3, M4A ou OPUS.",
+        "Ajoutez un fichier MP3, M4A, OPUS ou WAV.",
         "Choisissez Recadrer pour ne garder qu’une partie, ou Découper pour le diviser en plusieurs. Faites glisser les poignées ou saisissez des instants comme 1:30.5, puis cliquez sur Aperçu pour écouter.",
         "Cliquez sur « Enregistrer l’audio » et téléchargez votre fichier, ou toutes les parties dans un ZIP."
       ],
@@ -3244,7 +3245,7 @@
         ],
         [
           "Quels formats audio fonctionnent ?",
-          "MP3, M4A et OPUS (y compris les mémos vocaux iPhone, les messages vocaux WhatsApp et la plupart des fichiers musicaux). Un fichier .ogg fonctionne si le son qu’il contient est en Opus, et non en Vorbis. WAV, WebM et d’autres sont prévus, et l’aide est la bienvenue sur GitHub."
+          "MP3, M4A, OPUS et WAV (y compris les mémos vocaux iPhone, les messages vocaux WhatsApp et la plupart des fichiers musicaux). Un fichier .ogg fonctionne si le son qu’il contient est en Opus, et non en Vorbis. WebM, FLAC et d’autres sont prévus, et l’aide est la bienvenue sur GitHub."
         ],
         [
           "Est-ce que Fizzdoc est gratuit ?",
@@ -3261,14 +3262,14 @@
     },
     "merge-audio": {
       "name": "Fusionner des audios",
-      "summary": "Assemblez des fichiers MP3, M4A ou OPUS en un seul, dans l’ordre de votre choix.",
+      "summary": "Assemblez des fichiers MP3, M4A, OPUS ou WAV en un seul, dans l’ordre de votre choix.",
       "action": "Fusionner l’audio",
       "title": "Fusionner MP3 et M4A Gratuit — Sans Envoi | Fizzdoc",
       "description": "Assemblez des MP3, M4A ou messages vocaux WhatsApp (OPUS) en une piste, dans l’ordre choisi. Écoutez d’abord. Sans réencodage, sans envoi. Gratuit.",
       "h1": "Fusionnez des fichiers audio en un seul",
-      "lede": "Ajoutez vos fichiers MP3, M4A ou OPUS, classez-les et assemblez-les en une seule piste. Écoutez le résultat avant de le télécharger ; rien n’est réencodé ni envoyé.",
+      "lede": "Ajoutez vos fichiers MP3, M4A, OPUS ou WAV, classez-les et assemblez-les en une seule piste. Écoutez le résultat avant de le télécharger ; rien n’est réencodé ni envoyé.",
       "steps": [
-        "Ajoutez deux fichiers ou plus du même type : tous en MP3, tous en M4A ou tous en OPUS.",
+        "Ajoutez deux fichiers ou plus du même type : tous en MP3, tous en M4A, tous en OPUS ou tous en WAV.",
         "Classez-les avec les boutons ↑ et ↓.",
         "Cliquez sur « Fusionner l’audio », écoutez le résultat et téléchargez-le."
       ],

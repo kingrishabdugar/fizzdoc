@@ -389,12 +389,13 @@
     "footer.compare": "Alternatywy dla znanych narzędzi",
     "footer.privacy": "Prywatność",
     "format.audio": "Audio",
-    "ws.chooseAudio": "Wybierz plik MP3, M4A lub OPUS",
-    "ws.chooseAudios": "Wybierz pliki MP3, M4A lub OPUS",
-    "error.AUDIO_UNSUPPORTED": "Nie udało się odczytać tego pliku jako audio MP3, M4A lub OPUS. Inne formaty, takie jak WAV i WebM, są planowane.",
-    "error.AUDIO_MIXED": "Łącz pliki jednego typu naraz: wszystkie MP3, wszystkie M4A albo wszystkie OPUS.",
+    "ws.chooseAudio": "Wybierz plik MP3, M4A, OPUS lub WAV",
+    "ws.chooseAudios": "Wybierz pliki MP3, M4A, OPUS lub WAV",
+    "error.AUDIO_UNSUPPORTED": "Nie udało się odczytać tego pliku jako audio MP3, M4A, OPUS lub WAV. Inne formaty, takie jak WebM i FLAC, są planowane.",
+    "error.AUDIO_MIXED": "Łącz pliki jednego typu naraz: wszystkie MP3, wszystkie M4A, wszystkie OPUS albo wszystkie WAV.",
     "error.AUDIO_MISMATCH": "Te pliki mają różne ustawienia audio (na przykład 44,1 kHz i 48 kHz), więc nie można ich jeszcze połączyć bez ponownego kodowania.",
     "error.AUDIO_CHANNELS": "Część z tych plików jest mono, a część stereo, więc nie można ich jeszcze połączyć bez ponownego kodowania.",
+    "error.AUDIO_WAV_SIZE": "Plik WAV nie może być większy niż 4 GB. Łącz mniej plików naraz.",
     "error.AUDIO_EMPTY": "Zostaw przynajmniej jedną część zawierającą jakieś audio.",
     "error.AUDIO_DECODE": "Nie udało się odczytać tego pliku jako dźwięku. Spróbuj WAV, OPUS, OGG, WebM, FLAC, AAC, MP3 lub M4A.",
     "error.AUDIO_AAC_UNSUPPORTED": "Twoja przeglądarka nie potrafi tworzyć dźwięku M4A (AAC). Potrafią to Chrome, Edge i Safari; spróbuj w jednej z nich.",
@@ -3222,14 +3223,14 @@
     },
     "split-audio": {
       "name": "Przytnij audio",
-      "summary": "Przytnij plik MP3, M4A lub OPUS albo podziel go na części. Odsłuchaj przed zapisaniem.",
+      "summary": "Przytnij plik MP3, M4A, OPUS lub WAV albo podziel go na części. Odsłuchaj przed zapisaniem.",
       "action": "Zapisz audio",
       "title": "Przytnij MP3 za Darmo — Podziel Audio Online | Fizzdoc",
       "description": "Przytnij lub dokładnie podziel MP3, M4A albo wiadomość głosową z WhatsApp (OPUS). Odsłuchaj, zapisz. Bez ponownego kodowania i przesyłania. Za darmo.",
       "h1": "Przycinaj i dziel audio w przeglądarce",
       "lede": "Przeciągaj uchwyty na przebiegu fali albo wpisuj dokładne czasy, odsłuchaj wybrany fragment i zapisz. Cięcia wykonywane są bez ponownego kodowania, więc jakość dźwięku pozostaje dokładnie taka sama.",
       "steps": [
-        "Dodaj jeden plik MP3, M4A lub OPUS.",
+        "Dodaj jeden plik MP3, M4A, OPUS lub WAV.",
         "Wybierz Przytnij, aby zachować jedną część, albo Podziel, aby pociąć go na kilka. Przeciągaj uchwyty albo wpisuj czasy, np. 1:30.5, i naciśnij Podgląd, aby odsłuchać.",
         "Kliknij „Zapisz audio” i pobierz plik albo wszystkie części w jednym ZIP."
       ],
@@ -3244,7 +3245,7 @@
         ],
         [
           "Jakie formaty audio są obsługiwane?",
-          "MP3, M4A i OPUS (w tym notatki głosowe z iPhone'a, wiadomości głosowe z WhatsApp i większość plików muzycznych). Plik .ogg działa, jeśli dźwięk w środku to Opus, a nie Vorbis. WAV, WebM i inne są planowane, a pomoc na GitHubie jest mile widziana."
+          "MP3, M4A, OPUS i WAV (w tym notatki głosowe z iPhone'a, wiadomości głosowe z WhatsApp i większość plików muzycznych). Plik .ogg działa, jeśli dźwięk w środku to Opus, a nie Vorbis. WebM, FLAC i inne są planowane, a pomoc na GitHubie jest mile widziana."
         ],
         [
           "Czy Fizzdoc jest darmowy?",
@@ -3261,14 +3262,14 @@
     },
     "merge-audio": {
       "name": "Połącz audio",
-      "summary": "Połącz pliki MP3, M4A lub OPUS w jeden, w wybranej przez Ciebie kolejności.",
+      "summary": "Połącz pliki MP3, M4A, OPUS lub WAV w jeden, w wybranej przez Ciebie kolejności.",
       "action": "Połącz audio",
       "title": "Połącz MP3 i M4A za Darmo — Scal Audio | Fizzdoc",
       "description": "Połącz MP3, M4A lub wiadomości głosowe z WhatsApp (OPUS) w jeden utwór w wybranej kolejności. Odsłuchaj. Bez ponownego kodowania i przesyłania. Za darmo.",
       "h1": "Połącz pliki audio w jeden",
-      "lede": "Dodaj pliki MP3, M4A lub OPUS, ustaw ich kolejność i połącz je w jeden utwór. Odsłuchaj wynik przed pobraniem; nic nie jest ponownie kodowane ani przesyłane.",
+      "lede": "Dodaj pliki MP3, M4A, OPUS lub WAV, ustaw ich kolejność i połącz je w jeden utwór. Odsłuchaj wynik przed pobraniem; nic nie jest ponownie kodowane ani przesyłane.",
       "steps": [
-        "Dodaj co najmniej dwa pliki tego samego typu: wszystkie MP3, wszystkie M4A albo wszystkie OPUS.",
+        "Dodaj co najmniej dwa pliki tego samego typu: wszystkie MP3, wszystkie M4A, wszystkie OPUS albo wszystkie WAV.",
         "Ustaw ich kolejność strzałkami ↑ i ↓.",
         "Kliknij „Połącz audio”, odsłuchaj wynik i pobierz go."
       ],
