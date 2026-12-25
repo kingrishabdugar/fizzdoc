@@ -1588,7 +1588,8 @@ test('publishes sitemap, robots.txt and llms.txt', async ({ request }) => {
   const licenses = await (await request.get('/third-party-licenses.txt')).text();
   for (const part of ['Apache License', 'pdf-lib (MIT)', 'fflate (MIT)', 'Independent JPEG Group', 'Open Font License']) expect(licenses).toContain(part);
   const sitemap = await (await request.get('/sitemap.xml')).text();
-  for (const { path } of PAGES) expect(sitemap).toContain(`<loc>${SITE.url}${path}</loc>`);
+  // One check, not thousands: those took over 5 s on a slow machine and the server closed the idle connection.
+  expect(PAGES.filter(({ path }) => !sitemap.includes(`<loc>${SITE.url}${path}</loc>`))).toEqual([]);
   expect(await (await request.get('/robots.txt')).text()).toContain(`Sitemap: ${SITE.url}/sitemap.xml`);
   const llms = await (await request.get('/llms.txt')).text();
   expect(llms).toContain('## Tools');
