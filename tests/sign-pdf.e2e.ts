@@ -53,8 +53,8 @@ test('draws, places and signs a PDF without uploading it', async ({ page, baseUR
   await page.mouse.up();
   await expect(page.locator('.sign-preview')).toBeVisible();
 
-  await page.locator('.sign-overlay').first().click({ position: { x: 120, y: 160 } });
-  const stamp = page.locator('.sign-box').first();
+  await page.locator('.stamp-overlay').first().click({ position: { x: 120, y: 160 } });
+  const stamp = page.locator('.stamp-box').first();
   await expect(stamp).toBeVisible();
   await stamp.focus();
   const left = () => stamp.evaluate((el) => (el as HTMLElement).style.left);
@@ -87,8 +87,8 @@ test('types a signature and embeds it in the PDF', async ({ page, baseURL }) => 
   const preview = page.locator('.sign-preview img');
   await expect.poll(() => preview.evaluate((el) => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
 
-  await page.locator('.sign-overlay').nth(1).click({ position: { x: 180, y: 140 } });
-  await expect(page.locator('.sign-box')).toBeVisible();
+  await page.locator('.stamp-overlay').nth(1).click({ position: { x: 180, y: 140 } });
+  await expect(page.locator('.stamp-box')).toBeVisible();
   await page.getByRole('button', { name: 'Sign PDF' }).click();
   await expect(page.locator('#status')).toContainText('Signed 1 page');
   const { name, bytes } = await downloadBytes(page);
@@ -106,21 +106,21 @@ test('keeps the placement box when retyping a signature', async ({ page }) => {
   const input = page.getByLabel('Type your name');
   await input.fill('Asha Verma');
   await expect(page.locator('.sign-preview')).toBeVisible();
-  await page.locator('.sign-overlay').first().click({ position: { x: 120, y: 160 } });
-  const box = page.locator('.sign-box').first();
+  await page.locator('.stamp-overlay').first().click({ position: { x: 120, y: 160 } });
+  const box = page.locator('.stamp-box').first();
   await expect(box).toBeVisible();
   const left = () => box.evaluate((el) => (el as HTMLElement).style.left);
   const before = await left();
 
   await input.fill('');
-  await expect(page.locator('.sign-box')).toBeVisible();
+  await expect(page.locator('.stamp-box')).toBeVisible();
   await expect(page.locator('.sign-preview')).toBeHidden();
   await page.getByRole('button', { name: 'Sign PDF' }).click();
   await expect(page.locator('#status')).toContainText('Draw or type a signature, then click a page to place it.');
 
   await input.fill('New Name');
   await expect(page.locator('.sign-preview')).toBeVisible();
-  await expect(page.locator('.sign-box img')).toBeVisible();
+  await expect(page.locator('.stamp-box img')).toBeVisible();
   expect(await left()).toBe(before);
   await page.getByRole('button', { name: 'Sign PDF' }).click();
   await expect(page.locator('#status')).toContainText('Signed 1 page');
