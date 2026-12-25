@@ -30,7 +30,7 @@
 <h1 align="center">Fizzdoc: free, private PDF, photo, audio and Office tools that never see your files</h1>
 
 <p align="center">
-  100 tools to compress, convert, edit, redact, merge, split, OCR and transcribe PDFs, photos, Office files, audio and video. They run entirely in your browser, so your files never leave your device.<br>
+  101 tools to compress, convert, edit, redact, merge, split, OCR and transcribe PDFs, photos, Office files, audio and video. They run entirely in your browser, so your files never leave your device.<br>
   <strong>No upload, no sign-up, no watermark, no limits. 19 languages.</strong>
 </p>
 
@@ -74,7 +74,7 @@ Most free online file tools ask you to upload your contract, payslip, bank state
 | What you get | |
 |---|---|
 | **Your file stays on your device** | No upload endpoint exists, and the CSP blocks connections to any other site |
-| **100 tools in one place** | PDF, Word, Excel, PowerPoint, images, audio, video, JSON and Mermaid |
+| **101 tools in one place** | PDF, Word, Excel, PowerPoint, images, audio, video, JSON and Mermaid |
 | **Edit PDF text in its own font** | Changed lines are rewritten inside the PDF with its embedded font, size and colour |
 | **Speech to text on the device** | Whisper runs in the browser: TXT, SRT or VTT, offline after a one-time download |
 | **Free forever** | No account, no daily limits, no watermark, no premium tier |
@@ -151,7 +151,7 @@ Most free online file tools ask you to upload your contract, payslip, bank state
 
 | Format | Tools |
 |---|---|
-| **PDF** | [Open any file](https://fizzdoc.com/view/) (a quick viewer for PDF, Word, Excel, images and text) · [Edit PDF](https://fizzdoc.com/edit-pdf/) (change text in place, in the PDF’s own font) · [Redact](https://fizzdoc.com/redact-pdf/) (black out text for good) · [Compress](https://fizzdoc.com/compress-pdf/) · [Merge](https://fizzdoc.com/merge-pdf/) · [Split](https://fizzdoc.com/split-pdf/) · [Extract pages](https://fizzdoc.com/extract-pdf-pages/) · [Reorder pages](https://fizzdoc.com/reorder-pdf-pages/) · [Rotate](https://fizzdoc.com/rotate-pdf/) · [Delete pages](https://fizzdoc.com/delete-pdf-pages/) · [Page numbers](https://fizzdoc.com/add-page-numbers-to-pdf/) · [Watermark](https://fizzdoc.com/watermark-pdf/) · [Unlock](https://fizzdoc.com/unlock-pdf/) (incl. [Aadhaar](https://fizzdoc.com/unlock-aadhaar-pdf/), [e-PAN](https://fizzdoc.com/unlock-pan-card-pdf/), [bank statements](https://fizzdoc.com/unlock-bank-statement-pdf/), [ITR-V](https://fizzdoc.com/unlock-itr-pdf/)) · [Protect (AES-256)](https://fizzdoc.com/protect-pdf/) · [Remove metadata](https://fizzdoc.com/remove-pdf-metadata/) · [OCR](https://fizzdoc.com/ocr-pdf/) · [PDF → Scanned PDF](https://fizzdoc.com/pdf-to-scanned-pdf/) · [Document Scanner](https://fizzdoc.com/document-scanner/) (phone camera to a clean PDF) |
+| **PDF** | [Open any file](https://fizzdoc.com/view/) (a quick viewer for PDF, Word, Excel, images and text) · [Edit PDF](https://fizzdoc.com/edit-pdf/) (change text in place, in the PDF’s own font) · [Sign](https://fizzdoc.com/sign-pdf/) (draw or type your signature) · [Redact](https://fizzdoc.com/redact-pdf/) (black out text for good) · [Compress](https://fizzdoc.com/compress-pdf/) · [Merge](https://fizzdoc.com/merge-pdf/) · [Split](https://fizzdoc.com/split-pdf/) · [Extract pages](https://fizzdoc.com/extract-pdf-pages/) · [Reorder pages](https://fizzdoc.com/reorder-pdf-pages/) · [Rotate](https://fizzdoc.com/rotate-pdf/) · [Delete pages](https://fizzdoc.com/delete-pdf-pages/) · [Page numbers](https://fizzdoc.com/add-page-numbers-to-pdf/) · [Watermark](https://fizzdoc.com/watermark-pdf/) · [Unlock](https://fizzdoc.com/unlock-pdf/) (incl. [Aadhaar](https://fizzdoc.com/unlock-aadhaar-pdf/), [e-PAN](https://fizzdoc.com/unlock-pan-card-pdf/), [bank statements](https://fizzdoc.com/unlock-bank-statement-pdf/), [ITR-V](https://fizzdoc.com/unlock-itr-pdf/)) · [Protect (AES-256)](https://fizzdoc.com/protect-pdf/) · [Remove metadata](https://fizzdoc.com/remove-pdf-metadata/) · [OCR](https://fizzdoc.com/ocr-pdf/) · [PDF → Scanned PDF](https://fizzdoc.com/pdf-to-scanned-pdf/) · [Document Scanner](https://fizzdoc.com/document-scanner/) (phone camera to a clean PDF) |
 | **PDF conversions** | [PDF → Word](https://fizzdoc.com/pdf-to-word/) · [PDF → PowerPoint](https://fizzdoc.com/pdf-to-powerpoint/) · [PDF → JPG](https://fizzdoc.com/pdf-to-jpg/) · [PDF → PNG](https://fizzdoc.com/pdf-to-png/) · [PDF → Text](https://fizzdoc.com/pdf-to-text/) · [PDF → Markdown](https://fizzdoc.com/pdf-to-markdown/) · [JPG → PDF](https://fizzdoc.com/jpg-to-pdf/) · [PNG → PDF](https://fizzdoc.com/png-to-pdf/) · [Text → PDF](https://fizzdoc.com/text-to-pdf/) · [Markdown → PDF](https://fizzdoc.com/markdown-to-pdf/) |
 | **Word** | [Notepad](https://fizzdoc.com/notepad/) (plain text or Markdown with a live preview, checklists, tables and Mermaid diagrams; saved in your browser; .md, .txt, .html or PDF) · [Word → PDF](https://fizzdoc.com/word-to-pdf/) · [Word → HTML](https://fizzdoc.com/word-to-html/) · [Word → Markdown](https://fizzdoc.com/word-to-markdown/) · [Compress](https://fizzdoc.com/compress-word/) · [Remove metadata](https://fizzdoc.com/remove-word-metadata/) · [Extract images](https://fizzdoc.com/extract-images-from-word/) |
 | **Excel** | [Excel → PDF](https://fizzdoc.com/excel-to-pdf/) · [Excel → CSV](https://fizzdoc.com/excel-to-csv/) · [CSV → Excel](https://fizzdoc.com/csv-to-excel/) · [Excel → JSON](https://fizzdoc.com/excel-to-json/) · [JSON → Excel](https://fizzdoc.com/json-to-excel/) · [Compress](https://fizzdoc.com/compress-excel/) · [Remove metadata](https://fizzdoc.com/remove-excel-metadata/) · [Extract images](https://fizzdoc.com/extract-images-from-excel/) |
@@ -340,7 +340,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) to get started. First-time contributors 
 
 ## Roadmap
 
-- [ ] Sign PDF (draw or type a signature)
+- [x] Sign PDF (draw or type a signature)
 - [ ] Page thumbnails with drag-and-drop reordering
 - [ ] OCR in more languages, downloaded on demand
 - [ ] Layout-faithful PDF → Word (tables, columns, images)

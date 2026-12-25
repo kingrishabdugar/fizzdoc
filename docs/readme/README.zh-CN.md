@@ -50,7 +50,7 @@
 <h3 align="center">免费、私密的 PDF、照片、音频和 Office 工具，绝不会看到你的文件。</h3>
 
 <p align="center">
-  100 个工具，<strong>100% 在浏览器中运行</strong>。无需上传。无需注册。没有水印。没有限制。永久免费。
+  101 个工具，<strong>100% 在浏览器中运行</strong>。无需上传。无需注册。没有水印。没有限制。永久免费。
 </p>
 
 <p align="center">

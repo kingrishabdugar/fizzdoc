@@ -50,7 +50,7 @@
 <h3 align="center">Kostenlose, private PDF-, Foto-, Audio- und Office-Tools, die deine Dateien nie sehen.</h3>
 
 <p align="center">
-  100 Tools, die <strong>zu 100% in deinem Browser</strong> laufen. Kein Upload. Keine Anmeldung. Kein Wasserzeichen. Keine Limits. Für immer kostenlos.
+  101 Tools, die <strong>zu 100% in deinem Browser</strong> laufen. Kein Upload. Keine Anmeldung. Kein Wasserzeichen. Keine Limits. Für immer kostenlos.
 </p>
 
 <p align="center">

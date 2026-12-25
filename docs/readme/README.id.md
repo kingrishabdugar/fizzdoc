@@ -50,7 +50,7 @@
 <h3 align="center">Alat PDF, foto, audio, dan Office yang gratis dan privat, tidak pernah melihat file Anda.</h3>
 
 <p align="center">
-  100 alat yang berjalan <strong>100% di browser Anda</strong>. Tanpa unggah. Tanpa daftar. Tanpa watermark. Tanpa batas. Gratis selamanya.
+  101 alat yang berjalan <strong>100% di browser Anda</strong>. Tanpa unggah. Tanpa daftar. Tanpa watermark. Tanpa batas. Gratis selamanya.
 </p>
 
 <p align="center">

@@ -50,7 +50,7 @@
 <h3 align="center">Des outils PDF, photo, audio et Office gratuits et privés, qui ne voient jamais vos fichiers.</h3>
 
 <p align="center">
-  100 outils qui fonctionnent <strong>100% dans votre navigateur</strong>. Aucun envoi. Aucune inscription. Aucun filigrane. Aucune limite. Gratuit pour toujours.
+  101 outils qui fonctionnent <strong>100% dans votre navigateur</strong>. Aucun envoi. Aucune inscription. Aucun filigrane. Aucune limite. Gratuit pour toujours.
 </p>
 
 <p align="center">

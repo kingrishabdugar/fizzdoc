@@ -50,7 +50,7 @@
 <h3 align="center">Dosyalarınızı asla görmeyen ücretsiz ve gizli PDF, fotoğraf, ses ve Office araçları.</h3>
 
 <p align="center">
-  <strong>%100 tarayıcınızda</strong> çalışan 100 araç. Yükleme yok. Kayıt yok. Filigran yok. Sınır yok. Sonsuza kadar ücretsiz.
+  <strong>%100 tarayıcınızda</strong> çalışan 101 araç. Yükleme yok. Kayıt yok. Filigran yok. Sınır yok. Sonsuza kadar ücretsiz.
 </p>
 
 <p align="center">
