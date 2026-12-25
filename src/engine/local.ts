@@ -15,7 +15,7 @@ export class LocalError extends Error {
   constructor(
     readonly code:
       | 'NOT_OFFICE' | 'NO_IMAGES' | 'BAD_IMAGE' | 'PDF_PASSWORD' | 'INVALID_PDF' | 'BAD_SIZE' | 'BAD_SCALE' | 'TOO_LARGE'
-      | 'BAD_TARGET' | 'TARGET_TOO_SMALL' | 'NO_TEXT' | 'NO_WATERMARK' | 'NO_STAMP' | 'BAD_JSON' | 'BAD_JSON_AT' | 'SHEET_TOO_BIG'
+      | 'BAD_TARGET' | 'TARGET_TOO_SMALL' | 'NO_TEXT' | 'NO_WATERMARK' | 'NO_STAMP' | 'NO_SIGNATURE' | 'BAD_JSON' | 'BAD_JSON_AT' | 'SHEET_TOO_BIG'
       | 'NO_DIAGRAM' | 'BAD_DIAGRAM' | 'NO_AUDIO_TRACK' | 'NO_SPEECH' | 'SETUP_FAILED' | 'TRANSCRIBE_FAILED'
       | 'BG_SETUP_FAILED' | 'BACKGROUND_FAILED' | 'IMAGE_TOO_LARGE' | 'BAD_VIDEO' | 'NO_VIDEO_ENCODER' | 'VIDEO_TOO_LONG',
     /** Values for the message, e.g. { line: 3, column: 5 }. */
