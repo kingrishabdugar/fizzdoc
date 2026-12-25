@@ -50,7 +50,7 @@
 <h3 align="center">Strumenti gratuiti e privati per PDF, foto, audio e Office che non vedono mai i tuoi file.</h3>
 
 <p align="center">
-  100 strumenti che funzionano <strong>al 100% nel tuo browser</strong>. Nessun upload. Nessuna registrazione. Nessuna filigrana. Nessun limite. Gratis per sempre.
+  101 strumenti che funzionano <strong>al 100% nel tuo browser</strong>. Nessun upload. Nessuna registrazione. Nessuna filigrana. Nessun limite. Gratis per sempre.
 </p>
 
 <p align="center">

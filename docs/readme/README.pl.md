@@ -50,7 +50,7 @@
 <h3 align="center">Darmowe, prywatne narzędzia do PDF, zdjęć, audio i Office, które nie widzą Twoich plików.</h3>
 
 <p align="center">
-  100 narzędzi, które działają <strong>w 100% w Twojej przeglądarce</strong>. Bez wysyłania plików. Bez rejestracji. Bez znaku wodnego. Bez limitów. Darmowe na zawsze.
+  101 narzędzi, które działają <strong>w 100% w Twojej przeglądarce</strong>. Bez wysyłania plików. Bez rejestracji. Bez znaku wodnego. Bez limitów. Darmowe na zawsze.
 </p>
 
 <p align="center">

@@ -206,6 +206,7 @@
     "error.NO_TEXT": "Deze PDF bevat geen tekst om te extraheren — het is waarschijnlijk een gescande afbeelding. Voer eerst OCR PDF uit en probeer het opnieuw.",
     "error.NO_WATERMARK": "Voer de watermerktekst in (letters, cijfers en gangbare symbolen).",
     "error.NO_STAMP": "Kies een PNG- of JPG-afbeelding en klik op een pagina om die te plaatsen.",
+    "error.NO_SIGNATURE": "Teken of typ een handtekening en klik op een pagina om die te plaatsen.",
     "error.BAD_JSON": "Dit bestand is geen geldige JSON. Controleer op een ontbrekende komma, aanhalingsteken of haakje.",
     "error.BAD_JSON_AT": "Dit bestand is geen geldige JSON: er zit een fout bij regel {line}, kolom {column}. Controleer op een ontbrekende komma, aanhalingsteken of haakje.",
     "error.SHEET_TOO_BIG": "Dat is meer dan één Excel-blad aankan (1.048.576 rijen en 16.384 kolommen). Splits de gegevens op in kleinere bestanden.",
@@ -833,6 +834,20 @@
     "stamp.placed": "Klik op een pagina om te plaatsen, of ga met Tab naar een pagina en druk op Enter. Sleep om te verplaatsen, trek aan de hoek om het formaat te wijzigen.",
     "stamp.keys": "Stempel. Pijltjestoetsen verplaatsen hem, Shift voor grotere stappen. Plus en min wijzigen het formaat.",
     "stamp.page": "Pagina {n}. Druk op Enter om de stempel hier te plaatsen.",
+    "sign.draw": "Tekenen",
+    "sign.type": "Typen",
+    "sign.mode": "Manier van ondertekenen",
+    "sign.drawLabel": "Tekenveld voor je handtekening. Gebruik het tabblad Typen om met het toetsenbord een handtekening te maken.",
+    "sign.drawHint": "Teken je handtekening met je vinger, muis of pen.",
+    "sign.typeLabel": "Typ je naam",
+    "sign.typePlaceholder": "Je naam",
+    "sign.preview": "Voorbeeld van de handtekening",
+    "sign.clear": "Wissen",
+    "sign.allPages": "Toepassen op alle pagina's",
+    "sign.hint": "Teken of typ je handtekening en klik op een pagina om die te plaatsen.",
+    "sign.placed": "Klik op een pagina om te plaatsen, of ga met Tab naar een pagina en druk op Enter. Sleep om te verplaatsen, trek aan de hoek om het formaat te wijzigen.",
+    "sign.keys": "Handtekening. Pijltjestoetsen verplaatsen hem, Shift voor grotere stappen. Plus en min wijzigen het formaat.",
+    "sign.page": "Pagina {n}. Druk op Enter om de handtekening hier te plaatsen.",
     "error.BAD_EVERY": "Typ hoeveel pagina's elk bestand moet hebben, bijvoorbeeld 10.",
     "drop.start": "Verzenden vanaf dit apparaat",
     "drop.join": "Een FizzDrop-code scannen",
@@ -4787,15 +4802,43 @@
       ]
     },
     "sign-pdf": {
-        "title": "Sign PDF Free — Draw or Type a Signature Online | Fizzdoc",
-        "description": "Draw or type a signature and place it on any page of a PDF in your browser. Drag to move, resize, then download the signed file. Free, no upload.",
-        "keywords": [
-          "sign PDF online free",
-          "draw signature on PDF",
-          "type signature on PDF",
-          "add signature to PDF",
-          "electronically sign PDF"
+      "name": "PDF ondertekenen",
+      "summary": "Teken of typ een handtekening en zet die op een PDF.",
+      "action": "PDF ondertekenen",
+      "title": "PDF Ondertekenen Gratis: Handtekening Tekenen of Typen | Fizzdoc",
+      "description": "Teken of typ je handtekening en zet die in je browser op elke pagina van een PDF. Sleep, pas het formaat aan en download. Gratis, zonder upload.",
+      "h1": "Teken of typ je handtekening op een PDF",
+      "lede": "Onderteken een PDF zonder te printen of te scannen. Teken met je muis, vinger of pen, of typ je naam in een handschriftlettertype en zet hem precies waar hij hoort.",
+      "steps": [
+        "Voeg één PDF-bestand toe.",
+        "Teken je handtekening of typ je naam en klik op een pagina om die te plaatsen.",
+        "Sleep om te verplaatsen, trek aan de hoek om het formaat te wijzigen en klik op “PDF ondertekenen”."
+      ],
+      "faq": [
+        [
+          "Worden mijn bestanden ergens geüpload?",
+          "Nee. Fizzdoc doet het werk in je browsertab, met opensource-engines die zijn gecompileerd naar WebAssembly en JavaScript. Je bestand wordt van je apparaat gelezen, lokaal verwerkt, en het resultaat wordt direct weer op je apparaat opgeslagen. Je kunt dit zelf controleren: open de ontwikkelaarstools van je browser, ga naar het tabblad Netwerk en voer een taak uit — er wordt geen enkel verzoek met je bestand verstuurd."
+        ],
+        [
+          "Kan ik met mijn vinger of een pen tekenen?",
+          "Ja. Teken in het handtekeningveld met een muis, trackpad, vinger of stylus; op telefoons en tablets kun je met aanraking tekenen zonder dat de pagina verschuift."
+        ],
+        [
+          "Blijft de handtekening transparant?",
+          "Ja. De getekende of getypte handtekening wordt opgeslagen als PNG met een transparante achtergrond en staat dus netjes op de PDF, zonder wit vlak over de tekst."
+        ],
+        [
+          "Is Fizzdoc gratis?",
+          "Ja, en het blijft gratis: geen account, geen watermerk, geen dagelijkse limiet en geen premium-abonnement. Fizzdoc is open source onder de Apache-2.0-licentie, dus iedereen kan zijn eigen versie draaien."
         ]
+      ],
+      "keywords": [
+        "pdf ondertekenen",
+        "pdf online ondertekenen gratis",
+        "handtekening in pdf zetten",
+        "handtekening tekenen op pdf",
+        "document ondertekenen zonder printen"
+      ]
     },
     "add-image-to-pdf": {
       "name": "Afbeelding toevoegen aan PDF",

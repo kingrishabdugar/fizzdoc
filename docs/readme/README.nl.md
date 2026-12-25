@@ -50,7 +50,7 @@
 <h3 align="center">Gratis en privé PDF-, foto-, audio- en Office-tools die je bestanden nooit zien.</h3>
 
 <p align="center">
-  100 tools die <strong>voor 100% in je browser</strong> draaien. Geen uploads. Geen aanmelding. Geen watermerk. Geen limieten. Voor altijd gratis.
+  101 tools die <strong>voor 100% in je browser</strong> draaien. Geen uploads. Geen aanmelding. Geen watermerk. Geen limieten. Voor altijd gratis.
 </p>
 
 <p align="center">

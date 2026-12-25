@@ -50,7 +50,7 @@
 <h3 align="center">Ferramentas gratuitas e privadas de PDF, fotos, áudio e Office que nunca veem os seus arquivos.</h3>
 
 <p align="center">
-  100 ferramentas que funcionam <strong>100% no seu navegador</strong>. Sem uploads. Sem cadastro. Sem marca d'água. Sem limites. Grátis para sempre.
+  101 ferramentas que funcionam <strong>100% no seu navegador</strong>. Sem uploads. Sem cadastro. Sem marca d'água. Sem limites. Grátis para sempre.
 </p>
 
 <p align="center">

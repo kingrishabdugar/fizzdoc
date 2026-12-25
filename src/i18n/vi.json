@@ -206,6 +206,7 @@
     "error.NO_TEXT": "Tệp PDF này không có văn bản để trích xuất — có thể đây là bản quét dạng hình ảnh. Hãy chạy công cụ OCR PDF trước, rồi thử lại.",
     "error.NO_WATERMARK": "Nhập nội dung watermark (chữ cái, số và ký hiệu thông dụng).",
     "error.NO_STAMP": "Chọn ảnh PNG hoặc JPG, rồi bấm vào một trang để đặt.",
+    "error.NO_SIGNATURE": "Hãy vẽ hoặc gõ chữ ký, rồi bấm vào một trang để đặt.",
     "error.BAD_JSON": "Tệp này không phải JSON hợp lệ. Hãy kiểm tra xem có thiếu dấu phẩy, dấu ngoặc kép hoặc dấu ngoặc nào không.",
     "error.BAD_JSON_AT": "Tệp này không phải JSON hợp lệ: có lỗi gần dòng {line}, cột {column}. Hãy kiểm tra xem có thiếu dấu phẩy, dấu ngoặc kép hoặc dấu ngoặc nào không.",
     "error.SHEET_TOO_BIG": "Dữ liệu này vượt quá sức chứa của một trang tính Excel (1.048.576 hàng và 16.384 cột). Hãy chia dữ liệu thành các tệp nhỏ hơn.",
@@ -833,6 +834,20 @@
     "stamp.placed": "Bấm vào một trang để đặt, hoặc dùng Tab để chuyển tới một trang rồi nhấn Enter. Kéo để di chuyển, kéo góc để đổi kích thước.",
     "stamp.keys": "Con dấu. Phím mũi tên để di chuyển, Shift để bước lớn hơn. Dấu cộng và dấu trừ để đổi kích thước.",
     "stamp.page": "Trang {n}. Nhấn Enter để đặt con dấu ở đây.",
+    "sign.draw": "Vẽ",
+    "sign.type": "Gõ",
+    "sign.mode": "Cách tạo chữ ký",
+    "sign.drawLabel": "Vùng vẽ chữ ký. Dùng thẻ Gõ để tạo chữ ký bằng bàn phím.",
+    "sign.drawHint": "Vẽ chữ ký bằng ngón tay, chuột hoặc bút.",
+    "sign.typeLabel": "Gõ tên của bạn",
+    "sign.typePlaceholder": "Tên của bạn",
+    "sign.preview": "Xem trước chữ ký",
+    "sign.clear": "Xóa",
+    "sign.allPages": "Áp dụng cho tất cả trang",
+    "sign.hint": "Vẽ hoặc gõ chữ ký của bạn, rồi bấm vào một trang để đặt.",
+    "sign.placed": "Bấm vào một trang để đặt, hoặc dùng Tab để chuyển tới một trang rồi nhấn Enter. Kéo để di chuyển, kéo góc để đổi kích thước.",
+    "sign.keys": "Chữ ký. Phím mũi tên để di chuyển, Shift để bước lớn hơn. Dấu cộng và dấu trừ để đổi kích thước.",
+    "sign.page": "Trang {n}. Nhấn Enter để đặt chữ ký ở đây.",
     "error.BAD_EVERY": "Nhập số trang cho mỗi tệp, ví dụ 10.",
     "drop.start": "Gửi từ thiết bị này",
     "drop.join": "Quét mã FizzDrop",
@@ -4787,15 +4802,43 @@
       ]
     },
     "sign-pdf": {
-        "title": "Sign PDF Free — Draw or Type a Signature Online | Fizzdoc",
-        "description": "Draw or type a signature and place it on any page of a PDF in your browser. Drag to move, resize, then download the signed file. Free, no upload.",
-        "keywords": [
-          "sign PDF online free",
-          "draw signature on PDF",
-          "type signature on PDF",
-          "add signature to PDF",
-          "electronically sign PDF"
+      "name": "Ký tên PDF",
+      "summary": "Vẽ hoặc gõ chữ ký và đặt lên tệp PDF.",
+      "action": "Ký PDF",
+      "title": "Ký Tên PDF Miễn Phí: Vẽ Hoặc Gõ Chữ Ký Online | Fizzdoc",
+      "description": "Vẽ hoặc gõ chữ ký và đặt lên bất kỳ trang PDF nào ngay trong trình duyệt. Kéo, đổi kích thước rồi tải tệp về. Miễn phí, không tải lên máy chủ.",
+      "h1": "Vẽ hoặc gõ chữ ký lên PDF",
+      "lede": "Ký PDF mà không cần in hay quét. Vẽ bằng chuột, ngón tay hoặc bút, hoặc gõ tên bằng phông chữ viết tay, rồi đặt đúng vào chỗ cần ký.",
+      "steps": [
+        "Thêm một tệp PDF.",
+        "Vẽ chữ ký hoặc gõ tên của bạn, rồi bấm vào một trang để đặt.",
+        "Kéo để di chuyển, kéo góc để đổi kích thước, rồi bấm “Ký PDF”."
+      ],
+      "faq": [
+        [
+          "Tệp của tôi có được tải lên đâu không?",
+          "Không. Fizzdoc xử lý mọi thứ ngay trong tab trình duyệt của bạn, sử dụng các engine mã nguồn mở được biên dịch sang WebAssembly và JavaScript. Tệp của bạn được đọc từ thiết bị, xử lý cục bộ, rồi kết quả được lưu thẳng trở lại thiết bị. Bạn có thể tự kiểm chứng: mở công cụ dành cho nhà phát triển của trình duyệt, vào tab Network và thực hiện một thao tác — sẽ không có yêu cầu nào mang theo tệp của bạn."
+        ],
+        [
+          "Tôi có thể vẽ bằng ngón tay hoặc bút không?",
+          "Có. Vẽ trong ô chữ ký bằng chuột, bàn di chuột, ngón tay hoặc bút cảm ứng; trên điện thoại và máy tính bảng, vẽ bằng cảm ứng không làm trang bị cuộn."
+        ],
+        [
+          "Chữ ký có giữ nền trong suốt không?",
+          "Có. Chữ ký vẽ hoặc gõ được lưu thành PNG nền trong suốt, nên nằm gọn trên PDF mà không có khung trắng che mất chữ."
+        ],
+        [
+          "Fizzdoc có miễn phí không?",
+          "Có, và sẽ luôn miễn phí: không cần đăng ký, không watermark, không giới hạn hằng ngày và không có gói trả phí. Fizzdoc là mã nguồn mở theo giấy phép Apache-2.0, nên ai cũng có thể tự chạy một bản sao của riêng mình."
         ]
+      ],
+      "keywords": [
+        "ký tên pdf",
+        "ký pdf online miễn phí",
+        "chèn chữ ký vào pdf",
+        "vẽ chữ ký trên pdf",
+        "ký tài liệu không cần in"
+      ]
     },
     "add-image-to-pdf": {
       "name": "Thêm ảnh vào PDF",

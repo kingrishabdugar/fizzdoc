@@ -206,6 +206,7 @@
     "error.NO_TEXT": "PDF ini tidak memiliki teks untuk diekstrak — kemungkinan ini hasil pindaian gambar. Jalankan OCR PDF dulu, lalu coba lagi.",
     "error.NO_WATERMARK": "Masukkan teks watermark (huruf, angka, dan simbol umum).",
     "error.NO_STAMP": "Pilih gambar PNG atau JPG, lalu klik halaman untuk menaruhnya.",
+    "error.NO_SIGNATURE": "Gambar atau ketik tanda tangan, lalu klik halaman untuk menaruhnya.",
     "error.BAD_JSON": "File ini bukan JSON yang valid. Periksa apakah ada koma, tanda kutip, atau tanda kurung yang hilang.",
     "error.BAD_JSON_AT": "File ini bukan JSON yang valid: ada masalah di sekitar baris {line}, kolom {column}. Periksa apakah ada koma, tanda kutip, atau tanda kurung yang hilang.",
     "error.SHEET_TOO_BIG": "Itu melebihi kapasitas satu sheet Excel (1.048.576 baris dan 16.384 kolom). Pecah data menjadi file yang lebih kecil.",
@@ -833,6 +834,20 @@
     "stamp.placed": "Klik halaman untuk menaruhnya, atau pindah ke halaman dengan Tab lalu tekan Enter. Seret untuk memindahkan, tarik sudut untuk mengubah ukuran.",
     "stamp.keys": "Stempel. Tombol panah menggesernya, Shift untuk langkah lebih besar. Plus dan minus mengubah ukuran.",
     "stamp.page": "Halaman {n}. Tekan Enter untuk menaruh stempel di sini.",
+    "sign.draw": "Gambar",
+    "sign.type": "Ketik",
+    "sign.mode": "Cara membuat tanda tangan",
+    "sign.drawLabel": "Area menggambar tanda tangan. Gunakan tab Ketik untuk membuat tanda tangan dengan keyboard.",
+    "sign.drawHint": "Gambar tanda tangan Anda dengan jari, mouse, atau pena.",
+    "sign.typeLabel": "Ketik nama Anda",
+    "sign.typePlaceholder": "Nama Anda",
+    "sign.preview": "Pratinjau tanda tangan",
+    "sign.clear": "Hapus",
+    "sign.allPages": "Terapkan ke semua halaman",
+    "sign.hint": "Gambar atau ketik tanda tangan Anda, lalu klik halaman untuk menaruhnya.",
+    "sign.placed": "Klik halaman untuk menaruhnya, atau pindah ke halaman dengan Tab lalu tekan Enter. Seret untuk memindahkan, tarik sudut untuk mengubah ukuran.",
+    "sign.keys": "Tanda tangan. Tombol panah menggesernya, Shift untuk langkah lebih besar. Plus dan minus mengubah ukuran.",
+    "sign.page": "Halaman {n}. Tekan Enter untuk menaruh tanda tangan di sini.",
     "error.BAD_EVERY": "Ketik jumlah halaman untuk setiap file, misalnya 10.",
     "drop.start": "Kirim dari perangkat ini",
     "drop.join": "Pindai kode FizzDrop",
@@ -4787,15 +4802,43 @@
       ]
     },
     "sign-pdf": {
-        "title": "Sign PDF Free — Draw or Type a Signature Online | Fizzdoc",
-        "description": "Draw or type a signature and place it on any page of a PDF in your browser. Drag to move, resize, then download the signed file. Free, no upload.",
-        "keywords": [
-          "sign PDF online free",
-          "draw signature on PDF",
-          "type signature on PDF",
-          "add signature to PDF",
-          "electronically sign PDF"
+      "name": "Tanda Tangani PDF",
+      "summary": "Gambar atau ketik tanda tangan lalu taruh di PDF.",
+      "action": "Tanda tangani PDF",
+      "title": "Tanda Tangan PDF Gratis: Gambar atau Ketik Online | Fizzdoc",
+      "description": "Gambar atau ketik tanda tangan lalu taruh di halaman PDF mana pun lewat browser. Seret, ubah ukuran, dan unduh hasilnya. Gratis, tanpa unggah.",
+      "h1": "Gambar atau ketik tanda tangan di PDF",
+      "lede": "Tanda tangani PDF tanpa mencetak atau memindai. Gambar dengan mouse, jari, atau pena, atau ketik nama Anda dengan font tulisan tangan, lalu taruh tepat di tempat yang diinginkan.",
+      "steps": [
+        "Tambahkan satu file PDF.",
+        "Gambar tanda tangan atau ketik nama Anda, lalu klik halaman untuk menaruhnya.",
+        "Seret untuk memindahkan, tarik sudut untuk mengubah ukuran, lalu klik “Tanda tangani PDF”."
+      ],
+      "faq": [
+        [
+          "Apakah file saya diunggah ke suatu tempat?",
+          "Tidak. Fizzdoc melakukan semua proses di dalam tab browser Anda, menggunakan mesin open source yang dikompilasi ke WebAssembly dan JavaScript. File Anda dibaca dari perangkat Anda, diproses secara lokal, dan hasilnya langsung disimpan kembali ke perangkat Anda. Anda bisa membuktikannya sendiri: buka developer tools browser Anda, lihat tab Network, lalu jalankan sebuah proses — tidak ada request yang membawa file Anda."
+        ],
+        [
+          "Bisakah saya menggambar dengan jari atau pena?",
+          "Bisa. Gambar di kotak tanda tangan dengan mouse, trackpad, jari, atau stylus; di ponsel dan tablet, menggambar dengan sentuhan tidak membuat halaman ikut bergulir."
+        ],
+        [
+          "Apakah tanda tangan tetap transparan?",
+          "Ya. Tanda tangan yang digambar atau diketik disimpan sebagai PNG berlatar transparan, sehingga tampil bersih di atas PDF tanpa kotak putih yang menutupi teks."
+        ],
+        [
+          "Apakah Fizzdoc gratis?",
+          "Ya, dan akan tetap gratis: tanpa daftar, tanpa watermark, tanpa batas harian, dan tanpa paket berbayar. Fizzdoc adalah open source di bawah lisensi Apache-2.0, jadi siapa pun bisa menjalankan salinannya sendiri."
         ]
+      ],
+      "keywords": [
+        "tanda tangan pdf",
+        "tanda tangan pdf online gratis",
+        "cara tanda tangan di pdf",
+        "membuat tanda tangan di pdf",
+        "tanda tangan dokumen tanpa print"
+      ]
     },
     "add-image-to-pdf": {
       "name": "Tambah Gambar ke PDF",

@@ -50,7 +50,7 @@
 <h3 align="center">Công cụ PDF, ảnh, âm thanh và Office miễn phí, riêng tư, không bao giờ thấy tệp của bạn.</h3>
 
 <p align="center">
-  100 công cụ chạy <strong>100% trong trình duyệt của bạn</strong>. Không tải lên. Không cần đăng ký. Không watermark. Không giới hạn. Miễn phí mãi mãi.
+  101 công cụ chạy <strong>100% trong trình duyệt của bạn</strong>. Không tải lên. Không cần đăng ký. Không watermark. Không giới hạn. Miễn phí mãi mãi.
 </p>
 
 <p align="center">

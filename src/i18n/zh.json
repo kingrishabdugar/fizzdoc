@@ -206,6 +206,7 @@
     "error.NO_TEXT": "这个 PDF 里没有可提取的文字，可能是扫描图片。请先运行“PDF 文字识别 (OCR)”，再试一次。",
     "error.NO_WATERMARK": "请输入水印文字（字母、数字和常见符号）。",
     "error.NO_STAMP": "请选择 PNG 或 JPG 图片，然后点击页面放置。",
+    "error.NO_SIGNATURE": "请先手绘或输入签名，然后点击页面放置。",
     "error.BAD_JSON": "这个文件不是有效的 JSON。请检查是否缺少逗号、引号或括号。",
     "error.BAD_JSON_AT": "这个文件不是有效的 JSON：第 {line} 行第 {column} 列附近有问题。请检查是否缺少逗号、引号或括号。",
     "error.SHEET_TOO_BIG": "数据超过了一个 Excel 工作表的容量（1,048,576 行、16,384 列）。请把数据拆成更小的文件。",
@@ -835,6 +836,20 @@
     "stamp.placed": "点击页面放置，或用 Tab 键移到页面后按 Enter。拖动移动，拉动角点调整大小。",
     "stamp.keys": "图章。方向键移动，按住 Shift 步幅更大。加号和减号调整大小。",
     "stamp.page": "第 {n} 页。按 Enter 在此放置图章。",
+    "sign.draw": "手绘",
+    "sign.type": "输入",
+    "sign.mode": "签名方式",
+    "sign.drawLabel": "签名手绘区域。如需用键盘书写签名，请使用“输入”标签页。",
+    "sign.drawHint": "用手指、鼠标或触控笔画出你的签名。",
+    "sign.typeLabel": "输入你的姓名",
+    "sign.typePlaceholder": "你的姓名",
+    "sign.preview": "签名预览",
+    "sign.clear": "清除",
+    "sign.allPages": "应用到所有页面",
+    "sign.hint": "手绘或输入签名，然后点击页面放置。",
+    "sign.placed": "点击页面放置，或用 Tab 键移到页面后按 Enter。拖动移动，拉动角点调整大小。",
+    "sign.keys": "签名。方向键移动，按住 Shift 步幅更大。加号和减号调整大小。",
+    "sign.page": "第 {n} 页。按 Enter 在此放置签名。",
     "error.BAD_EVERY": "输入每个文件要有多少页，例如 10。",
     "drop.start": "从这台设备发送",
     "drop.join": "扫描 FizzDrop 码",
@@ -4789,15 +4804,43 @@
       ]
     },
     "sign-pdf": {
-        "title": "Sign PDF Free — Draw or Type a Signature Online | Fizzdoc",
-        "description": "Draw or type a signature and place it on any page of a PDF in your browser. Drag to move, resize, then download the signed file. Free, no upload.",
-        "keywords": [
-          "sign PDF online free",
-          "draw signature on PDF",
-          "type signature on PDF",
-          "add signature to PDF",
-          "electronically sign PDF"
+      "name": "PDF 签名",
+      "summary": "手绘或输入签名，并放到 PDF 上。",
+      "action": "签署 PDF",
+      "title": "免费PDF签名：在线手写或输入签名 | Fizzdoc",
+      "description": "在浏览器中手绘或输入签名，放到 PDF 的任意页面上。可拖动位置、调整大小，然后下载签好名的文件。完全免费，无需打印扫描，文件不会上传到服务器，隐私安全有保障。",
+      "h1": "在 PDF 上手写或输入签名",
+      "lede": "无需打印和扫描即可给 PDF 签名。用鼠标、手指或触控笔手写，或用手写字体输入姓名，然后准确放到需要的位置。",
+      "steps": [
+        "添加一个 PDF 文件。",
+        "手绘签名或输入姓名，然后点击页面放置。",
+        "拖动移动，拉动角点调整大小，然后点击“签署 PDF”。"
+      ],
+      "faq": [
+        [
+          "文件会被上传到什么地方吗？",
+          "不会。Fizzdoc 在你的浏览器标签页里完成所有处理，使用的是编译成 WebAssembly 和 JavaScript 的开源引擎。文件从你的设备读取，在本地处理，结果直接保存回你的设备。你也可以自己验证：打开浏览器的开发者工具，切换到“网络”（Network）标签，再运行一个任务，不会有任何请求带上你的文件。"
+        ],
+        [
+          "可以用手指或触控笔签名吗？",
+          "可以。在签名板上用鼠标、触控板、手指或触控笔书写即可；在手机和平板上触摸书写时，页面不会滚动。"
+        ],
+        [
+          "签名背景会保持透明吗？",
+          "会。手绘或输入的签名以透明背景的 PNG 保存，叠加在 PDF 上很干净，不会有白色方块遮住文字。"
+        ],
+        [
+          "Fizzdoc 免费吗？",
+          "免费，而且会一直免费：不用注册，没有水印，没有每日次数限制，也没有付费版。Fizzdoc 采用 Apache-2.0 许可证开源，任何人都可以运行自己的副本。"
         ]
+      ],
+      "keywords": [
+        "PDF签名",
+        "PDF怎么签字",
+        "在线PDF手写签名",
+        "PDF添加电子签名免费",
+        "手机PDF签名"
+      ]
     },
     "add-image-to-pdf": {
       "name": "PDF 添加图片",

@@ -206,6 +206,7 @@
     "error.NO_TEXT": "Este PDF não tem texto para extrair — provavelmente é uma imagem escaneada. Rode OCR PDF primeiro e tente de novo.",
     "error.NO_WATERMARK": "Digite o texto da marca d'água (letras, números e símbolos comuns).",
     "error.NO_STAMP": "Escolha uma imagem PNG ou JPG e clique em uma página para posicioná-la.",
+    "error.NO_SIGNATURE": "Desenhe ou digite uma assinatura e clique em uma página para posicioná-la.",
     "error.BAD_JSON": "Este arquivo não é um JSON válido. Verifique se falta uma vírgula, aspas ou um colchete.",
     "error.BAD_JSON_AT": "Este arquivo não é um JSON válido: há um problema perto da linha {line}, coluna {column}. Verifique se falta uma vírgula, aspas ou um colchete.",
     "error.SHEET_TOO_BIG": "Isso é mais do que cabe em uma planilha do Excel (1.048.576 linhas e 16.384 colunas). Divida os dados em arquivos menores.",
@@ -833,6 +834,20 @@
     "stamp.placed": "Clique em uma página para posicioná-la, ou vá até uma página com Tab e pressione Enter. Arraste para mover, puxe o canto para redimensionar.",
     "stamp.keys": "Carimbo. As setas movem, Shift para passos maiores. Mais e menos redimensionam.",
     "stamp.page": "Página {n}. Pressione Enter para posicionar o carimbo aqui.",
+    "sign.draw": "Desenhar",
+    "sign.type": "Digitar",
+    "sign.mode": "Método de assinatura",
+    "sign.drawLabel": "Área para desenhar a assinatura. Use a aba Digitar para criar uma assinatura com o teclado.",
+    "sign.drawHint": "Desenhe sua assinatura com o dedo, o mouse ou uma caneta.",
+    "sign.typeLabel": "Digite seu nome",
+    "sign.typePlaceholder": "Seu nome",
+    "sign.preview": "Prévia da assinatura",
+    "sign.clear": "Limpar",
+    "sign.allPages": "Aplicar a todas as páginas",
+    "sign.hint": "Desenhe ou digite sua assinatura e clique em uma página para posicioná-la.",
+    "sign.placed": "Clique em uma página para posicioná-la, ou vá até uma página com Tab e pressione Enter. Arraste para mover, puxe o canto para redimensionar.",
+    "sign.keys": "Assinatura. As setas movem, Shift para passos maiores. Mais e menos redimensionam.",
+    "sign.page": "Página {n}. Pressione Enter para posicionar a assinatura aqui.",
     "error.BAD_EVERY": "Digite quantas páginas cada arquivo deve ter, por exemplo 10.",
     "drop.start": "Enviar deste dispositivo",
     "drop.join": "Escanear um código FizzDrop",
@@ -4787,15 +4802,43 @@
       ]
     },
     "sign-pdf": {
-        "title": "Sign PDF Free — Draw or Type a Signature Online | Fizzdoc",
-        "description": "Draw or type a signature and place it on any page of a PDF in your browser. Drag to move, resize, then download the signed file. Free, no upload.",
-        "keywords": [
-          "sign PDF online free",
-          "draw signature on PDF",
-          "type signature on PDF",
-          "add signature to PDF",
-          "electronically sign PDF"
+      "name": "Assinar PDF",
+      "summary": "Desenhe ou digite uma assinatura e coloque-a em um PDF.",
+      "action": "Assinar PDF",
+      "title": "Assinar PDF Grátis: Desenhe ou Digite sua Assinatura | Fizzdoc",
+      "description": "Desenhe ou digite sua assinatura e coloque em qualquer página de um PDF no navegador. Arraste, redimensione e baixe o arquivo. Grátis, sem upload.",
+      "h1": "Desenhe ou digite sua assinatura em um PDF",
+      "lede": "Assine um PDF sem imprimir nem escanear. Desenhe com o mouse, o dedo ou uma caneta, ou digite seu nome em uma fonte manuscrita, e posicione exatamente onde deve ficar.",
+      "steps": [
+        "Adicione um arquivo PDF.",
+        "Desenhe sua assinatura ou digite seu nome e clique em uma página para posicioná-la.",
+        "Arraste para mover, puxe o canto para redimensionar e clique em “Assinar PDF”."
+      ],
+      "faq": [
+        [
+          "Meus arquivos são enviados para algum lugar?",
+          "Não. O Fizzdoc faz todo o trabalho dentro da aba do seu navegador, usando mecanismos de código aberto compilados para WebAssembly e JavaScript. Seu arquivo é lido do seu dispositivo, processado localmente, e o resultado é salvo direto de volta nele. Você pode conferir por conta própria: abra as ferramentas de desenvolvedor do navegador, vá até a aba Rede e rode uma tarefa — nenhuma requisição leva seu arquivo."
+        ],
+        [
+          "Posso desenhar com o dedo ou com uma caneta?",
+          "Sim. Desenhe no quadro de assinatura com mouse, trackpad, dedo ou caneta stylus; em celulares e tablets o desenho por toque funciona sem rolar a página."
+        ],
+        [
+          "A assinatura fica com fundo transparente?",
+          "Sim. A assinatura desenhada ou digitada é salva como PNG com fundo transparente, então fica limpa sobre o PDF, sem uma caixa branca cobrindo o texto."
+        ],
+        [
+          "O Fizzdoc é gratuito?",
+          "Sim, e vai continuar sendo grátis: sem cadastro, sem marca d'água, sem limite diário e sem plano premium. O Fizzdoc é open source sob a licença Apache-2.0, então qualquer um pode rodar sua própria cópia."
         ]
+      ],
+      "keywords": [
+        "assinar pdf",
+        "assinar pdf online grátis",
+        "colocar assinatura no pdf",
+        "desenhar assinatura em pdf",
+        "assinar documento sem imprimir"
+      ]
     },
     "add-image-to-pdf": {
       "name": "Adicionar Imagem ao PDF",

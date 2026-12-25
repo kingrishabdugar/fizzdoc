@@ -206,6 +206,7 @@
     "error.NO_TEXT": "Bu PDF’de çıkarılacak metin yok — muhtemelen taranmış bir görüntü. Önce OCR PDF çalıştırın, ardından tekrar deneyin.",
     "error.NO_WATERMARK": "Filigran metnini yazın (harfler, rakamlar ve yaygın simgeler).",
     "error.NO_STAMP": "Bir PNG veya JPG görsel seçin, sonra yerleştirmek için bir sayfaya tıklayın.",
+    "error.NO_SIGNATURE": "Bir imza çizin veya yazın, sonra yerleştirmek için bir sayfaya tıklayın.",
     "error.BAD_JSON": "Bu dosya geçerli bir JSON değil. Eksik virgül, tırnak veya parantez olup olmadığını kontrol edin.",
     "error.BAD_JSON_AT": "Bu dosya geçerli bir JSON değil: {line}. satır, {column}. sütun civarında bir sorun var. Eksik virgül, tırnak veya parantez olup olmadığını kontrol edin.",
     "error.SHEET_TOO_BIG": "Bu, tek bir Excel sayfasının alabileceğinden fazla (1.048.576 satır ve 16.384 sütun). Verileri daha küçük dosyalara bölün.",
@@ -833,6 +834,20 @@
     "stamp.placed": "Yerleştirmek için bir sayfaya tıklayın veya Tab ile bir sayfaya gidip Enter'a basın. Taşımak için sürükleyin, boyutlandırmak için köşeyi çekin.",
     "stamp.keys": "Damga. Ok tuşları taşır, daha büyük adımlar için Shift. Artı ve eksi boyutu değiştirir.",
     "stamp.page": "Sayfa {n}. Damgayı buraya yerleştirmek için Enter'a basın.",
+    "sign.draw": "Çiz",
+    "sign.type": "Yaz",
+    "sign.mode": "İmza yöntemi",
+    "sign.drawLabel": "İmza çizim alanı. Klavyeyle imza oluşturmak için Yaz sekmesini kullanın.",
+    "sign.drawHint": "İmzanızı parmağınızla, farenizle veya kalemle çizin.",
+    "sign.typeLabel": "Adınızı yazın",
+    "sign.typePlaceholder": "Adınız",
+    "sign.preview": "İmza önizlemesi",
+    "sign.clear": "Temizle",
+    "sign.allPages": "Tüm sayfalara uygula",
+    "sign.hint": "İmzanızı çizin veya yazın, sonra yerleştirmek için bir sayfaya tıklayın.",
+    "sign.placed": "Yerleştirmek için bir sayfaya tıklayın veya Tab ile bir sayfaya gidip Enter'a basın. Taşımak için sürükleyin, boyutlandırmak için köşeyi çekin.",
+    "sign.keys": "İmza. Ok tuşları taşır, daha büyük adımlar için Shift. Artı ve eksi boyutu değiştirir.",
+    "sign.page": "Sayfa {n}. İmzayı buraya yerleştirmek için Enter'a basın.",
     "error.BAD_EVERY": "Her dosyada kaç sayfa olacağını yazın, örneğin 10.",
     "drop.start": "Bu cihazdan gönder",
     "drop.join": "FizzDrop kodunu tara",
@@ -4787,15 +4802,43 @@
       ]
     },
     "sign-pdf": {
-        "title": "Sign PDF Free — Draw or Type a Signature Online | Fizzdoc",
-        "description": "Draw or type a signature and place it on any page of a PDF in your browser. Drag to move, resize, then download the signed file. Free, no upload.",
-        "keywords": [
-          "sign PDF online free",
-          "draw signature on PDF",
-          "type signature on PDF",
-          "add signature to PDF",
-          "electronically sign PDF"
+      "name": "PDF İmzala",
+      "summary": "İmza çizin veya yazın ve PDF'e yerleştirin.",
+      "action": "PDF İmzala",
+      "title": "PDF İmzalama Ücretsiz: Online İmza Çizin veya Yazın | Fizzdoc",
+      "description": "İmzanızı çizin veya yazın, tarayıcınızda PDF'in istediğiniz sayfasına yerleştirin. Sürükleyin, boyutlandırın ve indirin. Ücretsiz, yükleme yok.",
+      "h1": "PDF'e imzanızı çizin veya yazın",
+      "lede": "Yazdırmadan ve taramadan PDF imzalayın. Fare, parmak veya kalemle çizin ya da adınızı el yazısı tipiyle yazın, sonra tam olması gereken yere yerleştirin.",
+      "steps": [
+        "Bir PDF dosyası ekleyin.",
+        "İmzanızı çizin veya adınızı yazın, sonra yerleştirmek için bir sayfaya tıklayın.",
+        "Taşımak için sürükleyin, boyutlandırmak için köşeyi çekin, sonra “PDF İmzala”ya tıklayın."
+      ],
+      "faq": [
+        [
+          "Dosyalarım herhangi bir yere yükleniyor mu?",
+          "Hayır. Fizzdoc, WebAssembly ve JavaScript'e derlenmiş açık kaynaklı motorları kullanarak işlemi tarayıcı sekmenizin içinde yapar. Dosyanız cihazınızdan okunur, yerel olarak işlenir ve sonuç doğrudan cihazınıza kaydedilir. Bunu kendiniz de kontrol edebilirsiniz: tarayıcınızın geliştirici araçlarını açın, Ağ (Network) sekmesine gidin ve bir işlem çalıştırın — hiçbir istek dosyanızı taşımaz."
+        ],
+        [
+          "Parmağımla veya kalemle çizebilir miyim?",
+          "Evet. İmza alanına fare, dokunmatik yüzey, parmak veya dokunmatik kalemle çizebilirsiniz; telefon ve tabletlerde dokunarak çizerken sayfa kaymaz."
+        ],
+        [
+          "İmza saydam kalır mı?",
+          "Evet. Çizilen veya yazılan imza saydam arka planlı bir PNG olarak kaydedilir; böylece metni kapatan beyaz bir kutu olmadan PDF'in üzerine temiz biçimde oturur."
+        ],
+        [
+          "Fizzdoc ücretsiz mi?",
+          "Evet, ve ücretsiz kalacak: kayıt yok, filigran yok, günlük limit yok, ücretli katman yok. Fizzdoc, Apache-2.0 lisansıyla açık kaynaktır, bu yüzden herkes kendi kopyasını çalıştırabilir."
         ]
+      ],
+      "keywords": [
+        "pdf imzalama",
+        "ücretsiz online pdf imzalama",
+        "pdf'e imza ekleme",
+        "pdf üzerine imza çizme",
+        "yazdırmadan belge imzalama"
+      ]
     },
     "add-image-to-pdf": {
       "name": "PDF'e Görsel Ekle",
