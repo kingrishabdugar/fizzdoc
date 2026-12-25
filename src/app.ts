@@ -97,6 +97,11 @@ function setUp(op: ToolOp) {
         isCurrent: () => editor?.file === file,
         onChange: clearResult, // a moved stamp makes the old download stale
       }),
+    'sign-pdf': async (file, view) =>
+      (await import('./tools/sign-pdf')).openSignEditor(file, view, {
+        isCurrent: () => editor?.file === file,
+        onChange: clearResult, // a moved signature makes the old download stale
+      }),
     'audio-split': async (file, view) => (await import('./tools/audio-split')).openSplitter(file, view),
     'video-quick': async (file, view) => (await import('./tools/video-quick')).openVideoQuick(file, view, options()),
     'video-timeline': async (file, view) => (await import('./tools/video-timeline')).openVideoTimeline(file, view),
@@ -212,6 +217,7 @@ function setUp(op: ToolOp) {
     },
     'edit-pdf': async (_, o) => (await editor!.ready).save(o, progressLabel),
     'stamp-image': async (_, o) => (await editor!.ready).save(o, progressLabel),
+    'sign-pdf': async (_, o) => (await editor!.ready).save(o, progressLabel),
     'redact-pdf': async (_, o) => (await editor!.ready).save(o, progressLabel),
     'remove-bg': async (_, o) => (await editor!.ready).save(o, progressLabel),
     'photo-edit': async (_, o) => (await editor!.ready).save(o, progressLabel),

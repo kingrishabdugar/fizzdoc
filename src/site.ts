@@ -41,6 +41,7 @@ export type ToolOp =
   | 'page-numbers'
   | 'watermark-pdf'
   | 'stamp-image'
+  | 'sign-pdf'
   | 'audio-split'
   | 'audio-merge'
   | 'audio-convert'
@@ -2023,6 +2024,26 @@ TOOLS.push(
     ],
   },
   {
+    op: 'sign-pdf',
+    format: 'pdf',
+    slug: 'sign-pdf',
+    name: 'Sign PDF',
+    summary: 'Draw or type a signature and place it on a PDF.',
+    action: 'Sign PDF',
+    title: 'Sign PDF Free — Draw or Type a Signature Online | Fizzdoc',
+    description:
+      'Draw or type a signature and place it on any page of a PDF in your browser. Drag to move, resize, then download the signed file. Free, no upload.',
+    h1: 'Draw or type a signature on a PDF',
+    lede: 'Sign a PDF without printing or scanning it. Draw with your mouse, finger or pen, or type your name in a handwriting font, then place it exactly where it belongs.',
+    steps: ['Add one PDF file.', 'Draw your signature or type your name, then click a page to place it.', 'Drag to move, pull the corner to resize, then click “Sign PDF”.'],
+    faq: [
+      PRIVACY_FAQ[0],
+      ['Can I draw with a finger or pen?', 'Yes. Draw with a mouse, trackpad, finger or stylus on the signature pad; touch drawing works on phones and tablets without scrolling the page.'],
+      ['Does the signature stay transparent?', 'Yes. The drawn or typed signature is saved as a PNG with a transparent background, so it sits cleanly over the PDF without a white box covering the text.'],
+      PRIVACY_FAQ[1],
+    ],
+  },
+  {
     op: 'pdf-to-jpg',
     format: 'pdf',
     slug: 'pdf-to-png',
@@ -2590,6 +2611,13 @@ const KEYWORDS: Record<string, string[]> = {
     'add signature image to PDF',
     'stamp seal on PDF',
     'insert PNG into PDF free'
+  ],
+  'sign-pdf': [
+    'sign PDF online free',
+    'draw signature on PDF',
+    'type signature on PDF',
+    'add signature to PDF',
+    'electronically sign PDF'
   ],
   'rotate-pdf': [
     'rotate PDF and save',
