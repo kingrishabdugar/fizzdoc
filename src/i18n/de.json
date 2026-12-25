@@ -206,6 +206,7 @@
     "error.NO_TEXT": "Dieses PDF enthält keinen extrahierbaren Text — es handelt sich wahrscheinlich um ein gescanntes Bild. Führen Sie zuerst PDF OCR aus und versuchen Sie es dann erneut.",
     "error.NO_WATERMARK": "Geben Sie den Wasserzeichentext ein (Buchstaben, Zahlen und gängige Symbole).",
     "error.NO_STAMP": "Wählen Sie ein PNG- oder JPG-Bild und klicken Sie dann auf eine Seite, um es zu platzieren.",
+    "error.NO_SIGNATURE": "Zeichnen oder tippen Sie eine Unterschrift und klicken Sie dann auf eine Seite, um sie zu platzieren.",
     "error.BAD_JSON": "Diese Datei ist kein gültiges JSON. Prüfe, ob ein Komma, Anführungszeichen oder eine Klammer fehlt.",
     "error.BAD_JSON_AT": "Diese Datei ist kein gültiges JSON: In der Nähe von Zeile {line}, Spalte {column} gibt es ein Problem. Prüfe, ob ein Komma, Anführungszeichen oder eine Klammer fehlt.",
     "error.SHEET_TOO_BIG": "Das ist mehr, als in ein Excel-Tabellenblatt passt (1.048.576 Zeilen und 16.384 Spalten). Teile die Daten auf kleinere Dateien auf.",
@@ -833,6 +834,20 @@
     "stamp.placed": "Klicken Sie auf eine Seite, um es zu platzieren, oder springen Sie per Tab zu einer Seite und drücken Sie Enter. Zum Verschieben ziehen, an der Ecke zum Skalieren ziehen.",
     "stamp.keys": "Stempel. Pfeiltasten verschieben ihn, Umschalt für größere Schritte. Plus und Minus ändern die Größe.",
     "stamp.page": "Seite {n}. Drücken Sie Enter, um den Stempel hier zu platzieren.",
+    "sign.draw": "Zeichnen",
+    "sign.type": "Tippen",
+    "sign.mode": "Art der Unterschrift",
+    "sign.drawLabel": "Zeichenfeld für die Unterschrift. Nutzen Sie den Reiter „Tippen“, um eine Unterschrift per Tastatur zu erstellen.",
+    "sign.drawHint": "Zeichnen Sie Ihre Unterschrift mit Finger, Maus oder Stift.",
+    "sign.typeLabel": "Geben Sie Ihren Namen ein",
+    "sign.typePlaceholder": "Ihr Name",
+    "sign.preview": "Vorschau der Unterschrift",
+    "sign.clear": "Löschen",
+    "sign.allPages": "Auf alle Seiten anwenden",
+    "sign.hint": "Zeichnen oder tippen Sie Ihre Unterschrift und klicken Sie dann auf eine Seite, um sie zu platzieren.",
+    "sign.placed": "Klicken Sie auf eine Seite, um sie zu platzieren, oder springen Sie per Tab zu einer Seite und drücken Sie Enter. Zum Verschieben ziehen, an der Ecke zum Skalieren ziehen.",
+    "sign.keys": "Unterschrift. Pfeiltasten verschieben sie, Umschalt für größere Schritte. Plus und Minus ändern die Größe.",
+    "sign.page": "Seite {n}. Drücken Sie Enter, um die Unterschrift hier zu platzieren.",
     "error.BAD_EVERY": "Eingeben, wie viele Seiten jede Datei haben soll, zum Beispiel 10.",
     "drop.start": "Von diesem Gerät senden",
     "drop.join": "FizzDrop-Code scannen",
@@ -4787,15 +4802,43 @@
       ]
     },
     "sign-pdf": {
-        "title": "Sign PDF Free — Draw or Type a Signature Online | Fizzdoc",
-        "description": "Draw or type a signature and place it on any page of a PDF in your browser. Drag to move, resize, then download the signed file. Free, no upload.",
-        "keywords": [
-          "sign PDF online free",
-          "draw signature on PDF",
-          "type signature on PDF",
-          "add signature to PDF",
-          "electronically sign PDF"
+      "name": "PDF unterschreiben",
+      "summary": "Unterschrift zeichnen oder tippen und auf ein PDF setzen.",
+      "action": "PDF unterschreiben",
+      "title": "PDF Unterschreiben Kostenlos: Online Zeichnen oder Tippen | Fizzdoc",
+      "description": "Unterschrift zeichnen oder tippen und im Browser auf eine beliebige PDF-Seite setzen. Verschieben, skalieren, herunterladen. Kostenlos, ohne Upload.",
+      "h1": "Eine Unterschrift auf ein PDF zeichnen oder tippen",
+      "lede": "Unterschreiben Sie ein PDF ohne Drucken und Scannen. Zeichnen Sie mit Maus, Finger oder Stift oder tippen Sie Ihren Namen in einer Handschrift und setzen Sie ihn genau dorthin, wo er hingehört.",
+      "steps": [
+        "Eine PDF-Datei hinzufügen.",
+        "Unterschrift zeichnen oder Namen tippen und auf eine Seite klicken, um sie zu platzieren.",
+        "Zum Verschieben ziehen, an der Ecke zum Skalieren ziehen und auf „PDF unterschreiben“ klicken."
+      ],
+      "faq": [
+        [
+          "Werden meine Dateien irgendwohin hochgeladen?",
+          "Nein. Fizzdoc erledigt die Arbeit direkt in Ihrem Browser-Tab, mit Open-Source-Engines, die zu WebAssembly und JavaScript kompiliert sind. Ihre Datei wird von Ihrem Gerät gelesen, lokal verarbeitet, und das Ergebnis wird direkt wieder auf Ihrem Gerät gespeichert. Sie können das selbst überprüfen: Öffnen Sie die Entwicklertools Ihres Browsers, wechseln Sie zum Netzwerk-Tab und führen Sie einen Vorgang aus — keine Anfrage enthält Ihre Datei."
+        ],
+        [
+          "Kann ich mit dem Finger oder einem Stift zeichnen?",
+          "Ja. Zeichnen Sie im Unterschriftsfeld mit Maus, Trackpad, Finger oder Eingabestift; auf Smartphones und Tablets funktioniert das Zeichnen per Touch, ohne dass die Seite scrollt."
+        ],
+        [
+          "Bleibt die Unterschrift transparent?",
+          "Ja. Die gezeichnete oder getippte Unterschrift wird als PNG mit transparentem Hintergrund gespeichert und liegt sauber auf dem PDF, ohne weißen Kasten über dem Text."
+        ],
+        [
+          "Ist Fizzdoc kostenlos?",
+          "Ja, und das bleibt so: keine Anmeldung, kein Wasserzeichen, kein Tageslimit und keine Premium-Stufe. Fizzdoc ist Open Source unter der Apache-2.0-Lizenz, sodass jeder seine eigene Kopie betreiben kann."
         ]
+      ],
+      "keywords": [
+        "pdf unterschreiben",
+        "pdf online unterschreiben kostenlos",
+        "unterschrift in pdf einfügen",
+        "unterschrift auf pdf zeichnen",
+        "dokument unterschreiben ohne drucken"
+      ]
     },
     "add-image-to-pdf": {
       "name": "Bild zu PDF hinzufügen",

@@ -206,6 +206,7 @@
     "error.NO_TEXT": "Ten plik PDF nie zawiera tekstu do wyodrębnienia — to prawdopodobnie zeskanowany obraz. Najpierw uruchom OCR PDF, a potem spróbuj ponownie.",
     "error.NO_WATERMARK": "Wpisz tekst znaku wodnego (litery, cyfry i popularne symbole).",
     "error.NO_STAMP": "Wybierz obraz PNG lub JPG, a potem kliknij stronę, aby go umieścić.",
+    "error.NO_SIGNATURE": "Narysuj lub wpisz podpis, a potem kliknij stronę, aby go umieścić.",
     "error.BAD_JSON": "Ten plik nie jest poprawnym JSON-em. Sprawdź, czy nie brakuje przecinka, cudzysłowu lub nawiasu.",
     "error.BAD_JSON_AT": "Ten plik nie jest poprawnym JSON-em: problem występuje w pobliżu wiersza {line}, kolumny {column}. Sprawdź, czy nie brakuje przecinka, cudzysłowu lub nawiasu.",
     "error.SHEET_TOO_BIG": "To więcej, niż mieści jeden arkusz Excela (1 048 576 wierszy i 16 384 kolumn). Podziel dane na mniejsze pliki.",
@@ -833,6 +834,20 @@
     "stamp.placed": "Kliknij stronę, aby go umieścić, lub przejdź do strony klawiszem Tab i naciśnij Enter. Przeciągnij, aby przesunąć, pociągnij róg, aby zmienić rozmiar.",
     "stamp.keys": "Pieczątka. Strzałki ją przesuwają, Shift daje większe kroki. Plus i minus zmieniają rozmiar.",
     "stamp.page": "Strona {n}. Naciśnij Enter, aby umieścić tu pieczątkę.",
+    "sign.draw": "Rysuj",
+    "sign.type": "Wpisz",
+    "sign.mode": "Sposób podpisu",
+    "sign.drawLabel": "Pole do rysowania podpisu. Użyj karty Wpisz, aby utworzyć podpis za pomocą klawiatury.",
+    "sign.drawHint": "Narysuj swój podpis palcem, myszą lub rysikiem.",
+    "sign.typeLabel": "Wpisz swoje imię i nazwisko",
+    "sign.typePlaceholder": "Imię i nazwisko",
+    "sign.preview": "Podgląd podpisu",
+    "sign.clear": "Wyczyść",
+    "sign.allPages": "Zastosuj do wszystkich stron",
+    "sign.hint": "Narysuj lub wpisz swój podpis, a potem kliknij stronę, aby go umieścić.",
+    "sign.placed": "Kliknij stronę, aby go umieścić, lub przejdź do strony klawiszem Tab i naciśnij Enter. Przeciągnij, aby przesunąć, pociągnij róg, aby zmienić rozmiar.",
+    "sign.keys": "Podpis. Strzałki go przesuwają, Shift daje większe kroki. Plus i minus zmieniają rozmiar.",
+    "sign.page": "Strona {n}. Naciśnij Enter, aby umieścić tu podpis.",
     "error.BAD_EVERY": "Wpisz, ile stron ma mieć każdy plik, na przykład 10.",
     "drop.start": "Wyślij z tego urządzenia",
     "drop.join": "Zeskanuj kod FizzDrop",
@@ -4787,15 +4802,43 @@
       ]
     },
     "sign-pdf": {
-        "title": "Sign PDF Free — Draw or Type a Signature Online | Fizzdoc",
-        "description": "Draw or type a signature and place it on any page of a PDF in your browser. Drag to move, resize, then download the signed file. Free, no upload.",
-        "keywords": [
-          "sign PDF online free",
-          "draw signature on PDF",
-          "type signature on PDF",
-          "add signature to PDF",
-          "electronically sign PDF"
+      "name": "Podpisz PDF",
+      "summary": "Narysuj lub wpisz podpis i umieść go w pliku PDF.",
+      "action": "Podpisz PDF",
+      "title": "Podpisz PDF za Darmo: Narysuj lub Wpisz Podpis Online | Fizzdoc",
+      "description": "Narysuj lub wpisz podpis i umieść go na dowolnej stronie PDF w przeglądarce. Przesuń, zmień rozmiar i pobierz plik. Za darmo, bez wysyłania.",
+      "h1": "Narysuj lub wpisz swój podpis w pliku PDF",
+      "lede": "Podpisz PDF bez drukowania i skanowania. Narysuj podpis myszą, palcem lub rysikiem albo wpisz imię i nazwisko czcionką odręczną i umieść je dokładnie tam, gdzie trzeba.",
+      "steps": [
+        "Dodaj jeden plik PDF.",
+        "Narysuj podpis lub wpisz imię i nazwisko, a potem kliknij stronę, aby go umieścić.",
+        "Przeciągnij, aby przesunąć, pociągnij róg, aby zmienić rozmiar, i kliknij „Podpisz PDF”."
+      ],
+      "faq": [
+        [
+          "Czy moje pliki są gdzieś przesyłane?",
+          "Nie. Fizzdoc wykonuje całą pracę w karcie przeglądarki, korzystając z otwartoźródłowych silników skompilowanych do WebAssembly i JavaScript. Twój plik jest odczytywany z urządzenia, przetwarzany lokalnie, a wynik trafia od razu z powrotem na Twoje urządzenie. Możesz to sam sprawdzić: otwórz narzędzia deweloperskie przeglądarki, przejdź do zakładki Sieć i uruchom zadanie — żadne żądanie nie przenosi Twojego pliku."
+        ],
+        [
+          "Czy mogę rysować palcem lub rysikiem?",
+          "Tak. Rysuj w polu podpisu myszą, gładzikiem, palcem lub rysikiem; na telefonach i tabletach rysowanie dotykiem działa bez przewijania strony."
+        ],
+        [
+          "Czy podpis pozostaje przezroczysty?",
+          "Tak. Narysowany lub wpisany podpis jest zapisywany jako PNG z przezroczystym tłem, więc czysto leży na PDF, bez białego prostokąta zasłaniającego tekst."
+        ],
+        [
+          "Czy Fizzdoc jest darmowy?",
+          "Tak, i zawsze będzie za darmo: bez rejestracji, bez znaku wodnego, bez dziennego limitu i bez płatnej wersji. Fizzdoc jest open source na licencji Apache-2.0, więc każdy może uruchomić własną kopię."
         ]
+      ],
+      "keywords": [
+        "podpisz pdf",
+        "podpisywanie pdf online za darmo",
+        "jak wstawić podpis do pdf",
+        "narysuj podpis na pdf",
+        "podpisanie dokumentu bez drukowania"
+      ]
     },
     "add-image-to-pdf": {
       "name": "Dodaj obraz do PDF",

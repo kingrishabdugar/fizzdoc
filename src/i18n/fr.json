@@ -206,6 +206,7 @@
     "error.NO_TEXT": "Ce PDF ne contient pas de texte à extraire — c'est probablement une image numérisée. Lancez d'abord OCR PDF, puis réessayez.",
     "error.NO_WATERMARK": "Saisissez le texte du filigrane (lettres, chiffres et symboles courants).",
     "error.NO_STAMP": "Choisissez une image PNG ou JPG, puis cliquez sur une page pour la placer.",
+    "error.NO_SIGNATURE": "Dessinez ou saisissez une signature, puis cliquez sur une page pour la placer.",
     "error.BAD_JSON": "Ce fichier n’est pas un JSON valide. Vérifiez s’il manque une virgule, un guillemet ou un crochet.",
     "error.BAD_JSON_AT": "Ce fichier n’est pas un JSON valide : il y a un problème près de la ligne {line}, colonne {column}. Vérifiez s’il manque une virgule, un guillemet ou un crochet.",
     "error.SHEET_TOO_BIG": "C’est plus que ce qu’une feuille Excel peut contenir (1 048 576 lignes et 16 384 colonnes). Répartissez les données dans des fichiers plus petits.",
@@ -833,6 +834,20 @@
     "stamp.placed": "Cliquez sur une page pour la placer, ou allez sur une page avec Tab et appuyez sur Entrée. Faites glisser pour déplacer, tirez le coin pour redimensionner.",
     "stamp.keys": "Tampon. Les flèches le déplacent, Maj pour des pas plus grands. Plus et moins le redimensionnent.",
     "stamp.page": "Page {n}. Appuyez sur Entrée pour placer le tampon ici.",
+    "sign.draw": "Dessiner",
+    "sign.type": "Saisir",
+    "sign.mode": "Méthode de signature",
+    "sign.drawLabel": "Zone de dessin de la signature. Utilisez l’onglet Saisir pour créer une signature au clavier.",
+    "sign.drawHint": "Dessinez votre signature avec le doigt, la souris ou un stylet.",
+    "sign.typeLabel": "Saisissez votre nom",
+    "sign.typePlaceholder": "Votre nom",
+    "sign.preview": "Aperçu de la signature",
+    "sign.clear": "Effacer",
+    "sign.allPages": "Appliquer à toutes les pages",
+    "sign.hint": "Dessinez ou saisissez votre signature, puis cliquez sur une page pour la placer.",
+    "sign.placed": "Cliquez sur une page pour la placer, ou allez sur une page avec Tab et appuyez sur Entrée. Faites glisser pour déplacer, tirez le coin pour redimensionner.",
+    "sign.keys": "Signature. Les flèches la déplacent, Maj pour des pas plus grands. Plus et moins la redimensionnent.",
+    "sign.page": "Page {n}. Appuyez sur Entrée pour placer la signature ici.",
     "error.BAD_EVERY": "Saisissez le nombre de pages que chaque fichier doit contenir, par exemple 10.",
     "drop.start": "Envoyer depuis cet appareil",
     "drop.join": "Scanner un code FizzDrop",
@@ -4787,15 +4802,43 @@
       ]
     },
     "sign-pdf": {
-        "title": "Sign PDF Free — Draw or Type a Signature Online | Fizzdoc",
-        "description": "Draw or type a signature and place it on any page of a PDF in your browser. Drag to move, resize, then download the signed file. Free, no upload.",
-        "keywords": [
-          "sign PDF online free",
-          "draw signature on PDF",
-          "type signature on PDF",
-          "add signature to PDF",
-          "electronically sign PDF"
+      "name": "Signer un PDF",
+      "summary": "Dessinez ou saisissez une signature et placez-la sur un PDF.",
+      "action": "Signer le PDF",
+      "title": "Signer un PDF Gratuit : Dessinez ou Saisissez en Ligne | Fizzdoc",
+      "description": "Dessinez ou saisissez votre signature et placez-la sur une page d’un PDF, dans le navigateur. Déplacez, redimensionnez, téléchargez. Gratuit, sans envoi.",
+      "h1": "Dessinez ou saisissez votre signature sur un PDF",
+      "lede": "Signez un PDF sans l’imprimer ni le scanner. Dessinez à la souris, au doigt ou au stylet, ou saisissez votre nom dans une police manuscrite, puis placez-le exactement où il faut.",
+      "steps": [
+        "Ajoutez un fichier PDF.",
+        "Dessinez votre signature ou saisissez votre nom, puis cliquez sur une page pour la placer.",
+        "Faites glisser pour déplacer, tirez le coin pour redimensionner, puis cliquez sur « Signer le PDF »."
+      ],
+      "faq": [
+        [
+          "Mes fichiers sont-ils envoyés quelque part ?",
+          "Non. Fizzdoc effectue tout le travail dans votre onglet de navigateur, grâce à des moteurs open source compilés en WebAssembly et en JavaScript. Votre fichier est lu depuis votre appareil, traité localement, puis le résultat est enregistré directement sur votre appareil. Vous pouvez le vérifier vous-même : ouvrez les outils de développement de votre navigateur, allez dans l'onglet Réseau et lancez une opération — aucune requête ne transporte votre fichier."
+        ],
+        [
+          "Puis-je dessiner avec le doigt ou un stylet ?",
+          "Oui. Dessinez dans le cadre de signature à la souris, au pavé tactile, au doigt ou au stylet ; sur téléphone et tablette, le dessin tactile fonctionne sans faire défiler la page."
+        ],
+        [
+          "La signature reste-t-elle transparente ?",
+          "Oui. La signature dessinée ou saisie est enregistrée en PNG sur fond transparent : elle se pose proprement sur le PDF, sans rectangle blanc qui masque le texte."
+        ],
+        [
+          "Est-ce que Fizzdoc est gratuit ?",
+          "Oui, et ça restera gratuit : pas d'inscription, pas de filigrane, pas de limite quotidienne et pas d'offre premium. Fizzdoc est open source sous licence Apache-2.0, donc n'importe qui peut faire tourner sa propre copie."
         ]
+      ],
+      "keywords": [
+        "signer un pdf",
+        "signer un pdf en ligne gratuit",
+        "ajouter une signature à un pdf",
+        "dessiner sa signature sur un pdf",
+        "signer un document sans imprimer"
+      ]
     },
     "add-image-to-pdf": {
       "name": "Ajouter une image à un PDF",

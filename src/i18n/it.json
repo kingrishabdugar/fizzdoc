@@ -206,6 +206,7 @@
     "error.NO_TEXT": "Questo PDF non ha testo da estrarre — probabilmente è un'immagine scansionata. Esegui prima OCR PDF, poi riprova.",
     "error.NO_WATERMARK": "Digita il testo della filigrana (lettere, numeri e simboli comuni).",
     "error.NO_STAMP": "Scegli un’immagine PNG o JPG, poi clicca su una pagina per posizionarla.",
+    "error.NO_SIGNATURE": "Disegna o digita una firma, poi clicca su una pagina per posizionarla.",
     "error.BAD_JSON": "Questo file non è un JSON valido. Controlla se manca una virgola, una virgoletta o una parentesi.",
     "error.BAD_JSON_AT": "Questo file non è un JSON valido: c’è un problema vicino alla riga {line}, colonna {column}. Controlla se manca una virgola, una virgoletta o una parentesi.",
     "error.SHEET_TOO_BIG": "È più di quanto possa contenere un foglio Excel (1.048.576 righe e 16.384 colonne). Dividi i dati in file più piccoli.",
@@ -833,6 +834,20 @@
     "stamp.placed": "Clicca su una pagina per posizionarla, oppure vai a una pagina con Tab e premi Invio. Trascina per spostare, tira l’angolo per ridimensionare.",
     "stamp.keys": "Timbro. I tasti freccia lo spostano, Maiusc per passi più grandi. Più e meno lo ridimensionano.",
     "stamp.page": "Pagina {n}. Premi Invio per posizionare qui il timbro.",
+    "sign.draw": "Disegna",
+    "sign.type": "Digita",
+    "sign.mode": "Metodo di firma",
+    "sign.drawLabel": "Area per disegnare la firma. Usa la scheda Digita per creare una firma con la tastiera.",
+    "sign.drawHint": "Disegna la tua firma con il dito, il mouse o una penna.",
+    "sign.typeLabel": "Digita il tuo nome",
+    "sign.typePlaceholder": "Il tuo nome",
+    "sign.preview": "Anteprima della firma",
+    "sign.clear": "Cancella",
+    "sign.allPages": "Applica a tutte le pagine",
+    "sign.hint": "Disegna o digita la tua firma, poi clicca su una pagina per posizionarla.",
+    "sign.placed": "Clicca su una pagina per posizionarla, oppure vai a una pagina con Tab e premi Invio. Trascina per spostare, tira l’angolo per ridimensionare.",
+    "sign.keys": "Firma. I tasti freccia la spostano, Maiusc per passi più grandi. Più e meno la ridimensionano.",
+    "sign.page": "Pagina {n}. Premi Invio per posizionare qui la firma.",
     "error.BAD_EVERY": "Digita quante pagine deve avere ogni file, per esempio 10.",
     "drop.start": "Invia da questo dispositivo",
     "drop.join": "Scansiona un codice FizzDrop",
@@ -4787,15 +4802,43 @@
       ]
     },
     "sign-pdf": {
-        "title": "Sign PDF Free — Draw or Type a Signature Online | Fizzdoc",
-        "description": "Draw or type a signature and place it on any page of a PDF in your browser. Drag to move, resize, then download the signed file. Free, no upload.",
-        "keywords": [
-          "sign PDF online free",
-          "draw signature on PDF",
-          "type signature on PDF",
-          "add signature to PDF",
-          "electronically sign PDF"
+      "name": "Firma PDF",
+      "summary": "Disegna o digita una firma e posizionala su un PDF.",
+      "action": "Firma PDF",
+      "title": "Firmare PDF Gratis: Disegna o Digita la Firma Online | Fizzdoc",
+      "description": "Disegna o digita la tua firma e mettila su qualsiasi pagina di un PDF nel browser. Trascina, ridimensiona e scarica il file. Gratis, senza upload.",
+      "h1": "Disegna o digita la tua firma su un PDF",
+      "lede": "Firma un PDF senza stamparlo né scansionarlo. Disegna con il mouse, il dito o una penna, oppure digita il tuo nome con un carattere corsivo, poi posizionalo esattamente dove serve.",
+      "steps": [
+        "Aggiungi un file PDF.",
+        "Disegna la firma o digita il tuo nome, poi clicca su una pagina per posizionarla.",
+        "Trascina per spostare, tira l’angolo per ridimensionare, poi clicca su “Firma PDF”."
+      ],
+      "faq": [
+        [
+          "I miei file vengono caricati da qualche parte?",
+          "No. Fizzdoc esegue il lavoro direttamente nella scheda del browser, usando motori open source compilati in WebAssembly e JavaScript. Il file viene letto dal tuo dispositivo, elaborato in locale, e il risultato viene salvato di nuovo sul tuo dispositivo. Puoi verificarlo tu stesso: apri gli strumenti per sviluppatori del browser, vai alla scheda Rete ed esegui un'operazione — nessuna richiesta trasporta il tuo file."
+        ],
+        [
+          "Posso disegnare con il dito o con una penna?",
+          "Sì. Disegna nel riquadro della firma con mouse, trackpad, dito o pennino; su telefoni e tablet il disegno a tocco funziona senza far scorrere la pagina."
+        ],
+        [
+          "La firma resta trasparente?",
+          "Sì. La firma disegnata o digitata viene salvata come PNG con sfondo trasparente, quindi si appoggia pulita sul PDF, senza un riquadro bianco che copre il testo."
+        ],
+        [
+          "Fizzdoc è gratuito?",
+          "Sì, e resterà gratuito: niente registrazione, niente filigrana, nessun limite giornaliero e nessun piano premium. Fizzdoc è open source con licenza Apache-2.0, quindi chiunque può eseguire la propria copia."
         ]
+      ],
+      "keywords": [
+        "firmare pdf",
+        "firmare pdf online gratis",
+        "inserire firma in un pdf",
+        "disegnare firma su pdf",
+        "firmare un documento senza stampare"
+      ]
     },
     "add-image-to-pdf": {
       "name": "Aggiungi Immagine al PDF",
