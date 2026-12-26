@@ -178,7 +178,7 @@ const toolCards = (c: Copy, tools: Tool[]) => `
     .map((english) => [english, c.tool(english)] as const)
     .map(
       ([english, t]) =>
-        `<li><a class="tool-card fmt-${t.format}" data-spring href="${c.link(t)}" draggable="false" data-name="${esc(english.name)}" data-k="${esc(searchWords(english, t))}"><span class="tool-icon">${icon(t.op)}</span><strong>${esc(t.name)}</strong><span>${esc(t.summary)}</span></a></li>`,
+        `<li><a class="tool-card fmt-${t.format}" data-spring href="${c.link(t)}" draggable="false" data-name="${esc(english.name)}" data-k="${esc(searchWords(english, t))}"><span class="tool-icon">${t.op === 'fizzdrop' ? DROP_MARK : icon(t.op)}</span><strong>${esc(t.name)}</strong><span>${esc(t.summary)}</span></a></li>`,
     )
     .join('\n  ')}
 </ul>`;
@@ -521,9 +521,11 @@ ${proofHtml(c)}`;
   if (!page.tool) {
     const home = c.home;
     const merge = TOOLS.find((t) => t.slug === 'merge-pdf');
+    const drop = c.tool(TOOLS.find((t) => t.slug === 'drop')!);
     return `
 <section class="hero hero-home">
   <div class="hero-copy">
+    <a class="drop-spot" href="${c.link(drop)}"><span class="drop-spot-mark">${DROP_MARK}</span><span><strong>FizzDrop</strong> ${esc(drop.summary)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>${esc(c.t('home.eyebrow'))}</p>
     <h1>${esc(home.h1)}</h1>
     <p class="lede">${esc(home.lede)}</p>

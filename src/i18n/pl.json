@@ -851,11 +851,11 @@
     "error.BAD_EVERY": "Wpisz, ile stron ma mieć każdy plik, na przykład 10.",
     "drop.start": "Wyślij z tego urządzenia",
     "drop.join": "Zeskanuj kod FizzDrop",
-    "drop.sameWifi": "Oba urządzenia muszą być w tej samej sieci Wi-Fi albo jedno może włączyć hotspot dla drugiego. Nie potrzeba aplikacji ani konta.",
+    "drop.sameWifi": "Najlepiej działa, gdy oba urządzenia są w tej samej sieci Wi-Fi albo jedno korzysta z hotspotu drugiego. W różnych sieciach mogą się nie połączyć albo połączenie może być wolne i zużywać dane komórkowe. Nie potrzeba aplikacji ani konta.",
     "drop.preparing": "Przygotowywanie…",
     "drop.noNetwork": "To urządzenie nie jest połączone z siecią. Połącz się z Wi-Fi lub hotspotem i spróbuj ponownie.",
     "drop.step1": "1. Na drugim urządzeniu zeskanuj ten kod aparatem.",
-    "drop.step2": "2. Potem zeskanuj kod, który ono pokaże.",
+    "drop.step2": "2. Potem skieruj aparat tego urządzenia na kod, który tamto pokaże w odpowiedzi.",
     "drop.scanBack": "Zeskanuj ich kod",
     "drop.scanFirst": "Skieruj aparat na kod FizzDrop na drugim urządzeniu.",
     "drop.showBack": "Teraz pokaż ten kod pierwszemu urządzeniu.",
@@ -896,7 +896,11 @@
     "drop.copy": "Kopiuj",
     "drop.closed": "Drugie urządzenie się rozłączyło.",
     "drop.qrLabel": "Kod połączenia FizzDrop",
-    "drop.beta": "Beta: FizzDrop jest wciąż rozwijany, więc na niektórych urządzeniach lub w niektórych sieciach może jeszcze nie działać."
+    "drop.beta": "Beta: FizzDrop jest wciąż rozwijany, więc na niektórych urządzeniach lub w niektórych sieciach może jeszcze nie działać.",
+    "drop.slow": "To połączenie jest wolne i może zużywać dane komórkowe. Aby przyspieszyć, podłącz oba urządzenia do tej samej sieci Wi-Fi albo połącz jeden telefon z hotspotem drugiego, a potem połącz się ponownie.",
+    "scan.far": "Jeszcze nie widać kodu. Przysuń bliżej, trzymaj nieruchomo i zmieść cały kod w kadrze.",
+    "scan.wrong": "To inny kod. Skieruj aparat na kod na drugim urządzeniu.",
+    "scan.got": "Kod zeskanowany"
   },
   "home": {
     "title": "Fizzdoc — Darmowe narzędzia PDF, edytor zdjęć i usuwanie tła",
@@ -4756,12 +4760,12 @@
     },
     "drop": {
       "name": "FizzDrop: wysyłanie plików na pobliskie urządzenia",
-      "summary": "Wysyłaj pliki i tekst prosto na inny telefon lub komputer w tej samej sieci Wi-Fi. Bez aplikacji, bez przesyłania na serwer.",
+      "summary": "Wysyłaj pliki i tekst prosto na inny telefon lub komputer. Bez aplikacji, bez przesyłania na serwer.",
       "action": "Wyślij",
       "title": "FizzDrop: wysyłaj pliki między urządzeniami, bez aplikacji | Fizzdoc",
-      "description": "Wysyłaj pliki i tekst z telefonu na laptop, z Androida na iPhone'a, w przeglądarce. Urządzenia łączą się bezpośrednio przez Wi-Fi. Za darmo, bez aplikacji.",
+      "description": "Wysyłaj pliki i tekst z telefonu na laptop, z Androida na iPhone'a, w przeglądarce. Urządzenia łączą się bezpośrednio, bez serwera. Za darmo, bez aplikacji.",
       "h1": "FizzDrop: wysyłaj pliki między dowolnymi dwoma urządzeniami",
-      "lede": "Z telefonu na laptop, z Androida na iPhone'a, z Windows na Mac. Zeskanuj po jednym kodzie QR w każdą stronę, a oba urządzenia połączą się bezpośrednio przez twoje Wi-Fi lub hotspot, z szyfrowaniem, bez serwera pośrodku i bez instalowania aplikacji.",
+      "lede": "Z telefonu na laptop, z Androida na iPhone'a, z Windows na Mac. Zeskanuj po jednym kodzie QR w każdą stronę, a oba urządzenia połączą się bezpośrednio, z szyfrowaniem, bez serwera pośrodku i bez instalowania aplikacji. Najszybciej działa w tej samej sieci Wi-Fi lub przez hotspot z telefonu.",
       "steps": [
         "Otwórz tę stronę na obu urządzeniach i na jednym z nich kliknij „Wyślij z tego urządzenia”.",
         "Zeskanuj jego kod drugim urządzeniem, a potem zeskanuj kod, który to urządzenie pokaże.",
@@ -4770,7 +4774,7 @@
       "faq": [
         [
           "Czy naprawdę wysyła się bez serwera?",
-          "Tak. Dwa kody QR zawierają dane połączenia każdego urządzenia, więc przeglądarki łączą się ze sobą bezpośrednio przez twoją sieć. Pliki nigdy nie trafiają do Fizzdoc ani na żaden inny serwer i nie trzeba się nigdzie logować."
+          "Tak. Dwa kody QR zawierają dane połączenia każdego urządzenia, więc przeglądarki łączą się ze sobą bezpośrednio. Pliki nigdy nie trafiają do Fizzdoc ani na żaden inny serwer i nie trzeba się nigdzie logować."
         ],
         [
           "Czy to jest szyfrowane?",
@@ -4778,7 +4782,7 @@
         ],
         [
           "Czy oba urządzenia muszą być w tej samej sieci Wi-Fi?",
-          "Tak, albo w hotspocie jednego z nich. Niektóre sieci Wi-Fi w biurach, szkołach i hotelach uniemożliwiają urządzeniom wzajemne wykrycie; hotspot z telefonu zawsze działa, nawet bez internetu."
+          "Tak działa najlepiej, albo gdy jedno urządzenie korzysta z hotspotu drugiego, nawet bez internetu. W różnych sieciach urządzenia mogą mimo to znaleźć się bezpośrednio przez internet, co jest wolniejsze i może zużywać dane komórkowe, albo mogą się nie połączyć. Niektóre sieci Wi-Fi w biurach, szkołach i hotelach uniemożliwiają urządzeniom wzajemne wykrycie, więc spróbuj tam hotspotu z telefonu."
         ],
         [
           "Na jakich urządzeniach to działa?",

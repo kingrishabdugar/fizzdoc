@@ -851,11 +851,11 @@
     "error.BAD_EVERY": "Eingeben, wie viele Seiten jede Datei haben soll, zum Beispiel 10.",
     "drop.start": "Von diesem Gerät senden",
     "drop.join": "FizzDrop-Code scannen",
-    "drop.sameWifi": "Beide Geräte müssen im selben WLAN sein, oder eines kann einen Hotspot für das andere einschalten. Keine App und kein Konto nötig.",
+    "drop.sameWifi": "Am besten sind beide Geräte im selben WLAN, oder eines im Hotspot des anderen. In anderen Netzen klappt die Verbindung vielleicht nicht, oder sie ist langsam und verbraucht mobile Daten. Keine App und kein Konto nötig.",
     "drop.preparing": "Wird vorbereitet…",
     "drop.noNetwork": "Dieses Gerät ist mit keinem Netzwerk verbunden. Verbinden Sie sich mit einem WLAN oder Hotspot und versuchen Sie es erneut.",
     "drop.step1": "1. Scannen Sie auf dem anderen Gerät diesen Code mit der Kamera.",
-    "drop.step2": "2. Scannen Sie dann den Code, den es zurückzeigt.",
+    "drop.step2": "2. Richten Sie dann die Kamera dieses Geräts auf den Code, den es zurückzeigt.",
     "drop.scanBack": "Code des anderen Geräts scannen",
     "drop.scanFirst": "Richten Sie die Kamera auf den FizzDrop-Code auf dem anderen Gerät.",
     "drop.showBack": "Zeigen Sie nun diesen Code dem ersten Gerät.",
@@ -896,7 +896,11 @@
     "drop.copy": "Kopieren",
     "drop.closed": "Das andere Gerät hat die Verbindung getrennt.",
     "drop.qrLabel": "FizzDrop-Verbindungscode",
-    "drop.beta": "Beta: FizzDrop ist noch in Entwicklung und funktioniert auf manchen Geräten oder in manchen Netzwerken eventuell noch nicht."
+    "drop.beta": "Beta: FizzDrop ist noch in Entwicklung und funktioniert auf manchen Geräten oder in manchen Netzwerken eventuell noch nicht.",
+    "drop.slow": "Diese Verbindung ist langsam und verbraucht vielleicht mobile Daten. Für mehr Tempo bringen Sie beide Geräte ins selbe WLAN oder verbinden ein Handy mit dem Hotspot des anderen, und verbinden Sie dann erneut.",
+    "scan.far": "Noch kein Code gefunden. Gehen Sie näher ran, halten Sie still und erfassen Sie den ganzen Code.",
+    "scan.wrong": "Das ist ein anderer Code. Richten Sie die Kamera auf den Code auf dem anderen Gerät.",
+    "scan.got": "Code gescannt"
   },
   "home": {
     "title": "Fizzdoc — Kostenlose PDF-Tools, Fotoeditor & Hintergrund entfernen",
@@ -4756,12 +4760,12 @@
     },
     "drop": {
       "name": "FizzDrop: Dateien an Geräte in der Nähe senden",
-      "summary": "Senden Sie Dateien und Text direkt an ein anderes Handy oder einen Computer im selben WLAN. Keine App, kein Upload.",
+      "summary": "Senden Sie Dateien und Text direkt an ein anderes Handy oder einen Computer. Keine App, kein Upload.",
       "action": "Senden",
       "title": "FizzDrop: Dateien zwischen Geräten senden, kostenlos | Fizzdoc",
-      "description": "Senden Sie Dateien und Text vom Handy zum Laptop, von Android zu iPhone, im Browser. Direkte Verbindung per WLAN. Kostenlos, ohne App, ohne Upload.",
+      "description": "Senden Sie Dateien und Text vom Handy zum Laptop, von Android zu iPhone, im Browser. Direkte Verbindung, ohne Server. Kostenlos, ohne App, ohne Upload.",
       "h1": "FizzDrop: Dateien zwischen zwei beliebigen Geräten senden",
-      "lede": "Handy zu Laptop, Android zu iPhone, Windows zu Mac. Scannen Sie in jede Richtung einen QR-Code, und die beiden Geräte verbinden sich direkt über Ihr WLAN oder Ihren Hotspot, verschlüsselt, ohne Server dazwischen und ohne App-Installation.",
+      "lede": "Handy zu Laptop, Android zu iPhone, Windows zu Mac. Scannen Sie in jede Richtung einen QR-Code, und die beiden Geräte verbinden sich direkt, verschlüsselt, ohne Server dazwischen und ohne App-Installation. Am schnellsten geht es im selben WLAN oder über einen Handy-Hotspot.",
       "steps": [
         "Öffnen Sie diese Seite auf beiden Geräten und klicken Sie auf einem davon auf „Von diesem Gerät senden“.",
         "Scannen Sie dessen Code mit dem anderen Gerät und danach den Code, den dieses Gerät zurückzeigt.",
@@ -4770,7 +4774,7 @@
       "faq": [
         [
           "Wird wirklich ohne Server gesendet?",
-          "Ja. Die beiden QR-Codes enthalten die Verbindungsdaten jedes Geräts, sodass sich die Browser direkt über Ihr Netzwerk verbinden. Die Dateien berühren weder Fizzdoc noch einen anderen Server, und es gibt nichts, wo Sie sich anmelden müssten."
+          "Ja. Die beiden QR-Codes enthalten die Verbindungsdaten jedes Geräts, sodass sich die Browser direkt miteinander verbinden. Die Dateien berühren weder Fizzdoc noch einen anderen Server, und es gibt nichts, wo Sie sich anmelden müssten."
         ],
         [
           "Ist es verschlüsselt?",
@@ -4778,7 +4782,7 @@
         ],
         [
           "Müssen beide Geräte im selben WLAN sein?",
-          "Ja, oder im Hotspot eines der Geräte. In manchen WLANs von Büros, Schulen und Hotels können sich Geräte nicht sehen; ein Handy-Hotspot funktioniert immer, auch ohne Internet."
+          "So funktioniert es am besten, oder wenn ein Gerät im Hotspot des anderen ist, auch ohne Internet. In verschiedenen Netzen finden sich die beiden vielleicht trotzdem direkt über das Internet, was langsamer ist und mobile Daten verbrauchen kann, oder sie verbinden sich gar nicht. In manchen WLANs von Büros, Schulen und Hotels können sich Geräte nicht sehen; probieren Sie dort einen Handy-Hotspot."
         ],
         [
           "Auf welchen Geräten funktioniert es?",

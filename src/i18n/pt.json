@@ -851,11 +851,11 @@
     "error.BAD_EVERY": "Digite quantas páginas cada arquivo deve ter, por exemplo 10.",
     "drop.start": "Enviar deste dispositivo",
     "drop.join": "Escanear um código FizzDrop",
-    "drop.sameWifi": "Os dois dispositivos precisam estar no mesmo Wi-Fi, ou um deles pode ativar um hotspot para o outro. Sem app nem conta.",
+    "drop.sameWifi": "Funciona melhor com os dois dispositivos no mesmo Wi-Fi, ou com um no hotspot do outro. Em outras redes, pode não conectar, ou ficar lento e usar dados móveis. Sem app nem conta.",
     "drop.preparing": "Preparando…",
     "drop.noNetwork": "Este dispositivo não está conectado a uma rede. Conecte-se a um Wi-Fi ou hotspot e tente de novo.",
     "drop.step1": "1. No outro dispositivo, escaneie este código com a câmera.",
-    "drop.step2": "2. Depois escaneie o código que ele mostrar.",
+    "drop.step2": "2. Depois aponte a câmera deste dispositivo para o código que ele mostrar em resposta.",
     "drop.scanBack": "Escanear o código dele",
     "drop.scanFirst": "Aponte a câmera para o código FizzDrop no outro dispositivo.",
     "drop.showBack": "Agora mostre este código para o primeiro dispositivo.",
@@ -896,7 +896,11 @@
     "drop.copy": "Copiar",
     "drop.closed": "O outro dispositivo desconectou.",
     "drop.qrLabel": "Código de conexão do FizzDrop",
-    "drop.beta": "Beta: o FizzDrop ainda está em desenvolvimento, então pode não funcionar em alguns aparelhos ou redes."
+    "drop.beta": "Beta: o FizzDrop ainda está em desenvolvimento, então pode não funcionar em alguns aparelhos ou redes.",
+    "drop.slow": "Esta conexão está lenta e pode estar usando dados móveis. Para ter mais velocidade, coloque os dois dispositivos no mesmo Wi-Fi, ou conecte um celular ao hotspot do outro, e conecte de novo.",
+    "scan.far": "Nenhum código ainda. Chegue mais perto, segure firme e enquadre o código inteiro.",
+    "scan.wrong": "Esse é outro código. Aponte a câmera para o código no outro dispositivo.",
+    "scan.got": "Código escaneado"
   },
   "home": {
     "title": "Fizzdoc — Ferramentas PDF, editor de fotos e remover fundo grátis",
@@ -4756,12 +4760,12 @@
     },
     "drop": {
       "name": "FizzDrop: enviar arquivos para dispositivos próximos",
-      "summary": "Envie arquivos e texto direto para outro celular ou computador na mesma rede Wi-Fi. Sem app, sem upload.",
+      "summary": "Envie arquivos e texto direto para outro celular ou computador. Sem app, sem upload.",
       "action": "Enviar",
       "title": "FizzDrop: enviar arquivos entre dispositivos grátis | Fizzdoc",
-      "description": "Envie arquivos e texto do celular para o notebook, de Android para iPhone, no navegador. Conexão direta pelo Wi-Fi. Grátis, sem app e sem upload.",
+      "description": "Envie arquivos e texto do celular para o notebook, de Android para iPhone, no navegador. Conexão direta, sem servidor. Grátis, sem app e sem upload.",
       "h1": "FizzDrop: envie arquivos entre quaisquer dois dispositivos",
-      "lede": "Do celular para o notebook, de Android para iPhone, de Windows para Mac. Escaneie um QR code em cada sentido e os dois dispositivos se conectam diretamente pelo seu Wi-Fi ou hotspot, com criptografia, sem servidor no meio e sem instalar nenhum app.",
+      "lede": "Do celular para o notebook, de Android para iPhone, de Windows para Mac. Escaneie um QR code em cada sentido e os dois dispositivos se conectam diretamente, com criptografia, sem servidor no meio e sem instalar nenhum app. É mais rápido no mesmo Wi-Fi ou no hotspot de um celular.",
       "steps": [
         "Abra esta página nos dois dispositivos e clique em “Enviar deste dispositivo” em um deles.",
         "Escaneie o código dele com o outro dispositivo e depois escaneie o código que esse aparelho mostrar.",
@@ -4770,7 +4774,7 @@
       "faq": [
         [
           "Ele é enviado mesmo sem servidor?",
-          "Sim. Os dois QR codes levam os dados de conexão de cada dispositivo, então os navegadores se conectam diretamente pela sua rede. Os arquivos nunca passam pelo Fizzdoc nem por nenhum outro servidor, e não há nada para fazer login."
+          "Sim. Os dois QR codes levam os dados de conexão de cada dispositivo, então os navegadores se conectam diretamente um ao outro. Os arquivos nunca passam pelo Fizzdoc nem por nenhum outro servidor, e não há nada para fazer login."
         ],
         [
           "É criptografado?",
@@ -4778,7 +4782,7 @@
         ],
         [
           "Os dois dispositivos precisam estar no mesmo Wi-Fi?",
-          "Sim, ou no hotspot de um deles. Algumas redes Wi-Fi de empresas, escolas e hotéis impedem que os dispositivos se vejam; o hotspot do celular sempre funciona, até sem internet."
+          "É assim que funciona melhor, ou com um dispositivo no hotspot do outro, até sem internet. Em redes diferentes, os dois ainda podem se encontrar diretamente pela internet, o que é mais lento e pode usar dados móveis, ou podem não conectar. Algumas redes Wi-Fi de empresas, escolas e hotéis impedem que os dispositivos se vejam, então nesses lugares tente o hotspot de um celular."
         ],
         [
           "Em quais dispositivos funciona?",

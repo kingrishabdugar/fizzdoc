@@ -131,14 +131,26 @@
 .drop-qr-frame::after { bottom: -7px; right: -7px; border-left: 0; border-top: 0; border-radius: 0 0 14px 0; }
 .drop-qr {
   display: block;
-  width: min(280px, 70vw);
+  width: min(230px, 60vw);
   height: auto;
   image-rendering: pixelated;
 }
 .drop-camera {
   width: min(420px, 90vw);
+  max-height: 60vh;
   border-radius: 18px;
   background: #000;
+}
+/* Under the first device's own code: short enough that both fit on a phone screen without scrolling. */
+.drop-camera.beside-code { height: 150px; }
+.drop-stage:has(.beside-code) { gap: 10px; }
+.drop-tip {
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid var(--fire);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--fire) 10%, transparent);
+  text-align: start;
 }
 .drop-code,
 .drop-paste {

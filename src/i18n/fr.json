@@ -851,11 +851,11 @@
     "error.BAD_EVERY": "Saisissez le nombre de pages que chaque fichier doit contenir, par exemple 10.",
     "drop.start": "Envoyer depuis cet appareil",
     "drop.join": "Scanner un code FizzDrop",
-    "drop.sameWifi": "Les deux appareils doivent être sur le même Wi-Fi, ou l’un peut activer un partage de connexion pour l’autre. Aucune appli ni compte nécessaire.",
+    "drop.sameWifi": "Fonctionne au mieux avec les deux appareils sur le même Wi-Fi, ou l’un sur le partage de connexion de l’autre. Sur d’autres réseaux, la connexion peut échouer, ou être lente et utiliser les données mobiles. Aucune appli ni compte nécessaire.",
     "drop.preparing": "Préparation…",
     "drop.noNetwork": "Cet appareil n’est connecté à aucun réseau. Rejoignez un Wi-Fi ou un partage de connexion et réessayez.",
     "drop.step1": "1. Sur l’autre appareil, scannez ce code avec l’appareil photo.",
-    "drop.step2": "2. Scannez ensuite le code qu’il affiche en retour.",
+    "drop.step2": "2. Pointez ensuite l’appareil photo de cet appareil vers le code qu’il affiche en retour.",
     "drop.scanBack": "Scanner son code",
     "drop.scanFirst": "Pointez l’appareil photo vers le code FizzDrop de l’autre appareil.",
     "drop.showBack": "Montrez maintenant ce code au premier appareil.",
@@ -896,7 +896,11 @@
     "drop.copy": "Copier",
     "drop.closed": "L’autre appareil s’est déconnecté.",
     "drop.qrLabel": "Code de connexion FizzDrop",
-    "drop.beta": "Bêta : FizzDrop est encore en développement, il peut donc ne pas fonctionner sur certains appareils ou réseaux."
+    "drop.beta": "Bêta : FizzDrop est encore en développement, il peut donc ne pas fonctionner sur certains appareils ou réseaux.",
+    "drop.slow": "Cette connexion est lente et utilise peut-être les données mobiles. Pour plus de vitesse, mettez les deux appareils sur le même Wi-Fi, ou connectez un téléphone au partage de connexion de l’autre, puis reconnectez-vous.",
+    "scan.far": "Aucun code pour l’instant. Approchez-vous, ne bougez pas et cadrez tout le code.",
+    "scan.wrong": "C’est un autre code. Pointez l’appareil photo vers le code de l’autre appareil.",
+    "scan.got": "Code scanné"
   },
   "home": {
     "title": "Fizzdoc — Outils PDF, éditeur photo et suppression de fond gratuits",
@@ -4756,12 +4760,12 @@
     },
     "drop": {
       "name": "FizzDrop : envoyer des fichiers aux appareils proches",
-      "summary": "Envoyez des fichiers et du texte directement à un autre téléphone ou ordinateur sur le même Wi-Fi. Sans appli, sans téléversement.",
+      "summary": "Envoyez des fichiers et du texte directement à un autre téléphone ou ordinateur. Sans appli, sans téléversement.",
       "action": "Envoyer",
       "title": "FizzDrop : envoyer des fichiers entre appareils, gratuit | Fizzdoc",
-      "description": "Envoyez fichiers et texte du téléphone au PC, d’Android à iPhone, dans le navigateur. Connexion directe par Wi-Fi. Gratuit, sans appli ni téléversement.",
+      "description": "Envoyez fichiers et texte du téléphone au PC, d’Android à iPhone, dans le navigateur. Connexion directe, sans serveur. Gratuit, sans appli ni téléversement.",
       "h1": "FizzDrop : envoyez des fichiers entre deux appareils quelconques",
-      "lede": "Du téléphone à l’ordinateur, d’Android à iPhone, de Windows à Mac. Scannez un QR code dans chaque sens et les deux appareils se connectent directement via votre Wi-Fi ou partage de connexion, chiffrés, sans serveur intermédiaire et sans appli à installer.",
+      "lede": "Du téléphone à l’ordinateur, d’Android à iPhone, de Windows à Mac. Scannez un QR code dans chaque sens et les deux appareils se connectent directement, chiffrés, sans serveur intermédiaire et sans appli à installer. C’est plus rapide sur le même Wi-Fi ou via le partage de connexion d’un téléphone.",
       "steps": [
         "Ouvrez cette page sur les deux appareils et cliquez sur « Envoyer depuis cet appareil » sur l’un d’eux.",
         "Scannez son code avec l’autre appareil, puis scannez le code que cet appareil affiche en retour.",
@@ -4770,7 +4774,7 @@
       "faq": [
         [
           "Est-ce vraiment envoyé sans serveur ?",
-          "Oui. Les deux QR codes contiennent les informations de connexion de chaque appareil, donc les navigateurs se connectent directement l’un à l’autre via votre réseau. Les fichiers ne passent jamais par Fizzdoc ni par aucun autre serveur, et il n’y a aucun compte à créer."
+          "Oui. Les deux QR codes contiennent les informations de connexion de chaque appareil, donc les navigateurs se connectent directement l’un à l’autre. Les fichiers ne passent jamais par Fizzdoc ni par aucun autre serveur, et il n’y a aucun compte à créer."
         ],
         [
           "Est-ce chiffré ?",
@@ -4778,7 +4782,7 @@
         ],
         [
           "Les deux appareils doivent-ils être sur le même Wi-Fi ?",
-          "Oui, ou sur le partage de connexion de l’un d’eux. Certains réseaux Wi-Fi de bureaux, d’écoles et d’hôtels empêchent les appareils de se voir ; le partage de connexion d’un téléphone fonctionne toujours, même sans internet."
+          "C’est ainsi que cela fonctionne le mieux, ou avec un appareil sur le partage de connexion de l’autre, même sans internet. Sur des réseaux différents, les deux peuvent quand même se trouver directement par internet, ce qui est plus lent et peut utiliser les données mobiles, ou ne pas réussir à se connecter. Certains réseaux Wi-Fi de bureaux, d’écoles et d’hôtels empêchent les appareils de se voir ; essayez alors le partage de connexion d’un téléphone."
         ],
         [
           "Sur quels appareils cela fonctionne-t-il ?",

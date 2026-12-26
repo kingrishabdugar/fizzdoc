@@ -851,11 +851,11 @@
     "error.BAD_EVERY": "Ketik jumlah halaman untuk setiap file, misalnya 10.",
     "drop.start": "Kirim dari perangkat ini",
     "drop.join": "Pindai kode FizzDrop",
-    "drop.sameWifi": "Kedua perangkat harus berada di Wi-Fi yang sama, atau salah satunya bisa menyalakan hotspot untuk yang lain. Tidak perlu aplikasi atau akun.",
+    "drop.sameWifi": "Paling baik jika kedua perangkat di Wi-Fi yang sama, atau salah satunya di hotspot yang lain. Di jaringan lain mungkin tidak bisa terhubung, atau lambat dan memakai data seluler. Tidak perlu aplikasi atau akun.",
     "drop.preparing": "Menyiapkan…",
     "drop.noNetwork": "Perangkat ini tidak terhubung ke jaringan. Sambungkan ke Wi-Fi atau hotspot lalu coba lagi.",
     "drop.step1": "1. Di perangkat lain, pindai kode ini dengan kamera.",
-    "drop.step2": "2. Lalu pindai balik kode yang ditampilkannya.",
+    "drop.step2": "2. Lalu arahkan kamera perangkat ini ke kode yang ditampilkannya sebagai balasan.",
     "drop.scanBack": "Pindai kode mereka",
     "drop.scanFirst": "Arahkan kamera ke kode FizzDrop di perangkat lain.",
     "drop.showBack": "Sekarang tunjukkan kode ini ke perangkat pertama.",
@@ -896,7 +896,11 @@
     "drop.copy": "Salin",
     "drop.closed": "Perangkat lain terputus.",
     "drop.qrLabel": "Kode koneksi FizzDrop",
-    "drop.beta": "Beta: FizzDrop masih dalam pengembangan, jadi mungkin belum berfungsi di beberapa perangkat atau jaringan."
+    "drop.beta": "Beta: FizzDrop masih dalam pengembangan, jadi mungkin belum berfungsi di beberapa perangkat atau jaringan.",
+    "drop.slow": "Koneksi ini lambat dan mungkin memakai data seluler. Agar lebih cepat, sambungkan kedua perangkat ke Wi-Fi yang sama, atau hubungkan satu ponsel ke hotspot ponsel lainnya, lalu sambungkan lagi.",
+    "scan.far": "Belum ada kode. Dekatkan, tahan diam, dan pastikan seluruh kode masuk gambar.",
+    "scan.wrong": "Itu kode yang berbeda. Arahkan kamera ke kode di perangkat lain.",
+    "scan.got": "Kode dipindai"
   },
   "home": {
     "title": "Fizzdoc — Alat PDF, Editor Foto & Hapus Background Gratis",
@@ -4756,12 +4760,12 @@
     },
     "drop": {
       "name": "FizzDrop: Kirim Berkas ke Perangkat Terdekat",
-      "summary": "Kirim berkas dan teks langsung ke ponsel atau komputer lain di Wi-Fi yang sama. Tanpa aplikasi, tanpa unggahan.",
+      "summary": "Kirim berkas dan teks langsung ke ponsel atau komputer lain. Tanpa aplikasi, tanpa unggahan.",
       "action": "Kirim",
       "title": "FizzDrop: Kirim Berkas Antar Perangkat, Tanpa Aplikasi | Fizzdoc",
-      "description": "Kirim berkas dan teks dari ponsel ke laptop, Android ke iPhone, lewat browser. Perangkat terhubung langsung via Wi-Fi. Gratis, tanpa aplikasi, tanpa unggahan.",
+      "description": "Kirim berkas dan teks dari ponsel ke laptop, Android ke iPhone, lewat browser. Perangkat terhubung langsung, tanpa server. Gratis, tanpa aplikasi dan unggahan.",
       "h1": "FizzDrop: kirim berkas antara dua perangkat apa pun",
-      "lede": "Ponsel ke laptop, Android ke iPhone, Windows ke Mac. Pindai satu kode QR di setiap arah, lalu kedua perangkat terhubung langsung lewat Wi-Fi atau hotspot Anda, terenkripsi, tanpa server di antaranya dan tanpa aplikasi yang perlu dipasang.",
+      "lede": "Ponsel ke laptop, Android ke iPhone, Windows ke Mac. Pindai satu kode QR di setiap arah, lalu kedua perangkat terhubung langsung, terenkripsi, tanpa server di antaranya dan tanpa aplikasi yang perlu dipasang. Paling cepat di Wi-Fi yang sama atau hotspot ponsel.",
       "steps": [
         "Buka halaman ini di kedua perangkat, lalu klik “Kirim dari perangkat ini” di salah satunya.",
         "Pindai kodenya dengan perangkat lain, lalu pindai kode yang ditampilkan perangkat itu.",
@@ -4770,7 +4774,7 @@
       "faq": [
         [
           "Benarkah dikirim tanpa server?",
-          "Ya. Kedua kode QR membawa detail koneksi tiap perangkat, sehingga browser terhubung satu sama lain secara langsung lewat jaringan Anda. Berkas tidak pernah melewati Fizzdoc atau server mana pun, dan tidak ada yang perlu dimasuki dengan akun."
+          "Ya. Kedua kode QR membawa detail koneksi tiap perangkat, sehingga browser terhubung satu sama lain secara langsung. Berkas tidak pernah melewati Fizzdoc atau server mana pun, dan tidak ada yang perlu dimasuki dengan akun."
         ],
         [
           "Apakah terenkripsi?",
@@ -4778,7 +4782,7 @@
         ],
         [
           "Apakah kedua perangkat harus di Wi-Fi yang sama?",
-          "Ya, atau di hotspot salah satu perangkat. Beberapa jaringan Wi-Fi kantor, sekolah, dan hotel mencegah perangkat saling melihat; hotspot ponsel selalu berfungsi, bahkan tanpa internet."
+          "Cara itu paling baik, atau dengan satu perangkat di hotspot perangkat lainnya, bahkan tanpa internet. Di jaringan berbeda, keduanya mungkin masih bisa saling menemukan langsung lewat internet, yang lebih lambat dan bisa memakai data seluler, atau mungkin tidak bisa terhubung. Beberapa jaringan Wi-Fi kantor, sekolah, dan hotel mencegah perangkat saling melihat, jadi cobalah hotspot ponsel di sana."
         ],
         [
           "Perangkat apa saja yang didukung?",

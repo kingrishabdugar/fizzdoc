@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { decodeTicket, encodeTicket, safetyCode, sdpFromTicket, ticketFromSdp, type Ticket } from '../src/engine/p2p';
-import { codeFrom, safeName } from '../src/tools/drop';
+import { codeFrom, isSlow, safeName } from '../src/tools/drop';
+import { nextZoom } from '../src/tools/live-scan';
 
 const fingerprint = Uint8Array.from({ length: 32 }, (_, i) => i * 7);
 const ticket: Ticket = { role: 'o', ufrag: 'aB3+', pwd: 'abcdefghijklmnopqrstuv/1', fingerprint, candidates: ['3f2b9a1c-0000-4a4a-9b9b-123456789abc.local 54321', '192.168.1.5 50000'] };
@@ -41,5 +42,22 @@ describe('FizzDrop connection codes', () => {
     expect(safeName('\u0000')).toBe('_');
     // Text-direction tricks that make 'invoice\u202Efdp.exe' look like a PDF are removed.
     expect(safeName('invoice\u202Efdp.exe')).toBe('invoicefdp.exe');
+  });
+});
+
+describe('FizzDrop speed tip', () => {
+  const MB = 1e6;
+  it('shows only for a slow transfer that still has a while to go', () => {
+    expect(isSlow(2 * MB, 50 * MB, 5000)).toBe(true); // 3 Mbps
+    expect(isSlow(30 * MB, 50 * MB, 5000)).toBe(false); // 48 Mbps
+    expect(isSlow(1 * MB, 50 * MB, 3000)).toBe(false); // too early to tell
+    expect(isSlow(2 * MB, 2.5 * MB, 5000)).toBe(false); // nearly done
+  });
+});
+
+describe('Automatic camera zoom', () => {
+  it('steps in, then back out, and stays within what the camera can do', () => {
+    expect([1, 2, 3, 4].map((step) => nextZoom(step, { min: 1, max: 8 }))).toEqual([2, 3, 1, 2]);
+    expect([1, 2, 3].map((step) => nextZoom(step, { min: 0.5, max: 2.5 }))).toEqual([2, 2.5, 1]);
   });
 });

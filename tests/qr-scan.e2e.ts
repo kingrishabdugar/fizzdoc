@@ -57,3 +57,27 @@ test('a picture with no code says so', async ({ page }) => {
   await page.locator('.scan input[type=file]').setInputFiles('tests/fixtures/photo.png');
   await expect(page.locator('.scan .status')).toHaveText('No code found. Try a sharper or closer photo.');
 });
+
+test('the camera says when it finds nothing, reads a small distant code, and flashes green', async ({ page }) => {
+  test.setTimeout(60_000);
+  await page.addInitScript(() => {
+    const seen = Object.assign(document.createElement('canvas'), { width: 1920, height: 1080 });
+    const paper = seen.getContext('2d')!;
+    const picture = new Image();
+    setInterval(() => {
+      paper.fillStyle = '#ddd';
+      paper.fillRect(0, 0, 1920, 1080);
+      if (picture.width) paper.drawImage(picture, 930, 510, 60, 60); // far away: 60 of 1920 pixels
+    }, 100);
+    Object.assign(window, { show: (url: string) => void (picture.src = url) });
+    navigator.mediaDevices.getUserMedia = async () => seen.captureStream(10);
+  });
+  await page.goto('/qr-code-scanner/#camera');
+  await expect(page.locator('.scan .status')).toHaveText('No code found yet. Move closer, hold steady and fit the whole code in the picture.', { timeout: 15_000 });
+  const code = (await makeCode('https://fizzdoc.com/', 'QRCode')).toString('base64');
+  await page.evaluate((url) => (window as unknown as { show(url: string): void }).show(url), `data:image/png;base64,${code}`);
+  await expect(page.locator('.scan .status')).toHaveText('Found 1.', { timeout: 15_000 });
+  await expect(page.locator('.scan-stage')).toHaveClass(/scan-hit/);
+  await expect(page.locator('.live-note')).toBeHidden();
+  await expect(page.getByRole('list', { name: 'Codes found' })).toContainText('https://fizzdoc.com/');
+});

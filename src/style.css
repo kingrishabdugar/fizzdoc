@@ -2585,3 +2585,50 @@ dialog p {
 @media (prefers-reduced-motion: reduce) {
   .drop-brand .drop-mark, .drop-word span, .drop-beta-pill, .drop-flame, [data-page='drop'] .hero-tool h1 { animation: none; }
 }
+
+/* Home: FizzDrop first, one line above the title, with the mark on its own dark tile. */
+.drop-spot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 18px;
+  padding: 8px 14px 8px 8px;
+  border: 1px solid light-dark(#fdba74, #9a3412);
+  border-radius: 18px;
+  background: light-dark(#fff7ed, #2a1308);
+  color: var(--text);
+  font-size: 0.92rem;
+  line-height: 1.35;
+  text-align: start;
+  text-decoration: none;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.drop-spot:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.drop-spot strong { color: light-dark(#c2410c, #fb923c); }
+.drop-spot-mark,
+.tool-icon:has(.drop-mark) { background: radial-gradient(circle at 70% 25%, #3a1406, #0c0705 70%); }
+.drop-spot-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+}
+.drop-spot-mark .drop-mark { width: 34px; height: 34px; }
+.tool-icon .drop-mark { width: 30px; height: 30px; }
+.drop-spot > svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Still until pointed at: the home page is for reading. */
+.drop-spot:not(:hover) .drop-flame,
+.tool-icon .drop-flame { animation: none; }
