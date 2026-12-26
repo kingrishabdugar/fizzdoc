@@ -1,5 +1,6 @@
 // QR & Barcode Scanner: reads codes from the camera, a photo or a pasted screenshot, on the device.
 // Nothing is sent anywhere and nothing is kept: close the page and the results are gone.
+import { codeFrom, decodeTicket } from '../engine/p2p';
 import type { Found } from '../engine/scan';
 import { t } from '../i18n';
 import { cameraFor, cornersOf, flash, liveScan, outline } from './live-scan';
@@ -45,6 +46,15 @@ export function linkWarnings(text: string): string[] {
 }
 const SHORTENERS = ['bit.ly', 'tinyurl.com', 't.co', 'goo.gl', 'is.gd', 'cutt.ly', 'rb.gy', 'ow.ly', 'shorturl.at', 'tiny.cc', 'buff.ly', 'rebrand.ly'];
 
+/** FizzDrop's own codes: 'o' starts a connection, 'a' answers one. Undefined for everything else. */
+export function dropRole(text: string): 'o' | 'a' | undefined {
+  try {
+    return decodeTicket(codeFrom(text)).role;
+  } catch {
+    return undefined;
+  }
+}
+
 /** What a code is and what can be done with it: open a link, join Wi-Fi, save a contact, pay… */
 function actionsFor(text: string): HTMLElement[] {
   const out: HTMLElement[] = [];
@@ -61,6 +71,14 @@ function actionsFor(text: string): HTMLElement[] {
     };
     out.push(b);
   };
+  // The device that started FizzDrop is the one waiting for this code, so it can't be used from here.
+  if (dropRole(text) === 'a') return [element('p', 'scan-detail', t('scan.dropAnswer'))];
+  if (/^FIDO:\/\d+$/i.test(text)) {
+    out.push(element('p', 'scan-detail', t('scan.passkey')));
+    link(text, t('scan.open'));
+    out.push(element('p', 'scan-detail', t('scan.passkeyHelp')));
+    return out;
+  }
   if (/^https?:\/\//i.test(text)) {
     for (const warning of linkWarnings(text)) out.push(element('p', 'scan-warn', warning));
     link(text, t('scan.open'));
@@ -81,7 +99,7 @@ function actionsFor(text: string): HTMLElement[] {
     const b = button(t('scan.event'), 'button primary');
     b.onclick = () => saveFile(`BEGIN:VCALENDAR\r\nVERSION:2.0\r\n${text.replace(/\r?\n/g, '\r\n')}\r\nEND:VCALENDAR\r\n`, 'event.ics', 'text/calendar');
     out.push(b);
-  } else if (/^(tel|mailto|sms|smsto|geo):/i.test(text)) link(text.replace(/^smsto:([^:]*):?(.*)$/i, (_, n, m) => `sms:${n}${m ? `?body=${encodeURIComponent(m)}` : ''}`), t('scan.open'));
+  } else if (/^(tel|mailto|sms|smsto|geo|otpauth|bitcoin|litecoin|ethereum):/i.test(text)) link(text.replace(/^smsto:([^:]*):?(.*)$/i, (_, n, m) => `sms:${n}${m ? `?body=${encodeURIComponent(m)}` : ''}`), t('scan.open'));
   copy(text, t('scan.copy'));
   return out;
 }
@@ -134,6 +152,15 @@ export function openScanner(root: HTMLElement) {
   /** Lists the codes not seen before; returns whether there were any. */
   const show = (found: Found[]) => {
     const before = seen.size;
+    // A FizzDrop code opens the transfer page with the code already in it, so nobody scans it twice. Only the
+    // code is used, never the link's own address, and that page still asks before it connects.
+    const drop = found.find((code) => dropRole(code.text) === 'o');
+    if (drop) {
+      stopCamera();
+      status.textContent = t('scan.got');
+      setTimeout(() => location.assign(new URL(`../drop/#j=${codeFrom(drop.text)}`, location.href)), 700); // time to see the green tick
+      return true;
+    }
     for (const code of found) {
       if (!code.text || seen.has(code.text)) continue;
       seen.add(code.text);

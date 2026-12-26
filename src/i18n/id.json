@@ -900,7 +900,10 @@
     "drop.slow": "Koneksi ini lambat dan mungkin memakai data seluler. Agar lebih cepat, sambungkan kedua perangkat ke Wi-Fi yang sama, atau hubungkan satu ponsel ke hotspot ponsel lainnya, lalu sambungkan lagi.",
     "scan.far": "Belum ada kode. Dekatkan, tahan diam, dan pastikan seluruh kode masuk gambar.",
     "scan.wrong": "Itu kode yang berbeda. Arahkan kamera ke kode di perangkat lain.",
-    "scan.got": "Kode dipindai"
+    "scan.got": "Kode dipindai",
+    "scan.dropAnswer": "Ini kode balasan FizzDrop. Pindai dengan perangkat yang memulai FizzDrop.",
+    "scan.passkey": "Ini kode login dengan kunci sandi. Lanjutkan hanya jika Anda sedang login di perangkat yang menampilkannya.",
+    "scan.passkeyHelp": "Jika tidak ada yang terbuka, pindai dengan aplikasi kamera bawaan ponsel Anda. Biarkan Bluetooth aktif dan tetap dekat dengan perangkat tersebut."
   },
   "home": {
     "title": "Fizzdoc — Alat PDF, Editor Foto & Hapus Background Gratis",

@@ -900,7 +900,10 @@
     "drop.slow": "Deze verbinding is traag en gebruikt mogelijk mobiele data. Zet voor meer snelheid beide apparaten op hetzelfde wifi-netwerk, of verbind de ene telefoon met de hotspot van de andere, en maak dan opnieuw verbinding.",
     "scan.far": "Nog geen code gevonden. Ga dichterbij, houd stil en zorg dat de hele code in beeld is.",
     "scan.wrong": "Dat is een andere code. Richt de camera op de code op het andere apparaat.",
-    "scan.got": "Code gescand"
+    "scan.got": "Code gescand",
+    "scan.dropAnswer": "Dit is een FizzDrop-antwoordcode. Scan hem met het apparaat waarop FizzDrop is gestart.",
+    "scan.passkey": "Dit is een code om in te loggen met een toegangssleutel. Ga alleen verder als je inlogt op het apparaat dat de code toont.",
+    "scan.passkeyHelp": "Als er niets opent, scan de code dan met de camera-app van je telefoon zelf. Houd Bluetooth aan en blijf dicht bij dat apparaat."
   },
   "home": {
     "title": "Fizzdoc — Gratis PDF-tools, foto-editor en achtergrond verwijderen",

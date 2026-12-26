@@ -900,7 +900,10 @@
     "drop.slow": "Questa connessione è lenta e potrebbe usare i dati mobili. Per più velocità, metti entrambi i dispositivi sullo stesso Wi-Fi, oppure collega un telefono all’hotspot dell’altro, poi riconnetti.",
     "scan.far": "Ancora nessun codice. Avvicinati, tieni fermo e inquadra tutto il codice.",
     "scan.wrong": "Quello è un altro codice. Punta la fotocamera sul codice dell’altro dispositivo.",
-    "scan.got": "Codice letto"
+    "scan.got": "Codice letto",
+    "scan.dropAnswer": "Questo è un codice di risposta FizzDrop. Scansionalo con il dispositivo che ha avviato FizzDrop.",
+    "scan.passkey": "Questo è un codice di accesso con passkey. Continua solo se stai accedendo sul dispositivo che lo mostra.",
+    "scan.passkeyHelp": "Se non si apre nulla, scansionalo con l’app Fotocamera del telefono. Tieni acceso il Bluetooth e resta vicino a quel dispositivo."
   },
   "home": {
     "title": "Fizzdoc — Strumenti PDF, editor foto e rimozione sfondo gratis",

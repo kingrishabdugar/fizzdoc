@@ -900,7 +900,10 @@
     "drop.slow": "Bu bağlantı yavaş ve mobil veri kullanıyor olabilir. Daha yüksek hız için iki cihazı da aynı Wi-Fi’ye bağlayın ya da bir telefondan diğerinin hotspot’una katılın, sonra yeniden bağlanın.",
     "scan.far": "Henüz kod bulunamadı. Yaklaşın, sabit tutun ve kodun tamamını kadraja alın.",
     "scan.wrong": "Bu farklı bir kod. Kamerayı diğer cihazdaki koda tutun.",
-    "scan.got": "Kod tarandı"
+    "scan.got": "Kod tarandı",
+    "scan.dropAnswer": "Bu bir FizzDrop yanıt kodu. FizzDrop’u başlatan cihazla tarayın.",
+    "scan.passkey": "Bu bir geçiş anahtarıyla oturum açma kodu. Yalnızca kodu gösteren cihazda oturum açan sizseniz devam edin.",
+    "scan.passkeyHelp": "Hiçbir şey açılmazsa kodu telefonunuzun kendi kamera uygulamasıyla tarayın. Bluetooth’u açık tutun ve o cihazın yakınında kalın."
   },
   "home": {
     "title": "Fizzdoc — Ücretsiz PDF Araçları, Fotoğraf Düzenleyici, Arka Plan Silme",
