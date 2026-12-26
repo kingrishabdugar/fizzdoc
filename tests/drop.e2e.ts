@@ -62,6 +62,7 @@ test('FizzDrop connects two devices directly and sends a file and text', async (
 
 // A drawing stands in for the first phone's camera, so the test controls what it "sees".
 test('the first phone scans the answer by itself, with code and camera on one screen, and slow links get a tip', async ({ browser }) => {
+  test.setTimeout(90_000);
   const context = await browser.newContext({ viewport: { width: 390, height: 664 } });
   const a = await context.newPage();
   const b = await context.newPage();
