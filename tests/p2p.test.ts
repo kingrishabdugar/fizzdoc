@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { decodeTicket, encodeTicket, safetyCode, sdpFromTicket, ticketFromSdp, type Ticket } from '../src/engine/p2p';
-import { codeFrom, isSlow, safeName } from '../src/tools/drop';
+import { codeFrom, decodeTicket, encodeTicket, safetyCode, sdpFromTicket, ticketFromSdp, type Ticket } from '../src/engine/p2p';
+import { isSlow, safeName } from '../src/tools/drop';
 import { nextZoom } from '../src/tools/live-scan';
 
 const fingerprint = Uint8Array.from({ length: 32 }, (_, i) => i * 7);

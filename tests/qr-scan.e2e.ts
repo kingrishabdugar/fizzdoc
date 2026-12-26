@@ -81,3 +81,30 @@ test('the camera says when it finds nothing, reads a small distant code, and fla
   await expect(page.locator('.live-note')).toBeHidden();
   await expect(page.getByRole('list', { name: 'Codes found' })).toContainText('https://fizzdoc.com/');
 });
+
+test('knows a FizzDrop code and opens the transfer page with it, and explains passkey and reply codes', async ({ page, context }) => {
+  // A real code from a second device that has started FizzDrop.
+  const other = await context.newPage();
+  await other.goto('/drop/');
+  await other.getByRole('button', { name: 'Send from this device' }).click();
+  const offer = (await other.locator('.drop-code-text').getAttribute('data-code'))!;
+
+  await page.goto('/hi/qr-code-scanner/');
+  const input = page.locator('.scan input[type=file]');
+  // The link's own address doesn't matter: only the code is used, on this site.
+  await input.setInputFiles(photo('drop.png', await makeCode(`https://example.com/drop/#j=${offer}`, 'QRCode')));
+  await page.waitForURL(/\/hi\/drop\/$/);
+  await expect(page.locator('.drop-app .button.primary')).toBeVisible(); // it asks first, and never connects by itself
+
+  // The answer to that code belongs on the first device.
+  await page.locator('.drop-app .button.primary').click();
+  const answer = (await page.locator('.drop-code-text').getAttribute('data-code'))!;
+  await page.goto('/qr-code-scanner/');
+  await input.setInputFiles(photo('reply.png', await makeCode(answer, 'QRCode')));
+  await expect(page.locator('.scan-result').first()).toContainText('Scan it with the device that started FizzDrop');
+
+  await input.setInputFiles(photo('passkey.png', await makeCode('FIDO:/0123456789012345678901234567890123456789', 'QRCode')));
+  const passkey = page.locator('.scan-result').first();
+  await expect(passkey).toContainText('This is a passkey sign-in code.');
+  await expect(passkey.getByRole('link', { name: 'Open' })).toHaveAttribute('href', /^FIDO:\/0123/);
+});
