@@ -8,7 +8,7 @@
 // peer sends is shown as text and saved as a plain download, never opened or rendered.
 import { encode } from 'uqr';
 import { inputBudget } from '../budget';
-import { acceptAnswer, answerOffer, decodeTicket, safetyCode, startOffer, type Ticket } from '../engine/p2p';
+import { acceptAnswer, answerOffer, codeFrom, decodeTicket, safetyCode, startOffer, type Ticket } from '../engine/p2p';
 import { t } from '../i18n';
 import { DROP_MARK } from './drop-mark';
 import { cameraFor, flash, liveScan } from './live-scan';
@@ -81,12 +81,6 @@ const BLOCK = 4 * 1024 * 1024;
 const HIGH_WATER = 4 * 1024 * 1024;
 const MAX_TEXT = 100_000;
 const MAX_ROWS = 200;
-
-/** The code inside a scanned QR: either a FizzDrop link (…/drop/#j=CODE) or the bare code. */
-export function codeFrom(text: string): string {
-  const hash = /#j=([\w-]+)/.exec(text);
-  return (hash ? hash[1] : text).trim();
-}
 
 /** A received file name that is safe to save: no folders, control or text-direction characters. */
 export function safeName(name: string): string {

@@ -900,7 +900,10 @@
     "drop.slow": "Kết nối này đang chậm và có thể đang dùng dữ liệu di động. Để nhanh hơn, hãy cho cả hai thiết bị dùng chung Wi-Fi, hoặc cho điện thoại này vào điểm phát sóng của điện thoại kia, rồi kết nối lại.",
     "scan.far": "Chưa thấy mã. Lại gần hơn, giữ yên và đưa toàn bộ mã vào khung hình.",
     "scan.wrong": "Đó là mã khác. Hướng camera vào mã trên thiết bị kia.",
-    "scan.got": "Đã quét mã"
+    "scan.got": "Đã quét mã",
+    "scan.dropAnswer": "Đây là mã trả lời FizzDrop. Hãy quét bằng thiết bị đã bắt đầu FizzDrop.",
+    "scan.passkey": "Đây là mã đăng nhập bằng khoá truy cập. Chỉ tiếp tục nếu bạn đang đăng nhập trên thiết bị hiển thị mã này.",
+    "scan.passkeyHelp": "Nếu không có gì mở ra, hãy quét bằng ứng dụng camera có sẵn trên điện thoại. Luôn bật Bluetooth và ở gần thiết bị đó."
   },
   "home": {
     "title": "Fizzdoc — Công cụ PDF, chỉnh sửa ảnh và xóa phông miễn phí",

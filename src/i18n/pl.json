@@ -900,7 +900,10 @@
     "drop.slow": "To połączenie jest wolne i może zużywać dane komórkowe. Aby przyspieszyć, podłącz oba urządzenia do tej samej sieci Wi-Fi albo połącz jeden telefon z hotspotem drugiego, a potem połącz się ponownie.",
     "scan.far": "Jeszcze nie widać kodu. Przysuń bliżej, trzymaj nieruchomo i zmieść cały kod w kadrze.",
     "scan.wrong": "To inny kod. Skieruj aparat na kod na drugim urządzeniu.",
-    "scan.got": "Kod zeskanowany"
+    "scan.got": "Kod zeskanowany",
+    "scan.dropAnswer": "To kod odpowiedzi FizzDrop. Zeskanuj go urządzeniem, na którym uruchomiono FizzDrop.",
+    "scan.passkey": "To kod logowania kluczem dostępu. Kontynuuj tylko wtedy, gdy logujesz się na urządzeniu, które go wyświetla.",
+    "scan.passkeyHelp": "Jeśli nic się nie otworzy, zeskanuj go aplikacją aparatu w telefonie. Nie wyłączaj Bluetooth i trzymaj się blisko tamtego urządzenia."
   },
   "home": {
     "title": "Fizzdoc — Darmowe narzędzia PDF, edytor zdjęć i usuwanie tła",

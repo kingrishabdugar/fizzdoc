@@ -62,6 +62,12 @@ export function decodeTicket(text: string): Ticket {
   return { role, ufrag, pwd, fingerprint, candidates: candidates as string[] };
 }
 
+/** The code inside a scanned QR: either a FizzDrop link (…/drop/#j=CODE) or the bare code. */
+export function codeFrom(text: string): string {
+  const hash = /#j=([\w-]+)/.exec(text);
+  return (hash ? hash[1] : text).trim();
+}
+
 /** The other side's SDP, rebuilt from its ticket: one data channel, nothing else. */
 export function sdpFromTicket(t: Ticket): string {
   const hex = [...t.fingerprint].map((b) => b.toString(16).padStart(2, '0').toUpperCase()).join(':');

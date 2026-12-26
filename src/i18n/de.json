@@ -900,7 +900,10 @@
     "drop.slow": "Diese Verbindung ist langsam und verbraucht vielleicht mobile Daten. Für mehr Tempo bringen Sie beide Geräte ins selbe WLAN oder verbinden ein Handy mit dem Hotspot des anderen, und verbinden Sie dann erneut.",
     "scan.far": "Noch kein Code gefunden. Gehen Sie näher ran, halten Sie still und erfassen Sie den ganzen Code.",
     "scan.wrong": "Das ist ein anderer Code. Richten Sie die Kamera auf den Code auf dem anderen Gerät.",
-    "scan.got": "Code gescannt"
+    "scan.got": "Code gescannt",
+    "scan.dropAnswer": "Das ist ein FizzDrop-Antwortcode. Scannen Sie ihn mit dem Gerät, das FizzDrop gestartet hat.",
+    "scan.passkey": "Das ist ein Code zur Anmeldung mit Passkey. Fahren Sie nur fort, wenn Sie sich auf dem Gerät anmelden, das ihn anzeigt.",
+    "scan.passkeyHelp": "Wenn sich nichts öffnet, scannen Sie ihn mit der Kamera-App Ihres Handys. Lassen Sie Bluetooth eingeschaltet und bleiben Sie in der Nähe dieses Geräts."
   },
   "home": {
     "title": "Fizzdoc — Kostenlose PDF-Tools, Fotoeditor & Hintergrund entfernen",
