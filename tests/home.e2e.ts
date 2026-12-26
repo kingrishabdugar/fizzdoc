@@ -32,3 +32,11 @@ test('filter tabs show one kind of tool at a time, and the format links open the
   await expect(page.locator('#excel')).toBeVisible();
   await expect(page.locator('#word')).toBeHidden();
 });
+
+test('FizzDrop is the first thing on the home page, with its own mark there and on its card', async ({ page }) => {
+  await page.goto('/');
+  const spot = page.locator('.hero').getByRole('link', { name: /^FizzDrop/ });
+  await expect(spot).toBeInViewport();
+  await expect(spot).toHaveAttribute('href', '/drop/');
+  await expect(page.locator('.tool-card[href="/drop/"] .drop-mark')).toHaveCount(1);
+});
