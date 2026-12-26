@@ -73,7 +73,7 @@ La mayoría de las herramientas gratuitas en línea te piden subir tu contrato, 
 - 🖼️ **Quita el fondo** de fotos, GIF animados y vídeos, a resolución completa, con un modelo de AI que se ejecuta en tu dispositivo.
 - 🎙️ **Voz a texto en tu dispositivo** con Whisper: TXT, SRT o VTT.
 - 🆓 **Gratis para siempre.** Sin cuenta, sin límites diarios, sin marca de agua, sin plan premium.
-- 🌍 **19 idiomas** en el sitio web.
+- 🌍 **20 idiomas** en el sitio web.
 - 📖 **Código abierto** con licencia Apache-2.0.
 
 ## Qué puedes hacer

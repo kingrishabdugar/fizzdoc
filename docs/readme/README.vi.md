@@ -73,7 +73,7 @@ Hầu hết công cụ tệp trực tuyến miễn phí bắt bạn tải hợp 
 - 🖼️ **Xóa nền** ảnh, GIF động và video, ở độ phân giải đầy đủ, bằng mô hình AI chạy trên thiết bị của bạn.
 - 🎙️ **Chuyển giọng nói thành văn bản ngay trên thiết bị** với Whisper: TXT, SRT hoặc VTT.
 - 🆓 **Miễn phí mãi mãi.** Không tài khoản, không giới hạn hằng ngày, không watermark, không gói trả phí.
-- 🌍 **19 ngôn ngữ** trên trang web.
+- 🌍 **20 ngôn ngữ** trên trang web.
 - 📖 **Mã nguồn mở** theo giấy phép Apache-2.0.
 
 ## Bạn có thể làm gì

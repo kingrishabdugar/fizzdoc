@@ -73,7 +73,7 @@ La plupart des outils de fichiers gratuits en ligne vous demandent d'envoyer vot
 - 🖼️ **Supprimez l'arrière-plan** des photos, des GIF animés et des vidéos, en pleine résolution, avec un modèle d'AI qui tourne sur votre appareil.
 - 🎙️ **De la voix au texte sur votre appareil** avec Whisper : TXT, SRT ou VTT.
 - 🆓 **Gratuit pour toujours.** Pas de compte, pas de limite quotidienne, pas de filigrane, pas d'offre premium.
-- 🌍 **19 langues** sur le site.
+- 🌍 **20 langues** sur le site.
 - 📖 **Open source** sous licence Apache-2.0.
 
 ## Ce que vous pouvez faire

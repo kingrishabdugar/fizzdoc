@@ -73,7 +73,7 @@ Kebanyakan alat file online gratis meminta Anda mengunggah kontrak, slip gaji, r
 - 🖼️ **Hapus latar belakang** dari foto, GIF animasi, dan video, dengan resolusi penuh, memakai model AI yang berjalan di perangkat Anda.
 - 🎙️ **Suara ke teks di perangkat Anda** dengan Whisper: TXT, SRT, atau VTT.
 - 🆓 **Gratis selamanya.** Tanpa akun, tanpa batas harian, tanpa watermark, tanpa paket premium.
-- 🌍 **19 bahasa** di situs web.
+- 🌍 **20 bahasa** di situs web.
 - 📖 **Open source** di bawah Apache-2.0.
 
 ## Yang bisa Anda lakukan
