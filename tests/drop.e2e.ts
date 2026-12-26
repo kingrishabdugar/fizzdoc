@@ -117,3 +117,60 @@ test('the first phone scans the answer by itself, with code and camera on one sc
   await expect(a.getByText('This connection is slow')).toBeVisible();
   await context.close();
 });
+
+test('the second device answers with a sound, and the first one hears it and connects without a second scan', async ({ browser }) => {
+  test.setTimeout(90_000);
+  const [a, b] = await Promise.all([browser.newContext(), browser.newContext()].map(async (c) => (await c).newPage()));
+  const errors: string[] = [];
+  for (const page of [a, b]) page.on('console', (m) => /Content Security Policy/i.test(m.text()) && errors.push(m.text()));
+  // Machines without speakers never move the audio clock, so both devices play into a silent output.
+  for (const page of [a, b])
+    await page.addInitScript(() => {
+      const Real = window.AudioContext;
+      window.AudioContext = class extends Real {
+        constructor() {
+          super({ sinkId: { type: 'none' } } as AudioContextOptions);
+        }
+      };
+    });
+  // The first device has no camera, only a microphone that hears what the test plays into it.
+  await a.addInitScript(() => {
+    const room = new AudioContext();
+    const microphone = room.createMediaStreamDestination();
+    navigator.mediaDevices.getUserMedia = async (wanted) => {
+      if (wanted?.video) throw new Error('no camera');
+      return microphone.stream;
+    };
+    Object.assign(window, {
+      hear: async ([rate, samples]: [number, number[]]) => {
+        await room.resume();
+        const buffer = room.createBuffer(1, samples.length, rate);
+        buffer.getChannelData(0).set(samples);
+        const source = room.createBufferSource();
+        source.buffer = buffer;
+        source.connect(microphone);
+        source.start();
+      },
+    });
+  });
+  // Keeps what the second device plays, so it can be carried over to the first.
+  await b.addInitScript(() => {
+    const start = AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start = function (...when) {
+      Object.assign(window, { played: [this.buffer!.sampleRate, Array.from(this.buffer!.getChannelData(0))] });
+      return start.apply(this, when);
+    };
+  });
+  await a.goto('/drop/');
+  await a.getByRole('button', { name: 'Send from this device' }).click();
+  await expect(a.locator('.drop-stage')).toContainText('Also listening');
+  const offer = (await a.locator('.drop-code-text').getAttribute('data-code'))!;
+  await b.goto(`/drop/#j=${offer}`);
+  await b.locator('.drop-app .button.primary').click();
+  await expect(b.locator('.drop-stage')).toContainText('Answering with a sound');
+  const played = await b.evaluate(() => (window as unknown as { played: [number, number[]] }).played);
+  await a.evaluate((sound) => (window as unknown as { hear(sound: [number, number[]]): Promise<void> }).hear(sound), played);
+  await expect(a.locator('.drop-safety')).toBeVisible({ timeout: 30_000 });
+  await expect(b.locator('.drop-safety')).toHaveText((await a.locator('.drop-safety').textContent())!);
+  expect(errors).toEqual([]);
+});

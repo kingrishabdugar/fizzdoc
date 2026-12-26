@@ -576,6 +576,8 @@ export const UI = {
   'drop.transfers': 'Sent and received',
   'drop.save': 'Save',
   'drop.copy': 'Copy',
+  'drop.listening': 'Also listening: keep the devices close, and the other one can answer with a sound instead of its code.',
+  'drop.playing': 'Answering with a sound. Turn the volume up and keep the devices close, or let the other device scan this code.',
   'drop.slow': 'This connection is slow, and it may be using mobile data. For more speed, put both devices on the same Wi-Fi, or join one phone’s hotspot from the other, then connect again.',
   'drop.closed': 'The other device disconnected.',
   'drop.qrLabel': 'FizzDrop connection code',

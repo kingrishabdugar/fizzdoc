@@ -8,8 +8,9 @@
 // peer sends is shown as text and saved as a plain download, never opened or rendered.
 import { encode } from 'uqr';
 import { inputBudget } from '../budget';
-import { acceptAnswer, answerOffer, decodeTicket, safetyCode, startOffer, type Ticket } from '../engine/p2p';
+import { acceptAnswer, answerOffer, decodeTicket, encodeTicket, safetyCode, startOffer, type Ticket } from '../engine/p2p';
 import { t } from '../i18n';
+import { listen, packAnswer, play, unpackAnswer } from '../engine/sound';
 import { DROP_MARK } from './drop-mark';
 import { cameraFor, flash, liveScan } from './live-scan';
 import './drop.css';
@@ -231,7 +232,21 @@ export function openDrop(root: HTMLElement) {
     }
   };
   const clearHash = () => location.hash && history.replaceState(null, '', location.pathname + location.search);
+  // Sound may only start from a tap, so it is woken by the button that starts or joins.
+  let audio: AudioContext | undefined;
+  let stopSound = () => {};
+  function wakeSound() {
+    try {
+      audio ??= new AudioContext();
+      void audio.resume();
+    } catch {
+      audio = undefined;
+    }
+  }
+
   function reset() {
+    stopSound();
+    stopSound = () => {};
     session++;
     clearTimeout(timer);
     stopCamera();
@@ -299,8 +314,14 @@ export function openDrop(root: HTMLElement) {
     choices.append(start, join);
     show(radar, choices, element('p', 'note', t('drop.sameWifi')), element('p', 'drop-beta', t('drop.beta')));
     say('');
-    start.onclick = () => void host();
-    join.onclick = joinByCamera;
+    start.onclick = () => {
+      wakeSound();
+      void host();
+    };
+    join.onclick = () => {
+      wakeSound();
+      joinByCamera();
+    };
   }
 
   /** Device 1: shows its code, then scans (or is given) the other device's answer. */
@@ -330,6 +351,7 @@ export function openDrop(root: HTMLElement) {
     };
     const actions = element('div', 'actions');
     actions.append(scan, cancelButton());
+    const hint = element('p', 'note');
     // Code and camera together on one phone screen; typing a code is the fallback, so it goes last.
     cam.box.classList.add('beside-code');
     show(
@@ -338,14 +360,28 @@ export function openDrop(root: HTMLElement) {
       qrCanvas(link),
       element('p', 'drop-step', t('drop.step2')),
       cam.box,
+      hint,
       actions,
       codeBox(started.code),
       pasteBox((code) => void finish(code)),
     );
     say('');
-    void look(); // no camera or not allowed: the button stays, and so does pasting
+    const heard = (data: Uint8Array) => {
+      const answer = unpackAnswer(data, started.ticket);
+      if (answer) void finish(encodeTicket(answer));
+    };
+    // The camera asks first, then the microphone. Without either the button stays, and so does pasting.
+    void look().then(async () => {
+      if (mine !== session || !audio) return;
+      const stop = await listen(audio, heard).catch(() => undefined);
+      if (!stop) return;
+      if (mine !== session || started.pc.remoteDescription) return stop();
+      stopSound = stop;
+      hint.textContent = t('drop.listening');
+    });
     const finish = async (code: string) => {
       cam.stop();
+      stopSound();
       let answer: Ticket;
       try {
         answer = await acceptAnswer(started.pc, code);
@@ -369,7 +405,10 @@ export function openDrop(root: HTMLElement) {
   /** A FizzDrop link (opened from a phone's own camera app) never connects until the person agrees. */
   function confirmLink(code: string) {
     const go = button(t('drop.accept'), 'button primary');
-    go.onclick = () => void join(code);
+    go.onclick = () => {
+      wakeSound();
+      void join(code);
+    };
     const actions = element('div', 'actions');
     actions.append(go, cancelButton());
     show(steps(1), element('p', 'drop-step', t('drop.linkAsk')), element('p', 'note', t('drop.linkWarn')), actions);
@@ -387,10 +426,18 @@ export function openDrop(root: HTMLElement) {
     }
     if (mine !== session) return joined.pc.close();
     pc = joined.pc;
-    show(steps(1), element('p', 'drop-step', t('drop.showBack')), qrCanvas(joined.code), codeBox(joined.code), cancelButton());
+    const hint = element('p', 'note');
+    show(steps(1), element('p', 'drop-step', t('drop.showBack')), hint, qrCanvas(joined.code), codeBox(joined.code), cancelButton());
     say('');
     watch(joined.pc, mine);
+    if (audio)
+      void play(audio, packAnswer(joined.ticket, joined.offer)).then((stop) => {
+        if (mine !== session || joined.pc.connectionState === 'connected') return stop();
+        stopSound = stop;
+        hint.textContent = t('drop.playing');
+      }, () => {}); // no sound: the code on screen still works
     const open = await joined.channel;
+    stopSound();
     if (mine === session) await connected(open, joined.ticket, joined.offer, mine);
   }
 
