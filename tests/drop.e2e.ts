@@ -59,3 +59,61 @@ test('FizzDrop connects two devices directly and sends a file and text', async (
   for (const url of requests) expect(new URL(url).origin === new URL(a.url()).origin || url.startsWith('blob:') || url.startsWith('data:'), url).toBe(true);
   await context.close();
 });
+
+// A drawing stands in for the first phone's camera, so the test controls what it "sees".
+test('the first phone scans the answer by itself, with code and camera on one screen, and slow links get a tip', async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 664 } });
+  const a = await context.newPage();
+  const b = await context.newPage();
+  await a.addInitScript(() => {
+    const seen = Object.assign(document.createElement('canvas'), { width: 640, height: 640 });
+    const paper = seen.getContext('2d')!;
+    const picture = new Image();
+    // Drawn again and again, because a canvas stream only sends a frame when something is painted.
+    setInterval(() => {
+      paper.fillStyle = '#fff';
+      paper.fillRect(0, 0, 640, 640);
+      if (picture.width) paper.drawImage(picture, 120, 120, 400, 400);
+    }, 100);
+    const opened: MediaStream[] = [];
+    Object.assign(window, { show: (url: string) => void (picture.src = url), cameras: opened });
+    navigator.mediaDevices.getUserMedia = async () => {
+      opened.push(seen.captureStream(10));
+      return opened.at(-1)!;
+    };
+  });
+  // Time runs 200 times faster for the receiver, so even this fast link looks slow to it.
+  await b.addInitScript(() => {
+    const now = performance.now.bind(performance);
+    performance.now = () => now() * 200;
+  });
+  const qrOf = (page: typeof a) => page.locator('.drop-qr').evaluate((canvas) => (canvas as HTMLCanvasElement).toDataURL());
+  const look = (url: string) => a.evaluate((picture) => (window as unknown as { show(url: string): void }).show(picture), url);
+
+  await a.goto('/drop/');
+  await a.getByRole('button', { name: 'Send from this device' }).click();
+  await expect(a.locator('.drop-camera')).toBeInViewport({ ratio: 1 });
+  await expect(a.locator('.drop-qr')).toBeInViewport({ ratio: 1 });
+  await expect(a.getByRole('button', { name: 'Scan their code' })).toBeHidden();
+
+  // The wrong code (here its own) is pointed out, not taken as an answer.
+  await look(await qrOf(a));
+  await expect(a.locator('.live-note')).toHaveText('That’s a different code. Point the camera at the code on the other device.');
+  await expect(a.locator('.drop-camera')).toBeVisible();
+
+  await b.goto(`/drop/#j=${await a.locator('.drop-code-text').getAttribute('data-code')}`);
+  await b.getByRole('button', { name: 'Connect' }).click();
+  await expect(b.getByText('Now show this code to the first device.')).toBeInViewport();
+  await look(await qrOf(b));
+  await expect(a.locator('.drop-camera')).toHaveClass(/scan-hit/); // the green tick
+  await a.getByRole('button', { name: 'Codes match' }).click({ timeout: 15_000 });
+  await b.getByRole('button', { name: 'Codes match' }).click();
+  expect(await a.evaluate(() => (window as unknown as { cameras: MediaStream[] }).cameras.every((s) => s.getTracks().every((track) => track.readyState === 'ended')))).toBe(true);
+
+  await expect(a.locator('.drop-tip')).toBeHidden();
+  await a.locator('input[type=file]').setInputFiles({ name: 'film.mp4', mimeType: 'video/mp4', buffer: Buffer.alloc(20_000_000) });
+  await b.getByRole('button', { name: 'Accept' }).click();
+  await expect(b.getByText('This connection is slow')).toBeVisible();
+  await expect(a.getByText('This connection is slow')).toBeVisible();
+  await context.close();
+});

@@ -2,6 +2,7 @@
 // Nothing is sent anywhere and nothing is kept: close the page and the results are gone.
 import type { Found } from '../engine/scan';
 import { t } from '../i18n';
+import { cameraFor, cornersOf, flash, liveScan, outline } from './live-scan';
 import './qr-scan.css';
 
 const element = <K extends keyof HTMLElementTagNameMap>(tag: K, className = '', text = '') => {
@@ -114,7 +115,9 @@ export function openScanner(root: HTMLElement) {
   const still = element('canvas', 'scan-still'); // the decoded pixels, never the file itself
   const overlay = element('canvas', 'scan-overlay');
   overlay.setAttribute('aria-hidden', 'true');
-  stage.append(video, still, overlay);
+  const note = element('p', 'live-note'); // the status line says the same, for screen readers
+  note.setAttribute('aria-hidden', 'true');
+  stage.append(video, still, overlay, note);
   const status = element('p', 'status');
   status.setAttribute('role', 'status');
   const list = element('ol', 'scan-results');
@@ -128,7 +131,9 @@ export function openScanner(root: HTMLElement) {
     const cell = (value: string) => `"${value.replace(/"/g, '""')}"`;
     saveFile(['Format,Text', ...rows.map(([format, text]) => `${cell(format)},${cell(text)}`)].join('\r\n'), 'scanned-codes.csv', 'text/csv');
   };
+  /** Lists the codes not seen before; returns whether there were any. */
   const show = (found: Found[]) => {
+    const before = seen.size;
     for (const code of found) {
       if (!code.text || seen.has(code.text)) continue;
       seen.add(code.text);
@@ -142,26 +147,9 @@ export function openScanner(root: HTMLElement) {
       row.append(...actionsFor(code.text));
       item.append(head, text, row);
       list.prepend(item);
-      navigator.vibrate?.(60);
     }
+    return seen.size > before;
   };
-  /** Outlines each code on the picture, so the person sees which one was read. */
-  const outline = (found: Found[], width: number, height: number) => {
-    overlay.width = width;
-    overlay.height = height;
-    const context = overlay.getContext('2d')!;
-    context.clearRect(0, 0, width, height);
-    context.lineWidth = Math.max(3, width / 200);
-    context.strokeStyle = '#22c55e';
-    for (const { position: p } of found) {
-      context.beginPath();
-      context.moveTo(p.topLeft.x, p.topLeft.y);
-      for (const point of [p.topRight, p.bottomRight, p.bottomLeft]) context.lineTo(point.x, point.y);
-      context.closePath();
-      context.stroke();
-    }
-  };
-
   // ---- A photo, a dropped picture or a pasted screenshot ----
   const readPicture = async (file: Blob) => {
     stopCamera();
@@ -173,9 +161,9 @@ export function openScanner(root: HTMLElement) {
     still.hidden = false;
     video.hidden = true;
     stage.hidden = false;
-    outline(found, bitmap.width, bitmap.height);
+    outline(overlay, found.map(cornersOf), bitmap.width, bitmap.height);
     status.textContent = found.length ? t('scan.found', { n: found.length }) : t('scan.none');
-    show(found);
+    if (show(found)) flash(stage);
   };
   photoButton.onclick = () => photoInput.click();
   photoInput.onchange = () => {
@@ -196,9 +184,10 @@ export function openScanner(root: HTMLElement) {
 
   // ---- Camera: frames are read a few times a second until it is turned off ----
   let stream: MediaStream | undefined;
-  let timer: ReturnType<typeof setTimeout> | undefined;
+  let scan: ReturnType<typeof liveScan> | undefined;
   function stopCamera() {
-    clearTimeout(timer);
+    scan?.stop();
+    note.textContent = '';
     stream?.getTracks().forEach((track) => track.stop());
     stream = undefined;
     video.srcObject = null;
@@ -223,34 +212,19 @@ export function openScanner(root: HTMLElement) {
     torch.setAttribute('aria-pressed', String(on));
     void apply({ torch: on });
   };
-  zoom.oninput = () => void apply({ zoom: Number(zoom.value) });
+  zoom.oninput = () => {
+    scan?.keepZoom();
+    void apply({ zoom: Number(zoom.value) });
+  };
   flip.onclick = async () => {
     facing = facing === 'environment' ? 'user' : 'environment';
     stopCamera();
     await startCamera();
   };
-  const frame = element('canvas');
-  const tick = async () => {
-    if (!stream) return;
-    if (video.videoWidth) {
-      // A smaller copy of the frame reads faster, and codes are still big enough at 960 px.
-      const scale = Math.min(1, 960 / Math.max(video.videoWidth, video.videoHeight));
-      frame.width = Math.round(video.videoWidth * scale);
-      frame.height = Math.round(video.videoHeight * scale);
-      const context = frame.getContext('2d', { willReadFrequently: true })!;
-      context.drawImage(video, 0, 0, frame.width, frame.height);
-      const { readCodes } = await import('../engine/scan');
-      const found = await readCodes(context.getImageData(0, 0, frame.width, frame.height), true);
-      outline(found, frame.width, frame.height);
-      if (found.length) status.textContent = t('scan.found', { n: found.length });
-      show(found);
-    }
-    timer = setTimeout(tick, 150);
-  };
   cameraButton.onclick = () => (stream ? stopCamera() : startCamera());
   async function startCamera() {
     try {
-      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: facing, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
+      stream = await navigator.mediaDevices.getUserMedia(cameraFor(facing));
     } catch {
       status.textContent = t('scan.noCamera');
       return;
@@ -265,7 +239,15 @@ export function openScanner(root: HTMLElement) {
     cameraButton.textContent = t('scan.stop');
     status.textContent = t('scan.looking');
     void setUpTools();
-    void tick();
+    scan = liveScan(video, overlay, {
+      codes: (found) => {
+        note.textContent = '';
+        status.textContent = t('scan.found', { n: found.length });
+        if (show(found)) flash(stage);
+      },
+      quiet: () => (note.textContent = status.textContent = t('scan.far')),
+      zoom: (value) => (zoom.value = String(value)),
+    });
   }
   addEventListener('pagehide', stopCamera);
   // The Scan button on the home page opens this page with #camera: start right away.

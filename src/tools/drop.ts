@@ -1,4 +1,4 @@
-// FizzDrop: send files and text straight to another device on the same Wi-Fi or hotspot.
+// FizzDrop: send files and text straight to another device, best on the same Wi-Fi or hotspot.
 // The two devices swap short connection codes by QR code (camera) or by copy and paste, then talk
 // directly over an encrypted WebRTC channel. There is no server: nothing is uploaded or relayed.
 //
@@ -8,9 +8,10 @@
 // peer sends is shown as text and saved as a plain download, never opened or rendered.
 import { encode } from 'uqr';
 import { inputBudget } from '../budget';
-import { acceptAnswer, answerOffer, safetyCode, startOffer, type Ticket } from '../engine/p2p';
+import { acceptAnswer, answerOffer, decodeTicket, safetyCode, startOffer, type Ticket } from '../engine/p2p';
 import { t } from '../i18n';
 import { DROP_MARK } from './drop-mark';
+import { cameraFor, flash, liveScan } from './live-scan';
 import './drop.css';
 
 const element = <K extends keyof HTMLElementTagNameMap>(tag: K, className = '', text = '') => {
@@ -98,6 +99,9 @@ export function safeName(name: string): string {
   return clean || 'file';
 }
 
+/** Worth a tip: under 10 Mbps after 4 seconds, with more than 5 seconds still to go. */
+export const isSlow = (done: number, total: number, ms: number) => ms >= 4000 && done * 8 < ms * 10_000 && (total - done) * ms > done * 5000;
+
 const size = (bytes: number) =>
   bytes < 1024 ? `${bytes} B` : bytes < 1024 ** 2 ? `${(bytes / 1024).toFixed(0)} KB` : bytes < 1024 ** 3 ? `${(bytes / 1024 ** 2).toFixed(1)} MB` : `${(bytes / 1024 ** 3).toFixed(2)} GB`;
 
@@ -118,50 +122,72 @@ function qrCanvas(text: string) {
   return frame;
 }
 
-/** Reads QR codes from the camera until one is found or it is stopped. */
-function camera(onCode: (text: string) => void) {
-  const video = Object.assign(element('video', 'drop-camera'), { muted: true, playsInline: true, hidden: true });
+/**
+ * The camera, looking for the other device's connection code ('o' the first one, 'a' the answer).
+ * Any other code is pointed out and passed over, since the camera may see this device's own code too.
+ */
+function camera(role: Ticket['role'], onCode: (code: string) => void) {
+  const box = Object.assign(element('div', 'drop-camera live-box'), { hidden: true });
+  const video = Object.assign(element('video'), { muted: true, playsInline: true });
   video.setAttribute('aria-label', t('scan.cameraView'));
+  const overlay = element('canvas');
+  overlay.setAttribute('aria-hidden', 'true');
+  const note = element('p', 'live-note');
+  note.setAttribute('role', 'status');
+  box.append(video, overlay, note);
   let stream: MediaStream | undefined;
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  const frame = element('canvas');
+  let scan: ReturnType<typeof liveScan> | undefined;
+  let run = 0; // so a permission answered, or a code taken, after stop() does nothing
   const stop = () => {
-    clearTimeout(timer);
+    run++;
+    scan?.stop();
     stream?.getTracks().forEach((track) => track.stop());
     stream = undefined;
     video.srcObject = null;
-    video.hidden = true;
+    box.hidden = true;
   };
-  const tick = async () => {
-    if (!stream) return;
-    if (video.videoWidth) {
-      const scale = Math.min(1, 960 / Math.max(video.videoWidth, video.videoHeight));
-      frame.width = Math.round(video.videoWidth * scale);
-      frame.height = Math.round(video.videoHeight * scale);
-      const context = frame.getContext('2d', { willReadFrequently: true })!;
-      context.drawImage(video, 0, 0, frame.width, frame.height);
-      const { readCodes } = await import('../engine/scan');
-      const [found] = await readCodes(context.getImageData(0, 0, frame.width, frame.height), true);
-      if (found && stream) {
-        stop();
-        return onCode(found.text);
-      }
-    }
-    timer = setTimeout(tick, 200);
-  };
-  const start = async () => {
+  const wanted = (text: string) => {
     try {
-      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+      return decodeTicket(codeFrom(text)).role === role;
     } catch {
       return false;
     }
+  };
+  const start = async () => {
+    const mine = ++run;
+    let opened: MediaStream;
+    try {
+      opened = await navigator.mediaDevices.getUserMedia(cameraFor('environment'));
+    } catch {
+      return false;
+    }
+    if (mine !== run) {
+      opened.getTracks().forEach((track) => track.stop());
+      return true;
+    }
+    stream = opened;
     video.srcObject = stream;
-    video.hidden = false;
+    note.textContent = '';
+    box.hidden = false;
     await video.play();
-    void tick();
+    if (mine !== run) return true;
+    const found = (codes: { text: string }[]) => {
+      const hit = codes.find((code) => wanted(code.text));
+      if (!hit) return void (note.textContent = t('scan.wrong'));
+      scan!.stop();
+      note.textContent = t('scan.got');
+      flash(box);
+      setTimeout(() => {
+        if (mine !== run) return;
+        stop();
+        onCode(codeFrom(hit.text));
+      }, 700); // long enough to see the green tick
+    };
+    // The first device's camera also runs while its own code is being scanned, so it waits longer before it says anything.
+    scan = liveScan(video, overlay, { codes: found, quiet: () => (note.textContent = t('scan.far')) }, role === 'a' ? 15_000 : 6000);
     return true;
   };
-  return { video, start, stop };
+  return { box, start, stop };
 }
 
 interface Incoming {
@@ -170,6 +196,8 @@ interface Incoming {
   size: number;
   parts: ArrayBuffer[];
   received: number;
+  /** When its first bytes came, not when it was accepted. */
+  began?: number;
   row: HTMLLIElement;
   bar: HTMLProgressElement;
   meter: ReturnType<typeof meter>;
@@ -192,13 +220,14 @@ export function openDrop(root: HTMLElement) {
   let held = 0; // bytes received and kept in memory this session
 
   const say = (text: string) => (status.textContent = text);
-  /** Swaps the screen and moves keyboard focus to its first line, so nothing is lost. */
+  /** Swaps the screen, brings it into view and moves keyboard focus to its first line, so nothing is lost. */
   const show = (...nodes: Node[]) => {
     stage.replaceChildren(...nodes);
     const first = stage.firstElementChild as HTMLElement | null;
     if (first) {
       first.tabIndex = -1;
       first.focus({ preventScroll: true });
+      if (!first.matches('.drop-radar')) stage.scrollIntoView({ block: 'start' }); // the start screen stays below the page title
     }
   };
   const clearHash = () => location.hash && history.replaceState(null, '', location.pathname + location.search);
@@ -288,25 +317,33 @@ export function openDrop(root: HTMLElement) {
     pc = started.pc;
     if (!started.ticket.candidates.length) return say(t('drop.noNetwork'));
     const link = `${location.origin}${location.pathname}#j=${started.code}`;
-    const cam = camera((text) => void finish(codeFrom(text)));
+    const cam = camera('a', (code) => void finish(code));
     stopCamera = cam.stop;
     const scan = button(t('drop.scanBack'), 'button primary');
+    const look = async () => {
+      scan.hidden = true;
+      scan.hidden = await cam.start();
+      return scan.hidden;
+    };
     scan.onclick = async () => {
-      if (!(await cam.start())) say(t('scan.noCamera'));
+      if (!(await look())) say(t('scan.noCamera'));
     };
     const actions = element('div', 'actions');
     actions.append(scan, cancelButton());
+    // Code and camera together on one phone screen; typing a code is the fallback, so it goes last.
+    cam.box.classList.add('beside-code');
     show(
       steps(1),
       element('p', 'drop-step', t('drop.step1')),
       qrCanvas(link),
-      codeBox(started.code),
       element('p', 'drop-step', t('drop.step2')),
+      cam.box,
       actions,
-      cam.video,
+      codeBox(started.code),
       pasteBox((code) => void finish(code)),
     );
     say('');
+    void look(); // no camera or not allowed: the button stays, and so does pasting
     const finish = async (code: string) => {
       cam.stop();
       let answer: Ticket;
@@ -323,9 +360,9 @@ export function openDrop(root: HTMLElement) {
 
   /** Device 2: scans the first device's QR code with the in-page camera, or takes a pasted code. */
   function joinByCamera() {
-    const cam = camera((text) => void join(codeFrom(text)));
+    const cam = camera('o', (code) => void join(code));
     stopCamera = cam.stop;
-    show(steps(1), element('p', 'drop-step', t('drop.scanFirst')), cam.video, pasteBox((code) => void join(code)), cancelButton());
+    show(steps(1), element('p', 'drop-step', t('drop.scanFirst')), cam.box, pasteBox((code) => void join(code)), cancelButton());
     void cam.start().then((ok) => ok || say(t('scan.noCamera')));
   }
 
@@ -430,7 +467,8 @@ export function openDrop(root: HTMLElement) {
       };
       const linked = element('p', 'drop-linked');
       linked.append(element('span', 'drop-live'), element('strong', '', t('drop.connected')), document.createTextNode(` ${t('drop.safety')} `), element('code', 'drop-safety', code));
-      show(steps(3), linked, beam, choose, files, text, buttons, list);
+      const tip = Object.assign(element('p', 'drop-tip', t('drop.slow')), { hidden: true });
+      show(steps(3), linked, tip, beam, choose, files, text, buttons, list);
       say('');
 
       const row = (direction: 'sent' | 'received', label: string, total?: number, file?: string) => {
@@ -533,6 +571,12 @@ export function openDrop(root: HTMLElement) {
           incoming.received += data.byteLength;
           incoming.bar.value = incoming.received;
           incoming.meter.update(incoming.received);
+          incoming.began ||= performance.now();
+          // Only the receiver sees the true speed (the sender's bytes sit in a buffer first), so it tells the other side.
+          if (tip.hidden && isSlow(incoming.received, incoming.size, performance.now() - incoming.began)) {
+            tip.hidden = false;
+            send({ t: 'slow' });
+          }
           if (incoming.received === incoming.size) finished(incoming);
           return;
         }
@@ -549,6 +593,8 @@ export function openDrop(root: HTMLElement) {
         } else if (message.t === 'file' && typeof message.id === 'number' && typeof message.name === 'string' && Number.isSafeInteger(message.size) && (message.size as number) >= 0) {
           if (incoming) return protocolError(); // one file at a time
           offer(message.id, safeName(message.name), message.size as number);
+        } else if (message.t === 'slow') {
+          tip.hidden = false;
         } else if (message.t === 'text' && typeof message.value === 'string') {
           const value = message.value.slice(0, MAX_TEXT);
           const { li } = row('received', value);

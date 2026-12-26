@@ -1820,13 +1820,13 @@ TOOLS.push(
     format: 'image',
     slug: 'drop',
     name: 'FizzDrop: Send Files to Nearby Devices',
-    summary: 'Send files and text straight to another phone or computer on the same Wi-Fi. No app, no upload.',
+    summary: 'Send files and text straight to another phone or computer. No app, no upload.',
     action: 'Send',
     title: 'FizzDrop: Send Files Between Devices Free, No App | Fizzdoc',
     description:
-      'Send files and text from phone to laptop, Android to iPhone, in your browser. Devices connect directly over Wi-Fi. Free, no app, nothing uploaded.',
+      'Send files and text from phone to laptop, Android to iPhone, in your browser. The devices connect directly, with no server. Free, no app, nothing uploaded.',
     h1: 'FizzDrop: send files between any two devices',
-    lede: 'Phone to laptop, Android to iPhone, Windows to Mac. Scan one QR code each way and the two devices connect directly over your Wi-Fi or hotspot, encrypted, with no server in between and no app to install.',
+    lede: 'Phone to laptop, Android to iPhone, Windows to Mac. Scan one QR code each way and the two devices connect directly, encrypted, with no server in between and no app to install. It’s fastest on the same Wi-Fi or a phone hotspot.',
     steps: [
       'Open this page on both devices and click “Send from this device” on one of them.',
       'Scan its code with the other device, then scan the code that device shows back.',
@@ -1835,7 +1835,7 @@ TOOLS.push(
     faq: [
       [
         'Is it really sent with no server?',
-        'Yes. The two QR codes carry each device’s connection details, so the browsers connect to each other directly over your network. The files never touch Fizzdoc or any other server, and there is nothing to log in to.',
+        'Yes. The two QR codes carry each device’s connection details, so the browsers connect to each other directly. The files never touch Fizzdoc or any other server, and there is nothing to log in to.',
       ],
       [
         'Is it encrypted?',
@@ -1843,7 +1843,7 @@ TOOLS.push(
       ],
       [
         'Do both devices need to be on the same Wi-Fi?',
-        'Yes, or on one device’s hotspot. Some office, school and hotel Wi-Fi networks stop devices from seeing each other; a phone hotspot always works, even with no internet.',
+        'It works best that way, or with one device on the other’s hotspot, even with no internet. On different networks the two may still find each other directly over the internet, which is slower and can use mobile data, or they may not connect. Some office, school and hotel Wi-Fi networks stop devices from seeing each other, so try a phone hotspot there.',
       ],
       [
         'Which devices does it work on?',
