@@ -512,6 +512,7 @@
     "qr.o.bitcoin": "Bitcoin",
     "qr.o.ethereum": "Ethereum",
     "qr.o.litecoin": "Litecoin",
+    "qr.o.nano": "Nano (XNO)",
     "qr.templates": "テンプレート",
     "qr.t.classic": "クラシック",
     "qr.t.rounded": "角丸",

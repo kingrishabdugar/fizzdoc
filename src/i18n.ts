@@ -464,6 +464,7 @@ export const UI = {
   'qr.o.bitcoin': 'Bitcoin',
   'qr.o.ethereum': 'Ethereum',
   'qr.o.litecoin': 'Litecoin',
+  'qr.o.nano': 'Nano (XNO)',
   'qr.templates': 'Templates',
   'qr.t.classic': 'Classic',
   'qr.t.rounded': 'Rounded',
