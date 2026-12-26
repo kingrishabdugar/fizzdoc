@@ -73,7 +73,7 @@
 - 🖼️ Fotoğrafların, hareketli GIF'lerin ve videoların **arka planını silin**, tam çözünürlükte, cihazınızda çalışan bir AI modeliyle.
 - 🎙️ Whisper ile **cihazınızda sesten metne** çeviri: TXT, SRT veya VTT.
 - 🆓 **Sonsuza kadar ücretsiz.** Hesap yok, günlük sınır yok, filigran yok, premium paket yok.
-- 🌍 Sitede **19 dil**.
+- 🌍 Sitede **20 dil**.
 - 📖 Apache-2.0 ile **açık kaynak**.
 
 ## Neler yapabilirsiniz
