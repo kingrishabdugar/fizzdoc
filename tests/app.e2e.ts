@@ -1278,6 +1278,34 @@ test('places an image stamp and nudges it with the keyboard', async ({ page }) =
   expect(stamped.getPages()[0].node.Resources()!.lookup(PDFName.of('XObject'))).toBeTruthy();
 });
 
+test('drags, resizes and repeats an image stamp on every page', async ({ page }) => {
+  await page.goto('/add-image-to-pdf/');
+  await page.locator('#file-input').setInputFiles(fixture('mixed'));
+  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8Xw8AAwMCAO+ip1sAAAAASUVORK5CYII=', 'base64');
+  await page.locator('.stamp input[type="file"]').setInputFiles({ name: 'seal.png', mimeType: 'image/png', buffer: png });
+  await page.locator('.stamp-overlay').first().click({ position: { x: 100, y: 100 } });
+  const box = page.locator('.stamp-box').first();
+  await expect(box).toBeVisible();
+  const drag = async (selector: string, by: number) => {
+    const at = (await page.locator(selector).first().boundingBox())!;
+    await page.mouse.move(at.x + at.width / 2, at.y + at.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(at.x + at.width / 2 + by, at.y + at.height / 2 + by, { steps: 4 });
+    await page.mouse.up();
+    return { before: at, after: (await box.boundingBox())! };
+  };
+  const moved = await drag('.stamp-box', 40);
+  expect(moved.after.x - moved.before.x).toBeCloseTo(40, 0);
+  expect(moved.after.width).toBeCloseTo(moved.before.width, 0);
+  const resized = await drag('.stamp-handle', 30);
+  expect(resized.after.x).toBeCloseTo(moved.after.x, 0);
+  expect(resized.after.width - moved.after.width).toBeCloseTo(30, 0);
+  await page.getByLabel('Apply to all pages').check();
+  await expect(page.locator('.stamp-box')).toHaveCount(3);
+  await page.getByRole('button', { name: 'Add image' }).click();
+  await expect(page.locator('#status')).toContainText('Stamp added to 3 pages');
+});
+
 test('numbers and watermarks PDF pages, and converts between image formats', async ({ page }) => {
   await page.goto('/add-page-numbers-to-pdf/');
   await page.locator('#file-input').setInputFiles(fixture('mixed'));
@@ -1560,7 +1588,8 @@ test('publishes sitemap, robots.txt and llms.txt', async ({ request }) => {
   const licenses = await (await request.get('/third-party-licenses.txt')).text();
   for (const part of ['Apache License', 'pdf-lib (MIT)', 'fflate (MIT)', 'Independent JPEG Group', 'Open Font License']) expect(licenses).toContain(part);
   const sitemap = await (await request.get('/sitemap.xml')).text();
-  for (const { path } of PAGES) expect(sitemap).toContain(`<loc>${SITE.url}${path}</loc>`);
+  // One check, not thousands: those took over 5 s on a slow machine and the server closed the idle connection.
+  expect(PAGES.filter(({ path }) => !sitemap.includes(`<loc>${SITE.url}${path}</loc>`))).toEqual([]);
   expect(await (await request.get('/robots.txt')).text()).toContain(`Sitemap: ${SITE.url}/sitemap.xml`);
   const llms = await (await request.get('/llms.txt')).text();
   expect(llms).toContain('## Tools');
