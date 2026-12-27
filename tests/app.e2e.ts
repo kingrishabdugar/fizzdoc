@@ -1664,6 +1664,7 @@ test('removes a picture’s background on the device, keeps its full size, and p
   const seen = watch(page);
   await page.emulateMedia({ reducedMotion: 'reduce' }); // no smooth scrolling while the test measures
   await page.goto('/remove-background/');
+  expect(await page.evaluate(() => crossOriginIsolated)).toBe(true); // or the model runs on one core
   // A plain subject on a soft background, drawn here so the test needs no photo fixture.
   const photo = await page.evaluate(async () => {
     const canvas = new OffscreenCanvas(900, 600);

@@ -6,6 +6,7 @@
 // The model sees the photo at 512x512 and returns a soft mask; matte.ts then fits it to the
 // full-size photo, so the cut-out keeps the photo's own resolution.
 import type * as Ort from 'onnxruntime-web';
+import { loader, threads } from './cores';
 import { planesFromRGBA, refine } from './matte';
 
 export type BackgroundModel = 'birefnet-lite' | 'birefnet-lite-1024' | 'u2netp';
@@ -119,8 +120,8 @@ async function start(model?: BackgroundModel, allowGpu = true): Promise<Engine> 
   // The runtime is handed its binary directly: its own loader would import it from a blob: URL,
   // which the page's CSP rightly refuses.
   ort.env.wasm.wasmBinary = await bytes(cache, runtimeFiles[0].url);
-  ort.env.wasm.wasmPaths = runtime;
-  ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(4, Math.max(1, (navigator.hardwareConcurrency || 2) - 1)) : 1;
+  ort.env.wasm.wasmPaths = loader(`${runtime}ort-wasm-simd-threaded${gpu ? '.asyncify' : ''}.mjs`);
+  ort.env.wasm.numThreads = threads();
   const modelBytes = await bytes(cache, modelFiles[0].url);
   const create = (providers: string[]) => ort.InferenceSession.create(modelBytes, { executionProviders: providers, graphOptimizationLevel: 'all' });
   return { model: chosen, gpu, session: await create(gpu ? ['webgpu', 'wasm'] : ['wasm']), ort };
