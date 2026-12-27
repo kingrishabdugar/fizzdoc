@@ -46,6 +46,7 @@
     "test:e2e": "playwright test",
     "check": "tsc --noEmit && vitest run",
     "build:mcp": "npm run build -w mcp",
+    "build:matte": "rustc --edition 2021 --crate-type cdylib --target wasm32-unknown-unknown -C opt-level=3 -C target-feature=+simd128 -C panic=abort -C lto -C strip=symbols -o src/engine/matte.wasm src/engine/matte.rs",
     "og": "node scripts/og-images.mjs",
     "indexnow": "node scripts/indexnow.mjs",
     "build:cli": "npm run build -w cli"

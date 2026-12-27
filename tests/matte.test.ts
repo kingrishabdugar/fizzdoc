@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { applyFit, boxFilter, estimateForeground, firm, guidedFit, planesFromRGBA, refine, type Planes } from '../src/engine/matte';
+import { applyFit, boxFilter, estimateForeground, firm, guidedFit, planesFromRGBA, refine, type Planes } from './matte-reference';
+import { refine as refineWasm } from '../src/engine/matte';
+import { readFileSync } from 'node:fs';
 
 /** Straightforward window mean, to check the running-sum version against. */
 function slowBox(src: Float32Array, w: number, h: number, r: number) {
@@ -123,5 +125,23 @@ describe('refine', () => {
     expect(alphaAt(100, 45)).toBeLessThan(60); // just outside it
     // Opaque pixels keep their exact colour.
     expect([...rgba.subarray((100 * W + 100) * 4, (100 * W + 100) * 4 + 3)]).toEqual([220, 30, 30]);
+  });
+
+  it.each([
+    [200, 200, 50, 50],
+    [333, 130, 90, 35], // more rows than one strip, not a multiple of it
+    [40, 30, 40, 30], // no reduced copy needed
+    [90, 1, 60, 1],
+  ])('gives the same picture from the compiled code (%i×%i)', (W, H, w, h) => {
+    const module = new WebAssembly.Module(readFileSync('src/engine/matte.wasm'));
+    const reference = disc(W, H).rgba.map((v, i) => (i % 4 === 3 ? v : v - ((i * 7) % 23))); // some texture
+    const compiled = reference.slice();
+    const small = disc(w, h);
+    const mask = boxFilter(small.truth, w, h, 2);
+    refine(reference, W, H, planesFromRGBA(small.rgba, w, h), mask, 25);
+    refineWasm(module, compiled, W, H, small.rgba, w, h, mask, 25);
+    let worst = 0;
+    reference.forEach((v, i) => (worst = Math.max(worst, Math.abs(v - compiled[i]))));
+    expect(worst).toBeLessThanOrEqual(1); // rounding
   });
 });
