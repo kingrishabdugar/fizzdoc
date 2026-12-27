@@ -19,6 +19,7 @@ const ICONS = {
   looks: '<circle cx="9" cy="9" r="5"/><circle cx="15" cy="9" r="5"/><circle cx="12" cy="15" r="5"/>',
   crop: '<path d="M7 3v14h14M3 7h14v14"/>',
   light: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+  back: '<path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><circle cx="12" cy="9.5" r="2.8"/><path d="M7 18a5 5 0 0 1 10 0"/>',
   text: '<path d="M5 7V5h14v2M12 5v14M9 19h6"/>',
   compare: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 3v18"/>',
   save: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',

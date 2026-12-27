@@ -42,8 +42,8 @@
     "search.count": "{n} alat yang cocok",
     "search.none": "Tidak ada alat yang cocok. Coba “pdf”, “gambar”, atau “audio”.",
     "home.chip": "Diproses di perangkat ini",
-    "home.createTitle": "Edit dan buat",
-    "home.createLede": "Perbaiki foto, buat kolase, hapus latar belakang, atau jadikan stiker, semuanya di perangkat Anda sendiri.",
+    "home.createTitle": "Apa yang ingin Anda lakukan?",
+    "home.createLede": "Satu foto, banyak ide. Pilih alat: semuanya berlangsung di perangkat Anda sendiri.",
     "home.toolsTitle": "Semua alat, privat secara default",
     "home.toolsLede": "Pilih alat. File Anda diproses di perangkat ini dan tidak pernah menyentuh server.",
     "home.whatTitle": "Apa itu {name}?",
@@ -914,7 +914,11 @@
     "drop.soundPlaying": "Memutar kode perangkat ini. Keraskan volume dan dekatkan kedua perangkat.",
     "drop.soundHearing": "Mencari perangkat lain: mendengarkan…",
     "drop.soundNone": "Tidak ada perangkat yang menjawab. Dekatkan dan keraskan volume, atau pilih “Kode QR”.",
-    "drop.noMic": "Mikrofon tidak tersedia. Izinkan untuk halaman ini di browser, atau pilih “Kode QR”."
+    "drop.noMic": "Mikrofon tidak tersedia. Izinkan untuk halaman ini di browser, atau pilih “Kode QR”.",
+    "bg.sample": "Coba dengan foto ini",
+    "bg.sampleAlt": "Secangkir kopi di atas meja kayu",
+    "bg.beforeAfter": "Sebelum dan sesudah: geser untuk membandingkan",
+    "bg.remove": "Hapus latar belakang"
   },
   "home": {
     "title": "Fizzdoc — Alat PDF, Editor Foto & Hapus Background Gratis",

@@ -42,8 +42,8 @@
     "search.count": "{n} công cụ phù hợp",
     "search.none": "Không có công cụ nào phù hợp. Hãy thử “pdf”, “hình ảnh” hoặc “âm thanh”.",
     "home.chip": "Xử lý ngay trên thiết bị này",
-    "home.createTitle": "Chỉnh sửa và sáng tạo",
-    "home.createLede": "Sửa ảnh, ghép ảnh, xóa phông hoặc biến ảnh thành sticker, tất cả ngay trên thiết bị của bạn.",
+    "home.createTitle": "Bạn muốn làm gì?",
+    "home.createLede": "Một bức ảnh, nhiều ý tưởng. Chọn một công cụ: mọi thứ diễn ra ngay trên thiết bị của bạn.",
     "home.toolsTitle": "Mọi công cụ đều riêng tư theo mặc định",
     "home.toolsLede": "Chọn một công cụ. Tệp của bạn được xử lý ngay trên thiết bị này và không bao giờ chạm tới máy chủ.",
     "home.whatTitle": "{name} là gì?",
@@ -914,7 +914,11 @@
     "drop.soundPlaying": "Đang phát mã của thiết bị này. Tăng âm lượng và để hai thiết bị gần nhau.",
     "drop.soundHearing": "Đang tìm thiết bị kia: đang nghe…",
     "drop.soundNone": "Không thiết bị nào trả lời. Đưa lại gần hơn và tăng âm lượng, hoặc chọn “Mã QR”.",
-    "drop.noMic": "Không dùng được micrô. Hãy cho phép trang này trong trình duyệt, hoặc chọn “Mã QR”."
+    "drop.noMic": "Không dùng được micrô. Hãy cho phép trang này trong trình duyệt, hoặc chọn “Mã QR”.",
+    "bg.sample": "Thử với ảnh này",
+    "bg.sampleAlt": "Một tách cà phê trên bàn gỗ",
+    "bg.beforeAfter": "Trước và sau: trượt để so sánh",
+    "bg.remove": "Xóa phông"
   },
   "home": {
     "title": "Fizzdoc — Công cụ PDF, chỉnh sửa ảnh và xóa phông miễn phí",

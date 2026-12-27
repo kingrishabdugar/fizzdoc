@@ -285,17 +285,40 @@ const proofHtml = (c: Copy, tool?: Tool) => `
 // File cards beside the home hero; draggable, they spring back when released.
 // The photo tools people come for most, as four big cards right under the home page's hero. Each card's
 // drawing is plain CSS (no words), so nothing needs translating but the section's title and intro.
-const CREATE = ['photo-editor', 'collage-maker', 'remove-background', 'whatsapp-sticker-maker'];
+// Home: one photo, seven tools. Each panel is a small moving scene of what its tool does to the same picture (or, for
+// PDFs, a page). Laptops: the panel pointed at opens wide and the others stay as slices. Phones: a row to swipe.
+const PHOTO = '<img src="/demo/coffee.webp" width="600" height="400" alt="" loading="lazy" decoding="async">';
+const CUTOUT = '<img class="cut" src="/demo/coffee-cut.webp" width="600" height="400" alt="" loading="lazy" decoding="async">';
+const SHOW: [slug: string, scene: string][] = [
+  ['remove-background', `<span class="frame">${PHOTO}<span class="behind"></span>${CUTOUT}<i class="wipe"></i></span>`],
+  ['drop', `<span class="phone">${PHOTO}</span><span class="air"><i></i><i></i><i></i><b>${DROP_MARK}</b></span><span class="phone">${PHOTO}</span>`],
+  ['photo-editor', `<span class="frame">${PHOTO}<i class="corner"></i><i class="corner"></i></span><span class="dials"><i></i><i></i><i></i></span>`],
+  ['video-editor', `<span class="frame">${PHOTO}<i class="play"></i></span><span class="track">${`<b>${PHOTO}</b>`.repeat(4)}<i></i></span>`],
+  ['edit-pdf', '<span class="paper"><i></i><i></i><b><s>€120</s><em>€100</em></b><i></i><i></i><i></i></span>'],
+  ['whatsapp-sticker-maker', `<span class="bubble"></span><span class="sticker">${CUTOUT}</span><span class="bubble mine"></span>`],
+  ['collage-maker', `<span class="grid">${`<b>${PHOTO}</b>`.repeat(4)}</span>`],
+];
 const createHtml = (c: Copy) => `
 <section class="section create" aria-labelledby="create-title">
   <div class="section-head"><h2 id="create-title">${esc(c.t('home.createTitle'))}</h2><p>${esc(c.t('home.createLede'))}</p></div>
-  <ul class="create-grid">
-    ${CREATE.map((slug) => {
+  <ul class="show">
+    ${SHOW.map(([slug, scene], i) => {
       const tool = c.tool(TOOLS.find((t) => t.slug === slug)!);
-      return `<li><a class="create-card create-${slug}" data-spring href="${c.link(tool)}"><span class="create-art" aria-hidden="true"><i></i><i></i><i></i><i></i></span><strong>${esc(tool.name)}</strong><span>${esc(tool.summary)}</span></a></li>`;
+      const name = tool.op === 'fizzdrop' ? 'FizzDrop' : tool.name;
+      return `<li class="show-${slug}${i ? '' : ' on'}"><a href="${c.link(tool)}" draggable="false"><span class="scene" aria-hidden="true">${scene}</span><span class="show-text"><strong>${esc(name)}</strong><span>${esc(tool.summary)}</span></span><span class="show-side" aria-hidden="true">${icon(tool.op)}<b>${esc(name)}</b></span></a></li>`;
     }).join('\n    ')}
   </ul>
 </section>`;
+
+/** Remove Background's own page top: a real result to play with, and the button that starts, side by side. */
+const CUT_PAGES = ['remove-background', 'make-background-white'];
+const cutDemo = (c: Copy, tool: Tool) => `
+<div class="cut-demo">
+  <div class="cut-stage"><img src="/demo/coffee.webp" width="600" height="400" alt="${esc(c.t('bg.sampleAlt'))}"><span class="cut-back"></span><img class="cut" src="/demo/coffee-cut.webp" width="600" height="400" alt=""><i aria-hidden="true"></i><input type="range" min="0" max="100" value="38" aria-label="${esc(c.t('bg.beforeAfter'))}"></div>
+  <fieldset class="cut-colors"><legend class="visually-hidden">${esc(c.t('bg.background'))}</legend>${(['none', 'white', 'blue', 'green', 'black'] as const)
+    .map((key) => `<label title="${esc(c.t(`bg.${key}`))}"><input type="radio" name="demo-back" value="${key}"${key === (tool.preset?.bg ?? 'none') ? ' checked' : ''}><span class="visually-hidden">${esc(c.t(`bg.${key}`))}</span></label>`)
+    .join('')}</fieldset>
+</div>`;
 
 const heroArt = (c: Copy) => `
 <div class="hero-art" aria-hidden="true">
@@ -523,6 +546,7 @@ ${proofHtml(c)}`;
     const home = c.home;
     const merge = TOOLS.find((t) => t.slug === 'merge-pdf');
     const drop = c.tool(TOOLS.find((t) => t.slug === 'drop')!);
+    const cut = c.tool(TOOLS.find((t) => t.slug === 'remove-background')!);
     return `
 <section class="hero hero-home">
   <div class="hero-copy">
@@ -530,7 +554,7 @@ ${proofHtml(c)}`;
     <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>${esc(c.t('home.eyebrow'))}</p>
     <h1>${esc(home.h1)}</h1>
     <p class="lede">${esc(home.lede)}</p>
-    <div class="actions"><a class="button primary" href="${c.link(merge)}">${esc(c.t('home.cta'))}</a><a class="button" href="#tools">${esc(c.t('home.browse', { n: TOOLS.length }))}</a><a class="button star-hero" href="${SITE.repo}" target="_blank" rel="noopener"><span aria-hidden="true">★</span> ${esc(c.t('star.hero'))}<!--stars--></a></div>
+    <div class="actions"><a class="button primary" href="${c.link(merge)}">${esc(c.t('home.cta'))}</a><a class="button" href="${c.link(cut)}">${esc(cut.name)}</a><a class="button" href="#tools">${esc(c.t('home.browse', { n: TOOLS.length }))}</a><a class="button star-hero" href="${SITE.repo}" target="_blank" rel="noopener"><span aria-hidden="true">★</span> ${esc(c.t('star.hero'))}<!--stars--></a></div>
     <div class="tool-search" role="search">
       <label class="visually-hidden" for="tool-search">${esc(c.t('search.label'))}</label>
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -570,11 +594,16 @@ ${faqHtml(c, home.faq)}`;
     .slice(0, 8);
   return `
 <nav class="crumbs" aria-label="${esc(c.t('crumbs.label'))}"><a href="${c.link()}">${SITE.name}</a><span aria-hidden="true">/</span><a href="${c.link()}#${tool.format}">${esc(c.t('group.title', { format: c.t(`format.${tool.format}`) }))}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(tool.name)}</span></nav>
-<section class="hero hero-tool">
+<section class="hero hero-tool${CUT_PAGES.includes(tool.slug) ? ' hero-cut' : ''}">
   ${tool.op === 'fizzdrop' ? `<p class="drop-brand" aria-hidden="true">${DROP_MARK}<span class="drop-word"><span>Fizz</span>Drop</span><span class="drop-beta-pill">Beta</span></p>` : `<span class="tool-mark" aria-hidden="true">${icon(tool.op)}</span>`}
   <h1>${esc(tool.h1)}</h1>
   <p class="lede">${esc(tool.lede)}</p>
-  <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>${esc(c.t('tool.eyebrow'))}<span id="offline-badge" class="offline-badge" hidden> · ✓ ${esc(c.t('offline.badge'))}</span></p>
+  <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>${esc(c.t('tool.eyebrow'))}<span id="offline-badge" class="offline-badge" hidden> · ✓ ${esc(c.t('offline.badge'))}</span></p>${
+    CUT_PAGES.includes(tool.slug)
+      ? `
+  <div class="actions"><label class="button primary" for="file-input">${esc(input(c, tool).choose)}</label><button class="button" type="button" id="sample" hidden>${esc(c.t('bg.sample'))}</button></div>${cutDemo(c, tool)}`
+      : ''
+  }
 </section>
 ${workspaceHtml(c, tool)}
 <section class="section" aria-labelledby="how">

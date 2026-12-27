@@ -42,8 +42,8 @@
     "search.count": "{n} outils correspondants",
     "search.none": "Aucun outil ne correspond. Essayez « pdf », « images » ou « audio ».",
     "home.chip": "Traité sur cet appareil",
-    "home.createTitle": "Retoucher et créer",
-    "home.createLede": "Retouchez une photo, faites un collage, détourez-la ou transformez-la en sticker, le tout sur votre appareil.",
+    "home.createTitle": "Que voulez-vous faire ?",
+    "home.createLede": "Une photo, plein d’idées. Choisissez un outil : tout se passe sur votre appareil.",
     "home.toolsTitle": "Chaque outil, privé par défaut",
     "home.toolsLede": "Choisissez un outil. Votre fichier est traité sur cet appareil et ne touche jamais un serveur.",
     "home.whatTitle": "Qu'est-ce que {name} ?",
@@ -914,7 +914,11 @@
     "drop.soundPlaying": "Diffusion du code de cet appareil. Montez le volume et gardez les appareils proches.",
     "drop.soundHearing": "Recherche de l’autre appareil : écoute…",
     "drop.soundNone": "Aucun appareil n’a répondu. Rapprochez-les et montez le volume, ou choisissez « QR code ».",
-    "drop.noMic": "Le micro n’est pas disponible. Autorisez-le pour cette page dans votre navigateur, ou choisissez « QR code »."
+    "drop.noMic": "Le micro n’est pas disponible. Autorisez-le pour cette page dans votre navigateur, ou choisissez « QR code ».",
+    "bg.sample": "Essayer avec cette photo",
+    "bg.sampleAlt": "Une tasse de café sur une table en bois",
+    "bg.beforeAfter": "Avant et après : faites glisser pour comparer",
+    "bg.remove": "Supprimer le fond"
   },
   "home": {
     "title": "Fizzdoc — Outils PDF, éditeur photo et suppression de fond gratuits",

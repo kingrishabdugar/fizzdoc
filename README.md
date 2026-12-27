@@ -136,7 +136,7 @@ Most free online file tools ask you to upload your contract, payslip, bank state
 | **Remove the password** from a bank statement, or add one | [Unlock PDF](https://fizzdoc.com/unlock-pdf/) · [Protect PDF](https://fizzdoc.com/protect-pdf/) |
 | **Send files between two devices**, phone to laptop or Android to iPhone, paired by QR code or sound, with no server and no app | [FizzDrop](https://fizzdoc.com/drop/) |
 | **Remove the background** from a photo, or put white, a colour, a blur or another photo behind, at full resolution | [Remove Background](https://fizzdoc.com/remove-background/) · [White background](https://fizzdoc.com/make-background-white/) · [Blur background](https://fizzdoc.com/blur-background/) |
-| **Edit a photo**: crop it square or to story size, fix the light and colour, add a look, text or emoji | [Photo Editor](https://fizzdoc.com/photo-editor/) |
+| **Edit a photo**: crop it square or to story size, fix the light and colour, remove the background, add a look, text or emoji | [Photo Editor](https://fizzdoc.com/photo-editor/) |
 | **Make a collage** of 2 to 9 photos for a post, a story or an A4 print | [Collage Maker](https://fizzdoc.com/collage-maker/) |
 | **See and remove the location**, camera and date hidden in a photo, or hide part of a picture | [EXIF Viewer & Remover](https://fizzdoc.com/exif-viewer-remover/) · [Redact Image](https://fizzdoc.com/redact-image/) |
 | Make a **passport, visa or ID photo** (35 × 45 mm or 2 × 2 in) with a white background, or a 4 × 6 print sheet | [Passport & ID Photo Maker](https://fizzdoc.com/passport-photo-maker/) |
@@ -397,6 +397,8 @@ Fizzdoc would not exist without these open-source projects and the people who ma
 | [Inter](https://github.com/rsms/inter) | The typeface | [@rsms](https://github.com/rsms) |
 | [Bangers](https://github.com/googlefonts/bangers), [Baloo 2](https://github.com/EkType/Baloo2), [Kalam](https://github.com/itfoundry/kalam) and [Teko](https://github.com/googlefonts/teko) | The sticker text styles, with Hindi letters in Baloo 2, Kalam and Teko | Vernon Adams, [Ek Type](https://github.com/EkType) and [Indian Type Foundry](https://github.com/itfoundry) |
 | [Archify](https://github.com/tt-a1i/archify) | Generates the interactive architecture map | [@tt-a1i](https://github.com/tt-a1i) |
+
+The coffee photo in the examples is by Rachel Michetti, courtesy of Pikolo Espresso Bar (CC0).
 
 Built and tested with [Vite](https://github.com/vitejs/vite), [TypeScript](https://github.com/microsoft/TypeScript), [Vitest](https://github.com/vitest-dev/vitest) and [Playwright](https://github.com/microsoft/playwright). Full license details are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 

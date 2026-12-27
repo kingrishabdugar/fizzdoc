@@ -219,6 +219,16 @@ export function subjectBox(rgba: Uint8ClampedArray, w: number, h: number, thresh
   return x1 < 0 ? undefined : [x0, y0, x1 - x0 + 1, y1 - y0 + 1];
 }
 
+/** The ready-made background colours, the same in every tool. */
+export const SWATCHES: [key: 'white' | 'black' | 'blue' | 'red' | 'green' | 'gray', color: string][] = [
+  ['white', '#ffffff'],
+  ['black', '#000000'],
+  ['blue', '#1e6fd9'],
+  ['red', '#d7262e'],
+  ['green', '#1d9a5b'],
+  ['gray', '#9ca3af'],
+];
+
 export type Layout = 'photo' | 'subject' | 'square';
 
 /** The part of the photo to show: all of it, the subject with a margin, or a square around the subject. */

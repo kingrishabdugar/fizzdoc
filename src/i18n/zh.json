@@ -42,8 +42,8 @@
     "search.count": "找到 {n} 个相关工具",
     "search.none": "没有找到匹配的工具。试试“PDF”“图片”或“音频”。",
     "home.chip": "在本设备上处理",
-    "home.createTitle": "编辑与创作",
-    "home.createLede": "修照片、做拼图、抠图或做成贴纸，全部在你的设备上完成。",
+    "home.createTitle": "你想做什么？",
+    "home.createLede": "一张照片，多种玩法。选一个工具：一切都在你自己的设备上完成。",
     "home.toolsTitle": "每个工具默认都保护隐私",
     "home.toolsLede": "选一个工具。文件在本设备上处理，不会经过任何服务器。",
     "home.whatTitle": "{name}是什么？",
@@ -916,7 +916,11 @@
     "drop.soundPlaying": "正在播放这台设备的码。请调高音量并让两台设备靠近。",
     "drop.soundHearing": "正在寻找另一台设备：收听中……",
     "drop.soundNone": "没有设备回应。请靠近一些并调高音量，或选择“二维码”。",
-    "drop.noMic": "无法使用麦克风。请在浏览器中允许此页面使用，或选择“二维码”。"
+    "drop.noMic": "无法使用麦克风。请在浏览器中允许此页面使用，或选择“二维码”。",
+    "bg.sample": "用这张照片试试",
+    "bg.sampleAlt": "木桌上的一杯咖啡",
+    "bg.beforeAfter": "前后对比：滑动查看",
+    "bg.remove": "去除背景"
   },
   "home": {
     "title": "Fizzdoc：免费PDF工具、照片编辑、抠图，无需上传",

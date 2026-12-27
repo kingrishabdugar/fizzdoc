@@ -42,8 +42,8 @@
     "search.count": "{n} ferramentas correspondentes",
     "search.none": "Nenhuma ferramenta corresponde. Tente “pdf”, “imagem” ou “áudio”.",
     "home.chip": "Processado neste dispositivo",
-    "home.createTitle": "Editar e criar",
-    "home.createLede": "Arrume uma foto, faça uma colagem, remova o fundo ou transforme em figurinha, tudo no seu aparelho.",
+    "home.createTitle": "O que você quer fazer?",
+    "home.createLede": "Uma foto, muitas ideias. Escolha uma ferramenta: tudo acontece no seu aparelho.",
     "home.toolsTitle": "Todas as ferramentas, privadas por padrão",
     "home.toolsLede": "Escolha uma ferramenta. Seu arquivo é processado neste dispositivo e nunca passa por um servidor.",
     "home.whatTitle": "O que é {name}?",
@@ -914,7 +914,11 @@
     "drop.soundPlaying": "Tocando o código deste dispositivo. Aumente o volume e deixe os dispositivos perto.",
     "drop.soundHearing": "Procurando o outro dispositivo: ouvindo…",
     "drop.soundNone": "Nenhum dispositivo respondeu. Aproxime-os e aumente o volume, ou escolha “QR code”.",
-    "drop.noMic": "O microfone não está disponível. Permita o uso para esta página no navegador, ou escolha “QR code”."
+    "drop.noMic": "O microfone não está disponível. Permita o uso para esta página no navegador, ou escolha “QR code”.",
+    "bg.sample": "Teste com esta foto",
+    "bg.sampleAlt": "Uma xícara de café sobre uma mesa de madeira",
+    "bg.beforeAfter": "Antes e depois: deslize para comparar",
+    "bg.remove": "Remover fundo"
   },
   "home": {
     "title": "Fizzdoc — Ferramentas PDF, editor de fotos e remover fundo grátis",

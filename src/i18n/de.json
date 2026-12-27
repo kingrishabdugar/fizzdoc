@@ -42,8 +42,8 @@
     "search.count": "{n} passende Tools",
     "search.none": "Kein passendes Tool gefunden. Versuchen Sie „pdf“, „Bilder“ oder „Audio“.",
     "home.chip": "Verarbeitung auf diesem Gerät",
-    "home.createTitle": "Bearbeiten und gestalten",
-    "home.createLede": "Ein Foto verbessern, eine Collage machen, den Hintergrund entfernen oder einen Sticker daraus machen, alles auf deinem Gerät.",
+    "home.createTitle": "Was möchten Sie tun?",
+    "home.createLede": "Ein Foto, viele Ideen. Wählen Sie ein Tool: Alles passiert auf Ihrem Gerät.",
     "home.toolsTitle": "Jedes Tool, standardmäßig privat",
     "home.toolsLede": "Wählen Sie ein Tool. Ihre Datei wird auf diesem Gerät verarbeitet und berührt niemals einen Server.",
     "home.whatTitle": "Was ist {name}?",
@@ -914,7 +914,11 @@
     "drop.soundPlaying": "Der Code dieses Geräts wird abgespielt. Stellen Sie lauter und halten Sie die Geräte nah.",
     "drop.soundHearing": "Suche nach dem anderen Gerät: hört zu…",
     "drop.soundNone": "Kein Gerät hat geantwortet. Bringen Sie sie näher und stellen Sie lauter, oder wählen Sie „QR-Code“.",
-    "drop.noMic": "Das Mikrofon ist nicht verfügbar. Erlauben Sie es für diese Seite in Ihrem Browser, oder wählen Sie „QR-Code“."
+    "drop.noMic": "Das Mikrofon ist nicht verfügbar. Erlauben Sie es für diese Seite in Ihrem Browser, oder wählen Sie „QR-Code“.",
+    "bg.sample": "Mit diesem Foto testen",
+    "bg.sampleAlt": "Eine Tasse Kaffee auf einem Holztisch",
+    "bg.beforeAfter": "Vorher und nachher: zum Vergleichen schieben",
+    "bg.remove": "Hintergrund entfernen"
   },
   "home": {
     "title": "Fizzdoc — Kostenlose PDF-Tools, Fotoeditor & Hintergrund entfernen",

@@ -42,8 +42,8 @@
     "search.count": "{n} pasujących narzędzi",
     "search.none": "Brak pasującego narzędzia. Spróbuj „pdf”, „obraz” lub „audio”.",
     "home.chip": "Przetwarzane na tym urządzeniu",
-    "home.createTitle": "Edytuj i twórz",
-    "home.createLede": "Popraw zdjęcie, zrób kolaż, usuń tło albo zrób z niego naklejkę, wszystko na twoim urządzeniu.",
+    "home.createTitle": "Co chcesz zrobić?",
+    "home.createLede": "Jedno zdjęcie, mnóstwo pomysłów. Wybierz narzędzie: wszystko dzieje się na twoim urządzeniu.",
     "home.toolsTitle": "Każde narzędzie domyślnie prywatne",
     "home.toolsLede": "Wybierz narzędzie. Twój plik jest przetwarzany na tym urządzeniu i nigdy nie trafia na serwer.",
     "home.whatTitle": "Czym jest {name}?",
@@ -914,7 +914,11 @@
     "drop.soundPlaying": "Odtwarzam kod tego urządzenia. Zwiększ głośność i trzymaj urządzenia blisko siebie.",
     "drop.soundHearing": "Szukam drugiego urządzenia: nasłuchuję…",
     "drop.soundNone": "Żadne urządzenie nie odpowiedziało. Przysuń je bliżej i zwiększ głośność albo wybierz „Kod QR”.",
-    "drop.noMic": "Mikrofon jest niedostępny. Zezwól na niego tej stronie w przeglądarce albo wybierz „Kod QR”."
+    "drop.noMic": "Mikrofon jest niedostępny. Zezwól na niego tej stronie w przeglądarce albo wybierz „Kod QR”.",
+    "bg.sample": "Wypróbuj na tym zdjęciu",
+    "bg.sampleAlt": "Filiżanka kawy na drewnianym stole",
+    "bg.beforeAfter": "Przed i po: przesuń, aby porównać",
+    "bg.remove": "Usuń tło"
   },
   "home": {
     "title": "Fizzdoc — Darmowe narzędzia PDF, edytor zdjęć i usuwanie tła",

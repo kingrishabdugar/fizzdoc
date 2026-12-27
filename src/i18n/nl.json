@@ -42,8 +42,8 @@
     "search.count": "{n} passende tools",
     "search.none": "Geen tool komt overeen. Probeer “pdf”, “afbeelding” of “audio”.",
     "home.chip": "Verwerkt op dit apparaat",
-    "home.createTitle": "Bewerken en maken",
-    "home.createLede": "Verbeter een foto, maak een collage, haal de achtergrond weg of maak er een sticker van, alles op je eigen apparaat.",
+    "home.createTitle": "Wat wil je doen?",
+    "home.createLede": "Eén foto, veel ideeën. Kies een tool: alles gebeurt op je eigen apparaat.",
     "home.toolsTitle": "Elke tool, standaard privé",
     "home.toolsLede": "Kies een tool. Je bestand wordt op dit apparaat verwerkt en komt nooit bij een server terecht.",
     "home.whatTitle": "Wat is {name}?",
@@ -914,7 +914,11 @@
     "drop.soundPlaying": "De code van dit apparaat wordt afgespeeld. Zet het volume hoger en houd de apparaten dicht bij elkaar.",
     "drop.soundHearing": "Zoeken naar het andere apparaat: luisteren…",
     "drop.soundNone": "Geen apparaat antwoordde. Leg ze dichter bij elkaar en zet het volume hoger, of kies “QR-code”.",
-    "drop.noMic": "De microfoon is niet beschikbaar. Geef deze pagina toestemming in je browser, of kies “QR-code”."
+    "drop.noMic": "De microfoon is niet beschikbaar. Geef deze pagina toestemming in je browser, of kies “QR-code”.",
+    "bg.sample": "Probeer het met deze foto",
+    "bg.sampleAlt": "Een kop koffie op een houten tafel",
+    "bg.beforeAfter": "Voor en na: schuif om te vergelijken",
+    "bg.remove": "Achtergrond verwijderen"
   },
   "home": {
     "title": "Fizzdoc — Gratis PDF-tools, foto-editor en achtergrond verwijderen",

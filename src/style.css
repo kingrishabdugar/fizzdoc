@@ -782,11 +782,7 @@ main {
     gap: 16px;
   }
   .hero-art {
-    height: 300px;
-    max-width: 440px;
-    width: 100%;
-    margin-inline: auto;
-    scale: 0.85;
+    display: none; /* the showcase comes right after, with real pictures */
   }
 }
 
@@ -2170,222 +2166,240 @@ dialog p {
   border-top: 0;
 }
 
-/* Home: "Edit and create", four big photo-tool cards, each with its own colour and a small drawing in plain CSS.
-   Laptops: four tall cards. Phones: compact rows with the drawing at the end. */
-.create-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
+/* Home showcase: seven panels, one photo. On laptops the open panel grows and the others stay as slices; on phones they
+   are cards to swipe. Only the open panel moves, three rounds, then it rests in its finished state. */
+.show {
+  --tone: #6b3df0;
+  display: flex;
+  gap: 10px;
+  height: 440px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.create-card {
-  --tone: #a15c00;
-  --tint: light-dark(#fff4e2, #2b1d0a);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  height: 100%;
-  padding: 14px;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  background: var(--surface);
-  color: var(--text);
-  text-decoration: none;
-  box-shadow: var(--shadow-sm);
-  transition: border-color 0.2s, box-shadow 0.2s, translate 0.2s;
+.show > li {
+  flex: 1 1 0;
+  min-width: 0;
+  transition: flex-grow 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.create-card:hover,
-.create-card:focus-visible {
-  border-color: var(--tone);
-  box-shadow: var(--shadow-md);
-  translate: 0 -2px;
-}
-.create-card strong {
-  margin-top: 8px;
-  font-size: 1.05rem;
-}
-.create-card > span:last-child {
-  color: var(--muted);
-  font-size: 0.9rem;
-  line-height: 1.45;
-}
-.create-collage-maker {
-  --tone: #0f766e;
-  --tint: light-dark(#e6f6f4, #0b2422);
-}
-.create-remove-background {
-  --tone: #8b5cf6;
-  --tint: light-dark(#f1ecff, #1d1530);
-}
-.create-whatsapp-sticker-maker {
-  --tone: #008069;
-  --tint: light-dark(#efeae2, #0b141a);
-}
-.create-art {
+.show > .on { flex-grow: 6.4; }
+.show a {
   position: relative;
   display: block;
-  height: 132px;
+  height: 100%;
   overflow: hidden;
-  border-radius: 14px;
-  background: var(--tint);
-}
-.create-art i {
-  position: absolute;
-}
-/* Photo Editor: a photo with crop marks and a slider under it. */
-.create-photo-editor .create-art i:nth-child(1) {
-  inset: 18px 22% 34px;
-  border-radius: 6px;
-  background: linear-gradient(#8ecae6 0 60%, #52b788 60%);
-}
-.create-photo-editor .create-art i:nth-child(2),
-.create-photo-editor .create-art i:nth-child(3) {
-  width: 16px;
-  height: 16px;
-  border: 3px solid var(--tone);
-}
-.create-photo-editor .create-art i:nth-child(2) {
-  top: 12px;
-  left: calc(22% - 6px);
-  border-right: 0;
-  border-bottom: 0;
-}
-.create-photo-editor .create-art i:nth-child(3) {
-  right: calc(22% - 6px);
-  bottom: 28px;
-  border-left: 0;
-  border-top: 0;
-}
-.create-photo-editor .create-art i:nth-child(4) {
-  right: 22%;
-  bottom: 14px;
-  left: 22%;
-  height: 4px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, var(--tone) 0 62%, var(--line-strong) 62%);
-}
-/* Collage Maker: one big photo and three small ones. */
-.create-collage-maker .create-art i {
-  border-radius: 6px;
-}
-.create-collage-maker .create-art i:nth-child(1) {
-  top: 14px;
-  bottom: 14px;
-  left: 14px;
-  width: calc(50% - 18px);
-  background: linear-gradient(160deg, #ffb703, #fb8500);
-}
-.create-collage-maker .create-art i:nth-child(2) {
-  top: 14px;
-  right: 14px;
-  width: calc(50% - 18px);
-  height: calc(50% - 18px);
-  background: linear-gradient(160deg, #8ecae6, #219ebc);
-}
-.create-collage-maker .create-art i:nth-child(3),
-.create-collage-maker .create-art i:nth-child(4) {
-  bottom: 14px;
-  width: calc(25% - 13px);
-  height: calc(50% - 18px);
-}
-.create-collage-maker .create-art i:nth-child(3) {
-  right: calc(25% + 1px);
-  background: linear-gradient(160deg, #95d5b2, #2d6a4f);
-}
-.create-collage-maker .create-art i:nth-child(4) {
-  right: 14px;
-  background: linear-gradient(160deg, #cdb4db, #7b2cbf);
-}
-/* Remove Background: the photo on one side, see-through on the other. */
-.create-remove-background .create-art i:nth-child(1) {
-  inset: 0 50% 0 0;
-  background: linear-gradient(#bde0fe, #a2d2ff);
-}
-.create-remove-background .create-art i:nth-child(2) {
-  inset: 0 0 0 50%;
-  background: repeating-conic-gradient(light-dark(#e4e4e7, #27272a) 0% 25%, light-dark(#fafafa, #18181b) 0% 50%) 50% / 14px 14px;
-}
-.create-remove-background .create-art i:nth-child(3) {
-  bottom: 0;
-  left: 50%;
-  width: 72px;
-  height: 92px;
-  border-radius: 36px 36px 10px 10px;
-  translate: -50% 0;
+  border-radius: 28px;
   background: var(--tone);
+  color: var(--on-tone, #fff);
+  text-decoration: none;
+  outline-offset: -9px; /* the focus ring goes inside: the swiping row would cut off one around it */
 }
-.create-remove-background .create-art i:nth-child(4) {
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 2px;
-  background: #fff;
-  transition: left 0.3s;
-}
-/* WhatsApp Sticker Maker: a chat with a sticker and a sent bubble. */
-.create-whatsapp-sticker-maker .create-art {
-  background: radial-gradient(circle, light-dark(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0.05)) 1.5px, transparent 2px) 0 0 / 18px 18px, var(--tint);
-}
-.create-whatsapp-sticker-maker .create-art i:nth-child(1)::before {
-  content: '😂' / '';
+.show a:focus-visible { outline: 3px solid var(--on-tone, #fff); }
+.show-remove-background { --tone: #6533e6; }
+.show-drop { --tone: #17100c; }
+.show-photo-editor { --tone: #ffb627; --on-tone: #231602; }
+.show-video-editor { --tone: #0b5d57; }
+.show-edit-pdf { --tone: #c2241f; }
+.show-whatsapp-sticker-maker { --tone: #efe7da; --on-tone: #14211c; }
+.show-collage-maker { --tone: #1f55d6; }
+
+/* The words: across the foot when open, up the side when it is a slice. */
+.show-text {
   position: absolute;
-  top: 14px;
-  left: 18%;
-  font-size: 3rem;
-  line-height: 1;
-  rotate: -10deg;
-  filter: drop-shadow(2px 0 #fff) drop-shadow(-2px 0 #fff) drop-shadow(0 2px #fff) drop-shadow(0 -2px #fff);
+  inset: auto 0 0;
+  display: grid;
+  gap: 4px;
+  width: 520px;
+  max-width: 100%;
+  padding: 0 28px 26px;
 }
-.create-whatsapp-sticker-maker .create-art i:nth-child(2) {
-  right: 14px;
-  bottom: 18px;
-  width: 46%;
-  height: 34px;
-  border-radius: 10px 0 10px 10px;
-  background: light-dark(#d9fdd3, #005c4b);
+.show-text strong { font-size: 1.7rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
+.show-text span { max-width: 42ch; font-size: 0.98rem; line-height: 1.45; }
+.show-side {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 0 26px;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .create-whatsapp-sticker-maker:hover .create-art i:nth-child(1)::before {
-    rotate: 6deg;
-  }
-  .create-remove-background:hover .create-art i:nth-child(4) {
-    left: 70%;
-  }
+.show-side .icon { width: 30px; height: 30px; }
+.show-side b { font-size: 1.02rem; font-weight: 650; white-space: nowrap; writing-mode: vertical-rl; text-orientation: sideways; rotate: 180deg; }
+.scene, .show-text, .show-side { transition: opacity 0.35s; }
+.show li:not(.on) :is(.scene, .show-text), .show .on .show-side { opacity: 0; }
+.show .on :is(.scene, .show-text) { transition-delay: 0.2s; }
+
+/* Scenes. The width stays the same while a panel grows, so nothing inside shifts. */
+.scene {
+  position: absolute;
+  inset: 0 auto 116px 50%;
+  display: grid;
+  place-items: center;
+  width: 470px;
+  translate: -50% 0;
 }
-@media (max-width: 900px) {
-  .create-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+.scene span, .scene i, .scene b { display: block; }
+.scene img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.frame {
+  position: relative;
+  width: 372px;
+  height: 248px;
+  border-radius: 16px;
+  box-shadow: 0 24px 50px -18px rgb(0 0 0 / 0.55);
 }
-/* Phones: compact rows, the drawing at the end. */
-@media (max-width: 560px) {
-  .create-grid {
-    grid-template-columns: 1fr;
-    gap: 10px;
+.frame > img { border-radius: inherit; }
+/* Remove Background: a line passes, and behind the cup the table gives way to one colour after another. */
+@property --cut { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
+.show-remove-background .frame { --cut: 34%; overflow: hidden; }
+.behind, .frame .cut { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--cut)); }
+.behind { background: #ffd23f; }
+.wipe { position: absolute; top: 0; bottom: 0; left: var(--cut); width: 4px; margin-left: -2px; background: #fff; box-shadow: 0 0 18px 2px rgb(255 255 255 / 0.8); }
+/* FizzDrop: the photo leaves one phone and lands on the other. */
+.show-drop .scene { grid-template-columns: 128px 1fr 128px; width: 440px; }
+.phone { width: 128px; height: 232px; padding: 7px; border: 2px solid #6b574c; border-radius: 26px; background: #2b1f19; }
+.phone img { border-radius: 18px; }
+.air { position: relative; width: 100%; height: 76px; }
+.air b { position: absolute; inset: 0; width: 76px; margin: auto; }
+.air .drop-mark { width: 100%; height: 100%; }
+.air i { position: absolute; top: 50%; left: 12%; width: 9px; height: 9px; border-radius: 50%; background: #ff9d3c; opacity: 0; }
+/* Photo Editor: crop corners, sliders, and the light changing with them. */
+.corner { position: absolute; width: 34px; height: 34px; border: 5px solid #fff; }
+.corner:nth-of-type(1) { top: -8px; left: -8px; border-width: 5px 0 0 5px; }
+.corner:nth-of-type(2) { right: -8px; bottom: -8px; border-width: 0 5px 5px 0; }
+.show-photo-editor .frame { width: 330px; height: 220px; margin-top: 22px; }
+.dials { display: grid !important; gap: 9px; width: 330px; margin-top: 12px; }
+.dials i { --at: 62%; position: relative; height: 5px; border-radius: 5px; background: linear-gradient(90deg, #231602 var(--at), rgb(35 22 2 / 0.25) var(--at)); }
+.dials i:nth-child(2) { --at: 38%; }
+.dials i:nth-child(3) { --at: 80%; }
+.dials i::after { content: ''; position: absolute; top: 50%; left: var(--at); width: 17px; height: 17px; border-radius: 50%; background: #231602; translate: -50% -50%; }
+/* Video Editor: a player over its clips, and the playhead running along them. */
+.show-video-editor .frame { width: 318px; height: 196px; margin-top: 26px; }
+.play { position: absolute; inset: 0; width: 62px; height: 62px; margin: auto; border-radius: 50%; background: rgb(255 255 255 / 0.94); }
+.play::after { content: ''; position: absolute; inset: 0; background: #0b5d57; clip-path: polygon(39% 31%, 39% 69%, 70% 50%); }
+.track { position: relative; display: grid !important; grid-template-columns: 1.3fr 0.7fr 1fr 0.8fr; gap: 4px; width: 100%; height: 56px; }
+.track b { overflow: hidden; border-radius: 9px; }
+.track b:nth-child(2) img { object-position: 0 100%; scale: 2; }
+.track b:nth-child(3) img { object-position: 60% 60%; scale: 1.5; }
+.track i { position: absolute; top: -8px; bottom: -8px; left: 46%; width: 3px; border-radius: 3px; background: #fff; }
+.track i::before { content: ''; position: absolute; top: -4px; left: -5px; width: 13px; height: 13px; border-radius: 50%; background: #fff; }
+/* Edit PDF: the price in the document is typed over. */
+.paper { display: grid !important; gap: 16px; width: 286px; margin-top: 30px; padding: 34px 32px; border-radius: 10px; background: #fff; color: #1d1412; box-shadow: 0 24px 50px -18px rgb(0 0 0 / 0.55); rotate: -2deg; }
+.paper i { height: 9px; border-radius: 9px; background: #e8dfdc; }
+.paper i:nth-child(1) { width: 52%; height: 14px; background: #1d1412; }
+.paper i:last-child { width: 68%; }
+.paper b { position: relative; width: fit-content; min-width: 120px; padding: 6px 10px; border: 2px solid #c2241f; border-radius: 6px; font-size: 1.9rem; font-weight: 700; line-height: 1.1; }
+.paper s { position: absolute; opacity: 0; text-decoration: none; }
+.paper em { font-style: normal; }
+/* WhatsApp sticker: the cup, cut out with a white edge, in a chat. */
+.show-whatsapp-sticker-maker .scene { justify-items: start; align-content: center; gap: 12px; width: 400px; }
+.bubble { width: 190px; height: 40px; border-radius: 4px 18px 18px 18px; background: #fff; }
+.bubble.mine { justify-self: end; width: 150px; border-radius: 18px 4px 18px 18px; background: #c9f2bf; }
+.sticker { justify-self: end; width: 270px; height: 180px; filter: drop-shadow(3px 0 #fff) drop-shadow(-3px 0 #fff) drop-shadow(0 3px #fff) drop-shadow(0 -3px #fff) drop-shadow(0 8px 10px rgb(20 33 28 / 0.25)); rotate: -5deg; }
+/* Collage: four crops of the photo slide into place. */
+.grid { display: grid !important; grid-template: repeat(2, 1fr) / 1.5fr 1fr 1fr; gap: 8px; width: 360px; height: 260px; margin-top: 26px; }
+.grid b { overflow: hidden; border-radius: 14px; }
+.grid b:nth-child(1) { grid-row: span 2; }
+.grid b:nth-child(2) { grid-column: span 2; }
+.grid b:nth-child(1) img { object-position: 38% 50%; }
+.grid b:nth-child(2) img { object-position: 0 100%; scale: 1.7; }
+.grid b:nth-child(3) img { object-position: 62% 70%; scale: 1.9; filter: saturate(0); }
+.grid b:nth-child(4) img { scale: 1.25; filter: hue-rotate(185deg) saturate(0.8); }
+
+.on .wipe, .on .frame { animation: show-cut 4.4s cubic-bezier(0.65, 0, 0.35, 1) 3; }
+.on .behind { animation: show-back 4.4s steps(1) 3; }
+.on .air i { animation: show-fly 1.5s linear 9; }
+.on .air i:nth-child(2) { animation-delay: 0.5s; }
+.on .air i:nth-child(3) { animation-delay: 1s; }
+.on .phone:last-child img { animation: show-land 4.5s cubic-bezier(0.22, 1, 0.36, 1) 3; }
+.show-photo-editor.on .frame { animation: show-crop 4.4s ease-in-out 3; }
+.show-photo-editor.on .frame img { animation: show-light 4.4s ease-in-out 3; }
+.on .dials i { animation: show-dial 4.4s ease-in-out 3; }
+.show-video-editor.on .frame { animation: none; }
+.show-video-editor.on .frame img { animation: show-pan 4.4s linear 3; }
+.on .track i { animation: show-run 4.4s linear 3; }
+.on .paper s { animation: show-old 4.4s steps(1) 3; }
+.on .paper em { animation: show-new 4.4s steps(4) 3; }
+.on .sticker { animation: show-stick 4.4s cubic-bezier(0.34, 1.56, 0.64, 1) 3; }
+.on .grid b { animation: show-tile 4.4s cubic-bezier(0.22, 1, 0.36, 1) 3; }
+.on .grid b:nth-child(1) { --from: -60px 0; }
+.on .grid b:nth-child(2) { --from: 0 -60px; animation-delay: 0.1s; }
+.on .grid b:nth-child(3) { --from: 0 60px; animation-delay: 0.2s; }
+.on .grid b:nth-child(4) { --from: 60px 0; animation-delay: 0.3s; }
+@property --at { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
+@keyframes show-cut { 0% { --cut: 100%; } 55%, 85% { --cut: 0%; } }
+@keyframes show-back { 0% { background: #ffd23f; } 58% { background: #2ec4b6; } 72% { background: #ff6b6b; } 86% { background: #ffd23f; } }
+@keyframes show-fly { 0% { left: 0; opacity: 0; } 15%, 85% { opacity: 1; } 100% { left: calc(100% - 9px); opacity: 0; } }
+@keyframes show-land { 0%, 30% { translate: -40px 0; opacity: 0; } 50% { translate: none; opacity: 1; } }
+@keyframes show-crop { 0% { clip-path: inset(-10px); } 40%, 80% { clip-path: inset(-10px); scale: 0.94; } }
+@keyframes show-light { 0% { filter: none; } 30% { filter: brightness(1.25) saturate(1.3); } 60% { filter: grayscale(1) contrast(1.2); } 85% { filter: sepia(0.5) saturate(1.4); } }
+@keyframes show-dial { 30% { --at: 84%; } 60% { --at: 22%; } 85% { --at: 55%; } }
+@keyframes show-pan { from { object-position: 0 100%; } to { object-position: 100% 0; } }
+@keyframes show-run { from { left: 0; } to { left: calc(100% - 3px); } }
+@keyframes show-old { 0% { opacity: 1; } 30% { opacity: 0; } }
+@keyframes show-new { 0%, 30% { clip-path: inset(0 100% 0 0); } 55% { clip-path: inset(0); } }
+@keyframes show-stick { 0% { scale: 0; } 18%, 100% { scale: 1; } }
+@keyframes show-tile { 0% { translate: var(--from); opacity: 0; } 22%, 100% { translate: none; opacity: 1; } }
+
+@media (max-width: 960px), (hover: none) {
+  .show {
+    gap: 12px;
+    height: 420px;
+    margin-inline: calc(50% - 50vw);
+    padding-inline: max(20px, calc(50vw - 50%));
+    scroll-padding-inline: max(20px, calc(50vw - 50%));
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
   }
-  .create-card {
+  .show > li, .show > .on { flex: 0 0 min(82%, 380px); scroll-snap-align: center; }
+  .show li:not(.on) :is(.scene, .show-text) { opacity: 1; }
+  .show-side { display: none; }
+  .show-text { padding: 0 22px 22px; }
+  .show-text strong { font-size: 1.45rem; }
+  .show-text span { font-size: 0.93rem; }
+  .scene { scale: 0.72; }
+}
+
+/* Remove Background: the words and the start button beside a real result to play with. */
+.hero-cut .cut-demo { width: 100%; max-width: 480px; margin: 32px auto 0; }
+.cut-demo { --cut: 38%; animation: show-cut 2.6s cubic-bezier(0.65, 0, 0.35, 1) 0.4s 1 backwards; }
+.cut-demo.held { animation: none; }
+.cut-stage { position: relative; overflow: hidden; border-radius: 24px; box-shadow: var(--shadow-lg); }
+.cut-stage img { display: block; width: 100%; height: auto; }
+.cut-back, .cut-stage .cut { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--cut)); }
+.cut-back { --back: repeating-conic-gradient(#dcdce2 0% 25%, #fff 0% 50%) 50% / 24px 24px; background: var(--back); }
+.cut-stage > i { position: absolute; top: 0; bottom: 0; left: var(--cut); width: 4px; margin-left: -2px; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.12); }
+.cut-stage > i::after { content: '⟷' / ''; position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: #fff; color: #18181b; box-shadow: 0 4px 14px rgb(0 0 0 / 0.3); translate: -50% -50%; }
+.cut-stage input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; outline-offset: -3px; cursor: ew-resize; touch-action: pan-y; }
+.cut-stage:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
+.cut-colors { display: flex; justify-content: center; gap: 12px; margin: 16px 0 0; padding: 0; border: 0; }
+.cut-colors label { position: relative; display: block; width: 44px; height: 44px; border: 3px solid var(--surface); border-radius: 50%; background: var(--back); box-shadow: 0 0 0 1px var(--line-strong); cursor: pointer; }
+.cut-colors label:has(:checked) { box-shadow: 0 0 0 3px var(--accent); }
+.cut-colors label:has(:focus-visible) { outline: 3px solid var(--text); outline-offset: 5px; }
+.cut-colors input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.cut-colors label:has([value='none']) { --back: repeating-conic-gradient(#dcdce2 0% 25%, #fff 0% 50%) 50% / 14px 14px; }
+.cut-colors label:has([value='white']), .cut-demo:has([value='white']:checked) .cut-back { --back: #fff; }
+.cut-colors label:has([value='blue']), .cut-demo:has([value='blue']:checked) .cut-back { --back: #1e6fd9; }
+.cut-colors label:has([value='green']), .cut-demo:has([value='green']:checked) .cut-back { --back: #1d9a5b; }
+.cut-colors label:has([value='black']), .cut-demo:has([value='black']:checked) .cut-back { --back: #000; }
+@media (min-width: 961px) {
+  .hero-cut {
     display: grid;
-    grid-template-columns: 1fr 84px;
-    grid-template-rows: auto 1fr;
-    column-gap: 12px;
-    padding: 12px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
+    grid-template-rows: 1fr repeat(3, auto) 1fr;
+    column-gap: 64px;
+    justify-items: start;
+    text-align: start;
   }
-  .create-art {
-    grid-row: 1 / 3;
-    grid-column: 2;
-    height: 72px;
-    border-radius: 12px;
-  }
-  .create-card strong {
-    margin-top: 0;
-  }
-  .create-whatsapp-sticker-maker .create-art i:nth-child(1)::before {
-    top: 10px;
-    left: 8px;
-    font-size: 2rem;
-  }
+  .hero-cut > :not(.cut-demo) { grid-column: 1; }
+  .hero-cut > h1 { grid-row: 2; font-size: clamp(2.4rem, 4vw, 3.3rem); text-wrap: balance; }
+  .hero-cut > .lede { grid-row: 3; margin-inline: 0; }
+  .hero-cut > .actions { grid-row: 4; justify-content: start; }
+  .hero-cut > .eyebrow { grid-row: 5; align-self: start; }
+  .hero-cut > .tool-mark { display: none; }
+  .hero-cut > .pin-page { grid-row: 1; align-self: end; margin: 0 0 16px; }
+  .hero-cut .cut-demo { grid-area: 1 / 2 / -1 / 3; margin: 0; }
 }
 
 /* Home page, phones: a Scan button at the bottom centre, within thumb reach, as in UPI and scanner apps. */

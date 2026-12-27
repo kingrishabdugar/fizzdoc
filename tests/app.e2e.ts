@@ -1438,14 +1438,70 @@ test('photo tools link to each other first, and tell search engines they are pho
   expect(await (await request.get('/llms.txt')).text()).toContain('How do I remove the background from a photo without uploading it?');
 });
 
-test('the home page leads with the photo tools: editor, collage, background and sticker', async ({ page }) => {
-  await page.goto('/');
-  const cards = page.locator('.create-grid a');
-  await expect(cards).toHaveCount(4);
-  await expect(cards.first()).toHaveAttribute('href', '/photo-editor/');
-  await expect(page.locator('#create-title')).toHaveText('Edit and create');
+test('the home showcase opens the panel pointed at or focused, and links to the page in the same language', async ({ page }) => {
+  const seen = watch(page);
   await page.goto('/hi/');
-  await expect(page.locator('.create-grid a').nth(2)).toHaveAttribute('href', '/hi/remove-background/');
+  const panels = page.locator('.show > li');
+  await expect(panels).toHaveCount(7);
+  await expect(panels.first().getByRole('link')).toHaveAttribute('href', '/hi/remove-background/');
+  await expect(panels.nth(1).getByRole('link')).toHaveAttribute('href', '/hi/drop/');
+  await expect(panels.first()).toHaveClass(/\bon\b/);
+  await panels.nth(4).hover();
+  await expect(panels.nth(4)).toHaveClass(/\bon\b/);
+  await expect(page.locator('.show > .on')).toHaveCount(1);
+  await panels.nth(2).getByRole('link').focus();
+  await expect(panels.nth(2)).toHaveClass(/\bon\b/);
+  await expect(panels.nth(2).locator('.show-text')).toHaveCSS('opacity', '1');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  expect(seen.violations).toEqual([]);
+});
+
+test('Remove Background starts with a result to play with and opens that photo in the tool', async ({ browser, baseURL }) => {
+  test.setTimeout(300_000);
+  const context = await browser.newContext({ ...devices['Pixel 7'], baseURL });
+  const page = await context.newPage();
+  await page.goto('/remove-background/');
+  await page.getByRole('slider', { name: 'Before and after' }).fill('80');
+  await expect(page.locator('.cut-stage .cut')).toHaveCSS('clip-path', 'inset(0px 0px 0px 80%)');
+  await page.locator('.cut-colors').getByRole('radio', { name: 'Blue' }).check();
+  await expect(page.locator('.cut-back')).toHaveCSS('background-color', 'rgb(30, 111, 217)');
+  await page.getByRole('button', { name: 'Try it with this photo' }).click();
+  await expect(page.locator('.bg-note')).toContainText('lighter model', { timeout: 200_000 });
+  await expect(page.getByRole('button', { name: 'Download image' })).toBeEnabled();
+  await context.close();
+});
+
+test('photo editor: removes the background, then saves it clear or on a colour', async ({ browser, baseURL }) => {
+  test.setTimeout(300_000);
+  const context = await browser.newContext({ ...devices['Pixel 7'], baseURL });
+  const page = await context.newPage();
+  await page.goto('/photo-editor/');
+  await page.locator('#file-input').setInputFiles(await ballPhoto(page));
+  await page.getByRole('tab', { name: 'Background' }).click();
+  const remove = page.getByRole('button', { name: 'Remove background' });
+  await remove.click();
+  await expect(remove).toHaveAttribute('aria-pressed', 'true', { timeout: 200_000 });
+  await expect(page.locator('select[name=format]')).toHaveValue('png');
+  /** The colour of the corner and the middle of the saved picture. */
+  const saved = async () => {
+    await page.getByRole('button', { name: 'Download photo' }).click();
+    await expect(page.locator('#status')).toContainText('600 × 400 px');
+    const { bytes } = await downloadBytes(page);
+    return page.evaluate(async (data) => {
+      const bitmap = await createImageBitmap(new Blob([new Uint8Array(data)]));
+      const c = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d')!;
+      c.drawImage(bitmap, 0, 0);
+      return { corner: [...c.getImageData(3, 3, 1, 1).data], middle: [...c.getImageData(bitmap.width / 2, bitmap.height / 2, 1, 1).data] };
+    }, [...bytes]);
+  };
+  const clear = await saved();
+  expect(clear.corner[3]).toBeLessThan(10);
+  expect(clear.middle[3]).toBeGreaterThan(245);
+  await page.locator('.pe-backs').getByRole('button', { name: 'White' }).click();
+  const white = await saved();
+  expect(white.corner).toEqual([255, 255, 255, 255]);
+  expect(white.middle[3]).toBe(255);
+  await context.close();
 });
 
 test('English “How to” headings read as sentences', async ({ request }) => {

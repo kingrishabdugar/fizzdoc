@@ -2,7 +2,7 @@
 // what goes behind (nothing, a colour, their own photo, or a blur), the size, and touches up any
 // spot the model missed. Built for big buttons and few decisions; everything stays on the device.
 import './remove-bg.css';
-import { compose, frameFor, removeBackground, render, subjectBox, type Backdrop, type Layout, type Look, type SaveFormat } from '../engine/background';
+import { compose, frameFor, removeBackground, render, subjectBox, SWATCHES, type Backdrop, type Layout, type Look, type SaveFormat } from '../engine/background';
 import { decodeGif, encodeGif, type GifFrame } from '../engine/gif';
 import { areaBox, regionAt } from '../engine/magic';
 import type { Output } from '../engine/local';
@@ -14,14 +14,6 @@ export interface BackgroundEditor {
   destroy(): void;
 }
 
-const SWATCHES: [key: 'white' | 'black' | 'blue' | 'red' | 'green' | 'gray', color: string][] = [
-  ['white', '#ffffff'],
-  ['black', '#000000'],
-  ['blue', '#1e6fd9'],
-  ['red', '#d7262e'],
-  ['green', '#1d9a5b'],
-  ['gray', '#9ca3af'],
-];
 /** Longest side of the on-screen preview; saving always works from the full-size cut-out. */
 const PREVIEW = 1600;
 const TILE = 64;
