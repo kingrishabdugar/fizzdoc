@@ -8,8 +8,9 @@
 // peer sends is shown as text and saved as a plain download, never opened or rendered.
 import { encode } from 'uqr';
 import { inputBudget } from '../budget';
-import { acceptAnswer, answerOffer, codeFrom, decodeTicket, safetyCode, startOffer, type Ticket } from '../engine/p2p';
+import { acceptAnswer, answerOffer, codeFrom, decodeTicket, encodeTicket, safetyCode, startOffer, type Ticket } from '../engine/p2p';
 import { t } from '../i18n';
+import { listen, packTicket, play, unpackTicket } from '../engine/sound';
 import { DROP_MARK } from './drop-mark';
 import { cameraFor, flash, liveScan } from './live-scan';
 import './drop.css';
@@ -33,6 +34,20 @@ const steps = (done: number) => {
   for (let i = 1; i <= 3; i++) bar.append(element('i', i <= done ? 'on' : ''));
   return bar;
 };
+const radar = () => {
+  const node = element('div', 'drop-radar');
+  node.setAttribute('aria-hidden', 'true');
+  node.append(element('span', 'drop-ring'), element('span', 'drop-ring'), element('span', 'drop-ring'), html('drop-core', DROP_MARK));
+  return node;
+};
+/** Little moving bars, shown while a sound is played or listened for. */
+const wave = () => {
+  const node = element('span', 'drop-wave');
+  node.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < 5; i++) node.append(element('i'));
+  return node;
+};
+const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 /** A coloured badge with the file's extension, in Fizzdoc's format colours. */
 const KINDS: [RegExp, string][] = [
   [/^pdf$/, 'pdf'],
@@ -225,7 +240,21 @@ export function openDrop(root: HTMLElement) {
     }
   };
   const clearHash = () => location.hash && history.replaceState(null, '', location.pathname + location.search);
+  // Sound may only start from a tap, so it is woken by the button that starts or joins.
+  let audio: AudioContext | undefined;
+  let stopSound = () => {};
+  function wakeSound() {
+    try {
+      audio ??= new AudioContext();
+      void audio.resume();
+    } catch {
+      audio = undefined;
+    }
+  }
+
   function reset() {
+    stopSound();
+    stopSound = () => {};
     session++;
     clearTimeout(timer);
     stopCamera();
@@ -241,11 +270,11 @@ export function openDrop(root: HTMLElement) {
   }
   addEventListener('pagehide', () => stopCamera());
 
-  /** Shows the "can't reach each other" help if the devices haven't connected in 15 seconds. */
-  const watch = (connection: RTCPeerConnection, mine: number) => {
+  /** Shows the "can't reach each other" help if the devices haven't connected in 15 seconds (`ms`). */
+  const watch = (connection: RTCPeerConnection, mine: number, ms = 15_000) => {
     clearTimeout(timer);
     const fail = () => mine === session && say(t('drop.noLink'));
-    timer = setTimeout(fail, 15_000);
+    timer = setTimeout(fail, ms);
     connection.addEventListener('connectionstatechange', () => connection.connectionState === 'failed' && fail());
   };
 
@@ -286,16 +315,72 @@ export function openDrop(root: HTMLElement) {
     };
     const start = big(t('drop.start'), ARROW_UP, 'send');
     const join = big(t('drop.join'), ARROW_DOWN, 'receive');
-    const radar = element('div', 'drop-radar');
-    radar.setAttribute('aria-hidden', 'true');
-    radar.append(element('span', 'drop-ring'), element('span', 'drop-ring'), element('span', 'drop-ring'), html('drop-core', DROP_MARK));
     const choices = element('div', 'drop-choices');
     choices.append(start, join);
-    show(radar, choices, element('p', 'note', t('drop.sameWifi')), element('p', 'drop-beta', t('drop.beta')));
+    show(radar(), choices, element('p', 'note', t('drop.sameWifi')), element('p', 'drop-beta', t('drop.beta')));
     say('');
-    start.onclick = () => void host();
-    join.onclick = joinByCamera;
+    start.onclick = () => {
+      wakeSound();
+      void host();
+    };
+    join.onclick = () => {
+      wakeSound();
+      joinByCamera();
+    };
   }
+
+  /** The progress bars, and the choice between a QR code and sound. */
+  const top = (sound: boolean, pick: (sound: boolean) => void) => {
+    const line = element('div', 'drop-top');
+    line.append(steps(1));
+    if (!audio) return line;
+    const choice = element('div', 'drop-by');
+    choice.setAttribute('role', 'group');
+    choice.setAttribute('aria-label', t('drop.by'));
+    for (const by of [false, true]) {
+      const node = button(t(by ? 'drop.bySound' : 'drop.byCode'), 'drop-by-one');
+      node.setAttribute('aria-pressed', String(by === sound));
+      node.onclick = () => {
+        if (by === sound) return;
+        stopCamera();
+        stopSound();
+        pick(by);
+      };
+      choice.append(node);
+    }
+    line.append(choice);
+    return line;
+  };
+
+  /** Runs `turn` again and again until stopped; each turn gives back how to end it early and when it is over. */
+  const repeat = async (times: number, turn: (i: number) => Promise<{ stop(): void; ended: Promise<unknown> }>) => {
+    let on = true;
+    let stop = () => {};
+    stopSound = () => {
+      on = false;
+      stop();
+    };
+    for (let i = 0; on && i < times; i++) {
+      const now = await turn(i);
+      stop = now.stop;
+      if (!on) stop();
+      else await now.ended;
+    }
+    return on; // true: ran out without being stopped
+  };
+  /** Hears codes for up to `ms`. */
+  const hearFor = async (heard: (data: Uint8Array) => void, ms: number) => {
+    const off = await listen(audio!, heard);
+    let done = () => {};
+    const ended = new Promise<void>((resolve) => (done = resolve));
+    const clock = setTimeout(() => stop(), ms);
+    const stop = () => {
+      clearTimeout(clock);
+      off();
+      done();
+    };
+    return { stop, ended };
+  };
 
   /** Device 1: shows its code, then scans (or is given) the other device's answer. */
   async function host() {
@@ -311,35 +396,74 @@ export function openDrop(root: HTMLElement) {
     pc = started.pc;
     if (!started.ticket.candidates.length) return say(t('drop.noNetwork'));
     const link = `${location.origin}${location.pathname}#j=${started.code}`;
-    const cam = camera('a', (code) => void finish(code));
-    stopCamera = cam.stop;
-    const scan = button(t('drop.scanBack'), 'button primary');
-    const look = async () => {
-      scan.hidden = true;
-      scan.hidden = await cam.start();
-      return scan.hidden;
+    const heard = (data: Uint8Array) => {
+      const answer = unpackTicket(data, started.ticket);
+      if (answer) void finish(encodeTicket(answer));
     };
-    scan.onclick = async () => {
-      if (!(await look())) say(t('scan.noCamera'));
+    const byCode = () => {
+      const cam = camera('a', (code) => void finish(code));
+      stopCamera = cam.stop;
+      const scan = button(t('drop.scanBack'), 'button primary');
+      const look = async () => {
+        scan.hidden = true;
+        scan.hidden = await cam.start();
+        return scan.hidden;
+      };
+      scan.onclick = async () => {
+        if (!(await look())) say(t('scan.noCamera'));
+      };
+      const actions = element('div', 'actions');
+      actions.append(scan, cancelButton());
+      const hint = element('p', 'note');
+      // Code and camera together on one phone screen; typing a code is the fallback, so it goes last.
+      cam.box.classList.add('beside-code');
+      show(
+        top(false, bySound),
+        element('p', 'drop-step', t('drop.step1')),
+        qrCanvas(link),
+        element('p', 'drop-step', t('drop.step2')),
+        cam.box,
+        hint,
+        actions,
+        codeBox(started.code),
+        pasteBox((code) => void finish(code)),
+      );
+      say('');
+      let here = true;
+      stopSound = () => (here = false);
+      // The camera asks first, then the microphone. Without either the button stays, and so does pasting.
+      void look().then(async () => {
+        if (!here || !audio) return;
+        const stop = await listen(audio, heard).catch(() => undefined);
+        if (!stop) return;
+        if (!here) return stop();
+        stopSound = stop;
+        hint.append(wave(), t('drop.listening'));
+      });
     };
-    const actions = element('div', 'actions');
-    actions.append(scan, cancelButton());
-    // Code and camera together on one phone screen; typing a code is the fallback, so it goes last.
-    cam.box.classList.add('beside-code');
-    show(
-      steps(1),
-      element('p', 'drop-step', t('drop.step1')),
-      qrCanvas(link),
-      element('p', 'drop-step', t('drop.step2')),
-      cam.box,
-      actions,
-      codeBox(started.code),
-      pasteBox((code) => void finish(code)),
-    );
-    say('');
-    void look(); // no camera or not allowed: the button stays, and so does pasting
+    /** No codes to scan: this device plays its code, then goes quiet to hear the answer, in turns. */
+    const bySound = () => {
+      const finding = radar();
+      const now = element('p', 'note');
+      show(top(true, byCode), finding, element('p', 'drop-step', t('drop.soundSend')), now, cancelButton());
+      say('');
+      void (async () => {
+        const turn = async (i: number) => {
+          const playing = i % 2 === 1; // it listens first, so the microphone question comes before any sound
+          finding.classList.toggle('hearing', !playing);
+          now.replaceChildren(wave(), t(playing ? 'drop.soundPlaying' : 'drop.soundHearing'));
+          // Every third code is the slow one. The wait varies, so two devices don't keep talking over each other.
+          return playing ? play(audio!, packTicket(started.ticket), i % 6 === 5) : hearFor(heard, i ? 8000 + Math.random() * 3000 : 300);
+        };
+        if (!(await repeat(20, turn))) return;
+        now.remove();
+        say(t('drop.soundNone'));
+        finding.classList.add('still');
+      })().catch(() => mine === session && say(t('drop.noMic')));
+    };
     const finish = async (code: string) => {
-      cam.stop();
+      stopCamera();
+      stopSound();
       let answer: Ticket;
       try {
         answer = await acceptAnswer(started.pc, code);
@@ -350,26 +474,57 @@ export function openDrop(root: HTMLElement) {
       watch(started.pc, mine);
       await connected(started.channel, started.ticket, answer, mine);
     };
+    byCode();
   }
 
   /** Device 2: scans the first device's QR code with the in-page camera, or takes a pasted code. */
   function joinByCamera() {
     const cam = camera('o', (code) => void join(code));
     stopCamera = cam.stop;
-    show(steps(1), element('p', 'drop-step', t('drop.scanFirst')), cam.box, pasteBox((code) => void join(code)), cancelButton());
+    show(top(false, joinBySound), element('p', 'drop-step', t('drop.scanFirst')), cam.box, pasteBox((code) => void join(code)), cancelButton());
     void cam.start().then((ok) => ok || say(t('scan.noCamera')));
+  }
+
+  /** Device 2 without a camera: hears the first device's code, then answers the same way. */
+  function joinBySound() {
+    const finding = radar();
+    finding.classList.add('hearing');
+    const now = element('p', 'note');
+    now.append(wave(), t('drop.soundHearing'));
+    show(top(true, joinByCamera), finding, element('p', 'drop-step', t('drop.soundJoin')), now, cancelButton());
+    say('');
+    const mine = session;
+    const heard = (data: Uint8Array) => {
+      const offer = unpackTicket(data);
+      if (!offer) return;
+      stopSound();
+      void join(encodeTicket(offer), true);
+    };
+    repeat(1, () => hearFor(heard, 120_000)).then(
+      (alone) => {
+        if (!alone) return;
+        now.remove();
+        say(t('drop.soundNone'));
+        finding.classList.add('still');
+      },
+      () => mine === session && say(t('drop.noMic')),
+    );
   }
 
   /** A FizzDrop link (opened from a phone's own camera app) never connects until the person agrees. */
   function confirmLink(code: string) {
     const go = button(t('drop.accept'), 'button primary');
-    go.onclick = () => void join(code);
+    go.onclick = () => {
+      wakeSound();
+      void join(code);
+    };
     const actions = element('div', 'actions');
     actions.append(go, cancelButton());
     show(steps(1), element('p', 'drop-step', t('drop.linkAsk')), element('p', 'note', t('drop.linkWarn')), actions);
   }
 
-  async function join(code: string) {
+  /** `bySound`: the first device is only listening, so there is no code to show it. */
+  async function join(code: string, bySound = false) {
     stopCamera();
     const mine = session;
     say(t('drop.preparing'));
@@ -381,10 +536,22 @@ export function openDrop(root: HTMLElement) {
     }
     if (mine !== session) return joined.pc.close();
     pc = joined.pc;
-    show(steps(1), element('p', 'drop-step', t('drop.showBack')), qrCanvas(joined.code), codeBox(joined.code), cancelButton());
+    const hint = element('p', 'note');
+    if (bySound) show(steps(1), radar(), hint, cancelButton());
+    else show(steps(1), element('p', 'drop-step', t('drop.showBack')), hint, qrCanvas(joined.code), codeBox(joined.code), cancelButton());
     say('');
-    watch(joined.pc, mine);
+    watch(joined.pc, mine, audio ? 45_000 : undefined); // an answer by sound may need a few tries
+    if (audio) {
+      hint.append(wave(), t(bySound ? 'drop.soundPlaying' : 'drop.playing'));
+      const answer = packTicket(joined.ticket, joined.offer);
+      const turn = async (i: number) => {
+        const { stop, ended } = await play(audio!, answer, i % 3 === 2);
+        return { stop, ended: ended.then(() => pause(1000)) }; // a second of quiet, so the other side can tell two apart
+      };
+      repeat(8, turn).then(() => hint.remove(), () => hint.remove()); // no sound: the code on screen still works
+    }
     const open = await joined.channel;
+    stopSound();
     if (mine === session) await connected(open, joined.ticket, joined.offer, mine);
   }
 

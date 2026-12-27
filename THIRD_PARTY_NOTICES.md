@@ -35,6 +35,7 @@ The command-line program, the `fizzdoc` library and the `fizzdoc-mcp` server als
 | jSquash (@jsquash/jpeg, png, webp, resize) | Apache-2.0 | https://github.com/jamsinclair/jSquash |
 | MozJPEG (compiled into @jsquash/jpeg) | IJG, BSD-3-Clause and zlib | https://github.com/mozilla/mozjpeg |
 | libwebp (compiled into @jsquash/webp) | BSD-3-Clause | https://chromium.googlesource.com/webm/libwebp |
+| ggwave (changed to run under the site's security policy) | MIT | https://github.com/ggerganov/ggwave |
 | Squoosh PNG and resize codecs (Rust `png` and `resize` crates, compiled into @jsquash/png and @jsquash/resize) | Apache-2.0 (Squoosh); MIT or Apache-2.0 (crates) | https://github.com/GoogleChromeLabs/squoosh |
 
 The full copyright notices and license texts ship with the site at [`/third-party-licenses.txt`](public/third-party-licenses.txt).

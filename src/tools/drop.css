@@ -59,6 +59,18 @@
   from { transform: scale(0.4); opacity: 0.8; }
   to { transform: scale(1); opacity: 0; }
 }
+/* Finding by sound: rings go out while this device plays its code and come in while it listens. */
+.drop-radar.hearing .drop-ring { animation-direction: reverse; }
+.drop-radar.still .drop-ring { animation: none; }
+.drop-wave { display: inline-flex; align-items: center; gap: 3px; height: 18px; margin-inline-end: 10px; vertical-align: middle; }
+.drop-wave i { width: 3px; height: 100%; border-radius: 3px; background: var(--fire); animation: drop-hum 0.9s ease-in-out infinite; }
+.drop-wave i:nth-child(2n) { animation-delay: -0.35s; }
+.drop-wave i:nth-child(3n) { animation-delay: -0.6s; }
+@keyframes drop-hum { 0%, 100% { transform: scaleY(0.25); } 50% { transform: scaleY(1); } }
+.drop-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; }
+.drop-by { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--surface-2); }
+.drop-by-one { min-height: 36px; padding: 6px 16px; border: 0; border-radius: 999px; background: none; color: var(--muted); font: inherit; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.drop-by-one[aria-pressed='true'] { background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm); }
 .drop-choices {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -144,6 +156,7 @@
 /* Under the first device's own code: short enough that both fit on a phone screen without scrolling. */
 .drop-camera.beside-code { height: 150px; }
 .drop-stage:has(.beside-code) { gap: 10px; }
+.drop-stage:has(.beside-code) .drop-qr { width: min(230px, 60vw, 30svh); } /* short phones: code and camera still fit together */
 .drop-tip {
   margin: 0;
   padding: 12px 16px;
@@ -292,6 +305,7 @@
 .drop-message.received { justify-self: start; border-radius: 18px 18px 18px 4px; }
 @media (prefers-reduced-motion: reduce) {
   .drop-ring { animation: none; opacity: 0.3; }
+  .drop-wave i { animation: none; }
 }
 
 /* While anything moves: sparks fly between the two devices, bars stripe, finished files pop. */

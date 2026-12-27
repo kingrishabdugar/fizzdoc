@@ -850,7 +850,7 @@
     "sign.page": "Halaman {n}. Tekan Enter untuk menaruh tanda tangan di sini.",
     "error.BAD_EVERY": "Ketik jumlah halaman untuk setiap file, misalnya 10.",
     "drop.start": "Kirim dari perangkat ini",
-    "drop.join": "Pindai kode FizzDrop",
+    "drop.join": "Terima di perangkat ini",
     "drop.sameWifi": "Paling baik jika kedua perangkat di Wi-Fi yang sama, atau salah satunya di hotspot yang lain. Di jaringan lain mungkin tidak bisa terhubung, atau lambat dan memakai data seluler. Tidak perlu aplikasi atau akun.",
     "drop.preparing": "Menyiapkan…",
     "drop.noNetwork": "Perangkat ini tidak terhubung ke jaringan. Sambungkan ke Wi-Fi atau hotspot lalu coba lagi.",
@@ -904,6 +904,17 @@
     "scan.dropAnswer": "Ini kode balasan FizzDrop. Pindai dengan perangkat yang memulai FizzDrop.",
     "scan.passkey": "Ini kode login dengan kunci sandi. Lanjutkan hanya jika Anda sedang login di perangkat yang menampilkannya.",
     "scan.passkeyHelp": "Jika tidak ada yang terbuka, pindai dengan aplikasi kamera bawaan ponsel Anda. Biarkan Bluetooth aktif dan tetap dekat dengan perangkat tersebut.",
+    "drop.listening": "Juga sedang mendengarkan: dekatkan kedua perangkat, dan yang lain bisa menjawab dengan suara, bukan kodenya.",
+    "drop.playing": "Menjawab dengan suara. Keraskan volume dan dekatkan perangkat, atau pindai kode ini dengan perangkat lain.",
+    "drop.by": "Cara terhubung",
+    "drop.byCode": "Kode QR",
+    "drop.bySound": "Suara",
+    "drop.soundSend": "Di perangkat lain, buka FizzDrop, ketuk “Terima di perangkat ini”, lalu pilih “Suara”.",
+    "drop.soundJoin": "Di perangkat lain, buka FizzDrop, ketuk “Kirim dari perangkat ini”, lalu pilih “Suara”.",
+    "drop.soundPlaying": "Memutar kode perangkat ini. Keraskan volume dan dekatkan kedua perangkat.",
+    "drop.soundHearing": "Mencari perangkat lain: mendengarkan…",
+    "drop.soundNone": "Tidak ada perangkat yang menjawab. Dekatkan dan keraskan volume, atau pilih “Kode QR”.",
+    "drop.noMic": "Mikrofon tidak tersedia. Izinkan untuk halaman ini di browser, atau pilih “Kode QR”.",
     "bg.sample": "Coba dengan foto ini",
     "bg.sampleAlt": "Secangkir kopi di atas meja kayu",
     "bg.beforeAfter": "Sebelum dan sesudah: geser untuk membandingkan",
@@ -4767,25 +4778,37 @@
     },
     "drop": {
       "name": "FizzDrop: Kirim Berkas ke Perangkat Terdekat",
-      "summary": "Kirim berkas dan teks langsung ke ponsel atau komputer lain. Tanpa aplikasi, tanpa unggahan.",
+      "summary": "Kirim berkas dan teks langsung ke ponsel atau komputer lain, lewat kode QR atau suara. Tanpa aplikasi, tanpa unggahan.",
       "action": "Kirim",
-      "title": "FizzDrop: Kirim Berkas Antar Perangkat, Tanpa Aplikasi | Fizzdoc",
-      "description": "Kirim berkas dan teks dari ponsel ke laptop, Android ke iPhone, lewat browser. Perangkat terhubung langsung, tanpa server. Gratis, tanpa aplikasi dan unggahan.",
+      "title": "FizzDrop: Berbagi File Gratis, HP ke PC & iPhone | Fizzdoc",
+      "description": "Kirim berkas antara Android, iPhone, Windows, dan Mac di browser. Pasangkan lewat kode QR atau suara: gratis, tanpa aplikasi, akun, atau unggahan.",
       "h1": "FizzDrop: kirim berkas antara dua perangkat apa pun",
-      "lede": "Ponsel ke laptop, Android ke iPhone, Windows ke Mac. Pindai satu kode QR di setiap arah, lalu kedua perangkat terhubung langsung, terenkripsi, tanpa server di antaranya dan tanpa aplikasi yang perlu dipasang. Paling cepat di Wi-Fi yang sama atau hotspot ponsel.",
+      "lede": "Ponsel ke laptop, Android ke iPhone, Windows ke Mac. Pasangkan dengan kode QR, atau biarkan keduanya saling menemukan lewat suara, lalu terhubung langsung, terenkripsi, tanpa server di antaranya dan tanpa aplikasi yang perlu dipasang. Paling cepat di Wi-Fi yang sama atau hotspot ponsel.",
       "steps": [
-        "Buka halaman ini di kedua perangkat, lalu klik “Kirim dari perangkat ini” di salah satunya.",
-        "Pindai kodenya dengan perangkat lain, lalu pindai kode yang ditampilkan perangkat itu.",
+        "Buka fizzdoc.com/drop di kedua perangkat. Ketuk “Kirim dari perangkat ini” di satu perangkat dan “Terima di perangkat ini” di perangkat lain.",
+        "Pindai kode QR dengan perangkat lain, atau pilih “Suara” di keduanya dan dekatkan. Lalu pastikan keduanya menampilkan kode keamanan yang sama.",
         "Pilih berkas atau ketik teks di perangkat mana pun: langsung terkirim ke perangkat satunya."
       ],
       "faq": [
         [
+          "Bagaimana cara mengirim file dari iPhone ke Android, atau dari ponsel ke laptop?",
+          "Buka fizzdoc.com/drop di browser pada keduanya. Ketuk “Kirim dari perangkat ini” di satu dan “Terima di perangkat ini” di yang lain, pindai kode QR, pastikan kode keamanannya cocok, lalu pilih foto, video, atau dokumen. Berkas bisa dikirim dua arah."
+        ],
+        [
+          "Bagaimana cara kerja koneksi lewat suara?",
+          "Satu perangkat memutar nada selama beberapa detik yang berisi kode koneksinya, lalu perangkat lain mendengarnya lewat mikrofon dan menjawab dengan cara yang sama. Hanya kode singkat itu yang dikirim lewat suara; berkas Anda lewat koneksi langsung. Mikrofon dipakai hanya saat kedua perangkat saling mencari, dan tidak ada yang direkam atau diunggah."
+        ],
+        [
+          "Bisakah berbagi file tanpa internet?",
+          "Ya. Buka halaman ini sekali di kedua perangkat saat online, lalu sambungkan keduanya ke Wi-Fi yang sama, atau hubungkan satu ponsel ke hotspot ponsel lainnya. Berkas tidak memakai internet maupun data seluler Anda."
+        ],
+        [
           "Benarkah dikirim tanpa server?",
-          "Ya. Kedua kode QR membawa detail koneksi tiap perangkat, sehingga browser terhubung satu sama lain secara langsung. Berkas tidak pernah melewati Fizzdoc atau server mana pun, dan tidak ada yang perlu dimasuki dengan akun."
+          "Ya. Kode QR, atau suara, membawa detail koneksi tiap perangkat, sehingga browser terhubung satu sama lain secara langsung. Berkas tidak pernah melewati Fizzdoc atau server mana pun, dan tidak ada yang perlu dimasuki dengan akun."
         ],
         [
           "Apakah terenkripsi?",
-          "Ya. Browser mengenkripsi koneksi sendiri (WebRTC dengan DTLS). Sidik jari kuncinya dibawa di dalam kode QR, lewat kamera, sehingga tidak ada yang bisa menyelip di tengah; kedua layar menampilkan kode keamanan yang sama untuk memastikannya."
+          "Ya. Browser mengenkripsi koneksi sendiri (WebRTC dengan DTLS). Sidik jari kuncinya dibawa di dalam kode QR atau suara, tidak pernah lewat server, dan kedua layar menampilkan kode keamanan yang sama, jadi Anda bisa memastikan tidak ada yang menyelip di tengah."
         ],
         [
           "Apakah kedua perangkat harus di Wi-Fi yang sama?",
