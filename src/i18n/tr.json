@@ -850,7 +850,7 @@
     "sign.page": "Sayfa {n}. İmzayı buraya yerleştirmek için Enter'a basın.",
     "error.BAD_EVERY": "Her dosyada kaç sayfa olacağını yazın, örneğin 10.",
     "drop.start": "Bu cihazdan gönder",
-    "drop.join": "FizzDrop kodunu tara",
+    "drop.join": "Bu cihazda al",
     "drop.sameWifi": "En iyi, iki cihaz da aynı Wi-Fi’deyken veya biri diğerinin hotspot’undayken çalışır. Başka ağlarda bağlanmayabilir ya da yavaş olup mobil veri kullanabilir. Uygulama veya hesap gerekmez.",
     "drop.preparing": "Hazırlanıyor…",
     "drop.noNetwork": "Bu cihaz bir ağa bağlı değil. Bir Wi-Fi veya hotspot’a bağlanıp tekrar deneyin.",
@@ -903,7 +903,18 @@
     "scan.got": "Kod tarandı",
     "scan.dropAnswer": "Bu bir FizzDrop yanıt kodu. FizzDrop’u başlatan cihazla tarayın.",
     "scan.passkey": "Bu bir geçiş anahtarıyla oturum açma kodu. Yalnızca kodu gösteren cihazda oturum açan sizseniz devam edin.",
-    "scan.passkeyHelp": "Hiçbir şey açılmazsa kodu telefonunuzun kendi kamera uygulamasıyla tarayın. Bluetooth’u açık tutun ve o cihazın yakınında kalın."
+    "scan.passkeyHelp": "Hiçbir şey açılmazsa kodu telefonunuzun kendi kamera uygulamasıyla tarayın. Bluetooth’u açık tutun ve o cihazın yakınında kalın.",
+    "drop.listening": "Ayrıca dinliyorum: cihazları yakın tutun, diğeri kodu yerine sesle yanıt verebilir.",
+    "drop.playing": "Sesle yanıt veriliyor. Sesi açın ve cihazları yakın tutun ya da diğer cihazla bu kodu tarayın.",
+    "drop.by": "Bağlanma yolu",
+    "drop.byCode": "QR kod",
+    "drop.bySound": "Ses",
+    "drop.soundSend": "Diğer cihazda FizzDrop’u açın, “Bu cihazda al”a dokunun ve “Ses”i seçin.",
+    "drop.soundJoin": "Diğer cihazda FizzDrop’u açın, “Bu cihazdan gönder”e dokunun ve “Ses”i seçin.",
+    "drop.soundPlaying": "Bu cihazın kodu çalınıyor. Sesi açın ve cihazları yakın tutun.",
+    "drop.soundHearing": "Diğer cihaz aranıyor: dinleniyor…",
+    "drop.soundNone": "Hiçbir cihaz yanıt vermedi. Cihazları yaklaştırıp sesi açın ya da “QR kod”u seçin.",
+    "drop.noMic": "Mikrofon kullanılamıyor. Tarayıcınızda bu sayfaya izin verin ya da “QR kod”u seçin."
   },
   "home": {
     "title": "Fizzdoc — Ücretsiz PDF Araçları, Fotoğraf Düzenleyici, Arka Plan Silme",
@@ -4763,25 +4774,37 @@
     },
     "drop": {
       "name": "FizzDrop: Yakındaki Cihazlara Dosya Gönderin",
-      "summary": "Başka bir telefona veya bilgisayara doğrudan dosya ve metin gönderin. Uygulama yok, yükleme yok.",
+      "summary": "QR kod veya sesle, başka bir telefona ya da bilgisayara doğrudan dosya ve metin gönderin. Uygulama yok, yükleme yok.",
       "action": "Gönder",
-      "title": "FizzDrop: Cihazlar Arası Dosya Gönderin, Uygulamasız | Fizzdoc",
-      "description": "Telefondan laptopa, Android’den iPhone’a dosya ve metni tarayıcıda gönderin. Cihazlar sunucusuz, doğrudan bağlanır. Ücretsiz, uygulamasız, yükleme yok.",
+      "title": "FizzDrop: Ücretsiz Dosya Paylaşımı, Telefondan PC’ye | Fizzdoc",
+      "description": "Android, iPhone, Windows ve Mac arasında tarayıcıda dosya gönderin. QR kod veya sesle eşleştirin: ücretsiz, uygulamasız, kayıtsız, yüklemesiz.",
       "h1": "FizzDrop: iki cihaz arasında dosya gönderin",
-      "lede": "Telefondan laptopa, Android’den iPhone’a, Windows’tan Mac’e. Her yönde bir QR kod tarayın; iki cihaz doğrudan, şifreli olarak bağlanır. Arada sunucu yok, kurulacak uygulama yok. En hızlı aynı Wi-Fi’de veya telefon hotspot’unda çalışır.",
+      "lede": "Telefondan laptopa, Android’den iPhone’a, Windows’tan Mac’e. Cihazları QR kodla eşleştirin ya da birbirlerini sesle bulsunlar; doğrudan, şifreli olarak bağlanırlar. Arada sunucu yok, kurulacak uygulama yok. En hızlı aynı Wi-Fi’de veya telefon hotspot’unda çalışır.",
       "steps": [
-        "Bu sayfayı iki cihazda da açın ve birinde “Bu cihazdan gönder”e tıklayın.",
-        "Kodunu diğer cihazla tarayın, sonra o cihazın geri gösterdiği kodu tarayın.",
+        "İki cihazda da fizzdoc.com/drop adresini açın. Birinde “Bu cihazdan gönder”e, diğerinde “Bu cihazda al”a dokunun.",
+        "QR kodu diğer cihazla tarayın ya da ikisinde de “Ses”i seçip cihazları yakın tutun. Sonra ikisinin de aynı güvenlik kodunu gösterdiğini kontrol edin.",
         "İki cihazdan birinde dosya seçin ya da metin yazın: doğrudan diğerine gider."
       ],
       "faq": [
         [
+          "iPhone’dan Android’e ya da telefondan laptopa dosya nasıl gönderilir?",
+          "İki cihazda da tarayıcıda fizzdoc.com/drop adresini açın. Birinde “Bu cihazdan gönder”e, diğerinde “Bu cihazda al”a dokunun, QR kodu tarayın, güvenlik kodlarının eşleştiğini kontrol edin ve fotoğraf, video veya belgelerinizi seçin. Dosyalar iki yöne de gidebilir."
+        ],
+        [
+          "Sesle bağlanma nasıl çalışır?",
+          "Bir cihaz, bağlantı kodunu taşıyan tonları birkaç saniye çalar; diğeri bunları mikrofonuyla duyar ve aynı şekilde yanıt verir. Sesle yalnızca bu kısa kod iletilir; dosyalarınız doğrudan bağlantıdan gider. Mikrofon yalnızca cihazlar birbirini ararken kullanılır ve hiçbir şey kaydedilmez veya yüklenmez."
+        ],
+        [
+          "İnternet olmadan dosya paylaşabilir miyim?",
+          "Evet. Cihazlar çevrimiçiyken sayfayı ikisinde de bir kez açın, sonra ikisini aynı Wi-Fi’ye bağlayın ya da bir telefondan diğerinin hotspot’una katılın. Dosyalar internetinizi veya mobil verinizi kullanmaz."
+        ],
+        [
           "Gerçekten sunucusuz mu gönderiliyor?",
-          "Evet. İki QR kod her cihazın bağlantı bilgilerini taşır, böylece tarayıcılar birbirine doğrudan bağlanır. Dosyalar Fizzdoc’a veya başka bir sunucuya hiç uğramaz ve giriş yapılacak bir şey yoktur."
+          "Evet. QR kodlar ya da sesler her cihazın bağlantı bilgilerini taşır, böylece tarayıcılar birbirine doğrudan bağlanır. Dosyalar Fizzdoc’a veya başka bir sunucuya hiç uğramaz ve giriş yapılacak bir şey yoktur."
         ],
         [
           "Şifreli mi?",
-          "Evet. Tarayıcılar bağlantıyı kendileri şifreler (DTLS ile WebRTC). Anahtar parmak izleri QR kodların içinde, kamerayla taşınır; böylece kimse araya giremez. Her iki ekran da bunu doğrulayan aynı güvenlik kodunu gösterir."
+          "Evet. Tarayıcılar bağlantıyı kendileri şifreler (DTLS ile WebRTC). Anahtar parmak izleri QR kodların veya seslerin içinde taşınır, asla bir sunucudan geçmez. İki ekran da aynı güvenlik kodunu gösterir, böylece araya kimsenin girmediğini kontrol edebilirsiniz."
         ],
         [
           "İki cihaz da aynı Wi-Fi’de mi olmalı?",

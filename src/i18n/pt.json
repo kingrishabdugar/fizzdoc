@@ -850,7 +850,7 @@
     "sign.page": "Página {n}. Pressione Enter para posicionar a assinatura aqui.",
     "error.BAD_EVERY": "Digite quantas páginas cada arquivo deve ter, por exemplo 10.",
     "drop.start": "Enviar deste dispositivo",
-    "drop.join": "Escanear um código FizzDrop",
+    "drop.join": "Receber neste dispositivo",
     "drop.sameWifi": "Funciona melhor com os dois dispositivos no mesmo Wi-Fi, ou com um no hotspot do outro. Em outras redes, pode não conectar, ou ficar lento e usar dados móveis. Sem app nem conta.",
     "drop.preparing": "Preparando…",
     "drop.noNetwork": "Este dispositivo não está conectado a uma rede. Conecte-se a um Wi-Fi ou hotspot e tente de novo.",
@@ -903,7 +903,18 @@
     "scan.got": "Código escaneado",
     "scan.dropAnswer": "Este é um código de resposta do FizzDrop. Escaneie com o dispositivo que iniciou o FizzDrop.",
     "scan.passkey": "Este é um código de login com chave de acesso. Continue somente se você estiver fazendo login no dispositivo que o mostra.",
-    "scan.passkeyHelp": "Se nada abrir, escaneie com o app de câmera do seu celular. Deixe o Bluetooth ligado e fique perto daquele dispositivo."
+    "scan.passkeyHelp": "Se nada abrir, escaneie com o app de câmera do seu celular. Deixe o Bluetooth ligado e fique perto daquele dispositivo.",
+    "drop.listening": "Também está ouvindo: deixe os dispositivos perto, e o outro pode responder com um som em vez do código dele.",
+    "drop.playing": "Respondendo com um som. Aumente o volume e deixe os dispositivos perto, ou deixe o outro escanear este código.",
+    "drop.by": "Como conectar",
+    "drop.byCode": "QR code",
+    "drop.bySound": "Som",
+    "drop.soundSend": "No outro dispositivo, abra o FizzDrop, toque em “Receber neste dispositivo” e escolha “Som”.",
+    "drop.soundJoin": "No outro dispositivo, abra o FizzDrop, toque em “Enviar deste dispositivo” e escolha “Som”.",
+    "drop.soundPlaying": "Tocando o código deste dispositivo. Aumente o volume e deixe os dispositivos perto.",
+    "drop.soundHearing": "Procurando o outro dispositivo: ouvindo…",
+    "drop.soundNone": "Nenhum dispositivo respondeu. Aproxime-os e aumente o volume, ou escolha “QR code”.",
+    "drop.noMic": "O microfone não está disponível. Permita o uso para esta página no navegador, ou escolha “QR code”."
   },
   "home": {
     "title": "Fizzdoc — Ferramentas PDF, editor de fotos e remover fundo grátis",
@@ -4763,25 +4774,37 @@
     },
     "drop": {
       "name": "FizzDrop: enviar arquivos para dispositivos próximos",
-      "summary": "Envie arquivos e texto direto para outro celular ou computador. Sem app, sem upload.",
+      "summary": "Envie arquivos e texto direto para outro celular ou computador, por QR code ou som. Sem app, sem upload.",
       "action": "Enviar",
-      "title": "FizzDrop: enviar arquivos entre dispositivos grátis | Fizzdoc",
-      "description": "Envie arquivos e texto do celular para o notebook, de Android para iPhone, no navegador. Conexão direta, sem servidor. Grátis, sem app e sem upload.",
+      "title": "FizzDrop: compartilhe arquivos grátis, de Android a iPhone | Fizzdoc",
+      "description": "Envie arquivos entre Android, iPhone, Windows e Mac no navegador. Pareie por QR code ou som: grátis, sem app, sem cadastro e sem upload.",
       "h1": "FizzDrop: envie arquivos entre quaisquer dois dispositivos",
-      "lede": "Do celular para o notebook, de Android para iPhone, de Windows para Mac. Escaneie um QR code em cada sentido e os dois dispositivos se conectam diretamente, com criptografia, sem servidor no meio e sem instalar nenhum app. É mais rápido no mesmo Wi-Fi ou no hotspot de um celular.",
+      "lede": "Do celular para o notebook, de Android para iPhone, de Windows para Mac. Pareie com um QR code, ou deixe que se encontrem pelo som, e eles se conectam diretamente, com criptografia, sem servidor no meio e sem instalar nenhum app. É mais rápido no mesmo Wi-Fi ou no hotspot de um celular.",
       "steps": [
-        "Abra esta página nos dois dispositivos e clique em “Enviar deste dispositivo” em um deles.",
-        "Escaneie o código dele com o outro dispositivo e depois escaneie o código que esse aparelho mostrar.",
+        "Abra fizzdoc.com/drop nos dois dispositivos. Toque em “Enviar deste dispositivo” em um e em “Receber neste dispositivo” no outro.",
+        "Escaneie o QR code com o outro dispositivo, ou escolha “Som” nos dois e deixe-os perto. Depois confira se ambos mostram o mesmo código de segurança.",
         "Escolha arquivos ou digite um texto em qualquer um dos dois: ele vai direto para o outro."
       ],
       "faq": [
         [
+          "Como envio arquivos do iPhone para o Android, ou do celular para o notebook?",
+          "Abra fizzdoc.com/drop no navegador dos dois. Toque em “Enviar deste dispositivo” em um e em “Receber neste dispositivo” no outro, escaneie o QR code, confira se os códigos de segurança são iguais e escolha suas fotos, vídeos ou documentos. Os arquivos podem ir nos dois sentidos."
+        ],
+        [
+          "Como funciona a conexão por som?",
+          "Um dispositivo toca alguns segundos de tons que carregam o código de conexão dele, e o outro os ouve pelo microfone e responde do mesmo jeito. Só esse código curto viaja pelo som; seus arquivos vão pela conexão direta. O microfone é usado apenas enquanto os dispositivos se procuram, e nada é gravado nem enviado."
+        ],
+        [
+          "Dá para compartilhar arquivos sem internet?",
+          "Sim. Abra a página uma vez nos dois dispositivos enquanto estiverem online, depois coloque os dois no mesmo Wi-Fi, ou conecte um celular ao hotspot do outro. Os arquivos não usam a internet nem seus dados móveis."
+        ],
+        [
           "Ele é enviado mesmo sem servidor?",
-          "Sim. Os dois QR codes levam os dados de conexão de cada dispositivo, então os navegadores se conectam diretamente um ao outro. Os arquivos nunca passam pelo Fizzdoc nem por nenhum outro servidor, e não há nada para fazer login."
+          "Sim. Os QR codes, ou os sons, levam os dados de conexão de cada dispositivo, então os navegadores se conectam diretamente um ao outro. Os arquivos nunca passam pelo Fizzdoc nem por nenhum outro servidor, e não há nada para fazer login."
         ],
         [
           "É criptografado?",
-          "Sim. Os próprios navegadores criptografam a conexão (WebRTC com DTLS). As impressões digitais das chaves viajam dentro dos QR codes, pela câmera, então ninguém consegue se meter no meio; as duas telas mostram o mesmo código de segurança para confirmar."
+          "Sim. Os próprios navegadores criptografam a conexão (WebRTC com DTLS). As impressões digitais das chaves viajam dentro dos QR codes ou dos sons, nunca por um servidor, e as duas telas mostram o mesmo código de segurança, para você conferir que ninguém se meteu no meio."
         ],
         [
           "Os dois dispositivos precisam estar no mesmo Wi-Fi?",

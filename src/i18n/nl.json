@@ -850,7 +850,7 @@
     "sign.page": "Pagina {n}. Druk op Enter om de handtekening hier te plaatsen.",
     "error.BAD_EVERY": "Typ hoeveel pagina's elk bestand moet hebben, bijvoorbeeld 10.",
     "drop.start": "Verzenden vanaf dit apparaat",
-    "drop.join": "Een FizzDrop-code scannen",
+    "drop.join": "Ontvangen op dit apparaat",
     "drop.sameWifi": "Werkt het best als beide apparaten op hetzelfde wifi-netwerk zitten, of als een van de twee op de hotspot van de ander zit. Op andere netwerken lukt verbinden misschien niet, of het is traag en gebruikt mobiele data. Geen app of account nodig.",
     "drop.preparing": "Even voorbereiden…",
     "drop.noNetwork": "Dit apparaat is niet verbonden met een netwerk. Maak verbinding met wifi of een hotspot en probeer het opnieuw.",
@@ -903,7 +903,18 @@
     "scan.got": "Code gescand",
     "scan.dropAnswer": "Dit is een FizzDrop-antwoordcode. Scan hem met het apparaat waarop FizzDrop is gestart.",
     "scan.passkey": "Dit is een code om in te loggen met een toegangssleutel. Ga alleen verder als je inlogt op het apparaat dat de code toont.",
-    "scan.passkeyHelp": "Als er niets opent, scan de code dan met de camera-app van je telefoon zelf. Houd Bluetooth aan en blijf dicht bij dat apparaat."
+    "scan.passkeyHelp": "Als er niets opent, scan de code dan met de camera-app van je telefoon zelf. Houd Bluetooth aan en blijf dicht bij dat apparaat.",
+    "drop.listening": "Ik luister ook: houd de apparaten dicht bij elkaar, dan kan het andere met geluid antwoorden in plaats van met zijn code.",
+    "drop.playing": "Antwoorden met geluid. Zet het volume hoger en houd de apparaten dicht bij elkaar, of laat het andere deze code scannen.",
+    "drop.by": "Zo verbind je",
+    "drop.byCode": "QR-code",
+    "drop.bySound": "Geluid",
+    "drop.soundSend": "Open FizzDrop op het andere apparaat, tik op “Ontvangen op dit apparaat” en kies “Geluid”.",
+    "drop.soundJoin": "Open FizzDrop op het andere apparaat, tik op “Verzenden vanaf dit apparaat” en kies “Geluid”.",
+    "drop.soundPlaying": "De code van dit apparaat wordt afgespeeld. Zet het volume hoger en houd de apparaten dicht bij elkaar.",
+    "drop.soundHearing": "Zoeken naar het andere apparaat: luisteren…",
+    "drop.soundNone": "Geen apparaat antwoordde. Leg ze dichter bij elkaar en zet het volume hoger, of kies “QR-code”.",
+    "drop.noMic": "De microfoon is niet beschikbaar. Geef deze pagina toestemming in je browser, of kies “QR-code”."
   },
   "home": {
     "title": "Fizzdoc — Gratis PDF-tools, foto-editor en achtergrond verwijderen",
@@ -4763,25 +4774,37 @@
     },
     "drop": {
       "name": "FizzDrop: bestanden naar apparaten in de buurt sturen",
-      "summary": "Stuur bestanden en tekst direct naar een andere telefoon of computer. Geen app, geen upload.",
+      "summary": "Stuur bestanden en tekst direct naar een andere telefoon of computer, via QR-code of geluid. Geen app, geen upload.",
       "action": "Sturen",
-      "title": "FizzDrop: bestanden tussen apparaten sturen, gratis | Fizzdoc",
-      "description": "Stuur bestanden en tekst van telefoon naar laptop, van Android naar iPhone, in je browser. Directe verbinding, zonder server. Gratis, zonder app of upload.",
+      "title": "FizzDrop: gratis bestanden delen, telefoon en pc | Fizzdoc",
+      "description": "Stuur bestanden tussen Android, iPhone, Windows en Mac in de browser. Koppel via QR-code of geluid en deel direct: gratis, zonder app, account of upload.",
       "h1": "FizzDrop: stuur bestanden tussen twee willekeurige apparaten",
-      "lede": "Van telefoon naar laptop, van Android naar iPhone, van Windows naar Mac. Scan in elke richting één QR-code en de twee apparaten verbinden direct, versleuteld, zonder server ertussen en zonder app om te installeren. Het gaat het snelst op hetzelfde wifi-netwerk of via een telefoonhotspot.",
+      "lede": "Van telefoon naar laptop, van Android naar iPhone, van Windows naar Mac. Koppel ze met een QR-code, of laat ze elkaar via geluid vinden: ze verbinden direct, versleuteld, zonder server ertussen en zonder app om te installeren. Het gaat het snelst op hetzelfde wifi-netwerk of via een telefoonhotspot.",
       "steps": [
-        "Open deze pagina op beide apparaten en klik op een van de twee op “Verzenden vanaf dit apparaat”.",
-        "Scan de code ervan met het andere apparaat en scan daarna de code die dat apparaat terugtoont.",
+        "Open fizzdoc.com/drop op beide apparaten. Tik op het ene op “Verzenden vanaf dit apparaat” en op het andere op “Ontvangen op dit apparaat”.",
+        "Scan de QR-code met het andere apparaat, of kies op beide “Geluid” en houd ze dicht bij elkaar. Controleer daarna of beide dezelfde veiligheidscode tonen.",
         "Kies bestanden of typ tekst op een van de twee: het gaat direct naar het andere."
       ],
       "faq": [
         [
+          "Hoe stuur ik bestanden van iPhone naar Android, of van telefoon naar laptop?",
+          "Open op beide fizzdoc.com/drop in de browser. Tik op het ene op “Verzenden vanaf dit apparaat” en op het andere op “Ontvangen op dit apparaat”, scan de QR-code, controleer of de veiligheidscodes overeenkomen en kies je foto’s, video’s of documenten. Bestanden kunnen beide kanten op."
+        ],
+        [
+          "Hoe werkt verbinden via geluid?",
+          "Het ene apparaat speelt een paar seconden tonen af waarin zijn verbindingscode zit; het andere hoort ze met de microfoon en antwoordt op dezelfde manier. Alleen die korte code gaat via geluid; je bestanden gaan over de directe verbinding. De microfoon wordt alleen gebruikt terwijl de apparaten elkaar zoeken, en er wordt niets opgenomen of geüpload."
+        ],
+        [
+          "Kan ik bestanden delen zonder internet?",
+          "Ja. Open de pagina één keer op beide apparaten terwijl ze online zijn, en zet ze dan op hetzelfde wifi-netwerk, of verbind de ene telefoon met de hotspot van de andere. De bestanden gebruiken geen internet en geen mobiele data."
+        ],
+        [
           "Wordt het echt zonder server verzonden?",
-          "Ja. De twee QR-codes bevatten de verbindingsgegevens van elk apparaat, dus de browsers verbinden direct met elkaar. De bestanden komen nooit langs Fizzdoc of een andere server, en je hoeft nergens in te loggen."
+          "Ja. De QR-codes, of de geluiden, bevatten de verbindingsgegevens van elk apparaat, dus de browsers verbinden direct met elkaar. De bestanden komen nooit langs Fizzdoc of een andere server, en je hoeft nergens in te loggen."
         ],
         [
           "Is het versleuteld?",
-          "Ja. De browsers versleutelen de verbinding zelf (WebRTC met DTLS). De vingerafdrukken van de sleutels reizen mee in de QR-codes, via de camera, zodat niemand ertussen kan komen; beide schermen tonen dezelfde veiligheidscode ter bevestiging."
+          "Ja. De browsers versleutelen de verbinding zelf (WebRTC met DTLS). De vingerafdrukken van de sleutels reizen mee in de QR-codes of de geluiden, nooit via een server, en beide schermen tonen dezelfde veiligheidscode, zodat je kunt controleren dat niemand ertussen is gekomen."
         ],
         [
           "Moeten beide apparaten op hetzelfde wifi-netwerk zitten?",
