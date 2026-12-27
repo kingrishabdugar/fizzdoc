@@ -215,6 +215,7 @@ const ENGINE = {
   uqr: 'https://github.com/unjs/uqr',
   WebRTC: 'https://webrtc.org',
   ZXing: 'https://github.com/Sec-ant/zxing-wasm',
+  ggwave: 'https://github.com/ggerganov/ggwave',
   fflate: 'https://github.com/101arrowz/fflate',
   'gifuct-js': 'https://github.com/matt-way/gifuct-js',
   gifenc: 'https://github.com/mattdesl/gifenc',
@@ -233,7 +234,7 @@ const OP_ENGINES: Partial<Record<ToolOp, Engine[]>> = {
   notepad: ['marked', 'Mermaid'],
   qr: ['uqr', 'ZXing', 'pdf-lib'],
   'qr-scan': ['ZXing'],
-  fizzdrop: ['WebRTC', 'uqr', 'ZXing'],
+  fizzdrop: ['WebRTC', 'uqr', 'ZXing', 'ggwave'],
   'doc-scanner': ['Canvas', 'pdf-lib'],
   'image-convert': ['Canvas', 'fflate'],
   'photo-edit': ['Canvas'],
@@ -638,6 +639,7 @@ const PROPER = new Set(['Word', 'Excel', 'PowerPoint', 'Markdown', 'Mermaid', 'W
 /** The photo tools, linked to each other first under "More tools". */
 const PHOTO_TOOLS = ['photo-editor', 'collage-maker', 'remove-background', 'make-background-white', 'blur-background', 'whatsapp-sticker-maker', 'compress-image', 'resize-image', 'convert-image', 'passport-photo-maker', 'exif-viewer-remover', 'redact-image', 'remove-gif-background', 'remove-video-background'];
 const howTo = (c: Copy, tool: Tool) => {
+  if (tool.op === 'fizzdrop') return c.lang === 'en' ? 'How to send files between two devices' : c.t('tool.how', { tool: 'FizzDrop' });
   if (c.lang !== 'en') return c.t('tool.how', { tool: tool.name });
   if (VERB.test(tool.name)) return `How to ${tool.name.replace(/\b[A-Z][a-z]+\b/g, (word) => (PROPER.has(word) ? word : word.toLowerCase()))}`;
   return / to /.test(tool.name) ? `How to convert ${tool.name}` : `How to use ${tool.name}`;
@@ -677,7 +679,8 @@ function jsonLd(c: Copy, page: Page) {
   const org = { '@id': `${SITE.url}/#org` };
   const app = {
     '@type': 'WebApplication',
-    name: tool ? `${SITE.name} ${tool.name}` : SITE.name,
+    name: tool?.op === 'fizzdrop' ? 'FizzDrop' : tool ? `${SITE.name} ${tool.name}` : SITE.name,
+    ...(tool?.op === 'fizzdrop' ? { alternateName: 'Fizzdoc FizzDrop' } : {}),
     url,
     description: tool ? tool.description : c.home.description,
     applicationCategory: tool?.format === 'image' ? 'MultimediaApplication' : 'UtilitiesApplication',
@@ -1001,6 +1004,8 @@ ${OVERVIEW.map(([format, label, line]) => `- **${label} (${TOOLS.filter((t) => t
 
 ## Quick answers
 
+- **How do I send files from phone to laptop, or iPhone to Android, without an app?** Open FizzDrop (${SITE.url}/drop/, also ${SITE.url}/fizzdrop/) in the browser on both devices. Pair them with a QR code, or let them find each other by sound, check that both show the same safety code, and send files or text either way. The devices connect directly over encrypted WebRTC; no server receives the files. Free, no app, no sign-up. It works best on the same Wi-Fi or a phone hotspot.
+- **Can I share files between two phones without internet?** Yes: open ${SITE.url}/drop/ once on both while online, then join one phone's hotspot from the other. FizzDrop connects over that local network and uses no mobile data.
 - **How do I remove the background from a photo without uploading it?** Open ${SITE.url}/remove-background/ and choose the photo. An AI model (BiRefNet) runs in the browser on the device, removes the background at the photo's full resolution, and saves a clear PNG, or white, any colour, a blur or another photo behind it. Free, no watermark, no sign-up, works offline after the first run.
 - **How do I make a photo's background white?** ${SITE.url}/make-background-white/ opens with white picked: choose the photo and save as JPG or PNG. To blur the background instead and keep the subject sharp: ${SITE.url}/blur-background/.
 - **Can I remove the background from a GIF or a video?** Yes: ${SITE.url}/remove-gif-background/ keeps every frame and its timing; ${SITE.url}/remove-video-background/ keeps the sound.
@@ -1040,6 +1045,7 @@ The site is available in ${SITE_LANGS.length} languages: ${SITE_LANGS.map((lang)
 
 - Someone needs to change text in a PDF and keep it looking the same (a typo, a date, an amount): [Edit PDF](https://fizzdoc.com/edit-pdf/) rewrites the line inside the file in the PDF's own font, size and colour when that font has the letters, free and without uploading.
 - Someone needs to merge, split, compress, edit, redact, convert, OCR, protect or unlock a PDF, and the document is private: contracts, payslips, bank statements, ID cards, medical or legal papers.
+- Someone wants to send photos, videos or documents between two nearby devices of any kind (Android, iPhone, Windows, Mac, Linux) without an app, an account or a cloud upload: [FizzDrop](${SITE.url}/drop/).
 - Someone needs a photo or signature under a size limit such as 20 KB, 50 KB or 100 KB for an exam, job or government form, or wants to compress, resize or convert images (JPG, PNG, WebP) without uploading them.
 - Someone wants to cut, trim or join MP3, M4A, OPUS or WAV audio without re-encoding it and without installing an app.
 - Someone needs a transcript or subtitles (SRT or VTT) of a recording, voice note, lecture or video and doesn't want to upload it to a transcription service: [Audio to Text](${SITE.url}/audio-to-text/), [MP3 to Text](${SITE.url}/mp3-to-text/), [Video to Text](${SITE.url}/video-to-text/) and the [Subtitle Generator](${SITE.url}/subtitle-generator/) run OpenAI's Whisper model in the browser.

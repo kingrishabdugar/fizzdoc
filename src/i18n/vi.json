@@ -850,7 +850,7 @@
     "sign.page": "Trang {n}. Nhấn Enter để đặt chữ ký ở đây.",
     "error.BAD_EVERY": "Nhập số trang cho mỗi tệp, ví dụ 10.",
     "drop.start": "Gửi từ thiết bị này",
-    "drop.join": "Quét mã FizzDrop",
+    "drop.join": "Nhận trên thiết bị này",
     "drop.sameWifi": "Hoạt động tốt nhất khi cả hai thiết bị dùng chung Wi-Fi, hoặc một thiết bị dùng điểm phát sóng của thiết bị kia. Trên các mạng khác, có thể không kết nối được, hoặc chậm và tốn dữ liệu di động. Không cần ứng dụng hay tài khoản.",
     "drop.preparing": "Đang chuẩn bị…",
     "drop.noNetwork": "Thiết bị này chưa kết nối mạng. Hãy kết nối Wi-Fi hoặc điểm phát sóng rồi thử lại.",
@@ -903,7 +903,18 @@
     "scan.got": "Đã quét mã",
     "scan.dropAnswer": "Đây là mã trả lời FizzDrop. Hãy quét bằng thiết bị đã bắt đầu FizzDrop.",
     "scan.passkey": "Đây là mã đăng nhập bằng khoá truy cập. Chỉ tiếp tục nếu bạn đang đăng nhập trên thiết bị hiển thị mã này.",
-    "scan.passkeyHelp": "Nếu không có gì mở ra, hãy quét bằng ứng dụng camera có sẵn trên điện thoại. Luôn bật Bluetooth và ở gần thiết bị đó."
+    "scan.passkeyHelp": "Nếu không có gì mở ra, hãy quét bằng ứng dụng camera có sẵn trên điện thoại. Luôn bật Bluetooth và ở gần thiết bị đó.",
+    "drop.listening": "Đồng thời đang nghe: để hai thiết bị gần nhau, thiết bị kia có thể trả lời bằng âm thanh thay cho mã.",
+    "drop.playing": "Đang trả lời bằng âm thanh. Tăng âm lượng và để hai thiết bị gần nhau, hoặc cho thiết bị kia quét mã này.",
+    "drop.by": "Cách kết nối",
+    "drop.byCode": "Mã QR",
+    "drop.bySound": "Âm thanh",
+    "drop.soundSend": "Trên thiết bị kia, mở FizzDrop, chạm “Nhận trên thiết bị này” và chọn “Âm thanh”.",
+    "drop.soundJoin": "Trên thiết bị kia, mở FizzDrop, chạm “Gửi từ thiết bị này” và chọn “Âm thanh”.",
+    "drop.soundPlaying": "Đang phát mã của thiết bị này. Tăng âm lượng và để hai thiết bị gần nhau.",
+    "drop.soundHearing": "Đang tìm thiết bị kia: đang nghe…",
+    "drop.soundNone": "Không thiết bị nào trả lời. Đưa lại gần hơn và tăng âm lượng, hoặc chọn “Mã QR”.",
+    "drop.noMic": "Không dùng được micrô. Hãy cho phép trang này trong trình duyệt, hoặc chọn “Mã QR”."
   },
   "home": {
     "title": "Fizzdoc — Công cụ PDF, chỉnh sửa ảnh và xóa phông miễn phí",
@@ -4763,25 +4774,37 @@
     },
     "drop": {
       "name": "FizzDrop: Gửi tệp đến thiết bị ở gần",
-      "summary": "Gửi tệp và văn bản thẳng đến điện thoại hoặc máy tính khác. Không cần ứng dụng, không tải lên.",
+      "summary": "Gửi tệp và văn bản thẳng đến điện thoại hoặc máy tính khác, bằng mã QR hoặc âm thanh. Không cần ứng dụng, không tải lên.",
       "action": "Gửi",
-      "title": "FizzDrop: Gửi Tệp Giữa Các Thiết Bị Miễn Phí, Không Cần App | Fizzdoc",
-      "description": "Gửi tệp và văn bản từ điện thoại sang laptop, Android sang iPhone trên trình duyệt. Kết nối trực tiếp, không máy chủ. Miễn phí, không app, không tải lên.",
+      "title": "FizzDrop: Chia Sẻ Tệp Miễn Phí, Điện Thoại Sang PC | Fizzdoc",
+      "description": "Gửi tệp giữa Android, iPhone, Windows và Mac trên trình duyệt. Ghép đôi bằng mã QR hoặc âm thanh: miễn phí, không app, không đăng ký, không tải lên.",
       "h1": "FizzDrop: gửi tệp giữa hai thiết bị bất kỳ",
-      "lede": "Điện thoại sang laptop, Android sang iPhone, Windows sang Mac. Mỗi bên quét một mã QR, rồi hai thiết bị kết nối trực tiếp, được mã hóa, không có máy chủ ở giữa và không cần cài ứng dụng. Nhanh nhất khi dùng chung Wi-Fi hoặc điểm phát sóng từ điện thoại.",
+      "lede": "Điện thoại sang laptop, Android sang iPhone, Windows sang Mac. Ghép đôi bằng mã QR, hoặc để hai máy tìm nhau bằng âm thanh, rồi chúng kết nối trực tiếp, được mã hóa, không có máy chủ ở giữa và không cần cài ứng dụng. Nhanh nhất khi dùng chung Wi-Fi hoặc điểm phát sóng từ điện thoại.",
       "steps": [
-        "Mở trang này trên cả hai thiết bị và bấm “Gửi từ thiết bị này” trên một trong hai.",
-        "Quét mã của nó bằng thiết bị kia, rồi quét mã mà thiết bị đó hiển thị lại.",
+        "Mở fizzdoc.com/drop trên cả hai thiết bị. Chạm “Gửi từ thiết bị này” trên một máy và “Nhận trên thiết bị này” trên máy kia.",
+        "Quét mã QR bằng thiết bị kia, hoặc chọn “Âm thanh” trên cả hai và để gần nhau. Sau đó kiểm tra cả hai hiện cùng một mã an toàn.",
         "Chọn tệp hoặc nhập văn bản trên thiết bị nào cũng được: nó đi thẳng sang thiết bị còn lại."
       ],
       "faq": [
         [
+          "Làm sao gửi tệp từ iPhone sang Android, hoặc từ điện thoại sang laptop?",
+          "Mở fizzdoc.com/drop trong trình duyệt trên cả hai. Chạm “Gửi từ thiết bị này” trên một máy và “Nhận trên thiết bị này” trên máy kia, quét mã QR, kiểm tra hai mã an toàn khớp nhau rồi chọn ảnh, video hoặc tài liệu. Tệp gửi được theo cả hai chiều."
+        ],
+        [
+          "Kết nối bằng âm thanh hoạt động thế nào?",
+          "Một thiết bị phát vài giây âm báo chứa mã kết nối của nó, thiết bị kia nghe bằng micrô và trả lời theo cách tương tự. Chỉ mã ngắn đó đi qua âm thanh; tệp của bạn đi qua kết nối trực tiếp. Micrô chỉ dùng trong lúc hai thiết bị tìm nhau, và không có gì được ghi âm hay tải lên."
+        ],
+        [
+          "Có thể chia sẻ tệp khi không có internet không?",
+          "Có. Mở trang một lần trên cả hai thiết bị khi đang có mạng, rồi cho cả hai dùng chung Wi-Fi, hoặc cho điện thoại này vào điểm phát sóng của điện thoại kia. Tệp không dùng internet hay dữ liệu di động của bạn."
+        ],
+        [
           "Có thật sự gửi mà không qua máy chủ không?",
-          "Có. Hai mã QR chứa thông tin kết nối của từng thiết bị, nên hai trình duyệt kết nối trực tiếp với nhau. Tệp không bao giờ đi qua Fizzdoc hay bất kỳ máy chủ nào, và không có gì để đăng nhập."
+          "Có. Mã QR, hoặc âm thanh, chứa thông tin kết nối của từng thiết bị, nên hai trình duyệt kết nối trực tiếp với nhau. Tệp không bao giờ đi qua Fizzdoc hay bất kỳ máy chủ nào, và không có gì để đăng nhập."
         ],
         [
           "Có được mã hóa không?",
-          "Có. Các trình duyệt tự mã hóa đường truyền (WebRTC với DTLS). Dấu vân tay của khóa được truyền trong các mã QR, qua camera, nên không ai chen vào giữa được; cả hai màn hình hiện cùng một mã an toàn để xác nhận điều đó."
+          "Có. Các trình duyệt tự mã hóa đường truyền (WebRTC với DTLS). Dấu vân tay của khóa được truyền trong mã QR hoặc âm thanh, không bao giờ qua máy chủ, và cả hai màn hình hiện cùng một mã an toàn, nên bạn có thể kiểm tra không ai chen vào giữa."
         ],
         [
           "Hai thiết bị có cần cùng một mạng Wi-Fi không?",
