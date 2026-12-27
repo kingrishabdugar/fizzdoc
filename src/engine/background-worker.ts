@@ -7,7 +7,8 @@
 // full-size photo, so the cut-out keeps the photo's own resolution.
 import type * as Ort from 'onnxruntime-web';
 import { loader, threads } from './cores';
-import { planesFromRGBA, refine } from './matte';
+import { refine } from './matte';
+import matteUrl from './matte.wasm?url';
 
 export type BackgroundModel = 'birefnet-lite' | 'birefnet-lite-1024' | 'u2netp';
 /** `fast` asks for speed over the finest edges: animations use it, with many frames to do. */
@@ -255,6 +256,17 @@ function resizeMask(mask: Float32Array, size: number, w: number, h: number) {
   return out;
 }
 
+let matte: Promise<WebAssembly.Module> | undefined;
+/** The compiled edge maths, loaded once; a failed download is tried again with the next photo. */
+const loadMatte = () =>
+  (matte ??= fetch(matteUrl)
+    .then((response) => response.arrayBuffer())
+    .then((data) => WebAssembly.compile(data))
+    .catch((error) => {
+      matte = undefined;
+      throw error;
+    }));
+
 async function cutOut(id: number, image: ImageBitmap, fast?: boolean, sharp?: boolean, lite?: boolean) {
   const W = image.width;
   const H = image.height;
@@ -269,12 +281,12 @@ async function cutOut(id: number, image: ImageBitmap, fast?: boolean, sharp?: bo
   const smallContext = smallCanvas.getContext('2d', { willReadFrequently: true })!;
   smallContext.imageSmoothingQuality = 'high';
   smallContext.drawImage(image, 0, 0, w, h);
-  const small = planesFromRGBA(smallContext.getImageData(0, 0, w, h).data, w, h);
+  const small = smallContext.getImageData(0, 0, w, h).data;
   const full = new OffscreenCanvas(W, H).getContext('2d', { willReadFrequently: true })!;
   full.drawImage(image, 0, 0);
   image.close();
   const rgba = full.getImageData(0, 0, W, H).data;
-  refine(rgba, W, H, small, resizeMask(mask, MODELS[model].size, w, h), MODELS[model].size);
+  refine(await loadMatte(), rgba, W, H, small, w, h, resizeMask(mask, MODELS[model].size, w, h), MODELS[model].size);
   post({ type: 'done', id, width: W, height: H, rgba: rgba.buffer as ArrayBuffer, model, gpu }, [rgba.buffer as ArrayBuffer]);
 }
 
