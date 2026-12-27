@@ -2192,8 +2192,9 @@ dialog p {
   background: var(--tone);
   color: var(--on-tone, #fff);
   text-decoration: none;
+  outline-offset: -9px; /* the focus ring goes inside: the swiping row would cut off one around it */
 }
-.show a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+.show a:focus-visible { outline: 3px solid var(--on-tone, #fff); }
 .show-remove-background { --tone: #6533e6; }
 .show-drop { --tone: #17100c; }
 .show-photo-editor { --tone: #ffb627; --on-tone: #231602; }
@@ -2370,7 +2371,7 @@ dialog p {
 .cut-back { --back: repeating-conic-gradient(#dcdce2 0% 25%, #fff 0% 50%) 50% / 24px 24px; background: var(--back); }
 .cut-stage > i { position: absolute; top: 0; bottom: 0; left: var(--cut); width: 4px; margin-left: -2px; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.12); }
 .cut-stage > i::after { content: '⟷' / ''; position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: #fff; color: #18181b; box-shadow: 0 4px 14px rgb(0 0 0 / 0.3); translate: -50% -50%; }
-.cut-stage input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.cut-stage input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; outline-offset: -3px; cursor: ew-resize; touch-action: pan-y; }
 .cut-stage:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
 .cut-colors { display: flex; justify-content: center; gap: 12px; margin: 16px 0 0; padding: 0; border: 0; }
 .cut-colors label { position: relative; display: block; width: 44px; height: 44px; border: 3px solid var(--surface); border-radius: 50%; background: var(--back); box-shadow: 0 0 0 1px var(--line-strong); cursor: pointer; }

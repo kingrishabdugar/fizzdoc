@@ -198,7 +198,11 @@ function setUpShow() {
   row.addEventListener('focusin', rest);
   for (const panel of panels) {
     panel.addEventListener('pointerenter', (event) => event.pointerType === 'mouse' && open(panel));
-    panel.addEventListener('focusin', () => open(panel));
+    panel.addEventListener('focusin', () => {
+      open(panel);
+      // By keyboard on a swiping row: bring the whole card into view.
+      if (panel.querySelector(':focus-visible')) panel.scrollIntoView({ block: 'nearest', inline: 'center' });
+    });
   }
   // Swiping (phones): the panel in the middle plays. Side by side (laptops) they are all in view, so this does nothing there.
   const swipes = () => row.scrollWidth > row.clientWidth + 1;
