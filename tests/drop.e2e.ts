@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Browser } from '@playwright/test';
 
 // Two pages in one browser stand in for two devices on the same network: the connection codes go
 // across by paste instead of by camera, and a file and a message travel both ways with no server.
@@ -119,59 +119,79 @@ test('the first phone scans the answer by itself, with code and camera on one sc
   await context.close();
 });
 
-test('the second device answers with a sound, and the first one hears it and connects without a second scan', async ({ browser }) => {
-  test.setTimeout(90_000);
+/** Two devices in one room: whatever one plays, the other one's microphone hears. Neither has a camera. */
+async function room(browser: Browser) {
   const [a, b] = await Promise.all([browser.newContext(), browser.newContext()].map(async (c) => (await c).newPage()));
   const errors: string[] = [];
-  for (const page of [a, b]) page.on('console', (m) => /Content Security Policy/i.test(m.text()) && errors.push(m.text()));
-  // Machines without speakers never move the audio clock, so both devices play into a silent output.
-  for (const page of [a, b])
+  for (const [page, other] of [[a, b], [b, a]]) {
+    page.on('console', (m) => /Content Security Policy/i.test(m.text()) && errors.push(m.text()));
+    await page.exposeFunction('carry', (rate: number, sound: string) =>
+      other.evaluate(([r, s]) => (window as unknown as { hear(rate: number, sound: string): Promise<void> }).hear(r, s), [rate, sound] as const).catch(() => {}),
+    );
     await page.addInitScript(() => {
+      // Machines without speakers never move the audio clock, so everything plays into a silent output.
       const Real = window.AudioContext;
       window.AudioContext = class extends Real {
         constructor() {
           super({ sinkId: { type: 'none' } } as AudioContextOptions);
         }
       };
+      const air = new AudioContext();
+      const microphone = air.createMediaStreamDestination();
+      navigator.mediaDevices.getUserMedia = async (wanted) => {
+        if (wanted?.video) throw new Error('no camera');
+        return microphone.stream.clone();
+      };
+      const start = AudioBufferSourceNode.prototype.start;
+      Object.assign(window, {
+        // One letter a sample: a list of numbers takes the test many seconds to carry over.
+        hear: async (rate: number, sound: string) => {
+          await air.resume();
+          const samples = Float32Array.from(atob(sound), (letter) => letter.charCodeAt(0) / 127 - 1);
+          const buffer = air.createBuffer(1, samples.length, rate);
+          buffer.getChannelData(0).set(samples);
+          const source = air.createBufferSource();
+          source.buffer = buffer;
+          source.connect(microphone);
+          start.call(source);
+        },
+      });
+      AudioBufferSourceNode.prototype.start = function (...when) {
+        const sound = btoa(Array.from(this.buffer!.getChannelData(0), (v) => String.fromCharCode(Math.round((v + 1) * 127))).join(''));
+        void (window as unknown as { carry(rate: number, sound: string): void }).carry(this.buffer!.sampleRate, sound);
+        return start.apply(this, when);
+      };
     });
-  // The first device has no camera, only a microphone that hears what the test plays into it.
-  await a.addInitScript(() => {
-    const room = new AudioContext();
-    const microphone = room.createMediaStreamDestination();
-    navigator.mediaDevices.getUserMedia = async (wanted) => {
-      if (wanted?.video) throw new Error('no camera');
-      return microphone.stream;
-    };
-    Object.assign(window, {
-      hear: async ([rate, samples]: [number, number[]]) => {
-        await room.resume();
-        const buffer = room.createBuffer(1, samples.length, rate);
-        buffer.getChannelData(0).set(samples);
-        const source = room.createBufferSource();
-        source.buffer = buffer;
-        source.connect(microphone);
-        source.start();
-      },
-    });
-  });
-  // Keeps what the second device plays, so it can be carried over to the first.
-  await b.addInitScript(() => {
-    const start = AudioBufferSourceNode.prototype.start;
-    AudioBufferSourceNode.prototype.start = function (...when) {
-      Object.assign(window, { played: [this.buffer!.sampleRate, Array.from(this.buffer!.getChannelData(0))] });
-      return start.apply(this, when);
-    };
-  });
-  await a.goto('/drop/');
+    await page.goto('/drop/');
+  }
+  return { a, b, errors };
+}
+
+test('one scan is enough: the second device answers with a sound', async ({ browser }) => {
+  test.setTimeout(90_000);
+  const { a, b, errors } = await room(browser);
   await a.getByRole('button', { name: 'Send from this device' }).click();
   await expect(a.locator('.drop-stage')).toContainText('Also listening');
-  const offer = (await a.locator('.drop-code-text').getAttribute('data-code'))!;
+  const offer = await a.locator('.drop-code-text').getAttribute('data-code');
+  await b.goto('about:blank');
   await b.goto(`/drop/#j=${offer}`);
-  await b.locator('.drop-app .button.primary').click();
+  await b.getByRole('button', { name: 'Connect' }).click();
   await expect(b.locator('.drop-stage')).toContainText('Answering with a sound');
-  const played = await b.evaluate(() => (window as unknown as { played: [number, number[]] }).played);
-  await a.evaluate((sound) => (window as unknown as { hear(sound: [number, number[]]): Promise<void> }).hear(sound), played);
-  await expect(a.locator('.drop-safety')).toBeVisible({ timeout: 30_000 });
+  await expect(a.locator('.drop-safety')).toBeVisible({ timeout: 40_000 });
+  await expect(b.locator('.drop-safety')).toHaveText((await a.locator('.drop-safety').textContent())!);
+  expect(errors).toEqual([]);
+});
+
+test('with Sound picked on both devices nothing has to be scanned', async ({ browser }) => {
+  test.setTimeout(90_000);
+  const { a, b, errors } = await room(browser);
+  await b.getByRole('button', { name: 'Receive on this device' }).click();
+  await b.getByRole('button', { name: 'Sound' }).click();
+  await expect(b.locator('.drop-radar.hearing')).toBeVisible();
+  await a.getByRole('button', { name: 'Send from this device' }).click();
+  await a.getByRole('button', { name: 'Sound' }).click();
+  await expect(a.locator('.drop-qr')).toHaveCount(0);
+  await expect(a.locator('.drop-safety')).toBeVisible({ timeout: 60_000 });
   await expect(b.locator('.drop-safety')).toHaveText((await a.locator('.drop-safety').textContent())!);
   expect(errors).toEqual([]);
 });

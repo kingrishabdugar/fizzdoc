@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Ticket } from '../src/engine/p2p';
-import { modem, packAnswer, unpackAnswer } from '../src/engine/sound';
+import { modem, packTicket, unpackTicket } from '../src/engine/sound';
 
 const ticket = (role: 'o' | 'a', seed: number, candidates: string[]): Ticket => ({
   role,
@@ -14,18 +14,22 @@ const answer = ticket('a', 90, ['0f9d3c1a-1b2c-4d3e-8f90-a1b2c3d4e5f6.local 5432
 
 describe('FizzDrop answer as sound', () => {
   it('packs into one sound and reads back the same, only on the device it answers', () => {
-    const data = packAnswer(answer, offer);
-    expect(data.length).toBeLessThanOrEqual(140);
-    expect(unpackAnswer(data, offer)).toEqual({ ...answer, candidates: [...answer.candidates.slice(0, 2), '2001:0db8:0000:0000:0000:0000:0000:0007 65535'] });
-    expect(unpackAnswer(data, ticket('o', 2, []))).toBeUndefined();
-    expect(unpackAnswer(data.slice(0, 60), offer)).toBeUndefined();
-    expect(unpackAnswer(Uint8Array.from([1, 2, 3]), offer)).toBeUndefined();
+    const data = packTicket(answer, offer);
+    expect(data.length).toBeLessThanOrEqual(110);
+    expect(unpackTicket(data, offer)).toEqual({ ...answer, candidates: answer.candidates.slice(0, 2) });
+    expect(unpackTicket(data, ticket('o', 2, []))).toBeUndefined();
+    expect(unpackTicket(data)).toBeUndefined();
+    const v6 = ticket('o', 3, ['2001:db8::7 65535']);
+    expect(unpackTicket(packTicket(v6))).toEqual({ ...v6, candidates: ['2001:0db8:0000:0000:0000:0000:0000:0007 65535'] });
+    expect(unpackTicket(packTicket(v6), offer)).toBeUndefined();
+    expect(unpackTicket(data.slice(0, 60), offer)).toBeUndefined();
+    expect(unpackTicket(Uint8Array.from([1, 2, 3]), offer)).toBeUndefined();
   });
 
   it('survives being played quietly in a noisy room', async () => {
-    const data = packAnswer(answer, offer);
+    const data = packTicket(answer, offer);
     const samples = (await modem(48_000)).encode(data);
-    expect(samples.length / 48_000).toBeLessThan(10);
+    expect(samples.length / 48_000).toBeLessThan(5); // quick enough to be fun
     const { decode } = await modem(48_000);
     const room = new Float32Array(samples.length + 48_000);
     let seed = 7;

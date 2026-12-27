@@ -1820,26 +1820,38 @@ TOOLS.push(
     format: 'image',
     slug: 'drop',
     name: 'FizzDrop: Send Files to Nearby Devices',
-    summary: 'Send files and text straight to another phone or computer. No app, no upload.',
+    summary: 'Send files and text straight to another phone or computer, by QR code or sound. No app, no upload.',
     action: 'Send',
-    title: 'FizzDrop: Send Files Between Devices Free, No App | Fizzdoc',
+    title: 'FizzDrop: Free File Sharing, Phone to PC, Android to iPhone | Fizzdoc',
     description:
-      'Send files and text from phone to laptop, Android to iPhone, in your browser. The devices connect directly, with no server. Free, no app, nothing uploaded.',
+      'Send files between Android, iPhone, Windows and Mac in the browser. Pair by QR code or sound, then share directly: free, no app, no sign-up, no upload.',
     h1: 'FizzDrop: send files between any two devices',
-    lede: 'Phone to laptop, Android to iPhone, Windows to Mac. Scan one QR code each way and the two devices connect directly, encrypted, with no server in between and no app to install. It’s fastest on the same Wi-Fi or a phone hotspot.',
+    lede: 'Phone to laptop, Android to iPhone, Windows to Mac. Pair them with a QR code, or let them find each other by sound, and they connect directly, encrypted, with no server in between and no app to install. It’s fastest on the same Wi-Fi or a phone hotspot.',
     steps: [
-      'Open this page on both devices and click “Send from this device” on one of them.',
-      'Scan its code with the other device, then scan the code that device shows back.',
+      'Open fizzdoc.com/drop on both devices. Tap “Send from this device” on one and “Receive on this device” on the other.',
+      'Scan the QR code with the other device, or pick “Sound” on both and keep them close. Then check that both show the same safety code.',
       'Choose files or type text on either device: it goes straight to the other one.',
     ],
     faq: [
       [
+        'How do I send files from iPhone to Android, or from phone to laptop?',
+        'Open fizzdoc.com/drop in the browser on both. Tap “Send from this device” on one and “Receive on this device” on the other, scan the QR code, check that the safety codes match, and choose your photos, videos or documents. Files can go both ways.',
+      ],
+      [
+        'How does connecting by sound work?',
+        'One device plays a few seconds of tones that hold its connection code, and the other hears them with its microphone and answers the same way. Only that short code travels by sound; your files go over the direct connection. The microphone is used only while the devices look for each other, and nothing is recorded or uploaded.',
+      ],
+      [
+        'Can I share files without internet?',
+        'Yes. Open the page once on both devices while they are online, then put both on the same Wi-Fi, or join one phone’s hotspot from the other. The files don’t use the internet or your mobile data.',
+      ],
+      [
         'Is it really sent with no server?',
-        'Yes. The two QR codes carry each device’s connection details, so the browsers connect to each other directly. The files never touch Fizzdoc or any other server, and there is nothing to log in to.',
+        'Yes. The QR codes, or the sounds, carry each device’s connection details, so the browsers connect to each other directly. The files never touch Fizzdoc or any other server, and there is nothing to log in to.',
       ],
       [
         'Is it encrypted?',
-        'Yes. The browsers encrypt the link themselves (WebRTC with DTLS). The keys’ fingerprints travel inside the QR codes, by camera, so nobody can slip in between; both screens show the same safety code to confirm it.',
+        'Yes. The browsers encrypt the link themselves (WebRTC with DTLS). The keys’ fingerprints travel inside the QR codes or the sounds, never over a server, and both screens show the same safety code, so you can check that nobody slipped in between.',
       ],
       [
         'Do both devices need to be on the same Wi-Fi?',
