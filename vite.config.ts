@@ -114,6 +114,9 @@ export default defineConfig({
   resolve: { alias: { 'onnxruntime-web/webgpu': 'onnxruntime-web/wasm', 'ort-webgpu': ORT_WEBGPU } },
   worker: { format: 'es' },
   // Fonts are always files: the CSP (default-src 'self') rightly refuses fonts from data: URLs.
-  build: { target: 'es2022', assetsInlineLimit: (file) => (/\.(woff2?|ttf|otf)$/.test(file) ? false : undefined) },
+  // "assets/2": workers saved before the site sent Cross-Origin-Embedder-Policy lack it and won't start, so every file got a new address.
+  build: { target: 'es2022', assetsDir: 'assets/2', assetsInlineLimit: (file) => (/\.(woff2?|ttf|otf)$/.test(file) ? false : undefined) },
+  // The same two headers as public/_headers, so the browser tests run as the live site does.
+  preview: { headers: { 'Cross-Origin-Opener-Policy': 'same-origin', 'Cross-Origin-Embedder-Policy': 'require-corp' } },
   test: { include: ['tests/**/*.test.ts'] },
 });

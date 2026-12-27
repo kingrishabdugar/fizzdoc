@@ -22,6 +22,8 @@ export interface OcrResult {
 // One fixed core build (LSTM-only, SIMD) instead of feature-detecting at runtime — every
 // browser this site otherwise supports (the build targets es2022) already has wasm SIMD.
 const ocrAsset = (name: string) => `${import.meta.env.BASE_URL}ocr/${name}`;
+/** Its own address (?v=2), so browsers don't use a copy saved before the site sent Cross-Origin-Embedder-Policy: they refuse to run it. */
+const WORKER = 'worker.min.js?v=2';
 const MAX_SIDE = 3000; // downscaling past this saves time on phone photos without hurting accuracy
 const RENDER_DPI = 260; // sharp enough for OCR, small enough to stay fast at a few hundred pages
 
@@ -31,12 +33,12 @@ async function withWorker<T>(
 ): Promise<T> {
   // Offline, tesseract.js waits forever for files it can't load, so stop at once when they aren't on this device.
   if (navigator.onLine === false) {
-    for (const name of ['worker.min.js', 'tesseract-core-simd-lstm.js', 'tesseract-core-simd-lstm.wasm', 'eng.traineddata.gz'])
+    for (const name of [WORKER, 'tesseract-core-simd-lstm.js', 'tesseract-core-simd-lstm.wasm', 'eng.traineddata.gz'])
       if (!(await caches.match(ocrAsset(name), { ignoreVary: true }))) throw new Error(`${name} is not on this device`);
   }
   const { createWorker } = await import('tesseract.js');
   const worker = await createWorker('eng', 1 /* OEM.LSTM_ONLY */, {
-    workerPath: ocrAsset('worker.min.js'),
+    workerPath: ocrAsset(WORKER),
     corePath: ocrAsset('tesseract-core-simd-lstm.js'),
     langPath: ocrAsset(''), // trimmed of its trailing slash by tesseract.js; matches ocrAsset('eng.traineddata.gz')
     workerBlobURL: false,

@@ -3,6 +3,7 @@
 // from /whisper/ort/. The first run downloads them into the browser's Cache Storage; later runs,
 // even offline, load from there.
 import { env, pipeline, type AutomaticSpeechRecognitionPipeline } from '@huggingface/transformers';
+import { loader, threads } from './cores';
 
 export type ToTranscriber = { type: 'run'; audio: Float32Array; language: string | null };
 export type FromTranscriber =
@@ -72,9 +73,9 @@ async function load() {
   // blob: URL, which the page's CSP rightly refuses.
   env.useWasmCache = false;
   const wasm = env.backends.onnx.wasm!;
-  wasm.wasmPaths = `${BASE}ort/`;
+  wasm.wasmPaths = loader(`${BASE}ort/ort-wasm-simd-threaded.mjs`);
   wasm.wasmBinary = await (await cache.match(WASM))!.arrayBuffer();
-  wasm.numThreads = self.crossOriginIsolated ? Math.min(4, Math.max(1, (navigator.hardwareConcurrency || 2) - 1)) : 1;
+  wasm.numThreads = threads();
   return pipeline('automatic-speech-recognition', MODEL, {
     device: 'wasm',
     dtype: { encoder_model: 'q8', decoder_model_merged: 'q8' },
