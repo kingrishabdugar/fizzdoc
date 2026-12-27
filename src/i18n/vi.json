@@ -42,8 +42,8 @@
     "search.count": "{n} công cụ phù hợp",
     "search.none": "Không có công cụ nào phù hợp. Hãy thử “pdf”, “hình ảnh” hoặc “âm thanh”.",
     "home.chip": "Xử lý ngay trên thiết bị này",
-    "home.createTitle": "Chỉnh sửa và sáng tạo",
-    "home.createLede": "Sửa ảnh, ghép ảnh, xóa phông hoặc biến ảnh thành sticker, tất cả ngay trên thiết bị của bạn.",
+    "home.createTitle": "Bạn muốn làm gì?",
+    "home.createLede": "Một bức ảnh, nhiều ý tưởng. Chọn một công cụ: mọi thứ diễn ra ngay trên thiết bị của bạn.",
     "home.toolsTitle": "Mọi công cụ đều riêng tư theo mặc định",
     "home.toolsLede": "Chọn một công cụ. Tệp của bạn được xử lý ngay trên thiết bị này và không bao giờ chạm tới máy chủ.",
     "home.whatTitle": "{name} là gì?",
@@ -903,7 +903,11 @@
     "scan.got": "Đã quét mã",
     "scan.dropAnswer": "Đây là mã trả lời FizzDrop. Hãy quét bằng thiết bị đã bắt đầu FizzDrop.",
     "scan.passkey": "Đây là mã đăng nhập bằng khoá truy cập. Chỉ tiếp tục nếu bạn đang đăng nhập trên thiết bị hiển thị mã này.",
-    "scan.passkeyHelp": "Nếu không có gì mở ra, hãy quét bằng ứng dụng camera có sẵn trên điện thoại. Luôn bật Bluetooth và ở gần thiết bị đó."
+    "scan.passkeyHelp": "Nếu không có gì mở ra, hãy quét bằng ứng dụng camera có sẵn trên điện thoại. Luôn bật Bluetooth và ở gần thiết bị đó.",
+    "bg.sample": "Thử với ảnh này",
+    "bg.sampleAlt": "Một tách cà phê trên bàn gỗ",
+    "bg.beforeAfter": "Trước và sau: trượt để so sánh",
+    "bg.remove": "Xóa phông"
   },
   "home": {
     "title": "Fizzdoc — Công cụ PDF, chỉnh sửa ảnh và xóa phông miễn phí",

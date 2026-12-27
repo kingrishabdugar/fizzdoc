@@ -396,6 +396,8 @@ Fizzdoc would not exist without these open-source projects and the people who ma
 | [Bangers](https://github.com/googlefonts/bangers), [Baloo 2](https://github.com/EkType/Baloo2), [Kalam](https://github.com/itfoundry/kalam) and [Teko](https://github.com/googlefonts/teko) | The sticker text styles, with Hindi letters in Baloo 2, Kalam and Teko | Vernon Adams, [Ek Type](https://github.com/EkType) and [Indian Type Foundry](https://github.com/itfoundry) |
 | [Archify](https://github.com/tt-a1i/archify) | Generates the interactive architecture map | [@tt-a1i](https://github.com/tt-a1i) |
 
+The coffee photo in the examples is by Rachel Michetti, courtesy of Pikolo Espresso Bar (CC0).
+
 Built and tested with [Vite](https://github.com/vitejs/vite), [TypeScript](https://github.com/microsoft/TypeScript), [Vitest](https://github.com/vitest-dev/vitest) and [Playwright](https://github.com/microsoft/playwright). Full license details are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## About the author

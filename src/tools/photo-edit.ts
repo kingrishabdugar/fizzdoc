@@ -5,6 +5,7 @@
 import './remove-bg.css';
 import './photo-edit.css';
 import { FILTERS, NONE, adjustPixels, combine, fit, frame, turned, type Adjust, type Filter } from '../engine/photo';
+import { SWATCHES, removeBackground } from '../engine/background';
 import type { Output } from '../engine/local';
 import { stickerText } from './sticker-text';
 import { bringIntoView, button, decode, element, encode, iconButton, row, saveButton, slider, tabs, throttle } from './editor-ui';
@@ -23,13 +24,16 @@ type Shape = keyof typeof SHAPES;
 const SLIDERS = ['brightness', 'contrast', 'saturation', 'warmth'] as const;
 type Slider = (typeof SLIDERS)[number];
 const SIZES = [100, 75, 50, 25];
-const TABS = ['looks', 'crop', 'light', 'text'] as const;
+const TABS = ['looks', 'crop', 'light', 'back', 'text'] as const;
 type Tab = (typeof TABS)[number];
 
-const LABELS: Record<Tab, UiKey> = { looks: 'pe.looks', crop: 'pe.crop', light: 'pe.light', text: 'st.text' };
+const LABELS: Record<Tab, UiKey> = { looks: 'pe.looks', crop: 'pe.crop', light: 'pe.light', back: 'bg.background', text: 'st.text' };
 
 export async function openPhotoEditor(file: File, viewer: HTMLElement): Promise<PhotoEditor> {
   const photo = await decode(file);
+  let cutout: ImageBitmap | undefined; // the photo without its background, once it was asked for
+  let cut = false; // whether the cut-out is in use
+  let behind: string | undefined; // the colour behind it; none is see-through
   const state = { shape: 'original' as Shape, zoom: 1, cx: 0.5, cy: 0.5, turns: 0, flipX: false, flipY: false, look: 'original' as Filter, own: { ...NONE } as Adjust };
   let chosen: Slider = 'brightness'; // the slider shown on phones, and the one a sideways swipe changes
   /** The kept part of the turned photo: [x, y, width, height] in photo pixels. */
@@ -65,7 +69,7 @@ export async function openPhotoEditor(file: File, viewer: HTMLElement): Promise<
     context.translate(tw / 2, th / 2);
     context.scale(state.flipX ? -1 : 1, state.flipY ? -1 : 1);
     context.rotate((state.turns * Math.PI) / 2);
-    context.drawImage(photo, -photo.width / 2, -photo.height / 2);
+    context.drawImage(cut && cutout && !plain ? cutout : photo, -photo.width / 2, -photo.height / 2);
     context.setTransform(1, 0, 0, 1, 0, 0);
     const adjust = combine(FILTERS[state.look], state.own);
     if (!plain && Object.values(adjust).some(Boolean)) {
@@ -73,10 +77,11 @@ export async function openPhotoEditor(file: File, viewer: HTMLElement): Promise<
       adjustPixels(pixels.data, adjust);
       context.putImageData(pixels, 0, 0);
     }
-    if (fill) {
+    const color = (cut && !plain && behind) || fill;
+    if (color) {
       // Behind the photo, after the colour changes, so a white background stays white.
       context.globalCompositeOperation = 'destination-over';
-      context.fillStyle = fill;
+      context.fillStyle = color;
       context.fillRect(0, 0, target.width, target.height);
       context.globalCompositeOperation = 'source-over';
     }
@@ -186,6 +191,48 @@ export async function openPhotoEditor(file: File, viewer: HTMLElement): Promise<
   );
   panels.light.append(chipRow, ...sliders.map((s) => s.wrap), element('p', 'bg-hint', t('pe.swipeHint')));
 
+  // ---- Background: remove it, then leave it clear or put a colour behind ----
+  const remove = button(t('bg.remove'), 'bg-btn pe-remove');
+  const progress = element('p', 'bg-hint');
+  progress.setAttribute('role', 'status');
+  const backRow = row(t('bg.background'), 'pe-chips pe-backs');
+  const backs = ([['none', undefined], ...SWATCHES] as const).map(([key, color]) => {
+    const node = button('', 'bg-choice');
+    const chip = element('span', color ? 'bg-chip' : 'bg-chip bg-chip-clear');
+    if (color) chip.style.background = color;
+    node.append(chip, element('span', '', t(`bg.${key}`)));
+    node.onclick = () => {
+      behind = color;
+      sync();
+    };
+    return node;
+  });
+  backRow.append(...backs);
+  remove.onclick = async () => {
+    if (!cutout) {
+      remove.disabled = true;
+      try {
+        const result = await removeBackground(await createImageBitmap(photo), {
+          onSetup: (loaded, total) => (progress.textContent = t('bg.preparing', { loaded: Math.round(loaded / 1e6), total: Math.round(total / 1e6) })),
+          onProgress: (done) => (progress.textContent = t('bg.working', { pct: Math.round(done * 100) })),
+        });
+        cutout = await createImageBitmap(result.cutout);
+        progress.textContent = '';
+      } catch {
+        progress.textContent = t('error.BACKGROUND_FAILED');
+        return;
+      } finally {
+        remove.disabled = false;
+      }
+    }
+    cut = !cut;
+    // JPG can't be see-through, so the usual choice moves to PNG; it can still be changed.
+    const format = document.querySelector<HTMLSelectElement>('select[name=format]');
+    if (cut && format?.value === 'jpg') format.value = 'png';
+    sync();
+  };
+  panels.back.append(remove, progress, backRow);
+
   /** Reflects the state in the controls and redraws. */
   function sync() {
     shapeButtons.forEach((node, i) => node.setAttribute('aria-pressed', String(Object.keys(SHAPES)[i] === state.shape)));
@@ -195,6 +242,10 @@ export async function openPhotoEditor(file: File, viewer: HTMLElement): Promise<
       s.set(state.own[SLIDERS[i]]);
       s.wrap.classList.toggle('on', SLIDERS[i] === chosen);
     });
+    remove.setAttribute('aria-pressed', String(cut));
+    canvas.classList.toggle('pe-clear', cut);
+    backRow.hidden = !cut;
+    backs.forEach((node, i) => node.setAttribute('aria-pressed', String((i ? SWATCHES[i - 1][1] : undefined) === behind)));
     flipH.setAttribute('aria-pressed', String(state.flipX));
     flipV.setAttribute('aria-pressed', String(state.flipY));
     zoom.set(state.zoom);
@@ -299,6 +350,7 @@ export async function openPhotoEditor(file: File, viewer: HTMLElement): Promise<
     },
     destroy() {
       photo.close();
+      cutout?.close();
       viewer.classList.remove('bg-editor', 'pe-editor');
       delete viewer.dataset.tab;
       viewer.replaceChildren();

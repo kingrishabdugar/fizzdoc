@@ -133,7 +133,8 @@
 .pe-tabs {
   grid-area: tabs;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
   border-top: 1px solid #27272a;
 }
 @media (min-width: 960px) {
@@ -453,3 +454,8 @@
   right: 0;
   bottom: 0;
 }
+
+/* Background tab, and the chequered see-through part of the photo. */
+.pe-remove { width: 100%; min-height: 48px; }
+.pe-backs .bg-choice { flex: 0 0 78px; }
+.pe-clear { background: repeating-conic-gradient(#3f3f46 0% 25%, #52525b 0% 50%) 50% / 20px 20px; }

@@ -42,8 +42,8 @@
     "search.count": "找到 {n} 个相关工具",
     "search.none": "没有找到匹配的工具。试试“PDF”“图片”或“音频”。",
     "home.chip": "在本设备上处理",
-    "home.createTitle": "编辑与创作",
-    "home.createLede": "修照片、做拼图、抠图或做成贴纸，全部在你的设备上完成。",
+    "home.createTitle": "你想做什么？",
+    "home.createLede": "一张照片，多种玩法。选一个工具：一切都在你自己的设备上完成。",
     "home.toolsTitle": "每个工具默认都保护隐私",
     "home.toolsLede": "选一个工具。文件在本设备上处理，不会经过任何服务器。",
     "home.whatTitle": "{name}是什么？",
@@ -905,7 +905,11 @@
     "scan.got": "扫描成功",
     "scan.dropAnswer": "这是 FizzDrop 回复码。请用发起 FizzDrop 的设备扫描。",
     "scan.passkey": "这是通行密钥登录码。只有当你正在显示此码的设备上登录时，才可以继续。",
-    "scan.passkeyHelp": "如果没有打开任何内容，请用手机自带的相机应用扫描。请保持蓝牙开启，并靠近那台设备。"
+    "scan.passkeyHelp": "如果没有打开任何内容，请用手机自带的相机应用扫描。请保持蓝牙开启，并靠近那台设备。",
+    "bg.sample": "用这张照片试试",
+    "bg.sampleAlt": "木桌上的一杯咖啡",
+    "bg.beforeAfter": "前后对比：滑动查看",
+    "bg.remove": "去除背景"
   },
   "home": {
     "title": "Fizzdoc：免费PDF工具、照片编辑、抠图，无需上传",

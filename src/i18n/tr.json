@@ -42,8 +42,8 @@
     "search.count": "{n} eşleşen araç",
     "search.none": "Eşleşen araç yok. “pdf”, “görsel” veya “ses” deneyin.",
     "home.chip": "Bu cihazda işlenir",
-    "home.createTitle": "Düzenle ve oluştur",
-    "home.createLede": "Fotoğrafı düzeltin, kolaj yapın, arka planı kaldırın ya da çıkartmaya dönüştürün; hepsi kendi cihazınızda.",
+    "home.createTitle": "Ne yapmak istiyorsunuz?",
+    "home.createLede": "Tek fotoğraf, birçok fikir. Bir araç seçin: her şey kendi cihazınızda gerçekleşir.",
     "home.toolsTitle": "Her araç, varsayılan olarak gizli",
     "home.toolsLede": "Bir araç seçin. Dosyanız bu cihazda işlenir ve hiçbir sunucuya dokunmaz.",
     "home.whatTitle": "{name} nedir?",
@@ -903,7 +903,11 @@
     "scan.got": "Kod tarandı",
     "scan.dropAnswer": "Bu bir FizzDrop yanıt kodu. FizzDrop’u başlatan cihazla tarayın.",
     "scan.passkey": "Bu bir geçiş anahtarıyla oturum açma kodu. Yalnızca kodu gösteren cihazda oturum açan sizseniz devam edin.",
-    "scan.passkeyHelp": "Hiçbir şey açılmazsa kodu telefonunuzun kendi kamera uygulamasıyla tarayın. Bluetooth’u açık tutun ve o cihazın yakınında kalın."
+    "scan.passkeyHelp": "Hiçbir şey açılmazsa kodu telefonunuzun kendi kamera uygulamasıyla tarayın. Bluetooth’u açık tutun ve o cihazın yakınında kalın.",
+    "bg.sample": "Bu fotoğrafla deneyin",
+    "bg.sampleAlt": "Ahşap bir masada bir fincan kahve",
+    "bg.beforeAfter": "Önce ve sonra: karşılaştırmak için kaydırın",
+    "bg.remove": "Arka planı sil"
   },
   "home": {
     "title": "Fizzdoc — Ücretsiz PDF Araçları, Fotoğraf Düzenleyici, Arka Plan Silme",

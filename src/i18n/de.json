@@ -42,8 +42,8 @@
     "search.count": "{n} passende Tools",
     "search.none": "Kein passendes Tool gefunden. Versuchen Sie „pdf“, „Bilder“ oder „Audio“.",
     "home.chip": "Verarbeitung auf diesem Gerät",
-    "home.createTitle": "Bearbeiten und gestalten",
-    "home.createLede": "Ein Foto verbessern, eine Collage machen, den Hintergrund entfernen oder einen Sticker daraus machen, alles auf deinem Gerät.",
+    "home.createTitle": "Was möchten Sie tun?",
+    "home.createLede": "Ein Foto, viele Ideen. Wählen Sie ein Tool: Alles passiert auf Ihrem Gerät.",
     "home.toolsTitle": "Jedes Tool, standardmäßig privat",
     "home.toolsLede": "Wählen Sie ein Tool. Ihre Datei wird auf diesem Gerät verarbeitet und berührt niemals einen Server.",
     "home.whatTitle": "Was ist {name}?",
@@ -903,7 +903,11 @@
     "scan.got": "Code gescannt",
     "scan.dropAnswer": "Das ist ein FizzDrop-Antwortcode. Scannen Sie ihn mit dem Gerät, das FizzDrop gestartet hat.",
     "scan.passkey": "Das ist ein Code zur Anmeldung mit Passkey. Fahren Sie nur fort, wenn Sie sich auf dem Gerät anmelden, das ihn anzeigt.",
-    "scan.passkeyHelp": "Wenn sich nichts öffnet, scannen Sie ihn mit der Kamera-App Ihres Handys. Lassen Sie Bluetooth eingeschaltet und bleiben Sie in der Nähe dieses Geräts."
+    "scan.passkeyHelp": "Wenn sich nichts öffnet, scannen Sie ihn mit der Kamera-App Ihres Handys. Lassen Sie Bluetooth eingeschaltet und bleiben Sie in der Nähe dieses Geräts.",
+    "bg.sample": "Mit diesem Foto testen",
+    "bg.sampleAlt": "Eine Tasse Kaffee auf einem Holztisch",
+    "bg.beforeAfter": "Vorher und nachher: zum Vergleichen schieben",
+    "bg.remove": "Hintergrund entfernen"
   },
   "home": {
     "title": "Fizzdoc — Kostenlose PDF-Tools, Fotoeditor & Hintergrund entfernen",

@@ -186,7 +186,61 @@ function setUpInstall() {
   }
 }
 
+/** Home showcase: opens the panel pointed at, focused or swiped to; until then it walks through them once by itself. */
+function setUpShow() {
+  const panels = [...document.querySelectorAll<HTMLElement>('.show > li')];
+  if (!panels.length) return;
+  const open = (panel: HTMLElement) => panels.forEach((other) => other.classList.toggle('on', other === panel));
+  let timer: ReturnType<typeof setInterval> | undefined;
+  const rest = () => clearInterval(timer);
+  const row = panels[0].parentElement!;
+  row.addEventListener('pointerover', rest);
+  row.addEventListener('focusin', rest);
+  for (const panel of panels) {
+    panel.addEventListener('pointerenter', (event) => event.pointerType === 'mouse' && open(panel));
+    panel.addEventListener('focusin', () => open(panel));
+  }
+  // Swiping (phones): the panel in the middle plays. Side by side (laptops) they are all in view, so this does nothing there.
+  const swipes = () => row.scrollWidth > row.clientWidth + 1;
+  const seen = new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && swipes() && open(e.target as HTMLElement)), { root: row, threshold: 0.75 });
+  panels.forEach((panel) => seen.observe(panel));
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let at = 0;
+  new IntersectionObserver(([entry], self) => {
+    if (!entry.isIntersecting) return;
+    self.disconnect();
+    if (swipes()) return;
+    timer = setInterval(() => {
+      open(panels[++at % panels.length]);
+      if (at === panels.length) rest(); // back at the first one: stay there
+    }, 4500);
+  }, { threshold: 0.6 }).observe(row);
+}
+
+/** Remove Background's before and after picture, and the button that opens that same photo in the tool. */
+function setUpCutDemo() {
+  const demo = document.querySelector<HTMLElement>('.cut-demo');
+  if (!demo) return;
+  const slide = demo.querySelector<HTMLInputElement>('input[type=range]')!;
+  slide.oninput = () => {
+    demo.classList.add('held');
+    demo.style.setProperty('--cut', `${slide.value}%`);
+  };
+  const sample = document.querySelector<HTMLButtonElement>('#sample')!;
+  sample.hidden = false;
+  sample.onclick = async () => {
+    const photo = await (await fetch('/demo/coffee.webp')).blob();
+    const chosen = new DataTransfer();
+    chosen.items.add(new File([photo], 'coffee.webp', { type: 'image/webp' }));
+    const input = document.querySelector<HTMLInputElement>('#file-input')!;
+    input.files = chosen.files;
+    input.dispatchEvent(new Event('change'));
+  };
+}
+
 export function setUpEffects() {
+  setUpShow();
+  setUpCutDemo();
   setUpThemeToggle();
   setUpShare();
   setUpInstall();

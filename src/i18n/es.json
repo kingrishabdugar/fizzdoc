@@ -42,8 +42,8 @@
     "search.count": "{n} herramientas coincidentes",
     "search.none": "Ninguna herramienta coincide. Prueba «pdf», «imagen» o «audio».",
     "home.chip": "Procesado en este dispositivo",
-    "home.createTitle": "Editar y crear",
-    "home.createLede": "Arregla una foto, haz un collage, quita el fondo o conviértela en sticker, todo en tu dispositivo.",
+    "home.createTitle": "¿Qué quieres hacer?",
+    "home.createLede": "Una foto, muchas ideas. Elige una herramienta: todo ocurre en tu dispositivo.",
     "home.toolsTitle": "Todas las herramientas, privadas por defecto",
     "home.toolsLede": "Elige una herramienta. Tu archivo se procesa en este dispositivo y nunca pasa por un servidor.",
     "home.whatTitle": "¿Qué es {name}?",
@@ -903,7 +903,11 @@
     "scan.got": "Código escaneado",
     "scan.dropAnswer": "Este es un código de respuesta de FizzDrop. Escanéalo con el dispositivo que inició FizzDrop.",
     "scan.passkey": "Este es un código de inicio de sesión con llave de acceso. Continúa solo si estás iniciando sesión en el dispositivo que lo muestra.",
-    "scan.passkeyHelp": "Si no se abre nada, escanéalo con la app de cámara de tu móvil. Mantén el Bluetooth activado y no te alejes de ese dispositivo."
+    "scan.passkeyHelp": "Si no se abre nada, escanéalo con la app de cámara de tu móvil. Mantén el Bluetooth activado y no te alejes de ese dispositivo.",
+    "bg.sample": "Pruébalo con esta foto",
+    "bg.sampleAlt": "Una taza de café sobre una mesa de madera",
+    "bg.beforeAfter": "Antes y después: desliza para comparar",
+    "bg.remove": "Quitar fondo"
   },
   "home": {
     "title": "Fizzdoc — Herramientas PDF, editor de fotos y quitar fondo gratis",

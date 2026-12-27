@@ -42,8 +42,8 @@
     "search.count": "{n} passende tools",
     "search.none": "Geen tool komt overeen. Probeer “pdf”, “afbeelding” of “audio”.",
     "home.chip": "Verwerkt op dit apparaat",
-    "home.createTitle": "Bewerken en maken",
-    "home.createLede": "Verbeter een foto, maak een collage, haal de achtergrond weg of maak er een sticker van, alles op je eigen apparaat.",
+    "home.createTitle": "Wat wil je doen?",
+    "home.createLede": "Eén foto, veel ideeën. Kies een tool: alles gebeurt op je eigen apparaat.",
     "home.toolsTitle": "Elke tool, standaard privé",
     "home.toolsLede": "Kies een tool. Je bestand wordt op dit apparaat verwerkt en komt nooit bij een server terecht.",
     "home.whatTitle": "Wat is {name}?",
@@ -903,7 +903,11 @@
     "scan.got": "Code gescand",
     "scan.dropAnswer": "Dit is een FizzDrop-antwoordcode. Scan hem met het apparaat waarop FizzDrop is gestart.",
     "scan.passkey": "Dit is een code om in te loggen met een toegangssleutel. Ga alleen verder als je inlogt op het apparaat dat de code toont.",
-    "scan.passkeyHelp": "Als er niets opent, scan de code dan met de camera-app van je telefoon zelf. Houd Bluetooth aan en blijf dicht bij dat apparaat."
+    "scan.passkeyHelp": "Als er niets opent, scan de code dan met de camera-app van je telefoon zelf. Houd Bluetooth aan en blijf dicht bij dat apparaat.",
+    "bg.sample": "Probeer het met deze foto",
+    "bg.sampleAlt": "Een kop koffie op een houten tafel",
+    "bg.beforeAfter": "Voor en na: schuif om te vergelijken",
+    "bg.remove": "Achtergrond verwijderen"
   },
   "home": {
     "title": "Fizzdoc — Gratis PDF-tools, foto-editor en achtergrond verwijderen",

@@ -42,8 +42,8 @@
     "search.count": "{n} strumenti corrispondenti",
     "search.none": "Nessuno strumento corrisponde. Prova “pdf”, “immagini” o “audio”.",
     "home.chip": "Elaborato su questo dispositivo",
-    "home.createTitle": "Modifica e crea",
-    "home.createLede": "Sistema una foto, crea un collage, rimuovi lo sfondo o trasformala in sticker, tutto sul tuo dispositivo.",
+    "home.createTitle": "Cosa vuoi fare?",
+    "home.createLede": "Una foto, tante idee. Scegli uno strumento: tutto avviene sul tuo dispositivo.",
     "home.toolsTitle": "Ogni strumento, privato per natura",
     "home.toolsLede": "Scegli uno strumento. Il tuo file viene elaborato su questo dispositivo e non tocca mai un server.",
     "home.whatTitle": "Cos'è {name}?",
@@ -903,7 +903,11 @@
     "scan.got": "Codice letto",
     "scan.dropAnswer": "Questo è un codice di risposta FizzDrop. Scansionalo con il dispositivo che ha avviato FizzDrop.",
     "scan.passkey": "Questo è un codice di accesso con passkey. Continua solo se stai accedendo sul dispositivo che lo mostra.",
-    "scan.passkeyHelp": "Se non si apre nulla, scansionalo con l’app Fotocamera del telefono. Tieni acceso il Bluetooth e resta vicino a quel dispositivo."
+    "scan.passkeyHelp": "Se non si apre nulla, scansionalo con l’app Fotocamera del telefono. Tieni acceso il Bluetooth e resta vicino a quel dispositivo.",
+    "bg.sample": "Prova con questa foto",
+    "bg.sampleAlt": "Una tazza di caffè su un tavolo di legno",
+    "bg.beforeAfter": "Prima e dopo: scorri per confrontare",
+    "bg.remove": "Rimuovi sfondo"
   },
   "home": {
     "title": "Fizzdoc — Strumenti PDF, editor foto e rimozione sfondo gratis",

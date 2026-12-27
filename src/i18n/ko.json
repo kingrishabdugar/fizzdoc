@@ -42,8 +42,8 @@
     "search.count": "일치하는 도구 {n}개",
     "search.none": "맞는 도구가 없어요. “PDF”, “이미지”, “오디오”로 검색해 보세요.",
     "home.chip": "이 기기에서 처리돼요",
-    "home.createTitle": "편집하고 만들기",
-    "home.createLede": "사진을 고치고, 콜라주를 만들고, 배경을 지우거나 스티커로 만들어 보세요. 전부 내 기기에서 처리돼요.",
+    "home.createTitle": "무엇을 하시겠어요?",
+    "home.createLede": "사진 한 장으로 다양한 아이디어를. 도구를 고르세요. 모든 작업은 내 기기에서 이뤄져요.",
     "home.toolsTitle": "모든 도구, 기본이 비공개",
     "home.toolsLede": "도구를 고르세요. 파일은 이 기기에서 처리되고 서버에는 닿지 않아요.",
     "home.whatTitle": "{name}이란?",
@@ -905,7 +905,11 @@
     "scan.got": "코드 스캔 완료",
     "scan.dropAnswer": "FizzDrop 응답 코드예요. FizzDrop을 시작한 기기로 스캔하세요.",
     "scan.passkey": "패스키 로그인 코드예요. 이 코드를 보여 주는 기기에서 직접 로그인하는 중일 때만 계속하세요.",
-    "scan.passkeyHelp": "아무것도 열리지 않으면 휴대폰의 기본 카메라 앱으로 스캔하세요. Bluetooth를 켜 두고 그 기기 가까이에 있으세요."
+    "scan.passkeyHelp": "아무것도 열리지 않으면 휴대폰의 기본 카메라 앱으로 스캔하세요. Bluetooth를 켜 두고 그 기기 가까이에 있으세요.",
+    "bg.sample": "이 사진으로 해 보기",
+    "bg.sampleAlt": "나무 탁자 위에 놓인 커피 한 잔",
+    "bg.beforeAfter": "전후 비교: 밀어서 비교하세요",
+    "bg.remove": "배경 제거"
   },
   "home": {
     "title": "Fizzdoc: 무료 PDF 도구, 사진 편집, 배경 제거. 업로드 없음",
