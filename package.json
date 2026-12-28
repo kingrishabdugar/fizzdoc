@@ -63,11 +63,11 @@
     "@huggingface/transformers": "^4.3.2",
     "@neslinesli93/qpdf-wasm": "0.3.1",
     "@tesseract.js-data/eng": "^1.0.0",
-    "dompurify": "3.5.1",
+    "dompurify": "3.5.2",
     "fflate": "^0.8.4",
     "gifenc": "^1.0.3",
     "gifuct-js": "^2.1.2",
-    "marked": "18.4.2",
+    "marked": "18.4.4",
     "mediabunny": "^1.66.8",
     "mermaid": "12.4.1",
     "pdf-lib": "^1.17.1",
@@ -83,7 +83,7 @@
     "@playwright/test": "1.66.1",
     "@types/node": "^22.20.8",
     "typescript": "^7.1.2",
-    "vite": "^8.4.4",
+    "vite": "^8.4.6",
     "vitest": "^5.1.2"
   },
   "overrides": {
