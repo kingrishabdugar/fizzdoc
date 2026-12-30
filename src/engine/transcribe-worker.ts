@@ -28,6 +28,8 @@ const post = (message: FromTranscriber) => (self as unknown as Worker).postMessa
 class NoSpace extends Error {}
 
 const RATE = 16000; // what the engine listens at
+/** Sound goes in five seconds at a time: fed in slivers, the engine misses the first words. */
+const BLOCK = RATE * 5;
 const CACHE = 'fizzdoc-speech-1';
 
 // ---- One-time download -------------------------------------------------------------------------
@@ -181,7 +183,7 @@ async function detect(cache: Cache, sound: Float32Array) {
 async function listen(file: File, samples: Float32Array | undefined, start: (total: number) => Promise<void>, use: (sound: Float32Array) => Promise<void>) {
   if (samples) {
     await start(samples.length / RATE);
-    for (let at = 0; at < samples.length; at += RATE * 2) await use(samples.subarray(at, at + RATE * 2));
+    for (let at = 0; at < samples.length; at += BLOCK) await use(samples.subarray(at, at + BLOCK));
     return true;
   }
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
@@ -191,15 +193,19 @@ async function listen(file: File, samples: Float32Array | undefined, start: (tot
     await start(await track.computeDuration());
     // Mediabunny resamples and writes a WAV; the writer passes its samples on instead of storing them.
     let header = Infinity;
-    let rest = new Uint8Array(0);
+    const block = new Uint8Array(BLOCK * 4);
+    let filled = 0;
     const write = async ({ data, position }: { data: Uint8Array; position: number }) => {
       const fresh = data.subarray(Math.min(data.length, Math.max(0, header - position)));
-      const all = new Uint8Array(rest.length + fresh.length);
-      all.set(rest);
-      all.set(fresh, rest.length);
-      const whole = all.length & ~3;
-      rest = all.slice(whole);
-      if (whole) await use(new Float32Array(all.buffer, 0, whole / 4));
+      for (let at = 0; at < fresh.length; ) {
+        const part = fresh.subarray(at, at + block.length - filled);
+        block.set(part, filled);
+        at += part.length;
+        filled += part.length;
+        if (filled < block.length) return;
+        await use(new Float32Array(block.buffer));
+        filled = 0;
+      }
     };
     const conversion = await Conversion.init({
       input,
@@ -214,6 +220,7 @@ async function listen(file: File, samples: Float32Array | undefined, start: (tot
     });
     if (!conversion.isValid) return false;
     await conversion.execute();
+    if (filled >= 4) await use(new Float32Array(block.buffer, 0, filled >> 2));
     return true;
   } finally {
     input.dispose();
@@ -275,7 +282,7 @@ self.onmessage = async ({ data: { file, language, samples } }: MessageEvent<ToTr
       const code = await detect(cache, heard);
       post({ type: 'language', code });
       await begin(code);
-      for (let at = 0; at < heard.length; at += RATE * 2) push(heard.subarray(at, at + RATE * 2));
+      for (let at = 0; at < heard.length; at += BLOCK) push(heard.subarray(at, at + BLOCK));
     };
     const heard = await listen(file, samples, start, async (sound) => {
       if (!kept) return push(sound);

@@ -116,7 +116,7 @@ export async function openSpeech(file: File, host: HTMLElement) {
               const bar = Math.min(BARS - 1, Math.floor(((at + i / 2) / total) * BARS));
               if (level <= levels[bar]) return;
               levels[bar] = level;
-              (wave.children[bar] as HTMLElement).style.setProperty('--level', String(Math.min(1, Math.sqrt(level) * 1.2)));
+              (wave.children[bar] as HTMLElement).style.setProperty('--level', level.toFixed(2));
             });
           },
           onProgress(done, total, words, remaining) {
