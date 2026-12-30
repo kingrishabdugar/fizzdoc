@@ -2686,7 +2686,7 @@ dialog p {
 /* The stage shows the progress, so the plain bar and the line under it are for screen readers only. */
 .workspace:has(.speech[data-state='busy']) > .progress { display: none; }
 .workspace:has(.speech[data-state='busy']) > .status { position: absolute; width: 1px; height: 1px; min-height: 0; margin: 0; overflow: hidden; clip-path: inset(50%); }
-.result > .button + .button { margin-inline-start: 8px; }
+.result > .button { margin: 0 0 8px; margin-inline-end: 8px; }
 .result > .button.primary:has(+ .button) { min-width: 0; }
 
 .sound-scene .wave-lit { animation: sound-lit 9s linear 2.9; }
