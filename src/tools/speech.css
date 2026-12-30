@@ -1,78 +1,90 @@
-/* Audio to Text: the recording as a waveform that fills as it is heard, with the words underneath. */
+/* Audio to Text: one stage for the whole job. The recording's waveform on top, what is heard on paper below. */
 .speech {
   display: grid;
-  gap: 12px;
-  margin-top: 16px;
-  padding: 20px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-  box-shadow: var(--shadow-sm);
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  padding: 26px;
+  overflow: hidden; /* the playhead's box slides past the edge */
+  border-radius: 20px;
+  background: var(--stage);
+  color: #fff;
 }
-.speech p {
-  margin: 0;
+.speech p { margin: 0; }
+.speech-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; }
+.speech-head strong { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.015em; }
+.speech-facts { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.speech-facts span:empty { display: none; }
+
+.speech-player { display: flex; align-items: center; gap: 18px; }
+.speech-wave { position: relative; flex: 1; min-width: 0; }
+.speech .wave { height: 104px; }
+.speech .wave-bars i { transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 7ms); }
+.speech :is(.wave-lit, .wave-lit > .wave-bars, .wave-head) { transition: transform 1.2s linear; }
+.speech[data-state='ready'] .wave-head { opacity: 0; }
+/* While it plays, the position is set on every frame. */
+.speech[data-state='done'] :is(.wave-lit, .wave-lit > .wave-bars, .wave-head) { transition: none; }
+.speech-seek { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.speech-seek:focus-visible + .wave { outline: 3px solid #fff; outline-offset: 6px; border-radius: 6px; }
+.speech-play {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 60px;
+  height: 60px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--stage);
+  cursor: pointer;
+  transition: transform 0.15s;
 }
-.speech-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 4px 16px;
-}
-.speech-head strong {
+.speech-play:hover { transform: scale(1.05); }
+.speech-play:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.speech-play svg { width: 26px; height: 26px; fill: currentColor; }
+.speech-play[aria-pressed='true'] .play-icon, .speech-play:not([aria-pressed='true']) .pause-icon { display: none; }
+
+/* The one-time download: its own bar, moving from the first moment. */
+.speech-setup { display: grid; gap: 12px; }
+.speech-setup > span { position: relative; height: 10px; overflow: hidden; border-radius: 10px; background: rgb(255 255 255 / 0.25); }
+.speech-setup i { position: absolute; inset: 0; border-radius: inherit; background: var(--mark); transform: translateX(calc((var(--got, 0) - 1) * 100%)); transition: transform 0.4s linear; }
+.speech-setup .waiting i { width: 30%; transition: none; animation: speech-wait 1.4s ease-in-out infinite; }
+@keyframes speech-wait { from { transform: translateX(-100%); } to { transform: translateX(340%); } }
+
+/* What it hears, newest words last; then the whole text to read, play and click through. */
+.speech .heard { font-size: 1.15rem; font-weight: 500; line-height: 1.6; }
+.speech .heard.live { display: flex; flex-direction: column; justify-content: flex-end; height: calc(4 * 1.6em + 36px); overflow: hidden; }
+.heard.live p { margin-bottom: auto; } /* from the top, until there is more than fits */
+.heard.live span { animation: speech-word 0.45s ease-out backwards; }
+.heard.live p:empty::before { content: '…'; display: block; font-size: 2rem; line-height: 1; animation: speech-breathe 1.6s ease-in-out infinite; }
+@keyframes speech-word { from { opacity: 0; } }
+@keyframes speech-breathe { 50% { opacity: 0.25; } }
+.speech .transcript-preview {
+  position: relative;
+  max-height: 340px;
+  overflow: auto;
   font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  animation: speech-settle 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.speech-head span,
-.speech-clock {
-  color: var(--muted);
-  font-size: 0.9rem;
-  font-variant-numeric: tabular-nums;
-}
+@keyframes speech-settle { from { opacity: 0; transform: translateY(14px); } }
+.transcript-preview span { border-radius: 4px; cursor: pointer; }
+.transcript-preview span:hover { background: color-mix(in srgb, var(--mark) 45%, transparent); }
+.transcript-preview .now, .transcript-preview .now:hover { background: var(--mark); color: #2a0f1b; }
+.speech-tip { font-size: 0.95rem; line-height: 1.5; }
 
-.speech-wave {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  height: 88px;
-}
-.speech-wave i {
-  flex: 1;
-  height: 100%;
-  border-radius: 99px;
-  background: var(--line-strong);
-  transform: scaleY(max(0.05, var(--level, 0)));
-  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.3s;
-}
-.speech-wave i[style] {
-  background: var(--accent);
-}
-
-.speech-live {
-  max-height: 4.8em;
-  overflow: hidden;
-  font-size: 1.05rem;
-  line-height: 1.6;
-  text-wrap: pretty;
-}
-.speech-advice,
-.speech-wrong {
-  padding: 12px 14px;
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--accent) 9%, transparent);
-  font-size: 0.92rem;
-}
-
-@media (max-width: 480px) {
-  .speech {
-    padding: 16px;
-  }
-  .speech-wave {
-    gap: 1px;
-    height: 72px;
-  }
+@media (max-width: 560px) {
+  .speech { gap: 16px; padding: 18px; }
+  .speech .wave { height: 76px; }
+  .speech .wave-bars { gap: 1px; }
+  .speech-player { gap: 12px; }
+  .speech-play { width: 48px; height: 48px; }
+  .speech .heard { padding: 14px 16px; font-size: 1.05rem; }
+  .speech .heard.live { height: calc(4 * 1.6em + 28px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .speech-wave i {
-    transition: none;
-  }
+  .speech *, .speech *::before { animation: none !important; transition: none !important; }
+  .speech-setup .waiting i { width: 100%; opacity: 0.5; transform: none; }
 }

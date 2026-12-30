@@ -317,7 +317,12 @@ function setUp(op: ToolOp) {
 
   let preview: HTMLElement | undefined;
   let beforeUrl: string | undefined;
+  let others: HTMLAnchorElement[] = [];
   function clearResult() {
+    for (const link of others.splice(0)) {
+      URL.revokeObjectURL(link.href);
+      link.remove();
+    }
     if (outputUrl) URL.revokeObjectURL(outputUrl);
     outputUrl = undefined;
     if (beforeUrl) URL.revokeObjectURL(beforeUrl);
@@ -498,8 +503,8 @@ function setUp(op: ToolOp) {
     }
     if (message.type !== 'done') return;
     const base = files[0].name.replace(/\.pdf$/i, '');
-    if (message.fileCount) show(message.output, `${base}-split.zip`, `${message.fileCount} ${message.fileCount === 1 ? 'file' : 'files'}`);
-    else show(message.output, `${base}-${SUFFIX[op as Op]}.pdf`, `${message.pageCount} ${message.pageCount === 1 ? 'page' : 'pages'}`);
+    if (message.fileCount) show({ blob: message.output, name: `${base}-split.zip`, summary: `${message.fileCount} ${message.fileCount === 1 ? 'file' : 'files'}` });
+    else show({ blob: message.output, name: `${base}-${SUFFIX[op as Op]}.pdf`, summary: `${message.pageCount} ${message.pageCount === 1 ? 'page' : 'pages'}` });
     warnings.replaceChildren(
       ...message.warnings.map((code) => {
         const item = document.createElement('li');
@@ -510,13 +515,21 @@ function setUp(op: ToolOp) {
     noteOfflineReady();
   }
 
-  function show(blob: Blob, name: string, summary: string) {
+  function show({ blob, name, summary, also = [] }: Pick<Output, 'blob' | 'name' | 'summary' | 'also'>) {
     if (outputUrl) URL.revokeObjectURL(outputUrl);
     outputUrl = URL.createObjectURL(blob);
     download.onclick = null;
     download.href = outputUrl;
     download.download = name;
     download.textContent = t('app.downloadExt', { ext: name.split('.').pop()!.toUpperCase() });
+    // The same result in its other formats, one click each.
+    others = also.map((other) => {
+      const ext = other.name.split('.').pop()!.toUpperCase();
+      const link = Object.assign(document.createElement('a'), { className: 'button', href: URL.createObjectURL(other.blob), download: other.name, textContent: ext });
+      link.setAttribute('aria-label', t('app.downloadExt', { ext }));
+      return link;
+    });
+    download.after(...others);
     say(t('app.done', { summary: localizeSummary(summary), size: formatSize(blob.size) }));
     preview?.remove();
     preview = undefined;
@@ -525,13 +538,6 @@ function setUp(op: ToolOp) {
     if (blob.type.startsWith('audio/')) {
       // Listen before downloading.
       preview = Object.assign(new Audio(outputUrl), { controls: true, className: 'audio-preview' });
-      result.prepend(preview);
-    } else if (op === 'transcribe') {
-      // Read the transcript before downloading it.
-      const text = document.createElement('pre');
-      text.className = 'transcript-preview';
-      void blob.text().then((value) => (text.textContent = value));
-      preview = text;
       result.prepend(preview);
     } else if (op === 'image-convert' && files.length === 1 && /\.(jpe?g|png|webp)$/i.test(name)) {
       // Compare the original and the result before downloading.
@@ -640,7 +646,7 @@ function setUp(op: ToolOp) {
       if (id !== localJob) return;
       if ('html' in output) printDocument(output);
       else {
-        show(output.blob, output.name, output.summary);
+        show(output);
         warnings.replaceChildren(...(output.notes ?? []).map((key) => Object.assign(document.createElement('li'), { textContent: t(key as UiKey) })));
         noteOfflineReady();
       }

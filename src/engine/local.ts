@@ -9,6 +9,8 @@ export interface Output {
   summary: string;
   /** UI keys of things worth knowing about the result, listed under it. */
   notes?: string[];
+  /** The same result in other formats, offered beside the first (TXT, SRT, VTT). */
+  also?: Output[];
 }
 
 export class LocalError extends Error {
