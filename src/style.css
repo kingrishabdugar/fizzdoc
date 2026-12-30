@@ -2659,7 +2659,7 @@ dialog p {
 /* Before a file is chosen, the whole box is the scene and the button. */
 .drop.sound:not(.compact) { gap: 10px; padding: 40px 28px 30px; border: 0; border-radius: 20px; background: var(--stage); color: #fff; }
 .drop.sound:not(.compact) > .drop-icon, .drop.sound.compact > .sound-scene { display: none; }
-.drop.sound:not(.compact) > strong { padding: 14px 28px; border-radius: 999px; background: #fff; color: #7d0c36; transition: transform 0.2s; }
+.drop.sound:not(.compact) > strong { padding: 14px 28px; border-radius: 999px; background: #fff; color: #7d0c36; text-wrap: balance; transition: transform 0.2s; }
 .drop.sound:not(.compact):hover > strong { transform: translateY(-2px); }
 .drop.sound:not(.compact):focus-within { outline: 3px solid var(--stage); outline-offset: 3px; }
 .drop.sound:not(.compact) > span:last-child { color: rgb(255 255 255 / 0.88); }

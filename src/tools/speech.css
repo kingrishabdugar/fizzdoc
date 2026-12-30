@@ -18,7 +18,7 @@
 .speech-player { display: flex; align-items: center; gap: 18px; }
 .speech-wave { position: relative; flex: 1; min-width: 0; }
 .speech .wave { height: 104px; }
-.speech .wave-bars i { transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 7ms); }
+.speech .wave-bars i { transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 5ms); }
 .speech :is(.wave-lit, .wave-lit > .wave-bars, .wave-head) { transition: transform 1.2s linear; }
 .speech[data-state='ready'] .wave-head { opacity: 0; }
 /* While it plays, the position is set on every frame. */
@@ -83,6 +83,7 @@
   .speech-play { width: 48px; height: 48px; }
   .speech .heard { padding: 14px 16px; font-size: 1.05rem; }
   .speech .heard.live { height: calc(4 * 1.6em + 28px); }
+  .speech .transcript-preview { max-height: 250px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .speech *, .speech *::before { animation: none !important; transition: none !important; }

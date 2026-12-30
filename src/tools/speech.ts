@@ -44,11 +44,10 @@ export function sayTime(seconds: number) {
 
 const label = (code: string) => SPEECH_LANGUAGES.find(([c]) => c === code)?.[1] ?? '';
 
-/** The recording's length straight away, then its waveform from three short listens per bar, so a long file is as quick as a short one. */
-async function preview(file: File, signal: AbortSignal, onLength: (seconds: number) => void) {
+/** The recording's length straight away, then its waveform bar by bar, from three short listens each, so a long file is as quick as a short one. */
+async function preview(file: File, signal: AbortSignal, onLength: (seconds: number) => void, onBar: (bar: number, level: number) => void) {
   const { ALL_FORMATS, AudioSampleSink, BlobSource, Input } = await import('mediabunny');
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
-  const levels = new Array<number>(BARS).fill(0);
   try {
     const track = await input.getPrimaryAudioTrack();
     const length = await track?.computeDuration();
@@ -56,20 +55,21 @@ async function preview(file: File, signal: AbortSignal, onLength: (seconds: numb
     onLength(length);
     const spots = Array.from({ length: BARS * 3 }, (_, i) => ((i + 0.5) / BARS / 3) * length);
     let spot = 0;
+    let power = 0;
     for await (const sample of new AudioSampleSink(track).samplesAtTimestamps(spots)) {
-      const bar = Math.floor(spot++ / 3);
       if (sample) {
         const sound = new Float32Array(sample.numberOfFrames);
         sample.copyTo(sound, { planeIndex: 0, format: 'f32-planar' });
         sample.close();
-        levels[bar] = Math.max(levels[bar], Math.sqrt(sound.reduce((sum, value) => sum + value * value, 0) / sound.length));
+        power = Math.max(power, sound.reduce((sum, value) => sum + value * value, 0) / sound.length);
       }
       if (signal.aborted) return;
+      if (++spot % 3) continue;
+      onBar(spot / 3 - 1, Math.min(1, Math.sqrt(Math.sqrt(power) * 4))); // the root lets a quiet speaker show too
+      power = 0;
     }
-    const top = Math.max(...levels);
-    return top > 0 ? levels.map((level) => Math.sqrt(level / top)) /* so a quiet speaker shows too */ : undefined;
   } catch {
-    return undefined; // this browser can't decode it here: the bars fill in as it is transcribed
+    // This browser can't decode it here: the bars fill in as it is transcribed.
   } finally {
     input.dispose();
   }
@@ -99,17 +99,19 @@ export async function openSpeech(file: File, host: HTMLElement) {
   const [advice, wrong] = host.querySelectorAll<HTMLElement>('.speech-tip');
   const rows = [...wave.querySelectorAll('.wave-bars')].map((row) => [...row.children] as HTMLElement[]);
   rows.forEach((row) => row.forEach((bar, i) => bar.style.setProperty('--i', String(i))));
-  const setLevel = (bar: number, level: number) => rows.forEach((row) => row[bar].style.setProperty('--l', level.toFixed(2)));
+  const drawn = new Set<number>();
+  const draw = (bar: number, level: number) => {
+    drawn.add(bar);
+    for (const row of rows) row[bar].style.setProperty('--l', level.toFixed(2));
+  };
   const fill = (at: number) => wave.style.setProperty('--done', at.toFixed(4));
   advice.textContent = t('sp.long');
   wrong.textContent = t('sp.wrong');
   seek.setAttribute('aria-label', t('au.position'));
 
   const open = new AbortController(); // until the file changes
-  const sampling = new AbortController(); // until the work starts
   const select = document.querySelector<HTMLSelectElement>('select[name=language]');
   let length = 0;
-  let sampled = false;
   const showWork = (seconds: number | undefined, key: UiKey) => {
     left.textContent = seconds === undefined ? '' : t(key, { time: sayTime(seconds) });
     // Once the advice is up it stays, so the page doesn't jump as the estimate moves.
@@ -205,14 +207,10 @@ export async function openSpeech(file: File, host: HTMLElement) {
   toReady();
   // Choosing another language while it works cancels the job, ready to start again with the right one.
   select?.addEventListener('change', () => (panel.dataset.state === 'busy' ? document.getElementById('cancel')!.click() : toReady()), { signal: open.signal });
-  void preview(file, sampling.signal, (seconds) => {
+  void preview(file, open.signal, (seconds) => {
     length = seconds;
     if (panel.dataset.state === 'ready') toReady();
-  }).then((levels) => {
-    if (!levels || sampling.signal.aborted) return;
-    sampled = true;
-    levels.forEach((level, i) => setLevel(i, level));
-  });
+  }, draw);
 
   let result: { language: string; name: string; words: Word[] } | undefined;
   let job: AbortController | undefined;
@@ -234,7 +232,6 @@ export async function openSpeech(file: File, host: HTMLElement) {
 
       job = new AbortController();
       const { signal } = job;
-      sampling.abort();
       toReady();
       panel.dataset.state = 'busy';
       state.textContent = t('app.working');
@@ -247,7 +244,6 @@ export async function openSpeech(file: File, host: HTMLElement) {
       panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       // A phone that locks its screen stops the work, so keep it awake where the browser lets us.
       const awake = await navigator.wakeLock?.request('screen').catch(() => undefined);
-      const levels = new Float32Array(BARS);
       let name = label(language);
       let spoken = language;
       let began = 0;
@@ -276,10 +272,9 @@ export async function openSpeech(file: File, host: HTMLElement) {
             wrong.hidden = false;
           },
           onSound(at, total, loudness) {
-            if (sampled) return;
             loudness.forEach((level, i) => {
               const bar = Math.min(BARS - 1, Math.floor(((at + i / 2) / total) * BARS));
-              if (level > levels[bar]) setLevel(bar, (levels[bar] = level));
+              if (!drawn.has(bar)) draw(bar, Math.sqrt(level));
             });
           },
           onProgress(done, total, sofar, remaining) {
@@ -322,7 +317,6 @@ export async function openSpeech(file: File, host: HTMLElement) {
     cancel: () => job?.abort(),
     destroy() {
       job?.abort();
-      sampling.abort();
       open.abort();
       if (audio) {
         audio.pause();
