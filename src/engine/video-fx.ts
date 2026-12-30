@@ -414,7 +414,8 @@ export async function renderVideoFx(videoFile: File, job: VideoFxJob): Promise<T
             right: resamplePcmRate(rawVo.right, rawVo.sampleRate, sr),
           }
         : null;
-      const total = Math.max(base?.left.length ?? 0, vo?.left.length ?? 0, Math.round(duration * sr));
+      // As long as the picture: a longer voice-over ends with it instead of playing on over a frozen frame.
+      const total = Math.round(duration * sr);
       const left = new Float32Array(total);
       const right = new Float32Array(total);
 

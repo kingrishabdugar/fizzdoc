@@ -42,14 +42,16 @@ test('adds a voice-over with a voice changer', async ({ page }) => {
   await page.getByLabel('Or choose a voice-over file').setInputFiles(at('tone.mp3'));
   await page.getByLabel('Voice changer').selectOption('robot');
   const base64 = await result(page);
-  const rms = await page.evaluate(async (base64) => {
+  const sound = await page.evaluate(async (base64) => {
     const bytes = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
     // Linux builds of Chromium can't decode AAC; then there is nothing to measure.
     const audio = await new AudioContext().decodeAudioData(bytes.buffer).catch(() => null);
     if (!audio) return null;
     const data = audio.getChannelData(0);
-    return Math.sqrt(data.reduce((sum, v) => sum + v * v, 0) / data.length);
+    return { rms: Math.sqrt(data.reduce((sum, v) => sum + v * v, 0) / data.length), seconds: audio.duration };
   }, base64);
-  test.skip(rms === null, 'This browser cannot decode AAC sound');
-  expect(rms).toBeGreaterThan(0.01);
+  test.skip(sound === null, 'This browser cannot decode AAC sound');
+  expect(sound!.rms).toBeGreaterThan(0.01);
+  // The 6-second recording stops with the 2-second video.
+  expect(sound!.seconds).toBeLessThan(2.5);
 });
