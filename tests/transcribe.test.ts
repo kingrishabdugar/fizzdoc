@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { lift } from '../src/engine/loudness';
 import { PACKS, PIECE, SPEECH_LANGUAGES, pieces, type Pack } from '../src/engine/speech-packs';
 import { captions, joinWords, stamp, timeLeft, toCues, write } from '../src/engine/transcribe';
 import { SITE_LANGS, SPEECH_MB } from '../src/seo';
@@ -86,5 +87,25 @@ describe('speech packs', () => {
 
   it('states the download size truthfully on the page', () => {
     expect(SPEECH_MB).toBe(46);
+  });
+});
+
+describe('what people see and hear', () => {
+  it('shares the last word of a long sentence out between two captions', () => {
+    const said = 'Argentina is well known for having one of the best polo teams in players in the world.'.split(' ');
+    const cues = toCues(said.map((text, i) => ({ text, start: i * 0.23, end: (i + 1) * 0.23 })));
+    expect(cues).toHaveLength(2);
+    expect(cues.map((cue) => cue.text).join(' ')).toBe(said.join(' '));
+    for (const cue of cues) expect(cue.end - cue.start).toBeGreaterThan(1.5);
+  });
+
+  it('brings a quiet voice up and leaves a loud one alone', () => {
+    const half = 100;
+    const sound = new Float32Array(600).map((_, i) => (i % 2 ? 1 : -1) * (i < 300 ? 0.5 : 0.01));
+    const { lifted, gain } = lift(sound, [0.5, 0.5, 0.5, 0.01, 0.01, 0.01], half, 1);
+    expect([...lifted.subarray(0, 300)]).toEqual([...sound.subarray(0, 300)]);
+    expect(Math.abs(lifted[550])).toBeCloseTo(0.25, 2);
+    expect(gain).toBeCloseTo(25);
+    expect(Math.max(...lifted.map(Math.abs))).toBeLessThanOrEqual(0.5);
   });
 });
