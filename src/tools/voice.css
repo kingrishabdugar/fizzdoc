@@ -1,0 +1,374 @@
+/* Text to Speech: a sheet to write on, the voices beside it, and one round button with the sound as a line. */
+#text-to-speech {
+  min-height: 480px;
+}
+.vo {
+  display: grid;
+  grid-template: 'sheet side' 1fr 'dock dock' auto 'note note' auto / minmax(0, 1fr) 300px;
+  gap: 20px 24px;
+}
+.vo [hidden] {
+  display: none;
+}
+
+.vo-sheet {
+  grid-area: sheet;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: 340px;
+  border-radius: 16px;
+  background: var(--surface-2);
+}
+.vo-sheet:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.vo-text,
+.vo-read {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-height: 460px;
+  padding: 24px 24px 8px;
+  overflow-y: auto;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 1.2rem;
+  line-height: 1.75;
+  resize: none;
+}
+.vo-text::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.vo-length {
+  min-height: 1.6em;
+  margin: 0;
+  padding: 4px 24px 16px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+/* The same text while it is read: each sentence is a button that jumps there. */
+.vo-read button {
+  display: inline;
+  padding: 3px 4px;
+  margin: 0 -4px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-color 0.25s, color 0.25s;
+}
+.vo-read button:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+.vo-read button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+.vo-read button[aria-current] {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.vo-side {
+  grid-area: side;
+  display: grid;
+  align-content: start;
+  gap: 20px;
+}
+.vo-field {
+  display: grid;
+  gap: 6px;
+}
+.vo-field > span,
+.vo-voices legend {
+  padding: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.vo-field select {
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+.vo-speed output {
+  float: inline-end;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.vo-speed input {
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.vo-voices {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.vo-voices > div {
+  display: grid;
+  gap: 4px;
+  max-height: 264px;
+  margin: 6px -6px 0;
+  padding: 2px 6px;
+  overflow-y: auto;
+}
+.vo-chip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.vo-chip input {
+  position: absolute;
+  opacity: 0;
+}
+.vo-chip i {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, rgb(255 255 255 / 0.75), transparent 42%), linear-gradient(140deg, #f472b6, #be185d);
+  filter: hue-rotate(var(--turn));
+}
+.vo-chip span {
+  display: grid;
+  min-width: 0;
+  line-height: 1.3;
+}
+.vo-chip b {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vo-chip small {
+  color: var(--muted);
+}
+.vo-chip small:empty {
+  display: none;
+}
+.vo-chip:hover {
+  background: var(--surface-2);
+}
+.vo-chip:has(:checked) {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+.vo-chip:has(:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.vo-dock {
+  grid-area: dock;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px 20px;
+  min-height: 72px;
+}
+.vo-orb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 26%, rgb(255 255 255 / 0.35), transparent 45%), linear-gradient(150deg, var(--accent), var(--accent-2));
+  box-shadow: 0 14px 30px -12px var(--accent);
+  color: #fff;
+  cursor: pointer;
+  transition: scale 0.15s;
+}
+.vo-orb:active {
+  scale: 0.95;
+}
+.vo-orb:disabled {
+  opacity: 0.4;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+.vo-orb:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.vo-orb svg {
+  width: 30px;
+  height: 30px;
+  fill: currentColor;
+}
+.vo-orb::before,
+.vo-orb::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+.vo[data-playing] .vo-orb::before,
+.vo[data-playing] .vo-orb::after {
+  animation: vo-ring 2.4s ease-out infinite;
+}
+.vo[data-playing] .vo-orb::after {
+  animation-delay: 1.2s;
+}
+@keyframes vo-ring {
+  from { opacity: 0.6; }
+  to { opacity: 0; transform: scale(1.45); }
+}
+
+.vo-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+}
+.vo-line strong {
+  font-weight: 600;
+}
+.vo-line strong[data-tone='error'] {
+  color: var(--danger);
+}
+.vo-time {
+  grid-area: 1 / 2;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.vo-track {
+  position: relative;
+  grid-column: 1 / -1;
+}
+.vo-wave {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 40px;
+}
+.vo-wave i {
+  flex: 1;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--line-strong);
+  transform: scaleY(max(0.08, var(--level, 0)));
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.vo-wave i.said {
+  background: var(--accent);
+}
+/* The real slider lies over the drawn line, so keys, mouse and touch all work. */
+.vo-seek {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.vo-track:has(:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+.vo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.vo-note {
+  grid-area: note;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+/* Before the first listen there is nothing to seek or save; the device's own voice never has it. */
+.vo[data-state='write'] :is(.vo-track, .vo-time, .vo-actions),
+.vo[data-own] :is(.vo-track, .vo-time, [data-save]) {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .vo {
+    grid-template: 'sheet' 'side' 'dock' 'note' / minmax(0, 1fr);
+  }
+  .vo-sheet {
+    min-height: 260px;
+  }
+  .vo-text,
+  .vo-read {
+    max-height: 46vh;
+    padding: 18px 18px 6px;
+    font-size: 1.1rem;
+  }
+  .vo-length {
+    padding: 4px 18px 14px;
+  }
+  /* The voices swipe sideways, so the button stays close to the text. */
+  .vo-voices > div {
+    display: flex;
+    margin: 6px -24px 0;
+    padding: 2px 24px 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .vo-chip {
+    flex: none;
+    padding-inline-end: 16px;
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .vo-dock {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    grid-template-columns: auto minmax(0, 1fr);
+    margin: 0 -24px;
+    padding: 12px 24px;
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .vo-orb {
+    width: 60px;
+    height: 60px;
+  }
+  .vo-actions {
+    grid-column: 1 / -1;
+  }
+  .vo-actions .button {
+    flex: 1;
+    padding: 0 10px;
+    white-space: nowrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vo-wave i,
+  .vo-read button {
+    transition: none;
+  }
+  .vo[data-playing] .vo-orb::before,
+  .vo[data-playing] .vo-orb::after {
+    animation: none;
+  }
+}
