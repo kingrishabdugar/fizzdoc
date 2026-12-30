@@ -772,7 +772,7 @@ test('transcribes speech on the device, with a one-time setup, and writes text a
   const seen = watch(page);
   await page.goto('/audio-to-text/');
   await expect(page.locator('.drop strong')).toHaveText('Choose an audio or video file');
-  await expect(page.locator('.options')).toContainText('Each language downloads once (up to 42 MB)');
+  await expect(page.locator('.options')).toContainText('Each language downloads once (up to 46 MB)');
   await expect(page.locator('.options')).toContainText('Works best on clear speech, one language at a time');
   await page.locator('#file-input').setInputFiles(file('speech.wav'));
   await page.locator('select[name="language"]').selectOption('en');

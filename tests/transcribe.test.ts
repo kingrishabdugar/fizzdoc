@@ -66,6 +66,6 @@ describe('speech packs', () => {
   });
 
   it('states the download size truthfully on the page', () => {
-    expect(SPEECH_MB).toBe(42);
+    expect(SPEECH_MB).toBe(46);
   });
 });
