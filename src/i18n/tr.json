@@ -11,7 +11,7 @@
     "footer.about": "Gizliliğe önem veren belge araçları. Dosyalarınız cihazınızda işlenir ve asla yüklenmez.",
     "footer.license": "Açık kaynak (Apache-2.0)",
     "footer.licenses": "Üçüncü taraf lisansları",
-    "footer.builtOn": "qpdf, pdf.js, pdf-lib, ONNX Runtime ve Whisper üzerine inşa edilmiştir",
+    "footer.builtOn": "qpdf, pdf.js, pdf-lib, ONNX Runtime ve TinyASR üzerine inşa edilmiştir",
     "star.title": "Ücretsiz ve açık kaynak. Sonsuza dek.",
     "star.text": "Reklam yok, hesap yok, dosyalarınıza bakan sunucu yok. Fizzdoc zamandan kazandırdıysa, GitHub'da bir yıldız daha çok kişinin onu bulmasına yardımcı olur.",
     "star.button": "Fizzdoc'u GitHub'da yıldızla",
@@ -436,14 +436,12 @@
     "ws.fmtVtt": "Web altyazısı (.vtt)",
     "ws.fmtM4a": "M4A — küçük, her yerde çalar",
     "ws.fmtMp3": "MP3 — her cihazda çalar",
-    "ws.speechModel": "İlk seferde tarayıcınız konuşma modelini ({mb} MB) bir kez indirir ve saklar. Sonrasında saniyeler içinde başlar, çevrimdışıyken bile.",
-    "ws.speechEnglish": "En iyi sonucu net konuşulan İngilizcede verir. Diğer diller ve Hintçe ile İngilizce gibi karışık konuşma çoğu zaman hatalı çıkar, bu yüzden metni kullanmadan önce kontrol edin.",
     "ws.chooseMedia": "Bir ses veya video dosyası seçin",
     "app.setup": "Hazırlanıyor… tek seferlik kurulum: {done} / {total} MB. Bir dahaki sefere hemen başlar.",
     "error.NO_AUDIO_TRACK": "Bu tarayıcı bu dosyadaki sesi okuyamıyor. MP3, M4A, WAV veya MP4 dosyası deneyin.",
     "error.NO_SPEECH": "Bu dosyada konuşma bulunamadı.",
     "error.SETUP_FAILED": "Konuşma modeli yüklenemedi. Tek seferlik indirme için internet bağlantınızı kontrol edin, sonra tekrar deneyin.",
-    "error.TRANSCRIBE_FAILED": "Yazıya dökme beklenmedik şekilde durdu. Daha kısa bir dosya deneyin; uzun kayıtlar için bilgisayar kullanın.",
+    "error.TRANSCRIBE_FAILED": "Yazıya dökme beklenmedik şekilde durdu. Tekrar deneyin ya da daha kısa bir dosya kullanın.",
     "ws.chooseVideo": "Video seçin",
     "error.BAD_VIDEO": "Bu tarayıcı bu videoyu okuyamıyor. MP4 veya WebM dosyası ya da en yeni Chrome veya Edge deneyin.",
     "error.NO_VIDEO_ENCODER": "Bu tarayıcı video kaydedemiyor. Lütfen en yeni Chrome, Edge veya Safari kullanın.",
@@ -918,14 +916,24 @@
     "bg.sample": "Bu fotoğrafla deneyin",
     "bg.sampleAlt": "Ahşap bir masada bir fincan kahve",
     "bg.beforeAfter": "Önce ve sonra: karşılaştırmak için kaydırın",
-    "bg.remove": "Arka planı sil"
+    "bg.remove": "Arka planı sil",
+    "ws.speechPack": "Her dil bir kez indirilir (en fazla {mb} MB) ve bu cihazda kalır. Sonrasında çevrimdışıyken bile saniyeler içinde başlar.",
+    "ws.speechCheck": "En iyi sonucu net konuşmada ve tek seferde tek dille verir. İsimler, güçlü aksanlar ve arka plan gürültüsü yanlış çıkabilir; kullanmadan önce metni kontrol edin.",
+    "sp.ready": "Kaydınız",
+    "sp.about": "Bu cihazda yaklaşık {time}",
+    "sp.left": "Yaklaşık {time} kaldı",
+    "sp.finding": "Hangi dilin konuşulduğu belirleniyor…",
+    "sp.listening": "Dinleniyor · {language}",
+    "sp.long": "Bu iş bu cihaz için uzun sürecek. Bir bilgisayarda ya da daha yeni bir cihazda daha hızlı biter. Burada devam etmek için bu sayfayı açık tutun.",
+    "error.NO_SPACE": "Bu dil için yeterli boş depolama alanı yok. Bu cihazda biraz yer açıp tekrar deneyin.",
+    "sp.wrong": "Dil yanlış mı? Aşağıdan doğrusunu seçip yeniden başlatın."
   },
   "home": {
     "title": "Fizzdoc — Ücretsiz PDF Araçları, Fotoğraf Düzenleyici, Arka Plan Silme",
     "description": "Tarayıcıda ücretsiz araçlar: PDF düzenleyin ve dönüştürün, fotoğraf düzenleyin, yapay zekâyla arka planı silin, kolaj yapın, sesi yazıya çevirin. Yükleme yok.",
     "h1": "Dosyalarınızı asla görmeyen ücretsiz PDF, fotoğraf ve ses araçları",
     "lede": "Fotoğraf düzenleyin, arka planı silin ve kolaj yapın. PDF düzenleyin, sıkıştırın, dönüştürün ve OCR uygulayın. Sesi yazıya çevirin, ses kesin; Word, Excel ve PowerPoint dönüştürün. Her şey tarayıcınızda olur — dosyalarınız cihazınızdan hiç çıkmaz.",
-    "what": "Fizzdoc; PDF, fotoğraf, ses, Word, Excel ve PowerPoint dosyaları için tamamen web tarayıcınızda çalışan ücretsiz, açık kaynaklı bir araç setidir. PDF’ler qpdf, pdf.js ve pdf-lib motorlarıyla işlenir, metin tanıma Tesseract’ı, sesten yazıya Whisper’ı, arka plan silme ise BiRefNet yapay zekâ modelini kullanır; hepsi kendi cihazınızda — bu yüzden hiçbir şey sunucuya yüklenmez.",
+    "what": "Fizzdoc; PDF, fotoğraf, ses, Word, Excel ve PowerPoint dosyaları için tamamen web tarayıcınızda çalışan ücretsiz, açık kaynaklı bir araç setidir. PDF’ler qpdf, pdf.js ve pdf-lib motorlarıyla işlenir, metin tanıma Tesseract’ı, sesten yazıya TinyASR’ı, arka plan silme ise BiRefNet yapay zekâ modelini kullanır; hepsi kendi cihazınızda — bu yüzden hiçbir şey sunucuya yüklenmez.",
     "faq": [
       [
         "Dosyalarım herhangi bir yere yükleniyor mu?",
@@ -3380,13 +3388,13 @@
       "summary": "Ses veya video dosyasındaki konuşmayı metne ya da altyazıya çevirin.",
       "action": "Yazıya dök",
       "title": "Sesten Yazıya Ücretsiz — Cihazınızda, Yükleme Yok | Fizzdoc",
-      "description": "MP3, M4A, WAV veya video dosyalarındaki konuşmayı ücretsiz metne ya da SRT altyazıya çevirin. Whisper tarayıcınızda çalışır, kayıt asla yüklenmez.",
+      "description": "MP3, M4A, WAV veya video dosyalarındaki konuşmayı ücretsiz metne ya da SRT altyazıya çevirin. Her şey tarayıcınızda çalışır, kayıt asla yüklenmez.",
       "h1": "Sesi metne çevirin",
-      "lede": "Röportajları, dersleri, sesli notları ve toplantıları yazıya dökün. Whisper konuşma modeli cihazınızda çalışır, kayıt cihazdan hiç çıkmaz ve tek seferlik kurulumdan sonra çevrimdışı bile çalışır.",
+      "lede": "Röportajları, dersleri, sesli notları ve toplantıları yazıya dökün. 40 dil arasından seçin. Konuşma modeli cihazınızda çalışır, kayıt cihazdan hiç çıkmaz ve tek seferlik indirmeden sonra çevrimdışı bile çalışır.",
       "steps": [
         "Bir ses veya video dosyası seçin (MP3, M4A, WAV, OGG, MP4 veya WebM).",
         "Konuşulan dili seçin ya da otomatik algılamada bırakın, ardından metin veya altyazı seçin.",
-        "Başlatın. İlk seferde konuşma modeli bir kez indirilir; sonra metni okuyun ve indirin."
+        "Başlatın ve kelimeler belirdikçe okuyun, sonra metni indirin. Her dil bir kez indirilir."
       ],
       "faq": [
         [
@@ -3395,11 +3403,11 @@
         ],
         [
           "Ne kadar doğru?",
-          "Fizzdoc, OpenAI'ın açık konuşma modelinin küçük bir sürümü olan Whisper tiny'yi kullanır ve tamamen tarayıcınızda çalışır. Net İngilizce konuşma iyi çıkar; gürültülü kayıtlar, güçlü aksanlar ve diğer diller daha zayıftır, bu yüzden güvenmeden önce metni baştan sona okuyun."
+          "Fizzdoc, tamamen tarayıcınızda çalışan açık bir konuşma modeli olan TinyASR’ı kullanır; her dil grubu ayrı indirilir. Dil başına 40 net test kaydında İngilizcede 100 kelimede yaklaşık 7, Hintçede ise 100 kelimede 14 hata yaptı. Gürültü, güçlü aksanlar ve tek kayıtta iki dil daha zayıf sonuç verir, bu yüzden güvenmeden önce metni baştan sona okuyun."
         ],
         [
           "İlk çalıştırma neden daha yavaş?",
-          "İlk seferde tarayıcınız konuşma modelini (yaklaşık 58 MB) indirir ve saklar, böylece sonraki çalıştırmalar çevrimdışıyken bile saniyeler içinde başlar. Uzun kayıtların yazıya dökülmesi biraz sürer: hız cihazınıza bağlıdır ve bir bilgisayar telefondan çok daha hızlıdır."
+          "Bir dili ilk kez kullandığınızda tarayıcınız onu indirir (en fazla 42 MB) ve saklar, böylece sonraki çalıştırmalar çevrimdışıyken bile saniyeler içinde başlar. Sayfa, kaydınızın cihazınızda yaklaşık ne kadar süreceğini gösterir; çok uzun bir kayıt için bilgisayar telefondan çok daha hızlıdır."
         ],
         [
           "Fizzdoc ücretsiz mi?",
@@ -3419,13 +3427,13 @@
       "summary": "MP3 kaydını metne çevirin.",
       "action": "MP3'ü yazıya dök",
       "title": "MP3'ten Yazıya Ücretsiz — MP3 Çevirme, Yükleme Yok | Fizzdoc",
-      "description": "MP3 sesini ücretsiz metne çevirin: sesli notlar, podcast'ler, dersler ve görüşmeler. Whisper tarayıcınızda yazıya döker, yükleme yok. TXT veya SRT.",
+      "description": "MP3 sesini ücretsiz metne çevirin: sesli notlar, podcast'ler, dersler ve görüşmeler. Tarayıcınızda yazıya dökülür, yükleme yok. TXT veya SRT.",
       "h1": "MP3'ü metne çevirin",
-      "lede": "Bir MP3'teki sözleri çıkarın: sesli not, podcast bölümü, ders ya da kayıtlı bir görüşme. Whisper bunu doğrudan tarayıcınızda yazıya döker, kaydı başka kimse duymaz.",
+      "lede": "Bir MP3'teki sözleri çıkarın: sesli not, podcast bölümü, ders ya da kayıtlı bir görüşme. Fizzdoc bunu doğrudan tarayıcınızda yazıya döker, kaydı başka kimse duymaz.",
       "steps": [
         "Bir ses veya video dosyası seçin (MP3, M4A, WAV, OGG, MP4 veya WebM).",
         "Konuşulan dili seçin ya da otomatik algılamada bırakın, ardından metin veya altyazı seçin.",
-        "Başlatın. İlk seferde konuşma modeli bir kez indirilir; sonra metni okuyun ve indirin."
+        "Başlatın ve kelimeler belirdikçe okuyun, sonra metni indirin. Her dil bir kez indirilir."
       ],
       "faq": [
         [
@@ -3438,7 +3446,7 @@
         ],
         [
           "İlk çalıştırma neden daha yavaş?",
-          "İlk seferde tarayıcınız konuşma modelini (yaklaşık 58 MB) indirir ve saklar, böylece sonraki çalıştırmalar çevrimdışıyken bile saniyeler içinde başlar. Uzun kayıtların yazıya dökülmesi biraz sürer: hız cihazınıza bağlıdır ve bir bilgisayar telefondan çok daha hızlıdır."
+          "Bir dili ilk kez kullandığınızda tarayıcınız onu indirir (en fazla 42 MB) ve saklar, böylece sonraki çalıştırmalar çevrimdışıyken bile saniyeler içinde başlar. Sayfa, kaydınızın cihazınızda yaklaşık ne kadar süreceğini gösterir; çok uzun bir kayıt için bilgisayar telefondan çok daha hızlıdır."
         ],
         [
           "Fizzdoc ücretsiz mi?",
@@ -3458,13 +3466,13 @@
       "summary": "MP4 veya WebM videodaki konuşmayı metne çevirin.",
       "action": "Videoyu yazıya dök",
       "title": "Videodan Yazıya Ücretsiz — MP4 Çevirme, Yükleme Yok | Fizzdoc",
-      "description": "MP4, MOV veya WebM videodaki konuşmayı ücretsiz metne ya da altyazıya çevirin. Whisper sesi tarayıcınızda okur; video asla yüklenmez.",
+      "description": "MP4, MOV veya WebM videodaki konuşmayı ücretsiz metne ya da altyazıya çevirin. Ses tarayıcınızda okunur; video asla yüklenmez.",
       "h1": "Videoyu metne çevirin",
       "lede": "Bir dersin, toplantı kaydının, bir reel'in ya da indirdiğiniz bir videonun dökümünü alın. Fizzdoc videonun ses kanalını okur ve cihazınızda yazıya döker.",
       "steps": [
         "Bir ses veya video dosyası seçin (MP3, M4A, WAV, OGG, MP4 veya WebM).",
         "Konuşulan dili seçin ya da otomatik algılamada bırakın, ardından metin veya altyazı seçin.",
-        "Başlatın. İlk seferde konuşma modeli bir kez indirilir; sonra metni okuyun ve indirin."
+        "Başlatın ve kelimeler belirdikçe okuyun, sonra metni indirin. Her dil bir kez indirilir."
       ],
       "faq": [
         [
@@ -3477,7 +3485,7 @@
         ],
         [
           "Ne kadar doğru?",
-          "Fizzdoc, OpenAI'ın açık konuşma modelinin küçük bir sürümü olan Whisper tiny'yi kullanır ve tamamen tarayıcınızda çalışır. Net İngilizce konuşma iyi çıkar; gürültülü kayıtlar, güçlü aksanlar ve diğer diller daha zayıftır, bu yüzden güvenmeden önce metni baştan sona okuyun."
+          "Fizzdoc, tamamen tarayıcınızda çalışan açık bir konuşma modeli olan TinyASR’ı kullanır; her dil grubu ayrı indirilir. Dil başına 40 net test kaydında İngilizcede 100 kelimede yaklaşık 7, Hintçede ise 100 kelimede 14 hata yaptı. Gürültü, güçlü aksanlar ve tek kayıtta iki dil daha zayıf sonuç verir, bu yüzden güvenmeden önce metni baştan sona okuyun."
         ],
         [
           "Fizzdoc ücretsiz mi?",
@@ -3497,7 +3505,7 @@
       "summary": "Video veya ses dosyasından SRT ya da VTT altyazı oluşturun.",
       "action": "Altyazı oluştur",
       "title": "Altyazı Oluşturucu Ücretsiz — Videodan SRT, Yükleme Yok | Fizzdoc",
-      "description": "Herhangi bir video veya sesten ücretsiz SRT ya da VTT altyazı oluşturun. Zamanlı altyazıları Whisper tarayıcınızda üretir, video asla yüklenmez.",
+      "description": "Herhangi bir video veya sesten ücretsiz SRT ya da VTT altyazı oluşturun. Zamanlı altyazılar tarayıcınızda üretilir, video asla yüklenmez.",
       "h1": "Videodan altyazı oluşturun",
       "lede": "Videonuz için zamanlı altyazıları tek seferde hazırlayın: Fizzdoc ses kanalını dinler ve YouTube, VLC, Premiere, CapCut veya herhangi bir oynatıcı için SRT ya da VTT dosyası yazar.",
       "steps": [
@@ -3516,7 +3524,7 @@
         ],
         [
           "Ne kadar doğru?",
-          "Fizzdoc, OpenAI'ın açık konuşma modelinin küçük bir sürümü olan Whisper tiny'yi kullanır ve tamamen tarayıcınızda çalışır. Net İngilizce konuşma iyi çıkar; gürültülü kayıtlar, güçlü aksanlar ve diğer diller daha zayıftır, bu yüzden güvenmeden önce metni baştan sona okuyun."
+          "Fizzdoc, tamamen tarayıcınızda çalışan açık bir konuşma modeli olan TinyASR’ı kullanır; her dil grubu ayrı indirilir. Dil başına 40 net test kaydında İngilizcede 100 kelimede yaklaşık 7, Hintçede ise 100 kelimede 14 hata yaptı. Gürültü, güçlü aksanlar ve tek kayıtta iki dil daha zayıf sonuç verir, bu yüzden güvenmeden önce metni baştan sona okuyun."
         ],
         [
           "Fizzdoc ücretsiz mi?",

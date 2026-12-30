@@ -11,7 +11,7 @@
     "footer.about": "Alat dokumen yang privat. File Anda diproses di perangkat Anda dan tidak pernah diunggah.",
     "footer.license": "Open source (Apache-2.0)",
     "footer.licenses": "Lisensi pihak ketiga",
-    "footer.builtOn": "Dibangun dengan qpdf, pdf.js, pdf-lib, ONNX Runtime, dan Whisper",
+    "footer.builtOn": "Dibangun dengan qpdf, pdf.js, pdf-lib, ONNX Runtime, dan TinyASR",
     "star.title": "Gratis dan open source. Selamanya.",
     "star.text": "Tanpa iklan, tanpa akun, tanpa server yang mengintip file Anda. Jika Fizzdoc menghemat waktu Anda, beri bintang di GitHub agar lebih banyak orang menemukannya.",
     "star.button": "Beri Bintang Fizzdoc di GitHub",
@@ -436,14 +436,12 @@
     "ws.fmtVtt": "Subtitle web (.vtt)",
     "ws.fmtM4a": "M4A — kecil, bisa diputar di mana saja",
     "ws.fmtMp3": "MP3 — bisa diputar di perangkat apa pun",
-    "ws.speechModel": "Pertama kali, browser Anda mengunduh model suara ({mb} MB) sekali saja dan menyimpannya. Setelah itu langsung jalan dalam hitungan detik, bahkan saat offline.",
-    "ws.speechEnglish": "Paling baik untuk ucapan bahasa Inggris yang jelas. Bahasa lain dan ucapan campuran, seperti Hindi dengan Inggris, sering salah, jadi periksa teksnya sebelum dipakai.",
     "ws.chooseMedia": "Pilih file audio atau video",
     "app.setup": "Menyiapkan… pengaturan satu kali: {done} dari {total} MB. Lain kali langsung jalan.",
     "error.NO_AUDIO_TRACK": "Browser ini tidak bisa membaca suara di file ini. Coba file MP3, M4A, WAV, atau MP4.",
     "error.NO_SPEECH": "Tidak ada ucapan yang ditemukan di file ini.",
     "error.SETUP_FAILED": "Model suara tidak bisa dimuat. Periksa koneksi internet Anda untuk unduhan satu kali, lalu coba lagi.",
-    "error.TRANSCRIBE_FAILED": "Transkripsi berhenti tiba-tiba. Coba file yang lebih pendek, atau gunakan laptop untuk rekaman panjang.",
+    "error.TRANSCRIBE_FAILED": "Transkripsi berhenti tiba-tiba. Coba lagi, atau gunakan file yang lebih pendek.",
     "ws.chooseVideo": "Pilih video",
     "error.BAD_VIDEO": "Browser ini tidak bisa membaca video ini. Coba file MP4 atau WebM, atau Chrome atau Edge terbaru.",
     "error.NO_VIDEO_ENCODER": "Browser ini tidak bisa menyimpan video. Gunakan Chrome, Edge, atau Safari terbaru.",
@@ -918,14 +916,24 @@
     "bg.sample": "Coba dengan foto ini",
     "bg.sampleAlt": "Secangkir kopi di atas meja kayu",
     "bg.beforeAfter": "Sebelum dan sesudah: geser untuk membandingkan",
-    "bg.remove": "Hapus latar belakang"
+    "bg.remove": "Hapus latar belakang",
+    "ws.speechPack": "Setiap bahasa diunduh sekali (hingga {mb} MB) dan tersimpan di perangkat ini. Setelah itu mulai dalam hitungan detik, bahkan saat offline.",
+    "ws.speechCheck": "Paling bagus untuk ucapan yang jelas, satu bahasa dalam satu waktu. Nama, aksen kental, dan suara bising bisa salah dikenali, jadi periksa dulu teksnya sebelum dipakai.",
+    "sp.ready": "Rekaman Anda",
+    "sp.about": "Sekitar {time} di perangkat ini",
+    "sp.left": "Sisa sekitar {time}",
+    "sp.finding": "Mencari tahu bahasa apa yang diucapkan…",
+    "sp.listening": "Mendengarkan · {language}",
+    "sp.long": "Ini pekerjaan yang lama untuk perangkat ini. Laptop atau perangkat yang lebih baru akan lebih cepat. Untuk lanjut di sini, biarkan halaman ini tetap terbuka.",
+    "error.NO_SPACE": "Ruang penyimpanan kosong tidak cukup untuk bahasa ini. Kosongkan sebagian ruang di perangkat ini, lalu coba lagi.",
+    "sp.wrong": "Bahasanya salah? Pilih yang benar di bawah, lalu mulai lagi."
   },
   "home": {
     "title": "Fizzdoc — Alat PDF, Editor Foto & Hapus Background Gratis",
     "description": "Alat gratis di browser: edit dan ubah PDF, edit foto, hapus background dengan AI, buat kolase, dan ubah suara jadi teks. Tanpa unggah, tanpa daftar.",
     "h1": "Alat PDF, foto, dan audio gratis yang tak pernah melihat file Anda",
     "lede": "Edit foto, hapus background, dan buat kolase. Edit, kompres, ubah, dan OCR PDF. Ubah suara jadi teks, potong audio, dan ubah Word, Excel, serta PowerPoint. Semuanya berjalan di browser Anda — file tidak pernah keluar dari perangkat Anda.",
-    "what": "Fizzdoc adalah kumpulan alat gratis dan open source untuk PDF, foto, audio, Word, Excel, dan PowerPoint yang berjalan sepenuhnya di browser web Anda. PDF diproses dengan mesin qpdf, pdf.js, dan pdf-lib, pengenalan teks memakai Tesseract, suara ke teks memakai Whisper, dan penghapusan background memakai model AI BiRefNet, semuanya di perangkat Anda sendiri — jadi tidak ada yang pernah diunggah ke server.",
+    "what": "Fizzdoc adalah kumpulan alat gratis dan open source untuk PDF, foto, audio, Word, Excel, dan PowerPoint yang berjalan sepenuhnya di browser web Anda. PDF diproses dengan mesin qpdf, pdf.js, dan pdf-lib, pengenalan teks memakai Tesseract, suara ke teks memakai TinyASR, dan penghapusan background memakai model AI BiRefNet, semuanya di perangkat Anda sendiri — jadi tidak ada yang pernah diunggah ke server.",
     "faq": [
       [
         "Apakah file saya diunggah ke suatu tempat?",
@@ -3380,13 +3388,13 @@
       "summary": "Ubah ucapan di file audio atau video menjadi teks atau subtitle.",
       "action": "Transkripsikan",
       "title": "Audio ke Teks Gratis — Di Perangkat Anda, Tanpa Unggah | Fizzdoc",
-      "description": "Ubah ucapan di file MP3, M4A, WAV, atau video menjadi teks atau subtitle SRT secara gratis. Whisper berjalan di browser, rekaman tidak pernah diunggah.",
+      "description": "Ubah ucapan di file MP3, M4A, WAV, atau video menjadi teks atau subtitle SRT secara gratis. Semuanya berjalan di browser, rekaman tidak pernah diunggah.",
       "h1": "Ubah audio menjadi teks",
-      "lede": "Transkripsikan wawancara, kuliah, voice note, dan rapat. Model suara Whisper berjalan di perangkat Anda, jadi rekaman tidak pernah keluar darinya, dan setelah pengaturan satu kali ia bisa bekerja bahkan saat offline.",
+      "lede": "Transkripsikan wawancara, kuliah, voice note, dan rapat. Pilih dari 40 bahasa. Model suara berjalan di perangkat Anda, jadi rekaman tidak pernah keluar darinya, dan setelah sekali unduh ia bisa bekerja bahkan saat offline.",
       "steps": [
         "Pilih file audio atau video (MP3, M4A, WAV, OGG, MP4, atau WebM).",
         "Pilih bahasa yang diucapkan, atau biarkan deteksi otomatis, lalu pilih teks atau subtitle.",
-        "Mulai. Pertama kali, model suara diunduh sekali; setelah itu baca teksnya dan unduh."
+        "Mulai dan baca sambil kata-katanya muncul, lalu unduh teksnya. Setiap bahasa diunduh sekali saja."
       ],
       "faq": [
         [
@@ -3395,11 +3403,11 @@
         ],
         [
           "Seberapa akurat hasilnya?",
-          "Fizzdoc memakai Whisper tiny, versi kecil dari model suara terbuka milik OpenAI yang berjalan sepenuhnya di browser Anda. Ucapan bahasa Inggris yang jelas hasilnya bagus; rekaman berisik, aksen kental, dan bahasa lain hasilnya lebih kasar, jadi baca dulu teksnya sebelum Anda mengandalkannya."
+          "Fizzdoc memakai TinyASR, model suara terbuka yang berjalan sepenuhnya di browser Anda, dengan unduhan terpisah untuk tiap kelompok bahasa. Pada 40 rekaman uji yang jelas per bahasa, ia salah sekitar 7 dari 100 kata dalam bahasa Inggris dan 14 dari 100 dalam bahasa Hindi. Suara bising, aksen kental, dan dua bahasa dalam satu rekaman hasilnya lebih kasar, jadi baca dulu teksnya sebelum Anda mengandalkannya."
         ],
         [
           "Mengapa proses pertama lebih lambat?",
-          "Pertama kali, browser Anda mengunduh model suara (sekitar 58 MB) dan menyimpannya, sehingga proses berikutnya mulai dalam hitungan detik, bahkan saat offline. Transkripsi rekaman panjang butuh waktu: kecepatannya tergantung perangkat Anda, dan laptop jauh lebih cepat daripada ponsel."
+          "Saat pertama kali Anda memakai suatu bahasa, browser mengunduhnya (hingga 42 MB) dan menyimpannya, sehingga proses berikutnya mulai dalam hitungan detik, bahkan saat offline. Halaman ini menunjukkan kira-kira berapa lama rekaman Anda akan diproses di perangkat Anda; untuk rekaman yang sangat panjang, laptop jauh lebih cepat daripada ponsel."
         ],
         [
           "Apakah Fizzdoc gratis?",
@@ -3419,13 +3427,13 @@
       "summary": "Transkripsikan rekaman MP3 menjadi teks.",
       "action": "Transkripsikan MP3",
       "title": "MP3 ke Teks Gratis — Transkrip MP3, Tanpa Unggah | Fizzdoc",
-      "description": "Ubah audio MP3 menjadi teks gratis: voice note, podcast, kuliah, dan panggilan. Ditranskripsikan Whisper di browser Anda, tanpa diunggah. TXT atau SRT.",
+      "description": "Ubah audio MP3 menjadi teks gratis: voice note, podcast, kuliah, dan panggilan. Ditranskripsikan di browser Anda, tanpa diunggah. TXT atau SRT.",
       "h1": "Ubah MP3 menjadi teks",
-      "lede": "Ambil kata-kata dari sebuah MP3: voice note, episode podcast, kuliah, atau panggilan yang direkam. Whisper mentranskripsikannya langsung di browser Anda, jadi tidak ada orang lain yang mendengar rekamannya.",
+      "lede": "Ambil kata-kata dari sebuah MP3: voice note, episode podcast, kuliah, atau panggilan yang direkam. Fizzdoc mentranskripsikannya langsung di browser Anda, jadi tidak ada orang lain yang mendengar rekamannya.",
       "steps": [
         "Pilih file audio atau video (MP3, M4A, WAV, OGG, MP4, atau WebM).",
         "Pilih bahasa yang diucapkan, atau biarkan deteksi otomatis, lalu pilih teks atau subtitle.",
-        "Mulai. Pertama kali, model suara diunduh sekali; setelah itu baca teksnya dan unduh."
+        "Mulai dan baca sambil kata-katanya muncul, lalu unduh teksnya. Setiap bahasa diunduh sekali saja."
       ],
       "faq": [
         [
@@ -3438,7 +3446,7 @@
         ],
         [
           "Mengapa proses pertama lebih lambat?",
-          "Pertama kali, browser Anda mengunduh model suara (sekitar 58 MB) dan menyimpannya, sehingga proses berikutnya mulai dalam hitungan detik, bahkan saat offline. Transkripsi rekaman panjang butuh waktu: kecepatannya tergantung perangkat Anda, dan laptop jauh lebih cepat daripada ponsel."
+          "Saat pertama kali Anda memakai suatu bahasa, browser mengunduhnya (hingga 42 MB) dan menyimpannya, sehingga proses berikutnya mulai dalam hitungan detik, bahkan saat offline. Halaman ini menunjukkan kira-kira berapa lama rekaman Anda akan diproses di perangkat Anda; untuk rekaman yang sangat panjang, laptop jauh lebih cepat daripada ponsel."
         ],
         [
           "Apakah Fizzdoc gratis?",
@@ -3458,13 +3466,13 @@
       "summary": "Transkripsikan ucapan di video MP4 atau WebM menjadi teks.",
       "action": "Transkripsikan video",
       "title": "Video ke Teks Gratis — Transkrip MP4, Tanpa Unggah | Fizzdoc",
-      "description": "Ubah ucapan di video MP4, MOV, atau WebM menjadi teks atau subtitle secara gratis. Whisper membaca suaranya di browser; video tidak pernah diunggah.",
+      "description": "Ubah ucapan di video MP4, MOV, atau WebM menjadi teks atau subtitle secara gratis. Suaranya dibaca di browser; video tidak pernah diunggah.",
       "h1": "Ubah video menjadi teks",
       "lede": "Dapatkan transkrip kuliah, rekaman rapat, reel, atau video yang Anda unduh. Fizzdoc membaca trek suara video dan mentranskripsikannya di perangkat Anda.",
       "steps": [
         "Pilih file audio atau video (MP3, M4A, WAV, OGG, MP4, atau WebM).",
         "Pilih bahasa yang diucapkan, atau biarkan deteksi otomatis, lalu pilih teks atau subtitle.",
-        "Mulai. Pertama kali, model suara diunduh sekali; setelah itu baca teksnya dan unduh."
+        "Mulai dan baca sambil kata-katanya muncul, lalu unduh teksnya. Setiap bahasa diunduh sekali saja."
       ],
       "faq": [
         [
@@ -3477,7 +3485,7 @@
         ],
         [
           "Seberapa akurat hasilnya?",
-          "Fizzdoc memakai Whisper tiny, versi kecil dari model suara terbuka milik OpenAI yang berjalan sepenuhnya di browser Anda. Ucapan bahasa Inggris yang jelas hasilnya bagus; rekaman berisik, aksen kental, dan bahasa lain hasilnya lebih kasar, jadi baca dulu teksnya sebelum Anda mengandalkannya."
+          "Fizzdoc memakai TinyASR, model suara terbuka yang berjalan sepenuhnya di browser Anda, dengan unduhan terpisah untuk tiap kelompok bahasa. Pada 40 rekaman uji yang jelas per bahasa, ia salah sekitar 7 dari 100 kata dalam bahasa Inggris dan 14 dari 100 dalam bahasa Hindi. Suara bising, aksen kental, dan dua bahasa dalam satu rekaman hasilnya lebih kasar, jadi baca dulu teksnya sebelum Anda mengandalkannya."
         ],
         [
           "Apakah Fizzdoc gratis?",
@@ -3497,7 +3505,7 @@
       "summary": "Buat subtitle SRT atau VTT dari file video atau audio.",
       "action": "Buat subtitle",
       "title": "Pembuat Subtitle Gratis — Video ke SRT, Tanpa Unggah | Fizzdoc",
-      "description": "Buat subtitle SRT atau VTT dari video atau audio apa pun secara gratis. Subtitle berwaktu dibuat Whisper di browser Anda, video tidak pernah diunggah.",
+      "description": "Buat subtitle SRT atau VTT dari video atau audio apa pun secara gratis. Subtitle berwaktu dibuat di browser Anda, video tidak pernah diunggah.",
       "h1": "Buat subtitle dari video",
       "lede": "Buat subtitle berwaktu untuk video sekaligus: Fizzdoc mendengarkan trek suara dan menulis file SRT atau VTT untuk YouTube, VLC, Premiere, CapCut, atau pemutar video apa pun.",
       "steps": [
@@ -3516,7 +3524,7 @@
         ],
         [
           "Seberapa akurat hasilnya?",
-          "Fizzdoc memakai Whisper tiny, versi kecil dari model suara terbuka milik OpenAI yang berjalan sepenuhnya di browser Anda. Ucapan bahasa Inggris yang jelas hasilnya bagus; rekaman berisik, aksen kental, dan bahasa lain hasilnya lebih kasar, jadi baca dulu teksnya sebelum Anda mengandalkannya."
+          "Fizzdoc memakai TinyASR, model suara terbuka yang berjalan sepenuhnya di browser Anda, dengan unduhan terpisah untuk tiap kelompok bahasa. Pada 40 rekaman uji yang jelas per bahasa, ia salah sekitar 7 dari 100 kata dalam bahasa Inggris dan 14 dari 100 dalam bahasa Hindi. Suara bising, aksen kental, dan dua bahasa dalam satu rekaman hasilnya lebih kasar, jadi baca dulu teksnya sebelum Anda mengandalkannya."
         ],
         [
           "Apakah Fizzdoc gratis?",

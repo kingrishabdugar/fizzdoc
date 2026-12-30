@@ -161,6 +161,9 @@ const shareWork = (set: (models: number, parallelFor: number, user: number, thre
   if (helpers) set(models, engine.tinyasr_web_parallel_for(), 0, helpers + 1);
 };
 
+/** Spoken Urdu and Hindi sound alike and only the script differs, so Urdu is a guess only for people who read it. */
+const GUESSES = SPEECH_LANGUAGES.map(([code]) => code).filter((code) => code !== 'ur' || navigator.languages.some((lang) => lang.startsWith('ur')));
+
 /** The language spoken in the sound; English when nobody speaks. */
 async function detect(cache: Cache, sound: Float32Array) {
   const [model, vad] = await Promise.all([unpack(cache, DETECTOR), unpack(cache, 'silero_vad.onnx')]);
@@ -169,7 +172,7 @@ async function detect(cache: Cache, sound: Float32Array) {
   lend(vad, (at, size) => engine.tinylid_set_vad(detector, at, size));
   shareWork(engine.tinylid_set_parallel_for, detector);
   const found = lendSound(sound, (at) =>
-    lendText(SPEECH_LANGUAGES.map(([code]) => code).join(), (codes) =>
+    lendText(GUESSES.join(), (codes) =>
       lend(new Uint8Array(32), (code, size) => (engine.tinylid_detect(detector, at, sound.length, codes, code, size, 0) === 1 ? text(code) : null)),
     ),
   );

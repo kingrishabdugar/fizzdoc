@@ -139,6 +139,7 @@ export async function openSpeech(file: File, host: HTMLElement) {
         });
         const output = write(file, words, format);
         heard = { language, words };
+        if (!language) clock.textContent = t('sp.wrong');
         state.textContent = name;
         return output;
       } catch (error) {

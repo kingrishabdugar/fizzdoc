@@ -258,6 +258,7 @@ export const UI = {
   'sp.left': 'About {time} left',
   'sp.finding': 'Finding out which language is spoken…',
   'sp.listening': 'Listening · {language}',
+  'sp.wrong': 'Wrong language? Choose the right one below and start again.',
   'sp.long': 'This is a long job for this device. A laptop or a newer device would be quicker. To carry on here, keep this page open.',
   'app.canceled': 'Canceled. Nothing was changed.',
   'app.wrongType': 'That file type can’t be used with this tool.',

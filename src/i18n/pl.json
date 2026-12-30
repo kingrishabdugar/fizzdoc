@@ -11,7 +11,7 @@
     "footer.about": "Prywatne narzędzia do dokumentów. Twoje pliki są przetwarzane na Twoim urządzeniu i nigdy nie są przesyłane.",
     "footer.license": "Open source (Apache-2.0)",
     "footer.licenses": "Licencje stron trzecich",
-    "footer.builtOn": "Zbudowane na qpdf, pdf.js, pdf-lib, ONNX Runtime i Whisper",
+    "footer.builtOn": "Zbudowane na qpdf, pdf.js, pdf-lib, ONNX Runtime i TinyASR",
     "star.title": "Darmowy i open source. Na zawsze.",
     "star.text": "Żadnych reklam, kont ani serwerów zaglądających do Twoich plików. Jeśli Fizzdoc zaoszczędził Ci czas, gwiazdka na GitHub pomoże innym go znaleźć.",
     "star.button": "Dodaj gwiazdkę Fizzdoc na GitHub",
@@ -436,14 +436,12 @@
     "ws.fmtVtt": "Napisy internetowe (.vtt)",
     "ws.fmtM4a": "M4A — mały, odtwarza się wszędzie",
     "ws.fmtMp3": "MP3 — odtwarza się na wszystkim",
-    "ws.speechModel": "Za pierwszym razem przeglądarka jednorazowo pobierze model mowy ({mb} MB) i go zachowa. Potem uruchamia się w kilka sekund, nawet offline.",
-    "ws.speechEnglish": "Działa najlepiej z wyraźnie mówionym angielskim. Inne języki i mowa mieszana, np. hindi z angielskim, często wychodzą błędnie, więc sprawdź tekst przed użyciem.",
     "ws.chooseMedia": "Wybierz plik audio lub wideo",
     "app.setup": "Przygotowywanie… jednorazowa konfiguracja: {done} z {total} MB. Następnym razem ruszy od razu.",
     "error.NO_AUDIO_TRACK": "Ta przeglądarka nie może odczytać dźwięku z tego pliku. Spróbuj pliku MP3, M4A, WAV lub MP4.",
     "error.NO_SPEECH": "W tym pliku nie znaleziono mowy.",
     "error.SETUP_FAILED": "Nie udało się wczytać modelu mowy. Sprawdź połączenie z internetem na czas jednorazowego pobierania i spróbuj ponownie.",
-    "error.TRANSCRIBE_FAILED": "Transkrypcja nieoczekiwanie się zatrzymała. Spróbuj krótszego pliku albo laptopa przy długich nagraniach.",
+    "error.TRANSCRIBE_FAILED": "Transkrypcja nieoczekiwanie się zatrzymała. Spróbuj ponownie albo użyj krótszego pliku.",
     "ws.chooseVideo": "Wybierz film",
     "error.BAD_VIDEO": "Ta przeglądarka nie może odczytać tego filmu. Spróbuj pliku MP4 lub WebM albo najnowszego Chrome lub Edge.",
     "error.NO_VIDEO_ENCODER": "Ta przeglądarka nie może zapisywać filmów. Użyj najnowszego Chrome, Edge lub Safari.",
@@ -918,14 +916,24 @@
     "bg.sample": "Wypróbuj na tym zdjęciu",
     "bg.sampleAlt": "Filiżanka kawy na drewnianym stole",
     "bg.beforeAfter": "Przed i po: przesuń, aby porównać",
-    "bg.remove": "Usuń tło"
+    "bg.remove": "Usuń tło",
+    "ws.speechPack": "Każdy język pobiera się tylko raz (do {mb} MB) i zostaje na tym urządzeniu. Potem uruchamia się w kilka sekund, nawet offline.",
+    "ws.speechCheck": "Najlepiej działa przy wyraźnej mowie i jednym języku naraz. Nazwy własne, mocny akcent i hałas w tle mogą wyjść błędnie, więc sprawdź tekst, zanim go użyjesz.",
+    "sp.ready": "Twoje nagranie",
+    "sp.about": "Około {time} na tym urządzeniu",
+    "sp.left": "Pozostało około {time}",
+    "sp.finding": "Sprawdzanie, w jakim języku jest mowa…",
+    "sp.listening": "Słuchanie · {language}",
+    "sp.long": "Dla tego urządzenia to długie zadanie. Na laptopie lub nowszym urządzeniu poszłoby szybciej. Aby kontynuować tutaj, zostaw tę stronę otwartą.",
+    "error.NO_SPACE": "Brakuje wolnego miejsca na ten język. Zwolnij trochę miejsca na tym urządzeniu i spróbuj ponownie.",
+    "sp.wrong": "Zły język? Wybierz właściwy poniżej i zacznij od nowa."
   },
   "home": {
     "title": "Fizzdoc — Darmowe narzędzia PDF, edytor zdjęć i usuwanie tła",
     "description": "Darmowe narzędzia w przeglądarce: edytuj i konwertuj PDF, edytuj zdjęcia, usuwaj tło z AI, twórz kolaże i zamieniaj mowę na tekst. Bez wysyłania i rejestracji.",
     "h1": "Darmowe narzędzia do PDF, zdjęć i audio, które nie widzą Twoich plików",
     "lede": "Edytuj zdjęcia, usuwaj tło i twórz kolaże. Edytuj, kompresuj, konwertuj PDF i rozpoznawaj w nich tekst (OCR). Zamieniaj mowę na tekst, przycinaj audio i konwertuj Word, Excel i PowerPoint. Wszystko dzieje się w przeglądarce — pliki nigdy nie opuszczają Twojego urządzenia.",
-    "what": "Fizzdoc to darmowy, otwartoźródłowy zestaw narzędzi do PDF, zdjęć, audio, Worda, Excela i PowerPointa, który działa w całości w przeglądarce. PDF-y są przetwarzane silnikami qpdf, pdf.js i pdf-lib, rozpoznawanie tekstu używa Tesseract, zamiana mowy na tekst używa Whisper, a usuwanie tła modelu AI BiRefNet, wszystko na Twoim urządzeniu — więc nic nigdy nie trafia na serwer.",
+    "what": "Fizzdoc to darmowy, otwartoźródłowy zestaw narzędzi do PDF, zdjęć, audio, Worda, Excela i PowerPointa, który działa w całości w przeglądarce. PDF-y są przetwarzane silnikami qpdf, pdf.js i pdf-lib, rozpoznawanie tekstu używa Tesseract, zamiana mowy na tekst używa TinyASR, a usuwanie tła modelu AI BiRefNet, wszystko na Twoim urządzeniu — więc nic nigdy nie trafia na serwer.",
     "faq": [
       [
         "Czy moje pliki są gdzieś przesyłane?",
@@ -3380,13 +3388,13 @@
       "summary": "Zamień mowę z pliku audio lub wideo na tekst albo napisy.",
       "action": "Transkrybuj",
       "title": "Audio na Tekst za Darmo — Na Twoim Urządzeniu | Fizzdoc",
-      "description": "Zamień mowę z plików MP3, M4A, WAV lub wideo na tekst albo napisy SRT za darmo. Whisper działa w przeglądarce, więc nagranie nie jest nigdzie wysyłane.",
+      "description": "Zamień mowę z plików MP3, M4A, WAV lub wideo na tekst albo napisy SRT za darmo. Działa w przeglądarce, więc nagranie nie jest nigdzie wysyłane.",
       "h1": "Zamień audio na tekst",
-      "lede": "Transkrybuj wywiady, wykłady, notatki głosowe i spotkania. Model mowy Whisper działa na Twoim urządzeniu, więc nagranie nigdy go nie opuszcza, a po jednorazowej konfiguracji działa nawet offline.",
+      "lede": "Transkrybuj wywiady, wykłady, notatki głosowe i spotkania. Wybierz spośród 40 języków. Model mowy działa na Twoim urządzeniu, więc nagranie nigdy go nie opuszcza, a po jednorazowym pobraniu działa nawet offline.",
       "steps": [
         "Wybierz plik audio lub wideo (MP3, M4A, WAV, OGG, MP4 lub WebM).",
         "Wybierz język mówiony albo zostaw automatyczne wykrywanie, a potem wybierz tekst lub napisy.",
-        "Uruchom. Za pierwszym razem model mowy pobiera się jednorazowo; potem przeczytaj tekst i go pobierz."
+        "Uruchom i czytaj, jak pojawiają się kolejne słowa, a potem pobierz tekst. Każdy język pobiera się tylko raz."
       ],
       "faq": [
         [
@@ -3395,11 +3403,11 @@
         ],
         [
           "Jak dokładna jest transkrypcja?",
-          "Fizzdoc używa modelu Whisper tiny, małej wersji otwartego modelu mowy OpenAI, który działa w całości w przeglądarce. Wyraźna angielska mowa wychodzi dobrze; nagrania z szumem, mocnym akcentem i inne języki wypadają gorzej, więc przeczytaj tekst, zanim na nim polegasz."
+          "Fizzdoc używa TinyASR, otwartego modelu mowy, który działa w całości w przeglądarce, z osobnym pobraniem dla każdej grupy języków. Na 40 wyraźnych nagraniach testowych na język mylił około 7 słów na 100 po angielsku i 14 na 100 w hindi. Szum, mocny akcent i dwa języki w jednym nagraniu dają gorsze wyniki, więc przeczytaj tekst, zanim na nim polegasz."
         ],
         [
           "Dlaczego pierwsze uruchomienie jest wolniejsze?",
-          "Za pierwszym razem przeglądarka pobiera model mowy (około 58 MB) i go zachowuje, dzięki czemu kolejne uruchomienia startują w kilka sekund, nawet offline. Transkrypcja długich nagrań chwilę trwa: tempo zależy od urządzenia, a laptop jest znacznie szybszy niż telefon."
+          "Gdy używasz języka pierwszy raz, przeglądarka go pobiera (do 42 MB) i zachowuje, dzięki czemu kolejne uruchomienia startują w kilka sekund, nawet offline. Strona pokazuje, ile mniej więcej potrwa Twoje nagranie na tym urządzeniu; przy bardzo długim laptop jest znacznie szybszy niż telefon."
         ],
         [
           "Czy Fizzdoc jest darmowy?",
@@ -3419,13 +3427,13 @@
       "summary": "Zamień nagranie MP3 na tekst.",
       "action": "Transkrybuj MP3",
       "title": "MP3 na Tekst za Darmo — Transkrypcja MP3 Bez Wysyłania | Fizzdoc",
-      "description": "Zamień audio MP3 na tekst za darmo: notatki głosowe, podcasty, wykłady i rozmowy. Whisper transkrybuje w przeglądarce, bez wysyłania. TXT lub SRT.",
+      "description": "Zamień audio MP3 na tekst za darmo: notatki głosowe, podcasty, wykłady i rozmowy. Transkrypcja w przeglądarce, bez wysyłania. TXT lub SRT.",
       "h1": "Zamień MP3 na tekst",
-      "lede": "Wydobądź słowa z pliku MP3: notatki głosowej, odcinka podcastu, wykładu czy nagranej rozmowy. Whisper transkrybuje go w Twojej przeglądarce, więc nikt inny nigdy nie usłyszy nagrania.",
+      "lede": "Wydobądź słowa z pliku MP3: notatki głosowej, odcinka podcastu, wykładu czy nagranej rozmowy. Fizzdoc transkrybuje go w Twojej przeglądarce, więc nikt inny nigdy nie usłyszy nagrania.",
       "steps": [
         "Wybierz plik audio lub wideo (MP3, M4A, WAV, OGG, MP4 lub WebM).",
         "Wybierz język mówiony albo zostaw automatyczne wykrywanie, a potem wybierz tekst lub napisy.",
-        "Uruchom. Za pierwszym razem model mowy pobiera się jednorazowo; potem przeczytaj tekst i go pobierz."
+        "Uruchom i czytaj, jak pojawiają się kolejne słowa, a potem pobierz tekst. Każdy język pobiera się tylko raz."
       ],
       "faq": [
         [
@@ -3438,7 +3446,7 @@
         ],
         [
           "Dlaczego pierwsze uruchomienie jest wolniejsze?",
-          "Za pierwszym razem przeglądarka pobiera model mowy (około 58 MB) i go zachowuje, dzięki czemu kolejne uruchomienia startują w kilka sekund, nawet offline. Transkrypcja długich nagrań chwilę trwa: tempo zależy od urządzenia, a laptop jest znacznie szybszy niż telefon."
+          "Gdy używasz języka pierwszy raz, przeglądarka go pobiera (do 42 MB) i zachowuje, dzięki czemu kolejne uruchomienia startują w kilka sekund, nawet offline. Strona pokazuje, ile mniej więcej potrwa Twoje nagranie na tym urządzeniu; przy bardzo długim laptop jest znacznie szybszy niż telefon."
         ],
         [
           "Czy Fizzdoc jest darmowy?",
@@ -3458,13 +3466,13 @@
       "summary": "Transkrybuj mowę z filmu MP4 lub WebM na tekst.",
       "action": "Transkrybuj wideo",
       "title": "Wideo na Tekst za Darmo — Transkrypcja MP4 Bez Wysyłania | Fizzdoc",
-      "description": "Zamień mowę z filmu MP4, MOV lub WebM na tekst albo napisy za darmo. Whisper czyta dźwięk w przeglądarce; film nie jest nigdzie wysyłany.",
+      "description": "Zamień mowę z filmu MP4, MOV lub WebM na tekst albo napisy za darmo. Dźwięk jest odczytywany w przeglądarce; film nie jest nigdzie wysyłany.",
       "h1": "Zamień wideo na tekst",
       "lede": "Uzyskaj transkrypcję wykładu, nagrania spotkania, rolki albo pobranego filmu. Fizzdoc odczytuje ścieżkę dźwiękową filmu i transkrybuje ją na Twoim urządzeniu.",
       "steps": [
         "Wybierz plik audio lub wideo (MP3, M4A, WAV, OGG, MP4 lub WebM).",
         "Wybierz język mówiony albo zostaw automatyczne wykrywanie, a potem wybierz tekst lub napisy.",
-        "Uruchom. Za pierwszym razem model mowy pobiera się jednorazowo; potem przeczytaj tekst i go pobierz."
+        "Uruchom i czytaj, jak pojawiają się kolejne słowa, a potem pobierz tekst. Każdy język pobiera się tylko raz."
       ],
       "faq": [
         [
@@ -3477,7 +3485,7 @@
         ],
         [
           "Jak dokładna jest transkrypcja?",
-          "Fizzdoc używa modelu Whisper tiny, małej wersji otwartego modelu mowy OpenAI, który działa w całości w przeglądarce. Wyraźna angielska mowa wychodzi dobrze; nagrania z szumem, mocnym akcentem i inne języki wypadają gorzej, więc przeczytaj tekst, zanim na nim polegasz."
+          "Fizzdoc używa TinyASR, otwartego modelu mowy, który działa w całości w przeglądarce, z osobnym pobraniem dla każdej grupy języków. Na 40 wyraźnych nagraniach testowych na język mylił około 7 słów na 100 po angielsku i 14 na 100 w hindi. Szum, mocny akcent i dwa języki w jednym nagraniu dają gorsze wyniki, więc przeczytaj tekst, zanim na nim polegasz."
         ],
         [
           "Czy Fizzdoc jest darmowy?",
@@ -3497,7 +3505,7 @@
       "summary": "Utwórz napisy SRT lub VTT z pliku wideo lub audio.",
       "action": "Utwórz napisy",
       "title": "Generator Napisów za Darmo — Wideo na SRT Bez Wysyłania | Fizzdoc",
-      "description": "Twórz napisy SRT lub VTT z dowolnego wideo lub audio za darmo. Napisy z czasem generuje Whisper w przeglądarce, a film nie jest nigdzie wysyłany.",
+      "description": "Twórz napisy SRT lub VTT z dowolnego wideo lub audio za darmo. Napisy z czasem powstają w przeglądarce, a film nie jest nigdzie wysyłany.",
       "h1": "Generuj napisy do filmu",
       "lede": "Zrób napisy z czasem do filmu za jednym razem: Fizzdoc słucha ścieżki dźwiękowej i zapisuje plik SRT lub VTT dla YouTube, VLC, Premiere, CapCut lub dowolnego odtwarzacza.",
       "steps": [
@@ -3516,7 +3524,7 @@
         ],
         [
           "Jak dokładna jest transkrypcja?",
-          "Fizzdoc używa modelu Whisper tiny, małej wersji otwartego modelu mowy OpenAI, który działa w całości w przeglądarce. Wyraźna angielska mowa wychodzi dobrze; nagrania z szumem, mocnym akcentem i inne języki wypadają gorzej, więc przeczytaj tekst, zanim na nim polegasz."
+          "Fizzdoc używa TinyASR, otwartego modelu mowy, który działa w całości w przeglądarce, z osobnym pobraniem dla każdej grupy języków. Na 40 wyraźnych nagraniach testowych na język mylił około 7 słów na 100 po angielsku i 14 na 100 w hindi. Szum, mocny akcent i dwa języki w jednym nagraniu dają gorsze wyniki, więc przeczytaj tekst, zanim na nim polegasz."
         ],
         [
           "Czy Fizzdoc jest darmowy?",

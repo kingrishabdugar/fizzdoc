@@ -11,7 +11,7 @@
     "footer.about": "Công cụ xử lý tài liệu riêng tư. Tệp của bạn được xử lý ngay trên thiết bị và không bao giờ được tải lên.",
     "footer.license": "Mã nguồn mở (Apache-2.0)",
     "footer.licenses": "Giấy phép bên thứ ba",
-    "footer.builtOn": "Xây dựng trên qpdf, pdf.js, pdf-lib, ONNX Runtime và Whisper",
+    "footer.builtOn": "Xây dựng trên qpdf, pdf.js, pdf-lib, ONNX Runtime và TinyASR",
     "star.title": "Miễn phí và mã nguồn mở. Mãi mãi.",
     "star.text": "Không quảng cáo, không cần tài khoản, không có máy chủ nào nhìn thấy tệp của bạn. Nếu Fizzdoc giúp bạn tiết kiệm thời gian, một ngôi sao trên GitHub sẽ giúp nhiều người khác tìm thấy nó hơn.",
     "star.button": "Gắn sao cho Fizzdoc trên GitHub",
@@ -436,14 +436,12 @@
     "ws.fmtVtt": "Phụ đề web (.vtt)",
     "ws.fmtM4a": "M4A — nhẹ, phát được mọi nơi",
     "ws.fmtMp3": "MP3 — phát được trên mọi thiết bị",
-    "ws.speechModel": "Lần đầu, trình duyệt sẽ tải mô hình giọng nói ({mb} MB) một lần rồi lưu lại. Sau đó nó khởi động trong vài giây, kể cả khi ngoại tuyến.",
-    "ws.speechEnglish": "Hoạt động tốt nhất với tiếng Anh nói rõ ràng. Các ngôn ngữ khác và lời nói pha trộn, như tiếng Hindi lẫn tiếng Anh, thường bị sai, nên hãy kiểm tra văn bản trước khi dùng.",
     "ws.chooseMedia": "Chọn một tệp âm thanh hoặc video",
     "app.setup": "Đang chuẩn bị… thiết lập một lần: {done} trên {total} MB. Lần sau sẽ chạy ngay.",
     "error.NO_AUDIO_TRACK": "Trình duyệt này không đọc được âm thanh trong tệp này. Hãy thử tệp MP3, M4A, WAV hoặc MP4.",
     "error.NO_SPEECH": "Không tìm thấy giọng nói trong tệp này.",
     "error.SETUP_FAILED": "Không tải được mô hình giọng nói. Hãy kiểm tra kết nối internet cho lần tải một lần, rồi thử lại.",
-    "error.TRANSCRIBE_FAILED": "Quá trình chuyển thành văn bản dừng đột ngột. Hãy thử tệp ngắn hơn, hoặc dùng laptop cho bản ghi dài.",
+    "error.TRANSCRIBE_FAILED": "Quá trình chuyển thành văn bản dừng đột ngột. Hãy thử lại, hoặc dùng tệp ngắn hơn.",
     "ws.chooseVideo": "Chọn video",
     "error.BAD_VIDEO": "Trình duyệt này không đọc được video này. Hãy thử tệp MP4 hoặc WebM, hoặc Chrome hay Edge mới nhất.",
     "error.NO_VIDEO_ENCODER": "Trình duyệt này không lưu được video. Hãy dùng Chrome, Edge hoặc Safari mới nhất.",
@@ -918,14 +916,24 @@
     "bg.sample": "Thử với ảnh này",
     "bg.sampleAlt": "Một tách cà phê trên bàn gỗ",
     "bg.beforeAfter": "Trước và sau: trượt để so sánh",
-    "bg.remove": "Xóa phông"
+    "bg.remove": "Xóa phông",
+    "ws.speechPack": "Mỗi ngôn ngữ chỉ tải một lần (tối đa {mb} MB) và được lưu trên thiết bị này. Sau đó khởi động trong vài giây, kể cả khi ngoại tuyến.",
+    "ws.speechCheck": "Hiệu quả nhất với giọng nói rõ ràng, mỗi lần một ngôn ngữ. Tên riêng, giọng nặng và tiếng ồn xung quanh có thể bị nhận sai, nên hãy kiểm tra văn bản trước khi dùng.",
+    "sp.ready": "Bản ghi của bạn",
+    "sp.about": "Khoảng {time} trên thiết bị này",
+    "sp.left": "Còn khoảng {time}",
+    "sp.finding": "Đang xác định ngôn ngữ được nói…",
+    "sp.listening": "Đang nghe · {language}",
+    "sp.long": "Việc này sẽ mất nhiều thời gian trên thiết bị này. Laptop hoặc thiết bị mới hơn sẽ nhanh hơn. Để tiếp tục ở đây, hãy giữ trang này mở.",
+    "error.NO_SPACE": "Không đủ dung lượng trống cho ngôn ngữ này. Hãy giải phóng bớt dung lượng trên thiết bị này rồi thử lại.",
+    "sp.wrong": "Sai ngôn ngữ? Hãy chọn đúng ngôn ngữ bên dưới rồi bắt đầu lại."
   },
   "home": {
     "title": "Fizzdoc — Công cụ PDF, chỉnh sửa ảnh và xóa phông miễn phí",
     "description": "Công cụ miễn phí ngay trên trình duyệt: sửa và chuyển đổi PDF, chỉnh ảnh, xóa phông bằng AI, ghép ảnh và chuyển giọng nói thành văn bản. Không tải lên.",
     "h1": "Công cụ PDF, ảnh và âm thanh miễn phí không bao giờ thấy tệp của bạn",
     "lede": "Chỉnh ảnh, xóa phông và ghép ảnh. Sửa, nén, chuyển đổi và OCR PDF. Chuyển giọng nói thành văn bản, cắt âm thanh và chuyển đổi Word, Excel, PowerPoint. Mọi thứ chạy trong trình duyệt — tệp của bạn không bao giờ rời khỏi thiết bị.",
-    "what": "Fizzdoc là bộ công cụ miễn phí, mã nguồn mở cho PDF, ảnh, âm thanh, Word, Excel và PowerPoint, chạy hoàn toàn trong trình duyệt web của bạn. PDF được xử lý bằng các engine qpdf, pdf.js và pdf-lib, nhận dạng chữ dùng Tesseract, giọng nói thành văn bản dùng Whisper và xóa phông dùng mô hình AI BiRefNet, tất cả trên thiết bị của bạn — nên không có gì được tải lên máy chủ.",
+    "what": "Fizzdoc là bộ công cụ miễn phí, mã nguồn mở cho PDF, ảnh, âm thanh, Word, Excel và PowerPoint, chạy hoàn toàn trong trình duyệt web của bạn. PDF được xử lý bằng các engine qpdf, pdf.js và pdf-lib, nhận dạng chữ dùng Tesseract, giọng nói thành văn bản dùng TinyASR và xóa phông dùng mô hình AI BiRefNet, tất cả trên thiết bị của bạn — nên không có gì được tải lên máy chủ.",
     "faq": [
       [
         "Tệp của tôi có được tải lên đâu không?",
@@ -3380,13 +3388,13 @@
       "summary": "Chuyển giọng nói trong tệp âm thanh hoặc video thành văn bản hay phụ đề.",
       "action": "Chuyển thành văn bản",
       "title": "Chuyển Âm Thanh Thành Văn Bản Miễn Phí — Không Tải Lên | Fizzdoc",
-      "description": "Chuyển giọng nói trong tệp MP3, M4A, WAV hoặc video thành văn bản hay phụ đề SRT miễn phí. Whisper chạy trong trình duyệt, bản ghi không bao giờ bị tải lên.",
+      "description": "Chuyển giọng nói trong tệp MP3, M4A, WAV hoặc video thành văn bản hay phụ đề SRT miễn phí. Mọi thứ chạy trong trình duyệt, bản ghi không bao giờ bị tải lên.",
       "h1": "Chuyển âm thanh thành văn bản",
-      "lede": "Gỡ băng phỏng vấn, bài giảng, tin nhắn thoại và cuộc họp. Mô hình giọng nói Whisper chạy ngay trên thiết bị của bạn nên bản ghi không rời khỏi máy, và sau lần thiết lập một lần nó còn chạy được khi ngoại tuyến.",
+      "lede": "Gỡ băng phỏng vấn, bài giảng, tin nhắn thoại và cuộc họp. Chọn trong 40 ngôn ngữ. Mô hình giọng nói chạy ngay trên thiết bị của bạn nên bản ghi không rời khỏi máy, và sau một lần tải nó còn chạy được khi ngoại tuyến.",
       "steps": [
         "Chọn một tệp âm thanh hoặc video (MP3, M4A, WAV, OGG, MP4 hoặc WebM).",
         "Chọn ngôn ngữ nói, hoặc để tự động nhận diện, rồi chọn văn bản hoặc phụ đề.",
-        "Bắt đầu. Lần đầu, mô hình giọng nói được tải một lần; sau đó đọc văn bản và tải xuống."
+        "Bắt đầu và đọc theo khi chữ hiện ra, rồi tải văn bản xuống. Mỗi ngôn ngữ chỉ tải một lần."
       ],
       "faq": [
         [
@@ -3395,11 +3403,11 @@
         ],
         [
           "Độ chính xác thế nào?",
-          "Fizzdoc dùng Whisper tiny, bản nhỏ của mô hình giọng nói mở từ OpenAI, chạy hoàn toàn trong trình duyệt của bạn. Tiếng Anh rõ ràng cho kết quả tốt; bản ghi nhiều tạp âm, giọng nặng và các ngôn ngữ khác sẽ kém hơn, nên hãy đọc lại văn bản trước khi dựa vào nó."
+          "Fizzdoc dùng TinyASR, một mô hình giọng nói mở chạy hoàn toàn trong trình duyệt của bạn, mỗi nhóm ngôn ngữ được tải riêng. Thử trên 40 bản ghi rõ ràng cho mỗi ngôn ngữ, nó sai khoảng 7 trên 100 từ với tiếng Anh và 14 trên 100 với tiếng Hindi. Tạp âm, giọng nặng và hai ngôn ngữ trong cùng một bản ghi sẽ cho kết quả kém hơn, nên hãy đọc lại văn bản trước khi dựa vào nó."
         ],
         [
           "Vì sao lần chạy đầu chậm hơn?",
-          "Lần đầu, trình duyệt tải mô hình giọng nói (khoảng 58 MB) và lưu lại, nên các lần sau khởi động trong vài giây, kể cả khi ngoại tuyến. Bản ghi dài cần một lúc để xử lý: tốc độ phụ thuộc vào thiết bị, và laptop nhanh hơn điện thoại nhiều."
+          "Lần đầu bạn dùng một ngôn ngữ, trình duyệt sẽ tải ngôn ngữ đó (tối đa 42 MB) và lưu lại, nên các lần sau khởi động trong vài giây, kể cả khi ngoại tuyến. Trang sẽ cho biết bản ghi của bạn cần khoảng bao lâu trên thiết bị này; với bản ghi rất dài, laptop nhanh hơn điện thoại nhiều."
         ],
         [
           "Fizzdoc có miễn phí không?",
@@ -3419,13 +3427,13 @@
       "summary": "Chuyển bản ghi MP3 thành văn bản.",
       "action": "Chuyển MP3 thành văn bản",
       "title": "MP3 Sang Văn Bản Miễn Phí — Gỡ Băng MP3, Không Tải Lên | Fizzdoc",
-      "description": "Chuyển âm thanh MP3 thành văn bản miễn phí: tin nhắn thoại, podcast, bài giảng, cuộc gọi. Whisper xử lý ngay trong trình duyệt, không tải lên. TXT hoặc SRT.",
+      "description": "Chuyển âm thanh MP3 thành văn bản miễn phí: tin nhắn thoại, podcast, bài giảng, cuộc gọi. Xử lý ngay trong trình duyệt, không tải lên. TXT hoặc SRT.",
       "h1": "Chuyển MP3 thành văn bản",
-      "lede": "Lấy lời nói ra khỏi một tệp MP3: tin nhắn thoại, tập podcast, bài giảng hay cuộc gọi đã ghi. Whisper gỡ băng ngay trong trình duyệt, nên không ai khác nghe được bản ghi của bạn.",
+      "lede": "Lấy lời nói ra khỏi một tệp MP3: tin nhắn thoại, tập podcast, bài giảng hay cuộc gọi đã ghi. Fizzdoc gỡ băng ngay trong trình duyệt, nên không ai khác nghe được bản ghi của bạn.",
       "steps": [
         "Chọn một tệp âm thanh hoặc video (MP3, M4A, WAV, OGG, MP4 hoặc WebM).",
         "Chọn ngôn ngữ nói, hoặc để tự động nhận diện, rồi chọn văn bản hoặc phụ đề.",
-        "Bắt đầu. Lần đầu, mô hình giọng nói được tải một lần; sau đó đọc văn bản và tải xuống."
+        "Bắt đầu và đọc theo khi chữ hiện ra, rồi tải văn bản xuống. Mỗi ngôn ngữ chỉ tải một lần."
       ],
       "faq": [
         [
@@ -3438,7 +3446,7 @@
         ],
         [
           "Vì sao lần chạy đầu chậm hơn?",
-          "Lần đầu, trình duyệt tải mô hình giọng nói (khoảng 58 MB) và lưu lại, nên các lần sau khởi động trong vài giây, kể cả khi ngoại tuyến. Bản ghi dài cần một lúc để xử lý: tốc độ phụ thuộc vào thiết bị, và laptop nhanh hơn điện thoại nhiều."
+          "Lần đầu bạn dùng một ngôn ngữ, trình duyệt sẽ tải ngôn ngữ đó (tối đa 42 MB) và lưu lại, nên các lần sau khởi động trong vài giây, kể cả khi ngoại tuyến. Trang sẽ cho biết bản ghi của bạn cần khoảng bao lâu trên thiết bị này; với bản ghi rất dài, laptop nhanh hơn điện thoại nhiều."
         ],
         [
           "Fizzdoc có miễn phí không?",
@@ -3458,13 +3466,13 @@
       "summary": "Chuyển giọng nói trong video MP4 hoặc WebM thành văn bản.",
       "action": "Chuyển video thành văn bản",
       "title": "Video Sang Văn Bản Miễn Phí — Gỡ Băng MP4, Không Tải Lên | Fizzdoc",
-      "description": "Chuyển giọng nói trong video MP4, MOV hoặc WebM thành văn bản hay phụ đề miễn phí. Whisper đọc âm thanh trong trình duyệt; video không bao giờ bị tải lên.",
+      "description": "Chuyển giọng nói trong video MP4, MOV hoặc WebM thành văn bản hay phụ đề miễn phí. Âm thanh được đọc trong trình duyệt; video không bao giờ bị tải lên.",
       "h1": "Chuyển video thành văn bản",
       "lede": "Lấy bản ghi chép của bài giảng, cuộc họp, reel hay video bạn đã tải về. Fizzdoc đọc luồng âm thanh của video và gỡ băng ngay trên thiết bị của bạn.",
       "steps": [
         "Chọn một tệp âm thanh hoặc video (MP3, M4A, WAV, OGG, MP4 hoặc WebM).",
         "Chọn ngôn ngữ nói, hoặc để tự động nhận diện, rồi chọn văn bản hoặc phụ đề.",
-        "Bắt đầu. Lần đầu, mô hình giọng nói được tải một lần; sau đó đọc văn bản và tải xuống."
+        "Bắt đầu và đọc theo khi chữ hiện ra, rồi tải văn bản xuống. Mỗi ngôn ngữ chỉ tải một lần."
       ],
       "faq": [
         [
@@ -3477,7 +3485,7 @@
         ],
         [
           "Độ chính xác thế nào?",
-          "Fizzdoc dùng Whisper tiny, bản nhỏ của mô hình giọng nói mở từ OpenAI, chạy hoàn toàn trong trình duyệt của bạn. Tiếng Anh rõ ràng cho kết quả tốt; bản ghi nhiều tạp âm, giọng nặng và các ngôn ngữ khác sẽ kém hơn, nên hãy đọc lại văn bản trước khi dựa vào nó."
+          "Fizzdoc dùng TinyASR, một mô hình giọng nói mở chạy hoàn toàn trong trình duyệt của bạn, mỗi nhóm ngôn ngữ được tải riêng. Thử trên 40 bản ghi rõ ràng cho mỗi ngôn ngữ, nó sai khoảng 7 trên 100 từ với tiếng Anh và 14 trên 100 với tiếng Hindi. Tạp âm, giọng nặng và hai ngôn ngữ trong cùng một bản ghi sẽ cho kết quả kém hơn, nên hãy đọc lại văn bản trước khi dựa vào nó."
         ],
         [
           "Fizzdoc có miễn phí không?",
@@ -3497,7 +3505,7 @@
       "summary": "Tạo phụ đề SRT hoặc VTT từ tệp video hoặc âm thanh.",
       "action": "Tạo phụ đề",
       "title": "Tạo Phụ Đề Miễn Phí — Video Sang SRT, Không Tải Lên | Fizzdoc",
-      "description": "Tạo phụ đề SRT hoặc VTT từ mọi video hay âm thanh miễn phí. Phụ đề có mốc thời gian do Whisper tạo trong trình duyệt, video không bao giờ bị tải lên.",
+      "description": "Tạo phụ đề SRT hoặc VTT từ mọi video hay âm thanh miễn phí. Phụ đề có mốc thời gian được tạo trong trình duyệt, video không bao giờ bị tải lên.",
       "h1": "Tạo phụ đề từ video",
       "lede": "Tạo phụ đề có mốc thời gian cho video chỉ trong một lần: Fizzdoc nghe luồng âm thanh và ghi ra tệp SRT hoặc VTT cho YouTube, VLC, Premiere, CapCut hay bất kỳ trình phát nào.",
       "steps": [
@@ -3516,7 +3524,7 @@
         ],
         [
           "Độ chính xác thế nào?",
-          "Fizzdoc dùng Whisper tiny, bản nhỏ của mô hình giọng nói mở từ OpenAI, chạy hoàn toàn trong trình duyệt của bạn. Tiếng Anh rõ ràng cho kết quả tốt; bản ghi nhiều tạp âm, giọng nặng và các ngôn ngữ khác sẽ kém hơn, nên hãy đọc lại văn bản trước khi dựa vào nó."
+          "Fizzdoc dùng TinyASR, một mô hình giọng nói mở chạy hoàn toàn trong trình duyệt của bạn, mỗi nhóm ngôn ngữ được tải riêng. Thử trên 40 bản ghi rõ ràng cho mỗi ngôn ngữ, nó sai khoảng 7 trên 100 từ với tiếng Anh và 14 trên 100 với tiếng Hindi. Tạp âm, giọng nặng và hai ngôn ngữ trong cùng một bản ghi sẽ cho kết quả kém hơn, nên hãy đọc lại văn bản trước khi dựa vào nó."
         ],
         [
           "Fizzdoc có miễn phí không?",
