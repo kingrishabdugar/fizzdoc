@@ -36,6 +36,24 @@ export function stamp(seconds: number, separator: ',' | '.') {
 /** The words as running text, with the engine's own paragraphs. */
 export const joinWords = (words: Word[]) => words.reduce((text, word) => text + (word.join || !text || text.endsWith('\n') ? '' : ' ') + word.text, '').trim();
 
+/** Words in a text of any language, also those written without spaces. Older browsers can't tell these apart. */
+const segments = (text: string) => ('Segmenter' in Intl ? [...new Intl.Segmenter(undefined, { granularity: 'word' }).segment(text)] : undefined);
+
+/** Japanese comes as one long "word" for each stretch of speech: cut where its words end, with the time shared out by length. */
+function cut(word: Word): Word[] {
+  if (word.text.length < 20 || !/[\u3040-\u30ff\u3400-\u9fff]/.test(word.text)) return [word];
+  const each = (word.end - word.start) / word.text.length;
+  const out: Word[] = [];
+  for (const { segment, index, isWordLike } of segments(word.text) ?? []) {
+    const end = word.start + each * (index + segment.length);
+    const last = out.at(-1);
+    // A full stop or comma stays with the word before it.
+    if (last && !isWordLike) Object.assign(last, { text: last.text + segment, end });
+    else out.push({ text: segment, start: word.start + each * index, end, join: index > 0 || word.join });
+  }
+  return out.length ? out : [word];
+}
+
 /** Caption-sized pieces: at most two short lines or six seconds, ending at a sentence or a pause where there is one. */
 export function toCues(words: Word[]): Cue[] {
   const cues: Cue[] = [];
@@ -45,7 +63,7 @@ export function toCues(words: Word[]): Cue[] {
     if (text) cues.push({ start: line[0].start, end: line.at(-1)!.end, text });
     line = [];
   };
-  for (const word of words) {
+  for (const word of words.flatMap(cut)) {
     if (!word.text.trim()) continue; // a paragraph break
     const text = joinWords([...line, word]);
     // Chinese, Japanese and Korean letters are twice as wide.
@@ -87,7 +105,7 @@ export interface HearOptions {
 export function write(file: File, words: Word[], format: CaptionFormat): Output {
   const text = format === 'txt' ? `${joinWords(words)}\n` : captions(toCues(words), format);
   const type = { txt: 'text/plain', srt: 'application/x-subrip', vtt: 'text/vtt' }[format];
-  const count = words.filter((word) => word.text.trim() && !word.join).length;
+  const count = segments(joinWords(words))?.filter(({ isWordLike }) => isWordLike).length ?? words.filter((word) => word.text.trim() && !word.join).length;
   return {
     blob: new Blob([text], { type: `${type};charset=utf-8` }),
     name: `${file.name.replace(/\.[^.]+$/, '') || 'transcript'}.${format}`,
