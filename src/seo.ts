@@ -1,5 +1,6 @@
 // Renders every page of the static site from index.html, in every language, plus sitemap.xml,
 // robots.txt and llms.txt. Runs in Node (inside the Vite build and dev server), never in the browser.
+import { TALK, waveHtml } from './wave.ts';
 import { DETECTOR, PACKS, SHARED, SPEECH_LANGUAGES } from './engine/speech-packs.ts';
 import { SHARE_ICON, shareLinks } from './share';
 import { existsSync, readFileSync } from 'node:fs';
@@ -331,6 +332,18 @@ const heroArt = (c: Copy) => `
   <div class="lock-chip"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>${esc(c.t('home.chip'))}</div>
 </div>`;
 
+/** The empty Audio to Text page, as a scene: a playhead crosses a recording and its words appear, on paper or as captions. */
+const soundScene = (c: Copy, tool: Tool) => {
+  const words = [...new Intl.Segmenter(c.lang, { granularity: 'word' }).segment(c.t('sp.scene'))].reduce<string[]>((list, { segment, isWordLike }) => {
+    if (isWordLike || !list.length) list.push(segment);
+    else list[list.length - 1] += segment;
+    return list;
+  }, []);
+  const heard = `<span class="heard">${words.map((word, i) => `<b style="--i:${(i / words.length).toFixed(2)}">${esc(word)}</b>`).join('')}</span>`;
+  const film = tool.slug === 'video-to-text' || tool.slug === 'subtitle-generator';
+  return `<span class="sound-scene${film ? ' film' : ''}" aria-hidden="true">${film ? `<span class="film-frame"><img src="/demo/coffee.webp" width="600" height="400" alt="">${heard}</span>${waveHtml(TALK)}` : waveHtml(TALK) + heard}</span>`;
+};
+
 /** What the file picker accepts, what its button says, and whether it takes several files. */
 function input(c: Copy, tool: Tool) {
   const { accept, multiple = false } =
@@ -406,10 +419,8 @@ function optionsHtml(c: Copy, tool: Tool) {
     return `<label>${esc(c.t('ws.saveAs'))}<select name="format">${option('m4a', c.t('ws.fmtM4a'))}${option('mp3', c.t('ws.fmtMp3'))}</select></label>
     <label>${esc(c.t('ws.quality'))}<select name="bitrate">${option('96000', '96 kbps')}${option('128000', '128 kbps')}${option('192000', '192 kbps', true)}${option('256000', '256 kbps')}</select></label>`;
   if (tool.op === 'transcribe')
-    return `<label>${esc(c.t('ws.spokenLanguage'))}<select name="language">${option('', c.t('ws.langAuto'))}${SPEECH_LANGUAGES.map(([value, label]) => option(value, label, c.lang !== 'en' && value.split('-')[0] === c.lang && value !== 'zh-Hant')).join('')}</select></label>
-    <label>${esc(c.t('ws.saveAs'))}<select name="format">${option('txt', c.t('ws.fmtTxt'))}${option('srt', c.t('ws.fmtSrt'), tool.preset?.format === 'srt')}${option('vtt', c.t('ws.fmtVtt'))}</select></label>
-    <p class="note">${esc(c.t('ws.speechCheck'))}</p>
-    <p class="note">${esc(c.t('ws.speechPack', { mb: SPEECH_MB }))}</p>`;
+    return `<label>${esc(c.t('ws.spokenLanguage'))}<select name="language">${option('', c.t('ws.langAuto'))}${SPEECH_LANGUAGES.map(([value, label]) => option(value, label, value === 'pa' && c.lang === 'pa')).join('')}</select></label>
+    <label>${esc(c.t('ws.saveAs'))}<select name="format">${option('txt', c.t('ws.fmtTxt'))}${option('srt', c.t('ws.fmtSrt'), tool.preset?.format === 'srt')}${option('vtt', c.t('ws.fmtVtt'))}</select></label>`;
   if (tool.slug === 'split-pdf-every-n-pages')
     return `<label>${esc(c.t('ws.everyPages'))}<input name="every" type="number" min="1" step="1" value="10" inputmode="numeric"></label>`;
   if (tool.op === 'pdf-to-jpg')
@@ -468,7 +479,8 @@ function workspaceHtml(c: Copy, tool: Tool) {
   const { accept, choose, multiple } = input(c, tool);
   return `
 <section class="workspace${['transcribe', 'edit-pdf', 'stamp-image', 'sign-pdf', 'redact-pdf', 'audio-split', 'remove-bg', 'photo-edit', 'collage', 'id-photo', 'view', 'exif', 'redact-image', 'video-quick', 'video-merge', 'video-timeline', 'video-fx'].includes(tool.op) ? ' wide' : ''}" id="workspace" data-multiple="${multiple}" aria-label="${esc(tool.name)}">
-  <label class="drop" id="drop">
+  <label class="drop${tool.op === 'transcribe' ? ' sound' : ''}" id="drop">
+    ${tool.op === 'transcribe' ? soundScene(c, tool) : ''}
     <input id="file-input" type="file" accept="${accept}"${multiple ? ' multiple' : ''}>
     <span class="drop-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m6 10 6-6 6 6"/><path d="M4 20h16"/></svg></span>
     <strong>${esc(choose)}</strong>
@@ -512,6 +524,7 @@ function workspaceHtml(c: Copy, tool: Tool) {
     <div class="share-nudge"><p>${esc(c.t('share.nudge'))}</p><!--share--></div>
   </div>
   <p id="report" class="report"><span id="report-speed" hidden>${esc(c.t('app.deviceSpeed'))} </span><a id="report-link" href="${SITE.repo}/issues/new?template=bug_report.yml" target="_blank" rel="noopener">${esc(c.t('app.report'))}</a></p>
+  ${tool.op === 'transcribe' ? `<p class="note">${esc(c.t('ws.speechCheck'))} ${esc(c.t('ws.speechPack', { mb: SPEECH_MB }))}</p>` : ''}
 </section>
 ${tool.format === 'pdf' ? passwordDialog(c) : ''}`;
 }

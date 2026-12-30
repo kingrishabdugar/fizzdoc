@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { lift } from '../src/engine/loudness';
 import { PACKS, PIECE, SPEECH_LANGUAGES, pieces, type Pack } from '../src/engine/speech-packs';
-import { captions, joinWords, stamp, timeLeft, toCues } from '../src/engine/transcribe';
+import { captions, joinWords, stamp, timeLeft, toCues, write } from '../src/engine/transcribe';
 import { SITE_LANGS, SPEECH_MB } from '../src/seo';
 
 const cues = [
@@ -46,6 +47,25 @@ describe('words into text and captions', () => {
     for (const cue of toCues(fast)) expect(cue.text.length).toBeLessThanOrEqual(80);
   });
 
+  it('cuts a long stretch of Japanese, which has no spaces, where its words end', () => {
+    const text = '最初のレースはスラロームでしたが、彼女は最初の滑走でリタイアとなりました。このレースでは116人の選手のうち36人が同じ結果となりました。';
+    const cues = toCues([{ text, start: 2, end: 14 }]);
+    expect(cues.length).toBeGreaterThan(1);
+    expect(cues.map((cue) => cue.text).join('')).toBe(text);
+    expect([cues[0].start, Math.round(cues.at(-1)!.end)]).toEqual([2, 14]);
+    for (const cue of cues) {
+      expect(cue.text.length).toBeLessThanOrEqual(40);
+      expect(cue.end - cue.start).toBeLessThanOrEqual(6);
+      expect(cue.text).not.toMatch(/^[、。]/);
+    }
+  });
+
+  it('counts words in languages written without spaces', () => {
+    const file = new File([], 'a.mp3');
+    expect(write(file, words, 'txt').summary).toBe('TXT · 4 words');
+    expect(write(file, [{ text: '今日は天気がいいです。', start: 0, end: 2 }], 'txt').summary).not.toContain(' 1 words');
+  });
+
   it('tells the time left only once it has something to go by', () => {
     expect(timeLeft(1, 10, 100)).toBeUndefined();
     expect(timeLeft(10, 20, 100)).toBe(40);
@@ -67,5 +87,25 @@ describe('speech packs', () => {
 
   it('states the download size truthfully on the page', () => {
     expect(SPEECH_MB).toBe(46);
+  });
+});
+
+describe('what people see and hear', () => {
+  it('shares the last word of a long sentence out between two captions', () => {
+    const said = 'Argentina is well known for having one of the best polo teams in players in the world.'.split(' ');
+    const cues = toCues(said.map((text, i) => ({ text, start: i * 0.23, end: (i + 1) * 0.23 })));
+    expect(cues).toHaveLength(2);
+    expect(cues.map((cue) => cue.text).join(' ')).toBe(said.join(' '));
+    for (const cue of cues) expect(cue.end - cue.start).toBeGreaterThan(1.5);
+  });
+
+  it('brings a quiet voice up and leaves a loud one alone', () => {
+    const half = 100;
+    const sound = new Float32Array(600).map((_, i) => (i % 2 ? 1 : -1) * (i < 300 ? 0.5 : 0.01));
+    const { lifted, gain } = lift(sound, [0.5, 0.5, 0.5, 0.01, 0.01, 0.01], half, 1);
+    expect([...lifted.subarray(0, 300)]).toEqual([...sound.subarray(0, 300)]);
+    expect(Math.abs(lifted[550])).toBeCloseTo(0.25, 2);
+    expect(gain).toBeCloseTo(25);
+    expect(Math.max(...lifted.map(Math.abs))).toBeLessThanOrEqual(0.5);
   });
 });

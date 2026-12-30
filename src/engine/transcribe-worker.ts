@@ -3,6 +3,7 @@
 // hour-long recording never sits in memory whole.
 import { ALL_FORMATS, BlobSource, Conversion, Input, Output, StreamTarget, WavOutputFormat } from 'mediabunny';
 import { speechThreads } from './cores';
+import { lift } from './loudness';
 import { DETECTOR, SHARED, SPEECH_BASE, SPEECH_LANGUAGES, packOf, pieces, type Pack } from './speech-packs';
 import { joined, outOfSpace, SPEECH_CACHE, store } from './stored';
 import type { HelperStart } from './transcribe-helper';
@@ -217,12 +218,15 @@ self.onmessage = async ({ data: { file, language, samples } }: MessageEvent<ToTr
         post({ type: 'progress', seconds: Math.min(total, engine.tinyasr_file_position(recording)), total, words: JSON.parse(json) });
     };
     let pushed = 0;
+    let gain = 1;
     const push = (sound: Float32Array) => {
       const loudness: number[] = [];
       for (let at = 0; at < sound.length; at += RATE / 2) loudness.push(sound.subarray(at, at + RATE / 2).reduce((top, value) => Math.max(top, Math.abs(value)), 0));
       post({ type: 'sound', at: pushed / RATE, total, loudness });
       pushed += sound.length;
-      lendSound(sound, (at) => engine.tinyasr_file_push(recording, at, sound.length));
+      const louder = lift(sound, loudness, RATE / 2, gain);
+      gain = louder.gain;
+      lendSound(louder.lifted, (at) => engine.tinyasr_file_push(recording, at, sound.length));
       drain();
     };
 

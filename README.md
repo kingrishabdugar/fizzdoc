@@ -289,7 +289,7 @@ It works in any modern browser on phones, tablets and desktops. Open a tool once
 <details>
 <summary><strong>What doesn't it do (yet)?</strong></summary>
 
-OCR is English-only for now, speech to text works best on clear English, audio is cut and joined without re-encoding only for MP3, M4A, OPUS and WAV (Convert Audio turns WAV, OPUS, OGG, WebM and FLAC into MP3 or M4A), and PowerPoint → PDF and legacy .doc/.xls/.ppt aren't supported. Edit PDF can only use letters the PDF's font already contains; other lines are covered and redrawn in a standard font, so to hide text for good use [Redact PDF](https://fizzdoc.com/redact-pdf/). See the roadmap below.
+OCR is English-only for now, speech to text hears one language at a time and makes more mistakes with background noise, strong accents and rare names, audio is cut and joined without re-encoding only for MP3, M4A, OPUS and WAV (Convert Audio turns WAV, OPUS, OGG, WebM and FLAC into MP3 or M4A), and PowerPoint → PDF and legacy .doc/.xls/.ppt aren't supported. Edit PDF can only use letters the PDF's font already contains; other lines are covered and redrawn in a standard font, so to hide text for good use [Redact PDF](https://fizzdoc.com/redact-pdf/). See the roadmap below.
 </details>
 
 ## Self-host in 30 seconds
@@ -373,7 +373,8 @@ If Fizzdoc saved you from uploading something private, **[give it a star](https:
 - [Awesome PWA](https://github.com/hemanth/awesome-pwa): installable web apps
 - [Tesseract OCR documentation](https://tesseract-ocr.github.io/tessdoc/User-Projects-%E2%80%93-3rdParty.html): third-party projects, under PDF to searchable PDF
 - [Up For Grabs](https://up-for-grabs.net/#/filters?names=fizzdoc): open-source projects with issues for new contributors
-- MCP server: the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.kingrishabdugar/fizzdoc), [Glama](https://glama.ai/mcp/servers/kingrishabdugar/fizzdoc), [Serverdex](https://serverdex.io/server/io-github-kingrishabdugar-fizzdoc), [mcpservers.org](https://mcpservers.org/servers/github-com-kingrishabdugar-fizzdoc-tree-main-mcp) and [npm](https://www.npmjs.com/package/fizzdoc-mcp)
+- [SaaSHub](https://www.saashub.com/fizzdoc): software directory, under PDF Tools
+- MCP server: the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.kingrishabdugar/fizzdoc), [Glama](https://glama.ai/mcp/servers/kingrishabdugar/fizzdoc), [Serverdex](https://serverdex.io/server/io-github-kingrishabdugar-fizzdoc), [Agent Native Registry](https://agentnativeregistry.com/tools/fizzdoc), [mcpservers.org](https://mcpservers.org/servers/github-com-kingrishabdugar-fizzdoc-tree-main-mcp) and [npm](https://www.npmjs.com/package/fizzdoc-mcp)
 
 ## Credits
 

@@ -772,8 +772,8 @@ test('transcribes speech on the device, with a one-time setup, and writes text a
   const seen = watch(page);
   await page.goto('/audio-to-text/');
   await expect(page.locator('.drop strong')).toHaveText('Choose an audio or video file');
-  await expect(page.locator('.options')).toContainText('Each language downloads once (up to 46 MB)');
-  await expect(page.locator('.options')).toContainText('Works best on clear speech, one language at a time');
+  await expect(page.locator('.workspace')).toContainText('Each language downloads once (up to 46 MB)');
+  await expect(page.locator('.workspace')).toContainText('Works best on clear speech, one language at a time');
   await page.locator('#file-input').setInputFiles(file('speech.wav'));
   await page.locator('select[name="language"]').selectOption('en');
   await page.getByRole('button', { name: 'Transcribe' }).click();
@@ -784,6 +784,19 @@ test('transcribes speech on the device, with a one-time setup, and writes text a
   const text = await downloadBytes(page);
   expect(text.name).toBe('speech.txt');
   expect(text.bytes.toString()).toMatch(/fellow Americans/i);
+  // The same words as subtitles, one click away.
+  const [subtitles] = await Promise.all([page.waitForEvent('download'), page.getByRole('link', { name: 'Download SRT' }).click()]);
+  expect(subtitles.suggestedFilename()).toBe('speech.srt');
+  expect(readFileSync(await subtitles.path(), 'utf8')).toMatch(/^1\n00:00:0\d,\d{3} --> /);
+  // Clicking a word plays the recording from there, and the mark moves on with the voice.
+  await page.locator('.transcript-preview span', { hasText: /^Americans/ }).click();
+  await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible();
+  await expect(page.locator('.transcript-preview .now')).toHaveText(/^country/, { timeout: 15_000 });
+  await page.getByRole('button', { name: 'Pause' }).click();
+  // Another language starts over.
+  await page.locator('select[name="language"]').selectOption('de');
+  await expect(page.locator('.transcript-preview')).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Transcribe' })).toBeVisible();
 
   // The subtitle page starts on SRT, and the model now loads from the browser's cache: no setup.
   await page.goto('/subtitle-generator/');
@@ -820,7 +833,13 @@ test('shows how long a transcription takes, and Cancel really stops it', async (
   await page.getByRole('button', { name: 'Cancel' }).click();
   await expect(page.locator('#status')).toContainText('Canceled');
   await expect.poll(() => page.workers().length, { timeout: 20_000 }).toBe(0);
-  // And it can be started again.
+  // Choosing another language stops it too, and it can be started again.
+  await page.getByRole('button', { name: 'Transcribe' }).click();
+  await expect.poll(() => page.workers().length).toBeGreaterThan(0);
+  await page.locator('select[name="language"]').selectOption('uk');
+  await expect.poll(() => page.workers().length, { timeout: 20_000 }).toBe(0);
+  await expect(page.locator('.speech strong')).toHaveText('Your recording');
+  await page.locator('select[name="language"]').selectOption('en');
   await page.getByRole('button', { name: 'Transcribe' }).click();
   await expect(page.locator('.transcript-preview')).toContainText(/fellow Americans/i, { timeout: 90_000 });
 });

@@ -36,26 +36,57 @@ export function stamp(seconds: number, separator: ',' | '.') {
 /** The words as running text, with the engine's own paragraphs. */
 export const joinWords = (words: Word[]) => words.reduce((text, word) => text + (word.join || !text || text.endsWith('\n') ? '' : ' ') + word.text, '').trim();
 
+/** Words in a text of any language, also those written without spaces. Older browsers can't tell these apart. */
+const segments = (text: string) => ('Segmenter' in Intl ? [...new Intl.Segmenter(undefined, { granularity: 'word' }).segment(text)] : undefined);
+
+/** Japanese comes as one long "word" for each stretch of speech: cut where its words end, with the time shared out by length. */
+export function cut(word: Word): Word[] {
+  if (word.text.length < 20 || !/[\u3040-\u30ff\u3400-\u9fff]/.test(word.text)) return [word];
+  const each = (word.end - word.start) / word.text.length;
+  const out: Word[] = [];
+  for (const { segment, index, isWordLike } of segments(word.text) ?? []) {
+    const end = word.start + each * (index + segment.length);
+    const last = out.at(-1);
+    // A full stop or comma stays with the word before it.
+    if (last && !isWordLike) Object.assign(last, { text: last.text + segment, end });
+    else out.push({ text: segment, start: word.start + each * index, end, join: index > 0 || word.join });
+  }
+  return out.length ? out : [word];
+}
+
 /** Caption-sized pieces: at most two short lines or six seconds, ending at a sentence or a pause where there is one. */
 export function toCues(words: Word[]): Cue[] {
-  const cues: Cue[] = [];
+  const lines: Word[][] = [];
   let line: Word[] = [];
-  const flush = () => {
-    const text = joinWords(line).replace(/\s+/g, ' ');
-    if (text) cues.push({ start: line[0].start, end: line.at(-1)!.end, text });
-    line = [];
-  };
-  for (const word of words) {
+  const textOf = (some: Word[]) => joinWords(some).replace(/\s+/g, ' ');
+  // Chinese, Japanese and Korean letters are twice as wide.
+  const width = (some: Word[]) => textOf(some).length + (textOf(some).match(/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/g)?.length ?? 0);
+  const lasts = (some: Word[]) => some.at(-1)!.end - some[0].start;
+  const fits = (some: Word[]) => width(some) <= 80 && lasts(some) <= 6;
+  const ends = (word: Word) => /[.!?…。！？।۔]["'”’»)]?$/.test(word.text);
+  for (const word of words.flatMap(cut)) {
     if (!word.text.trim()) continue; // a paragraph break
-    const text = joinWords([...line, word]);
-    // Chinese, Japanese and Korean letters are twice as wide.
-    const width = text.length + (text.match(/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/g)?.length ?? 0);
-    if (line.length && (width > 80 || word.end - line[0].start > 6 || word.start - line.at(-1)!.end > 1)) flush();
+    if (line.length && (!fits([...line, word]) || word.start - line.at(-1)!.end > 1)) {
+      lines.push(line);
+      line = [];
+    }
     line.push(word);
-    if (/[.!?…。！？।۔]["'”’»)]?$/.test(word.text) && word.end - line[0].start > 1) flush();
+    if (ends(word) && lasts(line) > 1) {
+      lines.push(line);
+      line = [];
+    }
   }
-  flush();
-  return cues;
+  if (line.length) lines.push(line);
+  // The last word of a long sentence would flash by alone: share the two captions out evenly instead.
+  for (let i = 1; i < lines.length; i++) {
+    const [before, rest] = [lines[i - 1], lines[i]];
+    if (lasts(rest) >= 1 || ends(before.at(-1)!) || rest[0].start - before.at(-1)!.end > 0.3) continue;
+    const both = [...before, ...rest];
+    const middle = both[0].start + lasts(both) / 2;
+    const at = both.findIndex((word) => word.end > middle);
+    if (at > 0 && fits(both.slice(at))) lines.splice(i - 1, 2, both.slice(0, at), both.slice(at));
+  }
+  return lines.map((each) => ({ start: each[0].start, end: each.at(-1)!.end, text: textOf(each) }));
 }
 
 /** Numbered SRT or WebVTT from timed pieces. */
@@ -87,7 +118,7 @@ export interface HearOptions {
 export function write(file: File, words: Word[], format: CaptionFormat): Output {
   const text = format === 'txt' ? `${joinWords(words)}\n` : captions(toCues(words), format);
   const type = { txt: 'text/plain', srt: 'application/x-subrip', vtt: 'text/vtt' }[format];
-  const count = words.filter((word) => word.text.trim() && !word.join).length;
+  const count = segments(joinWords(words))?.filter(({ isWordLike }) => isWordLike).length ?? words.filter((word) => word.text.trim() && !word.join).length;
   return {
     blob: new Blob([text], { type: `${type};charset=utf-8` }),
     name: `${file.name.replace(/\.[^.]+$/, '') || 'transcript'}.${format}`,
