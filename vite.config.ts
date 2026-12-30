@@ -97,9 +97,10 @@ function serviceWorker(): Plugin {
     name: 'fizzdoc-service-worker',
     enforce: 'post',
     generateBundle(_, bundle) {
-      // theme.js runs before every page paints, so it must be there offline too.
+      // theme.js runs before every page paints, so it must be there offline too. uccharan's 3 MB are for Text to
+      // Speech alone, and are kept once that page is used.
       const assets = ['/theme.js', ...Object.values(bundle)
-        .filter((item) => item.fileName.startsWith('assets/') && sizeOf(item) <= 5 * 1024 * 1024)
+        .filter((item) => item.fileName.startsWith('assets/') && !item.fileName.includes('uccharan') && sizeOf(item) <= 5 * 1024 * 1024)
         .map((item) => `/${item.fileName}`)
         .sort()];
       const source = readFileSync('src/sw.js', 'utf8').replace('[/* ASSETS */]', JSON.stringify(assets)).replace('{/* OFFLINE */}', JSON.stringify(offlineText()));

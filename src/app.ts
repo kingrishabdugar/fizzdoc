@@ -750,11 +750,13 @@ const scanner = document.getElementById('qr-scan');
 const fizzdrop = document.getElementById('fizzdrop');
 const docScanner = document.getElementById('doc-scanner');
 const notepad = document.getElementById('notepad');
+const voice = document.getElementById('text-to-speech');
 if (qr) void import('./tools/qr').then(({ openQr }) => openQr(qr, { kind: qr.dataset.kind ?? '' }));
 else if (scanner) void import('./tools/qr-scan').then(({ openScanner }) => openScanner(scanner));
 else if (fizzdrop) void import('./tools/drop').then(({ openDrop }) => openDrop(fizzdrop));
 else if (docScanner) void import('./tools/doc-scanner').then(({ openDocScanner }) => openDocScanner(docScanner));
 else if (notepad) void import('./tools/notepad').then(({ openNotepad }) => openNotepad(notepad));
+else if (voice) void import('./tools/voice').then(({ openVoice }) => openVoice(voice));
 else if (op) setUp(op);
 // Offline use: keeps every opened page and the tools' code on the device (src/sw.js).
 if (import.meta.env.PROD && 'serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));

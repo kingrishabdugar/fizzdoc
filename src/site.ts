@@ -46,6 +46,7 @@ export type ToolOp =
   | 'audio-merge'
   | 'audio-convert'
   | 'transcribe'
+  | 'text-to-speech'
   | 'exif'
   | 'redact-image'
   | 'doc-scanner'
@@ -589,6 +590,31 @@ export const TOOLS: Tool[] = [
     steps: TRANSCRIBE_STEPS,
     faq: [PRIVACY_FAQ[0], TRANSCRIBE_ACCURACY, TRANSCRIBE_FIRST_RUN, PRIVACY_FAQ[1]],
     input: TRANSCRIBE_IN,
+  },
+  {
+    op: 'text-to-speech',
+    format: 'audio',
+    slug: 'text-to-speech',
+    name: 'Text to Speech',
+    summary: 'Have a text read aloud in a natural voice and save it as MP3.',
+    action: 'Listen',
+    title: 'Text to Speech Free: Natural Voices, No Upload | Fizzdoc',
+    description:
+      'Type or paste a text, pick a voice and listen, then save it as MP3 or WAV. Free, in 20 languages, and your words never leave your device.',
+    h1: 'Turn text into speech',
+    lede: 'Paste an article, a script or your notes, choose a voice and press play. The voices run on your own device, so nothing you type is sent anywhere, and there is no sign-up and no character quota.',
+    steps: [
+      'Type or paste your text. The language is recognised from the script, or you can choose it.',
+      'Pick a voice and a speed, then press the round button. Each sentence lights up as it is read.',
+      'Click a sentence to jump there, and save the result as MP3 or WAV.',
+    ],
+    faq: [
+      ['Is my text uploaded anywhere?', 'No. The voices run inside your browser tab, and the site has no server that receives text. The site’s security policy (CSP) blocks the page from sending data to any other website.'],
+      ['Which languages have a voice?', 'English, Hindi, Bengali, Marathi, Tamil, Telugu, Punjabi, Spanish, Portuguese, French, German, Italian, Dutch, Turkish, Japanese and Korean use voices that come with Fizzdoc. Polish, Indonesian, Vietnamese and Chinese use the voices installed on your device, which can be played but not saved.'],
+      ['How long does it take?', 'The first time you use a language, its voice is downloaded once and kept, so it also works offline later. After that the page shows about how long the work will take on your device. Playback starts as soon as it can run without a break, so you rarely wait for the whole text.'],
+      ['Can I use the recordings?', 'The voices are open models: Kitten TTS 2 under the Apache License 2.0, and AI4Bharat’s Rasa voices for Bengali, Marathi, Tamil, Telugu and Punjabi under CC BY 4.0. Both allow commercial use. The voices are computer-made, so say so where people could take one for a real person.'],
+      PRIVACY_FAQ[1],
+    ],
   },
   {
     op: 'transcribe',
@@ -2824,6 +2850,7 @@ const KEYWORDS: Record<string, string[]> = {
   'mermaid-to-png': ['Mermaid to PNG converter', 'export Mermaid diagram as PNG', 'Mermaid PNG high resolution', 'Mermaid diagram with transparent background', 'Mermaid flowchart to PNG'],
   'mermaid-to-svg': ['Mermaid to SVG converter', 'export Mermaid diagram as SVG', 'Mermaid SVG download', 'Mermaid diagram for Figma', 'Mermaid chart to vector image'],
   'audio-to-text': ['transcribe audio to text free', 'speech to text online', 'voice recording to text', 'transcribe interview or lecture', 'private transcription without upload'],
+  'text-to-speech': ['text to speech free', 'read text aloud', 'text to MP3', 'AI voice generator', 'Hindi text to speech'],
   'mp3-to-text': ['convert MP3 to text', 'transcribe podcast', 'WhatsApp voice note to text', 'voice memo to text', 'audio file to text free'],
   'video-to-text': ['convert MP4 to text', 'transcribe video to text', 'lecture video transcript', 'meeting recording to text', 'get text from a video'],
   'subtitle-generator': ['SRT subtitle generator', 'auto captions for video', 'generate subtitles from video free', 'video to SRT', 'subtitles for YouTube'],

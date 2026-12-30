@@ -572,6 +572,16 @@ export const framesBetween = (track: Track, start: number, end: number) =>
 
 export const extension = (track: Track) => track.kind;
 
+/** "3 min" or "1 hr, 20 min" in the page's language, rounded the way people say it. */
+export function sayTime(seconds: number) {
+  const unit = (value: number, name: string) =>
+    new Intl.NumberFormat(document.documentElement.lang, { style: 'unit', unit: name, unitDisplay: 'short' }).format(value);
+  if (seconds < 55) return unit(Math.max(5, Math.ceil(seconds / 5) * 5), 'second');
+  const minutes = Math.ceil(seconds / 60);
+  if (minutes < 60) return unit(minutes, 'minute');
+  return [unit(Math.floor(minutes / 60), 'hour'), ...(minutes % 60 ? [unit(minutes % 60, 'minute')] : [])].join(' ');
+}
+
 /** "1:05:03.2", "4:07.5" — how durations and cut points are shown and typed. */
 export function formatTime(seconds: number, tenths = true) {
   const s = Math.max(0, seconds);

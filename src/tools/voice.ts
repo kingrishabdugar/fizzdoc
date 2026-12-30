@@ -302,7 +302,7 @@ export function openVoice(host: HTMLElement) {
     root.dataset.state = 'read';
     root.toggleAttribute('data-own', own());
     read.replaceChildren(
-      ...passages.flatMap(({ text, gap }, i) => {
+      ...passages.flatMap(({ text, gap }, i): (Node | string)[] => {
         const sentence = document.createElement('button');
         sentence.type = 'button';
         sentence.dataset.i = String(i);

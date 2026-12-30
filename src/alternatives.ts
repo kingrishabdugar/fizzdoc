@@ -200,7 +200,7 @@ export const ALTERNATIVES: Alternative[] = [
       'A free MP3Cut alternative: cut, split and join MP3 and M4A files in your browser without re-encoding, so the sound quality stays the same. No upload.',
     h1: 'A private, free alternative to MP3Cut',
     lede: 'Trim a song, cut a ringtone, split a long recording into parts or join several files into one. MP3 and M4A are cut without re-encoding, so the sound is exactly the same as before, and nothing is uploaded.',
-    tools: ['split-audio', 'merge-audio', 'audio-to-text', 'mp3-to-text', 'video-to-text', 'subtitle-generator'],
+    tools: ['split-audio', 'merge-audio', 'audio-to-text', 'mp3-to-text', 'video-to-text', 'subtitle-generator', 'text-to-speech'],
     faq: [
       HOW_PRIVATE,
       ['Which audio files work?', 'MP3, M4A, OPUS and WAV, including iPhone voice memos, WhatsApp voice notes and most music files. They are cut without re-encoding, so the result sounds exactly like the original. WebM, FLAC and others are planned.'],

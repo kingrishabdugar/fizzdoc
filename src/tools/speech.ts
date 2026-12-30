@@ -1,7 +1,7 @@
 // The panel on the Audio to Text pages: what the recording sounds like, how long the work will take on
 // this device, and the words as they are heard.
 import './speech.css';
-import { formatTime } from '../engine/audio';
+import { formatTime, sayTime } from '../engine/audio';
 import { speechThreads } from '../engine/cores';
 import { packOf, SPEECH_LANGUAGES } from '../engine/speech-packs';
 import { hear, joinWords, write, type CaptionFormat } from '../engine/transcribe';
@@ -29,16 +29,6 @@ function speed(language: string) {
   }
   const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 4;
   return (speechThreads() > 1 ? 6 : 3) * (memory < 4 ? 0.4 : memory < 8 ? 0.7 : 1);
-}
-
-/** "3 min" or "1 hr, 20 min" in the page's language, rounded the way people say it. */
-export function sayTime(seconds: number) {
-  const unit = (value: number, name: string) =>
-    new Intl.NumberFormat(document.documentElement.lang, { style: 'unit', unit: name, unitDisplay: 'short' }).format(value);
-  if (seconds < 55) return unit(Math.max(5, Math.ceil(seconds / 5) * 5), 'second');
-  const minutes = Math.ceil(seconds / 60);
-  if (minutes < 60) return unit(minutes, 'minute');
-  return [unit(Math.floor(minutes / 60), 'hour'), ...(minutes % 60 ? [unit(minutes % 60, 'minute')] : [])].join(' ');
 }
 
 const label = (code: string) => SPEECH_LANGUAGES.find(([c]) => c === code)?.[1] ?? '';

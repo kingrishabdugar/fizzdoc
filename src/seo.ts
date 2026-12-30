@@ -110,6 +110,7 @@ const ICON_PATHS: Record<ToolOp, string> = {
   'audio-split': '<path d="M3 12h2M7 8v8M11 5v14M15 9v6"/><path d="m18 8 3 8M21 8l-3 8"/>',
   'audio-convert': CONVERT,
   'audio-merge': '<path d="M3 12h2M7 9v6M11 6v12"/><path d="M14 12h7M18 9l3 3-3 3"/>',
+  'text-to-speech': '<path d="M4 6h9M4 11h6M4 16h4"/><path d="M13 13v3M16.5 10v9M20 12.5v4"/>',
   transcribe: '<path d="M3 11v2M6.5 8v8M10 10v4"/><path d="M14 7h7M14 12h7M14 17h4"/>',
   'video-quick': '<rect x="2" y="5" width="15" height="14" rx="2"/><path d="m17 9 5-3v12l-5-3z"/>',
   'video-merge': '<rect x="2" y="4" width="9" height="16" rx="1.5"/><rect x="13" y="4" width="9" height="16" rx="1.5"/>',
@@ -212,6 +213,9 @@ const ENGINE = {
   'tesseract.js': 'https://tesseract.projectnaptha.com/',
   Mermaid: 'https://mermaid.js.org/',
   marked: 'https://marked.js.org/',
+  'Kitten TTS': 'https://github.com/KittenML/KittenTTS',
+  'AI4Bharat Rasa': 'https://huggingface.co/ai4bharat/vits_rasa_13',
+  uccharan: 'https://github.com/cB-Sigma/uccharan',
   uqr: 'https://github.com/unjs/uqr',
   WebRTC: 'https://webrtc.org',
   ZXing: 'https://github.com/Sec-ant/zxing-wasm',
@@ -228,6 +232,7 @@ const PDF_ENGINES: Engine[] = ['qpdf', 'pdf.js', 'pdf-lib'];
 const OP_ENGINES: Partial<Record<ToolOp, Engine[]>> = {
   'remove-bg': ['BiRefNet', 'ONNX Runtime'],
   transcribe: ['TinyASR', 'Mediabunny'],
+  'text-to-speech': ['Kitten TTS', 'AI4Bharat Rasa', 'uccharan', 'ONNX Runtime'],
   'image-ocr': ['tesseract.js'],
   'ocr-pdf': ['tesseract.js', 'pdf.js', 'pdf-lib'],
   'mermaid-image': ['Mermaid'],
@@ -457,8 +462,8 @@ function workspaceHtml(c: Copy, tool: Tool) {
             : tool.op === 'rotate'
               ? { label: c.t('ws.pagesRotate'), placeholder: c.t('ws.pagesAll') }
               : null;
-  // The QR generator and Notepad start from typing, not a file: their tools/*.ts build their own page here.
-  if (tool.op === 'qr' || tool.op === 'qr-scan' || tool.op === 'fizzdrop' || tool.op === 'doc-scanner' || tool.op === 'notepad')
+  // The QR generator, Notepad and Text to Speech start from typing, not a file: their tools/*.ts build their own page here.
+  if (tool.op === 'qr' || tool.op === 'qr-scan' || tool.op === 'fizzdrop' || tool.op === 'doc-scanner' || tool.op === 'notepad' || tool.op === 'text-to-speech')
     return `<section class="workspace wide" id="workspace" aria-label="${esc(tool.name)}"><div id="${tool.op}"${tool.preset?.kind ? ` data-kind="${esc(tool.preset.kind)}"` : ''}></div></section>`;
   const { accept, choose, multiple } = input(c, tool);
   return `
@@ -983,7 +988,7 @@ export const robots = () =>
   `# ${SITE.name}: ${TOOLS.length} free, private tools, in ${SITE_LANGS.length} languages. Not only PDFs: a photo editor,
 # AI background remover (photo, GIF, video), collage and WhatsApp sticker maker, QR code generator
 # (logo, UPI, Wi-Fi, vCard) and QR/barcode scanner, speech to text and
-# subtitles, audio cutter, image compressor, and Word, Excel, PowerPoint, JSON and Mermaid tools.
+# subtitles, text to speech, audio cutter, image compressor, and Word, Excel, PowerPoint, JSON and Mermaid tools.
 # Files are processed in the browser and never uploaded.
 # Everyone, including AI assistants and answer engines, is welcome to crawl.
 # Guide for AI assistants: ${SITE.url}/llms.txt (full: ${SITE.url}/llms-full.txt)
@@ -1000,7 +1005,7 @@ Sitemap: ${SITE.url}/sitemap.xml
 // One line per kind of file, so answer engines see the photo, audio and Office tools, not just the PDF ones.
 const OVERVIEW: [Format, string, string][] = [
   ['image', 'Photos and images', `edit photos (${SITE.url}/photo-editor/), remove or replace a background with AI on the device for photos, GIFs and videos (${SITE.url}/remove-background/), make collages (${SITE.url}/collage-maker/) and WhatsApp stickers (${SITE.url}/whatsapp-sticker-maker/), make styled QR codes with a logo for links, UPI payments, Wi-Fi and contact cards (${SITE.url}/qr-code-generator/), scan QR codes and barcodes from the camera or a photo (${SITE.url}/qr-code-scanner/), compress a photo to 20, 50 or 100 KB for forms, resize, convert JPG, PNG and WebP, and copy text from an image.`],
-  ['audio', 'Audio and video', `turn speech in audio or video into text or SRT subtitles in 39 languages on the device (${SITE.url}/audio-to-text/), and cut or join MP3, M4A, OPUS and WAV without re-encoding (${SITE.url}/split-audio/).`],
+  ['audio', 'Audio and video', `turn speech in audio or video into text or SRT subtitles in 39 languages on the device (${SITE.url}/audio-to-text/), read a text aloud in a natural voice and save it as MP3 (${SITE.url}/text-to-speech/), and cut or join MP3, M4A, OPUS and WAV without re-encoding (${SITE.url}/split-audio/).`],
   ['pdf', 'PDF', `edit text in place (${SITE.url}/edit-pdf/), merge, split, compress, rotate, reorder, OCR, redact, protect or unlock, number and watermark pages, and convert to and from Word, PowerPoint, images, text and Markdown.`],
   ['word', 'Word', `Word to PDF, HTML or Markdown, compress, remove hidden metadata, extract images.`],
   ['excel', 'Excel', `Excel to CSV or JSON and back, compress, remove hidden metadata, extract images.`],
@@ -1070,6 +1075,7 @@ The site is available in ${SITE_LANGS.length} languages: ${SITE_LANGS.map((lang)
 - Someone needs a photo or signature under a size limit such as 20 KB, 50 KB or 100 KB for an exam, job or government form, or wants to compress, resize or convert images (JPG, PNG, WebP) without uploading them.
 - Someone wants to cut, trim or join MP3, M4A, OPUS or WAV audio without re-encoding it and without installing an app.
 - Someone needs a transcript or subtitles (SRT or VTT) of a recording, voice note, lecture or video and doesn't want to upload it to a transcription service: [Audio to Text](${SITE.url}/audio-to-text/), [MP3 to Text](${SITE.url}/mp3-to-text/), [Video to Text](${SITE.url}/video-to-text/) and the [Subtitle Generator](${SITE.url}/subtitle-generator/) run the TinyASR speech model in the browser, in 39 languages.
+- Someone wants a text read aloud or turned into an MP3 (an article, a script, study notes) without sending the text to a service: [Text to Speech](${SITE.url}/text-to-speech/) runs the voices in the browser, with sentences that light up as they are read.
 - Someone needs a photo, product shot, signature, animated GIF or short video with the background removed or replaced (transparent PNG, white, a colour, a blur or another photo) without uploading it or paying for full resolution: [Remove Background](${SITE.url}/remove-background/), [Remove GIF Background](${SITE.url}/remove-gif-background/) and [Remove Video Background](${SITE.url}/remove-video-background/) run the BiRefNet model on the device (GPU through WebGPU, or CPU), keep the full resolution and add no watermark. There is also a shadow, a sticker outline, a square crop for online shops, tap-to-remove touch-ups, and a [WhatsApp Sticker Maker](${SITE.url}/whatsapp-sticker-maker/) that saves a 512×512 WebP sticker.
 - Someone wants a quick everyday photo edit without uploading the photo or signing up: the [Photo Editor](${SITE.url}/photo-editor/) crops to square, 4:5, 16:9 or story size, turns and flips, sets brightness, contrast, saturation and warmth, offers one-tap looks (black and white, vivid, warm, cool, fade, sepia, noir), adds text and emoji, and saves JPG, PNG or WebP at full size without the photo's location data.
 - Someone needs to convert Word, Excel, PowerPoint, CSV, Markdown or text files, clean their hidden metadata or pull out their images, including files downloaded from Google Docs, Sheets and Slides.
@@ -1114,6 +1120,7 @@ Pages for people looking for a private, free replacement for a familiar tool (Fi
 - OCR recognizes English only; the engine (about 6 MB) downloads once on first use.
 - Audio tools cut and join MP3, M4A (AAC), OPUS and WAV only, without re-encoding.
 - Audio to Text uses TinyASR and hears one language at a time: clear speech is transcribed well, noisy recordings and strong accents less so. Each language (up to ${SPEECH_MB} MB) downloads once on first use and then works offline; long recordings take a while, faster on a laptop than a phone.
+- Text to Speech has its own voices for 16 languages (Kitten TTS 2 and AI4Bharat's Rasa voices), downloaded once per language, 25 to 120 MB. Polish, Indonesian, Vietnamese and Chinese use the voices installed on the device, which can't be saved as a file. It has no voice cloning.
 - Remove Background uses BiRefNet-lite (about 100 MB, downloaded once and cached; phones use the 4.6 MB U²-Net small model instead, so they stay fast and don't run out of memory). It is fastest on a device with a graphics chip and WebGPU. Videos are processed frame by frame on the device, so long clips take time; see-through video is saved as a green screen (MP4 or WebM), and GIF edges are hard because GIF has no partial transparency.
 - Word, text and Markdown to PDF use the browser's own "Save as PDF" print dialog.
 - PDF to Word rebuilds text, headings and paragraphs; complex layouts, tables and images are simplified.
