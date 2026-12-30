@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { PACKS, PIECE, SPEECH_LANGUAGES, pieces, type Pack } from '../src/engine/speech-packs';
-import { captions, joinWords, stamp, timeLeft, toCues } from '../src/engine/transcribe';
+import { captions, joinWords, stamp, timeLeft, toCues, write } from '../src/engine/transcribe';
 import { SITE_LANGS, SPEECH_MB } from '../src/seo';
 
 const cues = [
@@ -44,6 +44,25 @@ describe('words into text and captions', () => {
     for (const cue of toCues(long)) expect(cue.end - cue.start).toBeLessThanOrEqual(6);
     const fast = Array.from({ length: 60 }, (_, i) => ({ text: 'words', start: i / 10, end: (i + 1) / 10 }));
     for (const cue of toCues(fast)) expect(cue.text.length).toBeLessThanOrEqual(80);
+  });
+
+  it('cuts a long stretch of Japanese, which has no spaces, where its words end', () => {
+    const text = '最初のレースはスラロームでしたが、彼女は最初の滑走でリタイアとなりました。このレースでは116人の選手のうち36人が同じ結果となりました。';
+    const cues = toCues([{ text, start: 2, end: 14 }]);
+    expect(cues.length).toBeGreaterThan(1);
+    expect(cues.map((cue) => cue.text).join('')).toBe(text);
+    expect([cues[0].start, Math.round(cues.at(-1)!.end)]).toEqual([2, 14]);
+    for (const cue of cues) {
+      expect(cue.text.length).toBeLessThanOrEqual(40);
+      expect(cue.end - cue.start).toBeLessThanOrEqual(6);
+      expect(cue.text).not.toMatch(/^[、。]/);
+    }
+  });
+
+  it('counts words in languages written without spaces', () => {
+    const file = new File([], 'a.mp3');
+    expect(write(file, words, 'txt').summary).toBe('TXT · 4 words');
+    expect(write(file, [{ text: '今日は天気がいいです。', start: 0, end: 2 }], 'txt').summary).not.toContain(' 1 words');
   });
 
   it('tells the time left only once it has something to go by', () => {

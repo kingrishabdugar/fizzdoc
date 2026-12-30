@@ -401,7 +401,7 @@ function optionsHtml(c: Copy, tool: Tool) {
     return `<label>${esc(c.t('ws.saveAs'))}<select name="format">${option('m4a', c.t('ws.fmtM4a'))}${option('mp3', c.t('ws.fmtMp3'))}</select></label>
     <label>${esc(c.t('ws.quality'))}<select name="bitrate">${option('96000', '96 kbps')}${option('128000', '128 kbps')}${option('192000', '192 kbps', true)}${option('256000', '256 kbps')}</select></label>`;
   if (tool.op === 'transcribe')
-    return `<label>${esc(c.t('ws.spokenLanguage'))}<select name="language">${option('', c.t('ws.langAuto'))}${SPEECH_LANGUAGES.map(([value, label]) => option(value, label, c.lang !== 'en' && value.split('-')[0] === c.lang && value !== 'zh-Hant')).join('')}</select></label>
+    return `<label>${esc(c.t('ws.spokenLanguage'))}<select name="language">${option('', c.t('ws.langAuto'))}${SPEECH_LANGUAGES.map(([value, label]) => option(value, label, value === 'pa' && c.lang === 'pa')).join('')}</select></label>
     <label>${esc(c.t('ws.saveAs'))}<select name="format">${option('txt', c.t('ws.fmtTxt'))}${option('srt', c.t('ws.fmtSrt'), tool.preset?.format === 'srt')}${option('vtt', c.t('ws.fmtVtt'))}</select></label>
     <p class="note">${esc(c.t('ws.speechCheck'))}</p>
     <p class="note">${esc(c.t('ws.speechPack', { mb: SPEECH_MB }))}</p>`;
