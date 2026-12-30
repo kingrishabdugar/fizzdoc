@@ -3390,7 +3390,7 @@
       "title": "Áudio para Texto Grátis — Transcreva, Sem Upload | Fizzdoc",
       "description": "Transforme a fala de arquivos MP3, M4A, WAV ou vídeo em texto ou legendas SRT de graça. Roda no seu navegador, então a gravação nunca é enviada.",
       "h1": "Converta áudio em texto",
-      "lede": "Transcreva entrevistas, aulas, áudios e reuniões. Escolha entre 40 idiomas. O modelo de voz roda no seu dispositivo, então a gravação nunca sai dele, e após um único download funciona até offline.",
+      "lede": "Transcreva entrevistas, aulas, áudios e reuniões. Escolha entre 39 idiomas. O modelo de voz roda no seu dispositivo, então a gravação nunca sai dele, e após um único download funciona até offline.",
       "steps": [
         "Escolha um arquivo de áudio ou vídeo (MP3, M4A, WAV, OGG, MP4 ou WebM).",
         "Escolha o idioma falado, ou deixe em detecção automática, e selecione texto ou legendas.",
@@ -3407,7 +3407,7 @@
         ],
         [
           "Por que a primeira vez é mais lenta?",
-          "Na primeira vez que você usa um idioma, seu navegador o baixa (até 42 MB) e o guarda, então as próximas vezes começam em segundos, até offline. A página mostra mais ou menos quanto tempo sua gravação vai levar no seu dispositivo; se for muito longa, um notebook é bem mais rápido que um celular."
+          "Na primeira vez que você usa um idioma, seu navegador o baixa (até 46 MB) e o guarda, então as próximas vezes começam em segundos, até offline. A página mostra mais ou menos quanto tempo sua gravação vai levar no seu dispositivo; se for muito longa, um notebook é bem mais rápido que um celular."
         ],
         [
           "O Fizzdoc é gratuito?",
@@ -3446,7 +3446,7 @@
         ],
         [
           "Por que a primeira vez é mais lenta?",
-          "Na primeira vez que você usa um idioma, seu navegador o baixa (até 42 MB) e o guarda, então as próximas vezes começam em segundos, até offline. A página mostra mais ou menos quanto tempo sua gravação vai levar no seu dispositivo; se for muito longa, um notebook é bem mais rápido que um celular."
+          "Na primeira vez que você usa um idioma, seu navegador o baixa (até 46 MB) e o guarda, então as próximas vezes começam em segundos, até offline. A página mostra mais ou menos quanto tempo sua gravação vai levar no seu dispositivo; se for muito longa, um notebook é bem mais rápido que um celular."
         ],
         [
           "O Fizzdoc é gratuito?",

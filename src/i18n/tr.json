@@ -3390,7 +3390,7 @@
       "title": "Sesten Yazıya Ücretsiz — Cihazınızda, Yükleme Yok | Fizzdoc",
       "description": "MP3, M4A, WAV veya video dosyalarındaki konuşmayı ücretsiz metne ya da SRT altyazıya çevirin. Her şey tarayıcınızda çalışır, kayıt asla yüklenmez.",
       "h1": "Sesi metne çevirin",
-      "lede": "Röportajları, dersleri, sesli notları ve toplantıları yazıya dökün. 40 dil arasından seçin. Konuşma modeli cihazınızda çalışır, kayıt cihazdan hiç çıkmaz ve tek seferlik indirmeden sonra çevrimdışı bile çalışır.",
+      "lede": "Röportajları, dersleri, sesli notları ve toplantıları yazıya dökün. 39 dil arasından seçin. Konuşma modeli cihazınızda çalışır, kayıt cihazdan hiç çıkmaz ve tek seferlik indirmeden sonra çevrimdışı bile çalışır.",
       "steps": [
         "Bir ses veya video dosyası seçin (MP3, M4A, WAV, OGG, MP4 veya WebM).",
         "Konuşulan dili seçin ya da otomatik algılamada bırakın, ardından metin veya altyazı seçin.",
@@ -3407,7 +3407,7 @@
         ],
         [
           "İlk çalıştırma neden daha yavaş?",
-          "Bir dili ilk kez kullandığınızda tarayıcınız onu indirir (en fazla 42 MB) ve saklar, böylece sonraki çalıştırmalar çevrimdışıyken bile saniyeler içinde başlar. Sayfa, kaydınızın cihazınızda yaklaşık ne kadar süreceğini gösterir; çok uzun bir kayıt için bilgisayar telefondan çok daha hızlıdır."
+          "Bir dili ilk kez kullandığınızda tarayıcınız onu indirir (en fazla 46 MB) ve saklar, böylece sonraki çalıştırmalar çevrimdışıyken bile saniyeler içinde başlar. Sayfa, kaydınızın cihazınızda yaklaşık ne kadar süreceğini gösterir; çok uzun bir kayıt için bilgisayar telefondan çok daha hızlıdır."
         ],
         [
           "Fizzdoc ücretsiz mi?",
@@ -3446,7 +3446,7 @@
         ],
         [
           "İlk çalıştırma neden daha yavaş?",
-          "Bir dili ilk kez kullandığınızda tarayıcınız onu indirir (en fazla 42 MB) ve saklar, böylece sonraki çalıştırmalar çevrimdışıyken bile saniyeler içinde başlar. Sayfa, kaydınızın cihazınızda yaklaşık ne kadar süreceğini gösterir; çok uzun bir kayıt için bilgisayar telefondan çok daha hızlıdır."
+          "Bir dili ilk kez kullandığınızda tarayıcınız onu indirir (en fazla 46 MB) ve saklar, böylece sonraki çalıştırmalar çevrimdışıyken bile saniyeler içinde başlar. Sayfa, kaydınızın cihazınızda yaklaşık ne kadar süreceğini gösterir; çok uzun bir kayıt için bilgisayar telefondan çok daha hızlıdır."
         ],
         [
           "Fizzdoc ücretsiz mi?",

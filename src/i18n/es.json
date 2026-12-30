@@ -3390,7 +3390,7 @@
       "title": "Audio a Texto Gratis — Transcribe en Tu Equipo, Sin Subir | Fizzdoc",
       "description": "Convierte la voz de archivos MP3, M4A, WAV o vídeo en texto o subtítulos SRT gratis. Funciona en tu navegador, así que la grabación nunca se sube.",
       "h1": "Convierte audio a texto",
-      "lede": "Transcribe entrevistas, clases, notas de voz y reuniones. Elige entre 40 idiomas. El modelo de voz se ejecuta en tu dispositivo, así que la grabación nunca sale de él, y tras una única descarga funciona incluso sin conexión.",
+      "lede": "Transcribe entrevistas, clases, notas de voz y reuniones. Elige entre 39 idiomas. El modelo de voz se ejecuta en tu dispositivo, así que la grabación nunca sale de él, y tras una única descarga funciona incluso sin conexión.",
       "steps": [
         "Elige un archivo de audio o vídeo (MP3, M4A, WAV, OGG, MP4 o WebM).",
         "Elige el idioma hablado, o déjalo en detección automática, y escoge texto o subtítulos.",
@@ -3407,7 +3407,7 @@
         ],
         [
           "¿Por qué la primera vez es más lenta?",
-          "La primera vez que usas un idioma, tu navegador lo descarga (hasta 42 MB) y lo conserva, así que las siguientes veces arranca en segundos, incluso sin conexión. La página muestra cuánto tardará más o menos tu grabación en tu dispositivo; si es muy larga, un portátil es mucho más rápido que un móvil."
+          "La primera vez que usas un idioma, tu navegador lo descarga (hasta 46 MB) y lo conserva, así que las siguientes veces arranca en segundos, incluso sin conexión. La página muestra cuánto tardará más o menos tu grabación en tu dispositivo; si es muy larga, un portátil es mucho más rápido que un móvil."
         ],
         [
           "¿Es gratis Fizzdoc?",
@@ -3446,7 +3446,7 @@
         ],
         [
           "¿Por qué la primera vez es más lenta?",
-          "La primera vez que usas un idioma, tu navegador lo descarga (hasta 42 MB) y lo conserva, así que las siguientes veces arranca en segundos, incluso sin conexión. La página muestra cuánto tardará más o menos tu grabación en tu dispositivo; si es muy larga, un portátil es mucho más rápido que un móvil."
+          "La primera vez que usas un idioma, tu navegador lo descarga (hasta 46 MB) y lo conserva, así que las siguientes veces arranca en segundos, incluso sin conexión. La página muestra cuánto tardará más o menos tu grabación en tu dispositivo; si es muy larga, un portátil es mucho más rápido que un móvil."
         ],
         [
           "¿Es gratis Fizzdoc?",

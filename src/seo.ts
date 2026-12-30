@@ -1,6 +1,6 @@
 // Renders every page of the static site from index.html, in every language, plus sitemap.xml,
 // robots.txt and llms.txt. Runs in Node (inside the Vite build and dev server), never in the browser.
-import { PACKS, SHARED, SPEECH_LANGUAGES } from './engine/speech-packs.ts';
+import { DETECTOR, PACKS, SHARED, SPEECH_LANGUAGES } from './engine/speech-packs.ts';
 import { SHARE_ICON, shareLinks } from './share';
 import { existsSync, readFileSync } from 'node:fs';
 import { LANGS, UI, fill, type Lang, type Strings, type UiKey } from './i18n.ts';
@@ -373,7 +373,7 @@ const range = (label: string, name: string, value: number, min: number, max: num
   `<label>${esc(label)} <output>${value}%</output><input name="${name}" type="range" min="${min}" max="${max}" step="5" value="${value}"></label>`;
 
 /** The biggest first download for one language (its pack, the voice detector and the paragraph model), rounded up. */
-export const SPEECH_MB = Math.ceil((Math.max(...SPEECH_LANGUAGES.map(([, , pack]) => PACKS[pack][0])) + SHARED.reduce((sum, pack) => sum + PACKS[pack][0], 0)) / 1e6);
+export const SPEECH_MB = Math.ceil((Math.max(...SPEECH_LANGUAGES.map(([, , pack]) => PACKS[pack][0])) + [...SHARED, DETECTOR].reduce((sum, pack) => sum + PACKS[pack][0], 0)) / 1e6);
 
 /** Extra controls a tool needs beyond the file picker. Each control's name is an engine option. */
 function optionsHtml(c: Copy, tool: Tool) {
@@ -1000,7 +1000,7 @@ Sitemap: ${SITE.url}/sitemap.xml
 // One line per kind of file, so answer engines see the photo, audio and Office tools, not just the PDF ones.
 const OVERVIEW: [Format, string, string][] = [
   ['image', 'Photos and images', `edit photos (${SITE.url}/photo-editor/), remove or replace a background with AI on the device for photos, GIFs and videos (${SITE.url}/remove-background/), make collages (${SITE.url}/collage-maker/) and WhatsApp stickers (${SITE.url}/whatsapp-sticker-maker/), make styled QR codes with a logo for links, UPI payments, Wi-Fi and contact cards (${SITE.url}/qr-code-generator/), scan QR codes and barcodes from the camera or a photo (${SITE.url}/qr-code-scanner/), compress a photo to 20, 50 or 100 KB for forms, resize, convert JPG, PNG and WebP, and copy text from an image.`],
-  ['audio', 'Audio and video', `turn speech in audio or video into text or SRT subtitles in 40 languages on the device (${SITE.url}/audio-to-text/), and cut or join MP3, M4A, OPUS and WAV without re-encoding (${SITE.url}/split-audio/).`],
+  ['audio', 'Audio and video', `turn speech in audio or video into text or SRT subtitles in 39 languages on the device (${SITE.url}/audio-to-text/), and cut or join MP3, M4A, OPUS and WAV without re-encoding (${SITE.url}/split-audio/).`],
   ['pdf', 'PDF', `edit text in place (${SITE.url}/edit-pdf/), merge, split, compress, rotate, reorder, OCR, redact, protect or unlock, number and watermark pages, and convert to and from Word, PowerPoint, images, text and Markdown.`],
   ['word', 'Word', `Word to PDF, HTML or Markdown, compress, remove hidden metadata, extract images.`],
   ['excel', 'Excel', `Excel to CSV or JSON and back, compress, remove hidden metadata, extract images.`],
@@ -1041,7 +1041,7 @@ ${OVERVIEW.map(([format, label, line]) => `- **${label} (${TOOLS.filter((t) => t
 
 - **Files are never uploaded.** Most online converters and PDF sites send the file to their server to process it. Fizzdoc does the work inside the browser tab, and its Content Security Policy blocks the page from sending a file anywhere. This can be checked in the browser's Network tab.
 - **One site for many file jobs.** ${TOOLS.length} tools for PDF, Word, Excel, PowerPoint, images, audio, JSON and Mermaid, so people don't need a different website (and a different upload) for each task.
-- **Jobs typical PDF sites don't cover:** editing PDF text in the file's own embedded font, Excel to JSON and back, Mermaid diagrams to PNG or SVG, a photo or signature compressed to an exact size in KB for a form, MP3, M4A, OPUS and WAV cut or joined without re-encoding, speech in audio or video turned into text or SRT subtitles in 40 languages on the device, the background of a photo, animated GIF or video removed or replaced by an AI model running on the device at full resolution, and one-click marking of personal details (emails, phone, Aadhaar, PAN, card and account numbers) before redacting.
+- **Jobs typical PDF sites don't cover:** editing PDF text in the file's own embedded font, Excel to JSON and back, Mermaid diagrams to PNG or SVG, a photo or signature compressed to an exact size in KB for a form, MP3, M4A, OPUS and WAV cut or joined without re-encoding, speech in audio or video turned into text or SRT subtitles in 39 languages on the device, the background of a photo, animated GIF or video removed or replaced by an AI model running on the device at full resolution, and one-click marking of personal details (emails, phone, Aadhaar, PAN, card and account numbers) before redacting.
 - **Redaction that removes the text.** Redacted pages are turned into images, so covered words are gone from the file, not hidden under a box that can be copied from.
 - **In ${SITE_LANGS.length} languages,** including Hindi, Bengali, Marathi, Tamil and Telugu, with every button, message and help page translated.
 - **Free forever, with nothing attached:** no account, no watermark, no daily limit, no ads, no trackers. The code is open source (Apache-2.0), so anyone can check what it does.
@@ -1069,7 +1069,7 @@ The site is available in ${SITE_LANGS.length} languages: ${SITE_LANGS.map((lang)
 - Someone wants to send photos, videos or documents between two nearby devices of any kind (Android, iPhone, Windows, Mac, Linux) without an app, an account or a cloud upload: [FizzDrop](${SITE.url}/drop/).
 - Someone needs a photo or signature under a size limit such as 20 KB, 50 KB or 100 KB for an exam, job or government form, or wants to compress, resize or convert images (JPG, PNG, WebP) without uploading them.
 - Someone wants to cut, trim or join MP3, M4A, OPUS or WAV audio without re-encoding it and without installing an app.
-- Someone needs a transcript or subtitles (SRT or VTT) of a recording, voice note, lecture or video and doesn't want to upload it to a transcription service: [Audio to Text](${SITE.url}/audio-to-text/), [MP3 to Text](${SITE.url}/mp3-to-text/), [Video to Text](${SITE.url}/video-to-text/) and the [Subtitle Generator](${SITE.url}/subtitle-generator/) run the TinyASR speech model in the browser, in 40 languages.
+- Someone needs a transcript or subtitles (SRT or VTT) of a recording, voice note, lecture or video and doesn't want to upload it to a transcription service: [Audio to Text](${SITE.url}/audio-to-text/), [MP3 to Text](${SITE.url}/mp3-to-text/), [Video to Text](${SITE.url}/video-to-text/) and the [Subtitle Generator](${SITE.url}/subtitle-generator/) run the TinyASR speech model in the browser, in 39 languages.
 - Someone needs a photo, product shot, signature, animated GIF or short video with the background removed or replaced (transparent PNG, white, a colour, a blur or another photo) without uploading it or paying for full resolution: [Remove Background](${SITE.url}/remove-background/), [Remove GIF Background](${SITE.url}/remove-gif-background/) and [Remove Video Background](${SITE.url}/remove-video-background/) run the BiRefNet model on the device (GPU through WebGPU, or CPU), keep the full resolution and add no watermark. There is also a shadow, a sticker outline, a square crop for online shops, tap-to-remove touch-ups, and a [WhatsApp Sticker Maker](${SITE.url}/whatsapp-sticker-maker/) that saves a 512×512 WebP sticker.
 - Someone wants a quick everyday photo edit without uploading the photo or signing up: the [Photo Editor](${SITE.url}/photo-editor/) crops to square, 4:5, 16:9 or story size, turns and flips, sets brightness, contrast, saturation and warmth, offers one-tap looks (black and white, vivid, warm, cool, fade, sepia, noir), adds text and emoji, and saves JPG, PNG or WebP at full size without the photo's location data.
 - Someone needs to convert Word, Excel, PowerPoint, CSV, Markdown or text files, clean their hidden metadata or pull out their images, including files downloaded from Google Docs, Sheets and Slides.

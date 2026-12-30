@@ -3390,7 +3390,7 @@
       "title": "Audio ke Teks Gratis — Di Perangkat Anda, Tanpa Unggah | Fizzdoc",
       "description": "Ubah ucapan di file MP3, M4A, WAV, atau video menjadi teks atau subtitle SRT secara gratis. Semuanya berjalan di browser, rekaman tidak pernah diunggah.",
       "h1": "Ubah audio menjadi teks",
-      "lede": "Transkripsikan wawancara, kuliah, voice note, dan rapat. Pilih dari 40 bahasa. Model suara berjalan di perangkat Anda, jadi rekaman tidak pernah keluar darinya, dan setelah sekali unduh ia bisa bekerja bahkan saat offline.",
+      "lede": "Transkripsikan wawancara, kuliah, voice note, dan rapat. Pilih dari 39 bahasa. Model suara berjalan di perangkat Anda, jadi rekaman tidak pernah keluar darinya, dan setelah sekali unduh ia bisa bekerja bahkan saat offline.",
       "steps": [
         "Pilih file audio atau video (MP3, M4A, WAV, OGG, MP4, atau WebM).",
         "Pilih bahasa yang diucapkan, atau biarkan deteksi otomatis, lalu pilih teks atau subtitle.",
@@ -3407,7 +3407,7 @@
         ],
         [
           "Mengapa proses pertama lebih lambat?",
-          "Saat pertama kali Anda memakai suatu bahasa, browser mengunduhnya (hingga 42 MB) dan menyimpannya, sehingga proses berikutnya mulai dalam hitungan detik, bahkan saat offline. Halaman ini menunjukkan kira-kira berapa lama rekaman Anda akan diproses di perangkat Anda; untuk rekaman yang sangat panjang, laptop jauh lebih cepat daripada ponsel."
+          "Saat pertama kali Anda memakai suatu bahasa, browser mengunduhnya (hingga 46 MB) dan menyimpannya, sehingga proses berikutnya mulai dalam hitungan detik, bahkan saat offline. Halaman ini menunjukkan kira-kira berapa lama rekaman Anda akan diproses di perangkat Anda; untuk rekaman yang sangat panjang, laptop jauh lebih cepat daripada ponsel."
         ],
         [
           "Apakah Fizzdoc gratis?",
@@ -3446,7 +3446,7 @@
         ],
         [
           "Mengapa proses pertama lebih lambat?",
-          "Saat pertama kali Anda memakai suatu bahasa, browser mengunduhnya (hingga 42 MB) dan menyimpannya, sehingga proses berikutnya mulai dalam hitungan detik, bahkan saat offline. Halaman ini menunjukkan kira-kira berapa lama rekaman Anda akan diproses di perangkat Anda; untuk rekaman yang sangat panjang, laptop jauh lebih cepat daripada ponsel."
+          "Saat pertama kali Anda memakai suatu bahasa, browser mengunduhnya (hingga 46 MB) dan menyimpannya, sehingga proses berikutnya mulai dalam hitungan detik, bahkan saat offline. Halaman ini menunjukkan kira-kira berapa lama rekaman Anda akan diproses di perangkat Anda; untuk rekaman yang sangat panjang, laptop jauh lebih cepat daripada ponsel."
         ],
         [
           "Apakah Fizzdoc gratis?",

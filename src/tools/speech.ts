@@ -3,7 +3,7 @@
 import './speech.css';
 import { formatTime } from '../engine/audio';
 import { speechThreads } from '../engine/cores';
-import { SPEECH_LANGUAGES } from '../engine/speech-packs';
+import { packOf, SPEECH_LANGUAGES } from '../engine/speech-packs';
 import { hear, joinWords, write, type CaptionFormat } from '../engine/transcribe';
 import type { Word } from '../engine/transcribe-worker';
 import { t, type UiKey } from '../i18n';
@@ -14,12 +14,15 @@ const LONG = 10 * 60;
 const SPEED = 'fizzdoc-speech-speed';
 
 /**
- * Seconds of sound this device gets through in a second: what it managed last time, or else a careful
+ * Seconds of sound this device gets through in a second: what it managed last time with this language's
+ * pack (some are three times slower than others; no language means the last run), or else a careful
  * guess from the little a browser tells (cores and memory; the engine doesn't use the graphics chip).
  */
-function speed() {
+const speedKey = (language: string) => (language ? `${SPEED}-${packOf(language)}` : SPEED);
+
+function speed(language: string) {
   try {
-    const known = Number(localStorage.getItem(SPEED));
+    const known = Number(localStorage.getItem(speedKey(language)));
     if (known > 0) return known;
   } catch {
     // storage blocked: guess
@@ -59,22 +62,28 @@ export async function openSpeech(file: File, host: HTMLElement) {
     <p class="speech-clock"></p>
     <p class="speech-live" dir="auto" hidden></p>
     <p class="speech-advice" hidden></p>
+    <p class="speech-wrong" hidden></p>
   </section>`;
   const find = (name: string) => host.querySelector<HTMLElement>(name)!;
-  const [state, left, wave, clock, live, advice] = ['strong', 'span', '.speech-wave', '.speech-clock', '.speech-live', '.speech-advice'].map(find);
+  const [state, left, wave, clock, live, advice, wrong] = ['strong', 'span', '.speech-wave', '.speech-clock', '.speech-live', '.speech-advice', '.speech-wrong'].map(find);
   const panel = find('.speech');
   state.textContent = t('sp.ready');
   advice.textContent = t('sp.long');
+  wrong.textContent = t('sp.wrong');
 
   const showWork = (seconds: number | undefined, key: UiKey) => {
     left.textContent = seconds === undefined ? '' : t(key, { time: sayTime(seconds) });
     // Once the advice is up it stays, so the page doesn't jump as the estimate moves.
     if ((seconds ?? 0) > LONG) advice.hidden = false;
   };
+  const open = new AbortController();
   const length = await lengthOf(file);
   if (length) {
     clock.textContent = formatTime(length, false);
-    showWork(length / speed(), 'sp.about');
+    const select = document.querySelector<HTMLSelectElement>('select[name=language]');
+    const estimate = () => panel.dataset.state !== 'busy' && showWork(length / speed(select?.value ?? ''), 'sp.about');
+    estimate();
+    select?.addEventListener('change', estimate, { signal: open.signal });
   }
 
   let heard: { language: string; words: Word[] } | undefined;
@@ -92,11 +101,13 @@ export async function openSpeech(file: File, host: HTMLElement) {
       panel.dataset.state = 'busy';
       state.textContent = t('app.working');
       left.textContent = '';
+      wrong.hidden = true;
       wave.querySelectorAll('i').forEach((bar) => bar.removeAttribute('style'));
       // A phone that locks its screen stops the work, so keep it awake where the browser lets us.
       const awake = await navigator.wakeLock?.request('screen').catch(() => undefined);
       const levels = new Float32Array(BARS);
       let name = label(language);
+      let spoken = language;
       let began = 0;
       try {
         const words = await hear(file, {
@@ -109,7 +120,9 @@ export async function openSpeech(file: File, host: HTMLElement) {
             say(t('app.setup', size));
           },
           onLanguage(code) {
+            spoken = code;
             name = label(code);
+            wrong.hidden = false;
           },
           onSound(at, total, loudness) {
             loudness.forEach((level, i) => {
@@ -130,7 +143,7 @@ export async function openSpeech(file: File, host: HTMLElement) {
             const worked = (performance.now() - began) / 1000;
             if (worked > 5 && done > 20) {
               try {
-                localStorage.setItem(SPEED, (done / worked).toFixed(2));
+                for (const key of [SPEED, speedKey(spoken)]) localStorage.setItem(key, (done / worked).toFixed(2));
               } catch {
                 // storage blocked: guess again next time
               }
@@ -139,7 +152,6 @@ export async function openSpeech(file: File, host: HTMLElement) {
         });
         const output = write(file, words, format);
         heard = { language, words };
-        if (!language) clock.textContent = t('sp.wrong');
         state.textContent = name;
         return output;
       } catch (error) {
@@ -155,6 +167,7 @@ export async function openSpeech(file: File, host: HTMLElement) {
     cancel: () => job?.abort(),
     destroy() {
       job?.abort();
+      open.abort();
       host.replaceChildren();
     },
   };

@@ -3390,7 +3390,7 @@
       "title": "Chuyển Âm Thanh Thành Văn Bản Miễn Phí — Không Tải Lên | Fizzdoc",
       "description": "Chuyển giọng nói trong tệp MP3, M4A, WAV hoặc video thành văn bản hay phụ đề SRT miễn phí. Mọi thứ chạy trong trình duyệt, bản ghi không bao giờ bị tải lên.",
       "h1": "Chuyển âm thanh thành văn bản",
-      "lede": "Gỡ băng phỏng vấn, bài giảng, tin nhắn thoại và cuộc họp. Chọn trong 40 ngôn ngữ. Mô hình giọng nói chạy ngay trên thiết bị của bạn nên bản ghi không rời khỏi máy, và sau một lần tải nó còn chạy được khi ngoại tuyến.",
+      "lede": "Gỡ băng phỏng vấn, bài giảng, tin nhắn thoại và cuộc họp. Chọn trong 39 ngôn ngữ. Mô hình giọng nói chạy ngay trên thiết bị của bạn nên bản ghi không rời khỏi máy, và sau một lần tải nó còn chạy được khi ngoại tuyến.",
       "steps": [
         "Chọn một tệp âm thanh hoặc video (MP3, M4A, WAV, OGG, MP4 hoặc WebM).",
         "Chọn ngôn ngữ nói, hoặc để tự động nhận diện, rồi chọn văn bản hoặc phụ đề.",
@@ -3407,7 +3407,7 @@
         ],
         [
           "Vì sao lần chạy đầu chậm hơn?",
-          "Lần đầu bạn dùng một ngôn ngữ, trình duyệt sẽ tải ngôn ngữ đó (tối đa 42 MB) và lưu lại, nên các lần sau khởi động trong vài giây, kể cả khi ngoại tuyến. Trang sẽ cho biết bản ghi của bạn cần khoảng bao lâu trên thiết bị này; với bản ghi rất dài, laptop nhanh hơn điện thoại nhiều."
+          "Lần đầu bạn dùng một ngôn ngữ, trình duyệt sẽ tải ngôn ngữ đó (tối đa 46 MB) và lưu lại, nên các lần sau khởi động trong vài giây, kể cả khi ngoại tuyến. Trang sẽ cho biết bản ghi của bạn cần khoảng bao lâu trên thiết bị này; với bản ghi rất dài, laptop nhanh hơn điện thoại nhiều."
         ],
         [
           "Fizzdoc có miễn phí không?",
@@ -3446,7 +3446,7 @@
         ],
         [
           "Vì sao lần chạy đầu chậm hơn?",
-          "Lần đầu bạn dùng một ngôn ngữ, trình duyệt sẽ tải ngôn ngữ đó (tối đa 42 MB) và lưu lại, nên các lần sau khởi động trong vài giây, kể cả khi ngoại tuyến. Trang sẽ cho biết bản ghi của bạn cần khoảng bao lâu trên thiết bị này; với bản ghi rất dài, laptop nhanh hơn điện thoại nhiều."
+          "Lần đầu bạn dùng một ngôn ngữ, trình duyệt sẽ tải ngôn ngữ đó (tối đa 46 MB) và lưu lại, nên các lần sau khởi động trong vài giây, kể cả khi ngoại tuyến. Trang sẽ cho biết bản ghi của bạn cần khoảng bao lâu trên thiết bị này; với bản ghi rất dài, laptop nhanh hơn điện thoại nhiều."
         ],
         [
           "Fizzdoc có miễn phí không?",

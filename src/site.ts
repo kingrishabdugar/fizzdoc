@@ -109,7 +109,7 @@ const TRANSCRIBE_ACCURACY: [string, string] = [
 ];
 const TRANSCRIBE_FIRST_RUN: [string, string] = [
   'Why is the first run slower?',
-  'The first time you use a language, your browser downloads it (up to 42 MB) and keeps it, so later runs start in seconds, even offline. The page shows about how long your recording will take on your device; for a very long one, a laptop is much faster than a phone.',
+  'The first time you use a language, your browser downloads it (up to 46 MB) and keeps it, so later runs start in seconds, even offline. The page shows about how long your recording will take on your device; for a very long one, a laptop is much faster than a phone.',
 ];
 
 export const TOOLS: Tool[] = [
@@ -585,7 +585,7 @@ export const TOOLS: Tool[] = [
     description:
       'Turn speech in MP3, M4A, WAV or video files into text or SRT subtitles for free. It runs in your browser, so the recording is never uploaded.',
     h1: 'Convert audio to text',
-    lede: 'Transcribe interviews, lectures, voice notes and meetings. Pick from 40 languages. The speech model runs on your device, so the recording never leaves it, and after a one-time download it works even offline.',
+    lede: 'Transcribe interviews, lectures, voice notes and meetings. Pick from 39 languages. The speech model runs on your device, so the recording never leaves it, and after a one-time download it works even offline.',
     steps: TRANSCRIBE_STEPS,
     faq: [PRIVACY_FAQ[0], TRANSCRIBE_ACCURACY, TRANSCRIBE_FIRST_RUN, PRIVACY_FAQ[1]],
     input: TRANSCRIBE_IN,

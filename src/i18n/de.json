@@ -3390,7 +3390,7 @@
       "title": "Audio zu Text Kostenlos, Lokal Transkribieren, Ohne Upload | Fizzdoc",
       "description": "Sprache aus MP3-, M4A-, WAV- oder Videodateien kostenlos in Text oder SRT-Untertitel umwandeln. Läuft im Browser, nichts wird hochgeladen.",
       "h1": "Audio in Text umwandeln",
-      "lede": "Transkribieren Sie Interviews, Vorlesungen, Sprachnachrichten und Besprechungen. Wählen Sie aus 40 Sprachen. Das Sprachmodell läuft auf Ihrem Gerät, die Aufnahme verlässt es also nie, und nach einem einmaligen Download funktioniert es sogar offline.",
+      "lede": "Transkribieren Sie Interviews, Vorlesungen, Sprachnachrichten und Besprechungen. Wählen Sie aus 39 Sprachen. Das Sprachmodell läuft auf Ihrem Gerät, die Aufnahme verlässt es also nie, und nach einem einmaligen Download funktioniert es sogar offline.",
       "steps": [
         "Eine Audio- oder Videodatei auswählen (MP3, M4A, WAV, OGG, MP4 oder WebM).",
         "Die gesprochene Sprache wählen oder auf automatische Erkennung lassen und Text oder Untertitel auswählen.",
@@ -3407,7 +3407,7 @@
         ],
         [
           "Warum ist der erste Durchlauf langsamer?",
-          "Wenn Sie eine Sprache zum ersten Mal nutzen, lädt Ihr Browser sie herunter (bis zu 42 MB) und behält sie, sodass spätere Durchläufe in Sekunden starten, auch offline. Die Seite zeigt, wie lange Ihre Aufnahme auf Ihrem Gerät ungefähr dauert; bei sehr langen ist ein Laptop viel schneller als ein Smartphone."
+          "Wenn Sie eine Sprache zum ersten Mal nutzen, lädt Ihr Browser sie herunter (bis zu 46 MB) und behält sie, sodass spätere Durchläufe in Sekunden starten, auch offline. Die Seite zeigt, wie lange Ihre Aufnahme auf Ihrem Gerät ungefähr dauert; bei sehr langen ist ein Laptop viel schneller als ein Smartphone."
         ],
         [
           "Ist Fizzdoc kostenlos?",
@@ -3446,7 +3446,7 @@
         ],
         [
           "Warum ist der erste Durchlauf langsamer?",
-          "Wenn Sie eine Sprache zum ersten Mal nutzen, lädt Ihr Browser sie herunter (bis zu 42 MB) und behält sie, sodass spätere Durchläufe in Sekunden starten, auch offline. Die Seite zeigt, wie lange Ihre Aufnahme auf Ihrem Gerät ungefähr dauert; bei sehr langen ist ein Laptop viel schneller als ein Smartphone."
+          "Wenn Sie eine Sprache zum ersten Mal nutzen, lädt Ihr Browser sie herunter (bis zu 46 MB) und behält sie, sodass spätere Durchläufe in Sekunden starten, auch offline. Die Seite zeigt, wie lange Ihre Aufnahme auf Ihrem Gerät ungefähr dauert; bei sehr langen ist ein Laptop viel schneller als ein Smartphone."
         ],
         [
           "Ist Fizzdoc kostenlos?",

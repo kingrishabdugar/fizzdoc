@@ -3390,7 +3390,7 @@
       "title": "Audio en Texte Gratuit — Transcription Locale, Sans Envoi | Fizzdoc",
       "description": "Transformez la parole de fichiers MP3, M4A, WAV ou vidéo en texte ou en sous-titres SRT, gratuitement. Tout reste dans votre navigateur.",
       "h1": "Convertissez l’audio en texte",
-      "lede": "Transcrivez entretiens, cours, messages vocaux et réunions. Choisissez parmi 40 langues. Le modèle vocal tourne sur votre appareil, donc l’enregistrement ne le quitte jamais, et après un seul téléchargement il fonctionne même hors ligne.",
+      "lede": "Transcrivez entretiens, cours, messages vocaux et réunions. Choisissez parmi 39 langues. Le modèle vocal tourne sur votre appareil, donc l’enregistrement ne le quitte jamais, et après un seul téléchargement il fonctionne même hors ligne.",
       "steps": [
         "Choisissez un fichier audio ou vidéo (MP3, M4A, WAV, OGG, MP4 ou WebM).",
         "Choisissez la langue parlée, ou laissez la détection automatique, puis texte ou sous-titres.",
@@ -3407,7 +3407,7 @@
         ],
         [
           "Pourquoi la première fois est-elle plus lente ?",
-          "La première fois que vous utilisez une langue, votre navigateur la télécharge (jusqu’à 42 Mo) et la conserve, donc les fois suivantes démarrent en quelques secondes, même hors ligne. La page indique à peu près combien de temps prendra votre enregistrement sur votre appareil ; s’il est très long, un ordinateur portable est bien plus rapide qu’un téléphone."
+          "La première fois que vous utilisez une langue, votre navigateur la télécharge (jusqu’à 46 Mo) et la conserve, donc les fois suivantes démarrent en quelques secondes, même hors ligne. La page indique à peu près combien de temps prendra votre enregistrement sur votre appareil ; s’il est très long, un ordinateur portable est bien plus rapide qu’un téléphone."
         ],
         [
           "Est-ce que Fizzdoc est gratuit ?",
@@ -3446,7 +3446,7 @@
         ],
         [
           "Pourquoi la première fois est-elle plus lente ?",
-          "La première fois que vous utilisez une langue, votre navigateur la télécharge (jusqu’à 42 Mo) et la conserve, donc les fois suivantes démarrent en quelques secondes, même hors ligne. La page indique à peu près combien de temps prendra votre enregistrement sur votre appareil ; s’il est très long, un ordinateur portable est bien plus rapide qu’un téléphone."
+          "La première fois que vous utilisez une langue, votre navigateur la télécharge (jusqu’à 46 Mo) et la conserve, donc les fois suivantes démarrent en quelques secondes, même hors ligne. La page indique à peu près combien de temps prendra votre enregistrement sur votre appareil ; s’il est très long, un ordinateur portable est bien plus rapide qu’un téléphone."
         ],
         [
           "Est-ce que Fizzdoc est gratuit ?",

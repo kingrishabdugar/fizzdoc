@@ -3390,7 +3390,7 @@
       "title": "Audio in Testo Gratis — Trascrivi, Senza Upload | Fizzdoc",
       "description": "Trasforma il parlato di file MP3, M4A, WAV o video in testo o sottotitoli SRT gratis. Funziona nel browser: la registrazione non viene caricata.",
       "h1": "Converti audio in testo",
-      "lede": "Trascrivi interviste, lezioni, note vocali e riunioni. Scegli tra 40 lingue. Il modello vocale gira sul tuo dispositivo, quindi la registrazione non lo lascia mai, e dopo un unico download funziona anche offline.",
+      "lede": "Trascrivi interviste, lezioni, note vocali e riunioni. Scegli tra 39 lingue. Il modello vocale gira sul tuo dispositivo, quindi la registrazione non lo lascia mai, e dopo un unico download funziona anche offline.",
       "steps": [
         "Scegli un file audio o video (MP3, M4A, WAV, OGG, MP4 o WebM).",
         "Scegli la lingua parlata, oppure lascia il rilevamento automatico, e seleziona testo o sottotitoli.",
@@ -3407,7 +3407,7 @@
         ],
         [
           "Perché la prima volta è più lenta?",
-          "La prima volta che usi una lingua, il browser la scarica (fino a 42 MB) e la conserva, così le volte successive parte in pochi secondi, anche offline. La pagina mostra più o meno quanto ci vorrà per la tua registrazione sul tuo dispositivo; se è molto lunga, un portatile è molto più veloce di uno smartphone."
+          "La prima volta che usi una lingua, il browser la scarica (fino a 46 MB) e la conserva, così le volte successive parte in pochi secondi, anche offline. La pagina mostra più o meno quanto ci vorrà per la tua registrazione sul tuo dispositivo; se è molto lunga, un portatile è molto più veloce di uno smartphone."
         ],
         [
           "Fizzdoc è gratuito?",
@@ -3446,7 +3446,7 @@
         ],
         [
           "Perché la prima volta è più lenta?",
-          "La prima volta che usi una lingua, il browser la scarica (fino a 42 MB) e la conserva, così le volte successive parte in pochi secondi, anche offline. La pagina mostra più o meno quanto ci vorrà per la tua registrazione sul tuo dispositivo; se è molto lunga, un portatile è molto più veloce di uno smartphone."
+          "La prima volta che usi una lingua, il browser la scarica (fino a 46 MB) e la conserva, così le volte successive parte in pochi secondi, anche offline. La pagina mostra più o meno quanto ci vorrà per la tua registrazione sul tuo dispositivo; se è molto lunga, un portatile è molto più veloce di uno smartphone."
         ],
         [
           "Fizzdoc è gratuito?",

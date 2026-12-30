@@ -54,7 +54,8 @@
   line-height: 1.6;
   text-wrap: pretty;
 }
-.speech-advice {
+.speech-advice,
+.speech-wrong {
   padding: 12px 14px;
   border-radius: 10px;
   background: color-mix(in srgb, var(--accent) 9%, transparent);

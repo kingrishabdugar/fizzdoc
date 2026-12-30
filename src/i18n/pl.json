@@ -3390,7 +3390,7 @@
       "title": "Audio na Tekst za Darmo — Na Twoim Urządzeniu | Fizzdoc",
       "description": "Zamień mowę z plików MP3, M4A, WAV lub wideo na tekst albo napisy SRT za darmo. Działa w przeglądarce, więc nagranie nie jest nigdzie wysyłane.",
       "h1": "Zamień audio na tekst",
-      "lede": "Transkrybuj wywiady, wykłady, notatki głosowe i spotkania. Wybierz spośród 40 języków. Model mowy działa na Twoim urządzeniu, więc nagranie nigdy go nie opuszcza, a po jednorazowym pobraniu działa nawet offline.",
+      "lede": "Transkrybuj wywiady, wykłady, notatki głosowe i spotkania. Wybierz spośród 39 języków. Model mowy działa na Twoim urządzeniu, więc nagranie nigdy go nie opuszcza, a po jednorazowym pobraniu działa nawet offline.",
       "steps": [
         "Wybierz plik audio lub wideo (MP3, M4A, WAV, OGG, MP4 lub WebM).",
         "Wybierz język mówiony albo zostaw automatyczne wykrywanie, a potem wybierz tekst lub napisy.",
@@ -3407,7 +3407,7 @@
         ],
         [
           "Dlaczego pierwsze uruchomienie jest wolniejsze?",
-          "Gdy używasz języka pierwszy raz, przeglądarka go pobiera (do 42 MB) i zachowuje, dzięki czemu kolejne uruchomienia startują w kilka sekund, nawet offline. Strona pokazuje, ile mniej więcej potrwa Twoje nagranie na tym urządzeniu; przy bardzo długim laptop jest znacznie szybszy niż telefon."
+          "Gdy używasz języka pierwszy raz, przeglądarka go pobiera (do 46 MB) i zachowuje, dzięki czemu kolejne uruchomienia startują w kilka sekund, nawet offline. Strona pokazuje, ile mniej więcej potrwa Twoje nagranie na tym urządzeniu; przy bardzo długim laptop jest znacznie szybszy niż telefon."
         ],
         [
           "Czy Fizzdoc jest darmowy?",
@@ -3446,7 +3446,7 @@
         ],
         [
           "Dlaczego pierwsze uruchomienie jest wolniejsze?",
-          "Gdy używasz języka pierwszy raz, przeglądarka go pobiera (do 42 MB) i zachowuje, dzięki czemu kolejne uruchomienia startują w kilka sekund, nawet offline. Strona pokazuje, ile mniej więcej potrwa Twoje nagranie na tym urządzeniu; przy bardzo długim laptop jest znacznie szybszy niż telefon."
+          "Gdy używasz języka pierwszy raz, przeglądarka go pobiera (do 46 MB) i zachowuje, dzięki czemu kolejne uruchomienia startują w kilka sekund, nawet offline. Strona pokazuje, ile mniej więcej potrwa Twoje nagranie na tym urządzeniu; przy bardzo długim laptop jest znacznie szybszy niż telefon."
         ],
         [
           "Czy Fizzdoc jest darmowy?",
