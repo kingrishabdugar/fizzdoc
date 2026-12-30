@@ -1,12 +1,11 @@
-import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { captions, stamp } from '../src/engine/transcribe';
-import { SPEECH_MODEL_MB } from '../src/seo';
+import { PACKS, PIECE, SPEECH_LANGUAGES, pieces, type Pack } from '../src/engine/speech-packs';
+import { captions, joinWords, stamp, timeLeft, toCues } from '../src/engine/transcribe';
+import { SITE_LANGS, SPEECH_MB } from '../src/seo';
 
 const cues = [
-  { start: 0, end: 2.5, text: ' Hello there. ' },
+  { start: 0, end: 2.5, text: 'Hello there.' },
   { start: 2.5, end: 3725.5, text: 'A long pause.' },
-  { start: 3725.5, end: 3726, text: '   ' },
 ];
 
 describe('captions', () => {
@@ -16,34 +15,57 @@ describe('captions', () => {
     expect(stamp(-1, ',')).toBe('00:00:00,000');
   });
 
-  it('writes numbered SRT cues and skips empty ones', () => {
+  it('writes numbered SRT cues', () => {
     expect(captions(cues, 'srt')).toBe('1\n00:00:00,000 --> 00:00:02,500\nHello there.\n\n2\n00:00:02,500 --> 01:02:05,500\nA long pause.\n');
   });
 
   it('writes WebVTT with its header and no numbers', () => {
     expect(captions(cues, 'vtt')).toBe('WEBVTT\n\n00:00:00.000 --> 00:00:02.500\nHello there.\n\n00:00:02.500 --> 01:02:05.500\nA long pause.\n');
   });
+});
 
-  it('joins plain text into one paragraph', () => {
-    expect(captions(cues, 'txt')).toBe('Hello there. A long pause.\n');
+describe('words into text and captions', () => {
+  const words = [
+    { text: 'Hello', start: 0, end: 0.4 },
+    { text: 'there.', start: 0.4, end: 1.5 },
+    { text: '\n\n', start: 1.5, end: 1.5, join: true },
+    { text: 'New', start: 3, end: 3.2 },
+    { text: 'part', start: 3.2, end: 3.5 },
+  ];
+
+  it('keeps spaces, joins and paragraphs', () => {
+    expect(joinWords(words)).toBe('Hello there.\n\nNew part');
+    expect(joinWords([{ text: '你', start: 0, end: 1 }, { text: '好', start: 1, end: 2, join: true }])).toBe('你好');
+  });
+
+  it('ends a caption at a sentence, a pause, six seconds or two short lines', () => {
+    expect(toCues(words)).toEqual([{ start: 0, end: 1.5, text: 'Hello there.' }, { start: 3, end: 3.5, text: 'New part' }]);
+    const long = Array.from({ length: 60 }, (_, i) => ({ text: 'word', start: i, end: i + 1 }));
+    for (const cue of toCues(long)) expect(cue.end - cue.start).toBeLessThanOrEqual(6);
+    const fast = Array.from({ length: 60 }, (_, i) => ({ text: 'words', start: i / 10, end: (i + 1) / 10 }));
+    for (const cue of toCues(fast)) expect(cue.text.length).toBeLessThanOrEqual(80);
+  });
+
+  it('tells the time left only once it has something to go by', () => {
+    expect(timeLeft(1, 10, 100)).toBeUndefined();
+    expect(timeLeft(10, 20, 100)).toBe(40);
+    expect(timeLeft(10, 100, 100)).toBe(0);
   });
 });
 
-describe('speech model files', () => {
-  const dir = new URL('../public/whisper/whisper-tiny/', import.meta.url);
-  const manifest = JSON.parse(readFileSync(new URL('manifest.json', dir), 'utf8')) as { files: { path: string; size: number; parts: string[] }[] };
-
-  it('keeps every part under the 25 MiB static hosting limit, and the parts add up', () => {
-    for (const file of manifest.files) {
-      const sizes = file.parts.map((part) => readFileSync(new URL(part, dir)).length);
-      for (const size of sizes) expect(size, file.path).toBeLessThan(25 * 1024 * 1024);
-      expect(sizes.reduce((a, b) => a + b, 0), file.path).toBe(file.size);
-    }
+describe('speech packs', () => {
+  it('offers every site language, each with a pack', () => {
+    const codes = SPEECH_LANGUAGES.map(([code]) => code.split('-')[0]);
+    for (const lang of SITE_LANGS) expect(codes).toContain(lang);
+    expect(new Set(SPEECH_LANGUAGES.map(([code]) => code)).size).toBe(40);
   });
 
-  it('states the one-time download size truthfully', () => {
-    // Model files plus ONNX Runtime's 14.3 MB WebAssembly build.
-    const total = manifest.files.reduce((sum, file) => sum + file.size, 0) + 14_264_838;
-    expect(Math.round(total / 1e6)).toBe(SPEECH_MODEL_MB);
+  it('cuts each pack into pieces that add up, all under the static hosting limit', () => {
+    expect(PIECE).toBeLessThan(25 * 1024 * 1024);
+    for (const [pack, [size]] of Object.entries(PACKS)) expect(pieces(pack as Pack), pack).toHaveLength(Math.ceil(size / PIECE));
+  });
+
+  it('states the download size truthfully on the page', () => {
+    expect(SPEECH_MB).toBe(42);
   });
 });

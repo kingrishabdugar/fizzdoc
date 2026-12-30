@@ -4,6 +4,7 @@ import { defineConfig, type Plugin, type Rollup } from 'vite';
 import { PAGES, SITE_LANGS, fileName, llms, llmsFor, llmsFull, notFoundPage, offlineText, renderPage, robots, sitemap } from './src/seo.ts';
 import { SITE } from './src/site.ts';
 import { ocrAssets } from './vite-plugins/ocr-assets.ts';
+import { speechAssets } from './vite-plugins/speech-assets.ts';
 import { whisperAssets } from './vite-plugins/whisper-assets.ts';
 import { ORT_WEBGPU, backgroundAssets } from './vite-plugins/background-assets.ts';
 
@@ -108,10 +109,9 @@ function serviceWorker(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [pages(), ocrAssets(), whisperAssets(), backgroundAssets(), serviceWorker(), sizeGuard()],
-  // Audio to Text runs Whisper on ONNX Runtime's CPU build; its WebGPU build is too big to host.
+  plugins: [pages(), ocrAssets(), whisperAssets(), speechAssets(), backgroundAssets(), serviceWorker(), sizeGuard()],
   // Remove Background imports the real WebGPU build by its own name, 'ort-webgpu'.
-  resolve: { alias: { 'onnxruntime-web/webgpu': 'onnxruntime-web/wasm', 'ort-webgpu': ORT_WEBGPU } },
+  resolve: { alias: { 'ort-webgpu': ORT_WEBGPU } },
   worker: { format: 'es' },
   // Fonts are always files: the CSP (default-src 'self') rightly refuses fonts from data: URLs.
   // "assets/2": workers saved before the site sent Cross-Origin-Embedder-Policy lack it and won't start, so every file got a new address.

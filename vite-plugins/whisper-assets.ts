@@ -1,7 +1,5 @@
-// Serves ONNX Runtime's WebAssembly build from our own origin under /whisper/ort/, for Audio to Text.
-// Only the plain CPU build is used: the WebGPU build is over 25 MiB, too big for static hosts, and
-// the page's CSP would block loading it from a CDN anyway. The speech model itself is in
-// public/whisper/ (see scripts/whisper-model.mjs).
+// Serves ONNX Runtime's WebAssembly build from our own origin under /whisper/ort/ (the address dates from
+// an older speech engine, and visitors' browsers have it cached), for Remove Background on the processor.
 import { createRequire } from 'node:module';
 import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';

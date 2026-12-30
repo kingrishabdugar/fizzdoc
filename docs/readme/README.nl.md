@@ -71,7 +71,7 @@ De meeste gratis online bestandstools laten je je contract, loonstrook, bankafsc
 - ✈️ **Werkt zonder internet.** Open een tool één keer, zet de Wi-Fi uit, en hij blijft werken. Een makkelijke manier om te controleren dat er niets wordt geüpload.
 - ✏️ **Bewerk PDF-tekst in het eigen lettertype.** Gewijzigde regels worden in de PDF herschreven met het eigen lettertype, de grootte en de kleur.
 - 🖼️ **Verwijder achtergronden** van foto's, geanimeerde GIF's en video's, in volledige resolutie, met een AI-model dat op je apparaat draait.
-- 🎙️ **Spraak naar tekst op je apparaat** met Whisper: TXT, SRT of VTT.
+- 🎙️ **Spraak naar tekst op je apparaat** met TinyASR: TXT, SRT of VTT.
 - 🆓 **Voor altijd gratis.** Geen account, geen dagelijkse limieten, geen watermerk, geen premiumabonnement.
 - 🌍 **20 talen** op de website.
 - 📖 **Open source** onder Apache-2.0.

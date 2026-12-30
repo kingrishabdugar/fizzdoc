@@ -8,6 +8,9 @@ export function cores(isolated: boolean, userAgent: string, available = 2): numb
   return Math.min(4, Math.max(1, available - 1));
 }
 
+/** The speech engine's steps wait for their slowest thread, and phones mix two or so fast cores with many slow ones. */
+export const speechThreads = () => (/Android/.test(navigator.userAgent) ? Math.min(2, threads()) : threads());
+
 export const threads = () => cores(self.crossOriginIsolated, navigator.userAgent, navigator.hardwareConcurrency);
 
 /** Browsers refuse to start a thread from a copy of the loader saved before the headers were sent, so it has a new address. */

@@ -71,7 +71,7 @@ La maggior parte degli strumenti gratuiti online ti chiede di caricare il tuo co
 - ✈️ **Funziona senza internet.** Apri uno strumento una volta, spegni il Wi-Fi e continua a funzionare. Un modo facile per verificare che non venga caricato nulla.
 - ✏️ **Modifica il testo del PDF con il suo font.** Le righe cambiate vengono riscritte nel PDF con lo stesso font, dimensione e colore.
 - 🖼️ **Rimuovi lo sfondo** da foto, GIF animate e video, a piena risoluzione, con un modello di AI che gira sul tuo dispositivo.
-- 🎙️ **Da voce a testo sul tuo dispositivo** con Whisper: TXT, SRT o VTT.
+- 🎙️ **Da voce a testo sul tuo dispositivo** con TinyASR: TXT, SRT o VTT.
 - 🆓 **Gratis per sempre.** Nessun account, nessun limite giornaliero, nessuna filigrana, nessun piano premium.
 - 🌍 **20 lingue** sul sito.
 - 📖 **Open source** con licenza Apache-2.0.

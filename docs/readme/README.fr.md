@@ -71,7 +71,7 @@ La plupart des outils de fichiers gratuits en ligne vous demandent d'envoyer vot
 - ✈️ **Fonctionne sans internet.** Ouvrez un outil une fois, coupez le Wi-Fi, et il continue de fonctionner. Un moyen simple de vérifier que rien n'est envoyé.
 - ✏️ **Modifiez le texte d'un PDF dans sa propre police.** Les lignes modifiées sont réécrites dans le PDF avec sa police, sa taille et sa couleur.
 - 🖼️ **Supprimez l'arrière-plan** des photos, des GIF animés et des vidéos, en pleine résolution, avec un modèle d'AI qui tourne sur votre appareil.
-- 🎙️ **De la voix au texte sur votre appareil** avec Whisper : TXT, SRT ou VTT.
+- 🎙️ **De la voix au texte sur votre appareil** avec TinyASR : TXT, SRT ou VTT.
 - 🆓 **Gratuit pour toujours.** Pas de compte, pas de limite quotidienne, pas de filigrane, pas d'offre premium.
 - 🌍 **20 langues** sur le site.
 - 📖 **Open source** sous licence Apache-2.0.

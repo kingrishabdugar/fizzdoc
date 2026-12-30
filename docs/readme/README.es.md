@@ -71,7 +71,7 @@ La mayoría de las herramientas gratuitas en línea te piden subir tu contrato, 
 - ✈️ **Funciona sin internet.** Abre una herramienta una vez, apaga el Wi-Fi y sigue funcionando. Es una forma fácil de comprobar que no se sube nada.
 - ✏️ **Edita el texto del PDF con su propia fuente.** Las líneas cambiadas se reescriben dentro del PDF con su misma fuente, tamaño y color.
 - 🖼️ **Quita el fondo** de fotos, GIF animados y vídeos, a resolución completa, con un modelo de AI que se ejecuta en tu dispositivo.
-- 🎙️ **Voz a texto en tu dispositivo** con Whisper: TXT, SRT o VTT.
+- 🎙️ **Voz a texto en tu dispositivo** con TinyASR: TXT, SRT o VTT.
 - 🆓 **Gratis para siempre.** Sin cuenta, sin límites diarios, sin marca de agua, sin plan premium.
 - 🌍 **20 idiomas** en el sitio web.
 - 📖 **Código abierto** con licencia Apache-2.0.

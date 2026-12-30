@@ -60,7 +60,6 @@
     "@fontsource/bangers": "^5.3.1",
     "@fontsource/kalam": "^5.3.1",
     "@fontsource/teko": "^5.3.1",
-    "@huggingface/transformers": "^4.3.2",
     "@neslinesli93/qpdf-wasm": "0.3.1",
     "@tesseract.js-data/eng": "^1.0.0",
     "dompurify": "3.5.2",
@@ -70,6 +69,7 @@
     "marked": "18.4.4",
     "mediabunny": "^1.66.8",
     "mermaid": "12.4.1",
+    "onnxruntime-web": "1.31.0-dev.20260914-8d85527a0",
     "pdf-lib": "^1.17.1",
     "pdfjs-dist": "^6.5.438",
     "tesseract.js": "^7.0.0",
@@ -87,8 +87,6 @@
     "vitest": "^5.1.2"
   },
   "overrides": {
-    "lodash-es": "4.18.1",
-    "onnxruntime-node": "file:./stubs/node-only",
-    "sharp": "file:./stubs/node-only"
+    "lodash-es": "4.18.1"
   }
 }

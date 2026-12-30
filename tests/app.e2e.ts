@@ -208,7 +208,7 @@ test('offline, Audio to Text works after one online run', async ({ browser, base
   const page = await context.newPage();
   const transcribe = async () => {
     await page.locator('#file-input').setInputFiles(file('speech.wav'));
-    await page.locator('select[name="language"]').selectOption('english');
+    await page.locator('select[name="language"]').selectOption('en');
     await page.getByRole('button', { name: 'Transcribe' }).click();
     await expect(page.locator('#status')).toContainText('Done — TXT', { timeout: 150_000 });
     await expect(page.locator('.transcript-preview')).toContainText('ask not what your country can do for you');
@@ -772,10 +772,10 @@ test('transcribes speech on the device, with a one-time setup, and writes text a
   const seen = watch(page);
   await page.goto('/audio-to-text/');
   await expect(page.locator('.drop strong')).toHaveText('Choose an audio or video file');
-  await expect(page.locator('.options')).toContainText('downloads the speech model (58 MB) once');
-  await expect(page.locator('.options')).toContainText('Works best on clear English speech');
+  await expect(page.locator('.options')).toContainText('Each language downloads once (up to 42 MB)');
+  await expect(page.locator('.options')).toContainText('Works best on clear speech, one language at a time');
   await page.locator('#file-input').setInputFiles(file('speech.wav'));
-  await page.locator('select[name="language"]').selectOption('english');
+  await page.locator('select[name="language"]').selectOption('en');
   await page.getByRole('button', { name: 'Transcribe' }).click();
   // The first run downloads the model once, and says so.
   await expect(page.locator('#status')).toContainText('one-time setup', { timeout: 30_000 });
@@ -1424,7 +1424,7 @@ test('each tool page names the open-source engines that tool runs on', async ({ 
   expect(await engines('/merge-pdf/')).toEqual(expect.arrayContaining(['qpdf', 'pdf.js', 'pdf-lib']));
   expect(await engines('/remove-background/')).toEqual(expect.arrayContaining(['BiRefNet', 'ONNX Runtime']));
   expect(await engines('/remove-background/')).not.toContain('qpdf');
-  expect(await engines('/audio-to-text/')).toEqual(expect.arrayContaining(['Whisper', 'Transformers.js']));
+  expect(await engines('/audio-to-text/')).toEqual(expect.arrayContaining(['TinyASR', 'Mediabunny']));
   expect(await engines('/image-to-text/')).toContain('tesseract.js');
 });
 

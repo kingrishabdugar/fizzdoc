@@ -1,0 +1,77 @@
+/* Audio to Text: the recording as a waveform that fills as it is heard, with the words underneath. */
+.speech {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.speech p {
+  margin: 0;
+}
+.speech-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+.speech-head strong {
+  font-size: 1.05rem;
+}
+.speech-head span,
+.speech-clock {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.speech-wave {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 88px;
+}
+.speech-wave i {
+  flex: 1;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--line-strong);
+  transform: scaleY(max(0.05, var(--level, 0)));
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.3s;
+}
+.speech-wave i[style] {
+  background: var(--accent);
+}
+
+.speech-live {
+  max-height: 4.8em;
+  overflow: hidden;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.speech-advice {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+  font-size: 0.92rem;
+}
+
+@media (max-width: 480px) {
+  .speech {
+    padding: 16px;
+  }
+  .speech-wave {
+    gap: 1px;
+    height: 72px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .speech-wave i {
+    transition: none;
+  }
+}

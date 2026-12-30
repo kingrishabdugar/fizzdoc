@@ -71,7 +71,7 @@ A maioria das ferramentas gratuitas online pede que você envie seu contrato, ho
 - ✈️ **Funciona sem internet.** Abra uma ferramenta uma vez, desligue o Wi-Fi e ela continua funcionando. É um jeito fácil de conferir que nada é enviado.
 - ✏️ **Edite o texto do PDF na fonte original.** As linhas alteradas são reescritas dentro do PDF com a mesma fonte, tamanho e cor.
 - 🖼️ **Remova o fundo** de fotos, GIFs animados e vídeos, em resolução total, com um modelo de AI que roda no seu dispositivo.
-- 🎙️ **Fala para texto no seu dispositivo** com o Whisper: TXT, SRT ou VTT.
+- 🎙️ **Fala para texto no seu dispositivo** com o TinyASR: TXT, SRT ou VTT.
 - 🆓 **Grátis para sempre.** Sem conta, sem limite diário, sem marca d'água, sem plano premium.
 - 🌍 **20 idiomas** no site.
 - 📖 **Código aberto** sob a licença Apache-2.0.

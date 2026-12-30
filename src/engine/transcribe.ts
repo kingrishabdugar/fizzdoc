@@ -1,7 +1,7 @@
-// Audio or video to text and subtitles, on this device. The browser decodes the file's sound track,
-// and Whisper (transcribe-worker.ts) turns it into timed text. Loaded only on the Audio to Text page.
+// Audio or video to text and subtitles, on this device: transcribe-worker.ts listens, and this turns its
+// timed words into a transcript. Loaded only on the Audio to Text pages.
 import { LocalError, type Output } from './local';
-import type { FromTranscriber, ToTranscriber } from './transcribe-worker';
+import type { FromTranscriber, ToTranscriber, Word } from './transcribe-worker';
 
 export type CaptionFormat = 'txt' | 'srt' | 'vtt';
 export interface Cue {
@@ -10,10 +10,10 @@ export interface Cue {
   text: string;
 }
 
-const RATE = 16000; // what Whisper listens at
+const RATE = 16000; // what the engine listens at
 
-/** The file's sound as 16 kHz mono samples, decoded by the browser (MP3, M4A, WAV, OGG, MP4, WebM…). */
-export async function decodeAudio(file: File): Promise<Float32Array> {
+/** The whole file as 16 kHz mono, decoded by the page: for browsers whose workers can't decode audio (older Safari). */
+async function decodeAudio(file: File): Promise<Float32Array> {
   const context = new OfflineAudioContext(1, 1, RATE);
   let decoded: AudioBuffer;
   try {
@@ -21,13 +21,9 @@ export async function decodeAudio(file: File): Promise<Float32Array> {
   } catch {
     throw new LocalError('NO_AUDIO_TRACK');
   }
-  if (decoded.numberOfChannels === 1) return decoded.getChannelData(0);
-  const mono = new Float32Array(decoded.length);
-  for (let c = 0; c < decoded.numberOfChannels; c++) {
-    const channel = decoded.getChannelData(c);
-    for (let i = 0; i < mono.length; i++) mono[i] += channel[i] / decoded.numberOfChannels;
-  }
-  return mono;
+  const mono = decoded.getChannelData(0).slice();
+  for (let c = 1; c < decoded.numberOfChannels; c++) decoded.getChannelData(c).forEach((value, i) => (mono[i] += value));
+  return mono.map((value) => value / decoded.numberOfChannels);
 }
 
 const pad = (n: number, width = 2) => String(n).padStart(width, '0');
@@ -37,54 +33,88 @@ export function stamp(seconds: number, separator: ',' | '.') {
   return `${pad(Math.floor(ms / 3_600_000))}:${pad(Math.floor(ms / 60_000) % 60)}:${pad(Math.floor(ms / 1000) % 60)}${separator}${pad(ms % 1000, 3)}`;
 }
 
-/** Subtitles or plain text from timed pieces; empty pieces are skipped. */
-export function captions(cues: Cue[], format: CaptionFormat) {
-  const kept = cues.map((cue) => ({ ...cue, text: cue.text.trim() })).filter((cue) => cue.text);
-  if (format === 'txt') return `${kept.map((cue) => cue.text).join(' ').replace(/\s+/g, ' ').trim()}\n`;
+/** The words as running text, with the engine's own paragraphs. */
+export const joinWords = (words: Word[]) => words.reduce((text, word) => text + (word.join || !text || text.endsWith('\n') ? '' : ' ') + word.text, '').trim();
+
+/** Caption-sized pieces: at most two short lines or six seconds, ending at a sentence or a pause where there is one. */
+export function toCues(words: Word[]): Cue[] {
+  const cues: Cue[] = [];
+  let line: Word[] = [];
+  const flush = () => {
+    const text = joinWords(line).replace(/\s+/g, ' ');
+    if (text) cues.push({ start: line[0].start, end: line.at(-1)!.end, text });
+    line = [];
+  };
+  for (const word of words) {
+    if (!word.text.trim()) continue; // a paragraph break
+    const text = joinWords([...line, word]);
+    // Chinese, Japanese and Korean letters are twice as wide.
+    const width = text.length + (text.match(/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/g)?.length ?? 0);
+    if (line.length && (width > 80 || word.end - line[0].start > 6 || word.start - line.at(-1)!.end > 1)) flush();
+    line.push(word);
+    if (/[.!?…。！？।۔]["'”’»)]?$/.test(word.text) && word.end - line[0].start > 1) flush();
+  }
+  flush();
+  return cues;
+}
+
+/** Numbered SRT or WebVTT from timed pieces. */
+export function captions(cues: Cue[], format: 'srt' | 'vtt') {
   const separator = format === 'srt' ? ',' : '.';
-  const blocks = kept.map(
-    (cue, i) => `${format === 'srt' ? `${i + 1}\n` : ''}${stamp(cue.start, separator)} --> ${stamp(cue.end, separator)}\n${cue.text}`,
-  );
+  const blocks = cues.map((cue, i) => `${format === 'srt' ? `${i + 1}\n` : ''}${stamp(cue.start, separator)} --> ${stamp(cue.end, separator)}\n${cue.text}`);
   return `${format === 'vtt' ? 'WEBVTT\n\n' : ''}${blocks.join('\n\n')}\n`;
 }
 
-export interface TranscribeOptions {
-  format: CaptionFormat;
-  /** Whisper language name such as "english" or "hindi"; null detects it. */
-  language: string | null;
-  /** First-run download of the speech model: bytes so far and in total. */
-  onSetup?: (loaded: number, total: number) => void;
-  onProgress?: (fraction: number) => void;
+/** Seconds of work left, from how fast this device has been so far; undefined until there is enough to go by. */
+export function timeLeft(elapsed: number, done: number, total: number) {
+  return elapsed < 2 || done <= 0 ? undefined : (elapsed / done) * Math.max(0, total - done);
 }
 
-export async function transcribe(file: File, options: TranscribeOptions): Promise<Output> {
-  const audio = await decodeAudio(file);
-  if (audio.length < RATE / 2) throw new LocalError('NO_SPEECH');
-  const duration = audio.length / RATE;
+export interface HearOptions {
+  /** A code from SPEECH_LANGUAGES; null detects it. */
+  language: string | null;
+  signal: AbortSignal;
+  /** First-run download of the language: bytes so far and in total. */
+  onSetup(loaded: number, total: number): void;
+  onLanguage(code: string): void;
+  /** How loud each half second is (0 to 1), starting `at` seconds into the recording. */
+  onSound(at: number, total: number, loudness: number[]): void;
+  /** Seconds of the recording done, its length, all the words so far, and the seconds of work left once that can be told. */
+  onProgress(done: number, total: number, words: Word[], left?: number): void;
+}
+
+/** The transcript or subtitles as a file. */
+export function write(file: File, words: Word[], format: CaptionFormat): Output {
+  const text = format === 'txt' ? `${joinWords(words)}\n` : captions(toCues(words), format);
+  const type = { txt: 'text/plain', srt: 'application/x-subrip', vtt: 'text/vtt' }[format];
+  const count = words.filter((word) => word.text.trim() && !word.join).length;
+  return {
+    blob: new Blob([text], { type: `${type};charset=utf-8` }),
+    name: `${file.name.replace(/\.[^.]+$/, '') || 'transcript'}.${format}`,
+    summary: `${format.toUpperCase()} · ${count} words`,
+  };
+}
+
+/** Every word in the file, with its time. */
+export function hear(file: File, options: HearOptions, samples?: Float32Array): Promise<Word[]> {
   const worker = new Worker(new URL('./transcribe-worker.ts', import.meta.url), { type: 'module' });
-  try {
-    const result = await new Promise<Extract<FromTranscriber, { type: 'done' }>>((resolve, reject) => {
-      worker.onmessage = ({ data }: MessageEvent<FromTranscriber>) => {
-        if (data.type === 'setup') options.onSetup?.(data.loaded, data.total);
-        else if (data.type === 'progress') options.onProgress?.(data.fraction);
-        else if (data.type === 'done') resolve(data);
-        else reject(new LocalError(data.code));
-      };
-      worker.onerror = () => reject(new LocalError('SETUP_FAILED'));
-      worker.postMessage({ type: 'run', audio, language: options.language } satisfies ToTranscriber, [audio.buffer]);
-    });
-    if (!result.text) throw new LocalError('NO_SPEECH');
-    const cues = result.chunks.map(({ timestamp: [start, end], text }) => ({ start, end: end ?? duration, text }));
-    const text = captions(cues.length ? cues : [{ start: 0, end: duration, text: result.text }], options.format);
-    const base = file.name.replace(/\.[^.]+$/, '') || 'transcript';
-    const type = { txt: 'text/plain', srt: 'application/x-subrip', vtt: 'text/vtt' }[options.format];
-    const words = result.text.split(/\s+/).filter(Boolean).length;
-    return {
-      blob: new Blob([text], { type: `${type};charset=utf-8` }),
-      name: `${base}.${options.format}`,
-      summary: `${options.format.toUpperCase()} · ${words} words`,
+  const words: Word[] = [];
+  let began = 0;
+  return new Promise<Word[]>((resolve, reject) => {
+    options.signal.addEventListener('abort', () => reject(new DOMException('', 'AbortError')));
+    worker.onmessage = ({ data }: MessageEvent<FromTranscriber>) => {
+      if (data.type === 'setup') options.onSetup(data.loaded, data.total);
+      else if (data.type === 'language') options.onLanguage(data.code);
+      else if (data.type === 'sound') options.onSound(data.at, data.total, data.loudness);
+      else if (data.type === 'progress') {
+        began ||= performance.now();
+        words.push(...data.words);
+        options.onProgress(data.seconds, data.total, words, timeLeft((performance.now() - began) / 1000, data.seconds, data.total));
+      } else if (data.type === 'done') words.length ? resolve(words) : reject(new LocalError('NO_SPEECH'));
+      else if (data.type === 'decode' && !samples) decodeAudio(file).then((sound) => hear(file, options, sound)).then(resolve, reject);
+      else reject(new LocalError(data.type === 'error' ? data.code : 'NO_AUDIO_TRACK'));
     };
-  } finally {
-    worker.terminate();
-  }
+    worker.onerror = () => reject(new LocalError('SETUP_FAILED'));
+    worker.postMessage({ file, language: options.language, samples } satisfies ToTranscriber, samples ? [samples.buffer] : []);
+  }).finally(() => worker.terminate());
 }

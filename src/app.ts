@@ -89,7 +89,7 @@ function setUp(op: ToolOp) {
   let printFrame: HTMLIFrameElement | undefined;
   // The on-page editors (Edit PDF, Redact PDF) follow the chosen file.
   // update() is for editors that use the whole list (the Collage Maker): it follows adds, removals and reordering.
-  type Editor = { save(options: Options, onProgress: (fraction: number) => void): Promise<Output>; destroy(): void; update?(files: File[]): void };
+  type Editor = { save(options: Options, onProgress: (fraction: number) => void, say?: (text: string) => void): Promise<Output>; destroy(): void; update?(files: File[]): void; cancel?(): void };
   const EDITORS: Partial<Record<ToolOp, (file: File, viewer: HTMLElement) => Promise<Editor>>> = {
     'edit-pdf': async (file, view) => (await import('./tools/edit-pdf')).openEditor(file, view),
     'stamp-image': async (file, view) =>
@@ -102,6 +102,7 @@ function setUp(op: ToolOp) {
         isCurrent: () => editor?.file === file,
         onChange: clearResult, // a moved signature makes the old download stale
       }),
+    transcribe: async (file, view) => (await import('./tools/speech')).openSpeech(file, view),
     'audio-split': async (file, view) => (await import('./tools/audio-split')).openSplitter(file, view),
     'video-quick': async (file, view) => (await import('./tools/video-quick')).openVideoQuick(file, view, options()),
     'video-timeline': async (file, view) => (await import('./tools/video-timeline')).openVideoTimeline(file, view),
@@ -192,17 +193,8 @@ function setUp(op: ToolOp) {
     'pdf-to-word': async (f) => (await import('./engine/office')).pdfToDocx(f[0]),
     'pdf-to-powerpoint': async (f) => (await import('./engine/office')).pdfToPptx(f[0]),
     'ocr-pdf': async (f) => (await import('./engine/ocr')).ocrPdf(f[0], progressLabel),
-    transcribe: async (f, o) =>
-      (await import('./engine/transcribe')).transcribe(f[0], {
-        format: o.format === 'srt' || o.format === 'vtt' ? o.format : 'txt',
-        language: o.language || null,
-        onSetup: (loaded, total) => {
-          // The one-time model download fills the bar first; transcribing then refills it.
-          progressLabel(loaded / total);
-          say(t('app.setup', { done: Math.round(loaded / 1e6), total: Math.round(total / 1e6) }));
-        },
-        onProgress: progressLabel,
-      }),
+    // The one-time download fills the bar first; transcribing then refills it.
+    transcribe: async (_, o) => (await editor!.ready).save(o, progressLabel, say),
     'image-ocr': async (f) => {
       const [{ ocrImage }, { showTextOverlay }] = await Promise.all([import('./engine/ocr'), import('./tools/ocr-viewer')]);
       const [recognized, { unsure }] = await Promise.all([ocrImage(f[0], progressLabel), import('./engine/ocr')]);
@@ -735,6 +727,7 @@ function setUp(op: ToolOp) {
   );
   runButton.onclick = run;
   cancelButton.onclick = () => {
+    void editor?.ready.then((e) => e.cancel?.());
     localJob++;
     localBusy = false;
     stop();

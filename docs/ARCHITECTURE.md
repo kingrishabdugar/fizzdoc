@@ -83,7 +83,7 @@ sequenceDiagram
 | `src/engine/background.ts`, `matte.ts` | Remove Background: BiRefNet-lite (512 px) in a worker on WebGPU or the CPU, U²-Net small for low-memory phones; the mask is fitted to the full-size photo with a fast guided filter and edge colours are cleaned (blur-fusion), so output keeps the photo's resolution. The edge maths is Rust (`matte.rs`), committed as `matte.wasm`; after a change, run `npm run build:matte` | ONNX Runtime Web |
 | `src/engine/cores.ts` | How many threads the ONNX models get: up to four where the page is cross-origin isolated (both headers in `public/_headers`), one in Safari | – |
 | `src/engine/gif.ts`, `video-background.ts` | Remove GIF and Video Background: every frame goes through the same model; GIFs keep each frame's delay and loop, videos are re-encoded by the browser (WebCodecs) with the sound kept | gifuct-js, gifenc, Mediabunny |
-| `src/engine/transcribe.ts` | Speech to text, SRT and VTT with Whisper in a worker; model cached once in Cache Storage | transformers.js, ONNX Runtime |
+| `src/engine/transcribe.ts` | Speech to text, SRT and VTT in a worker, decoded and heard a little at a time; each language is kept in Cache Storage | TinyASR, Mediabunny |
 | `src/tools/edit-pdf.ts` | In-page PDF editor: change text, add text, white-out | pdf.js, pdf-lib, `pdf-text.ts` |
 | `src/tools/ocr-viewer.ts` | Image with selectable recognized text (Live Text style) | – |
 | `src/tools/photo-edit.ts`, `src/engine/photo.ts` | Photo Editor: crop shapes with drag-to-frame, turn and flip, light and colour as plain pixel maths, one-tap looks, text and emoji layers (shared with the Sticker Maker), saved at full size | Canvas |

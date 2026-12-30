@@ -19,6 +19,10 @@
 /whisper/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
+# Each speech pack's address names its exact version.
+/speech/*
+  Cache-Control: public, max-age=31536000, immutable
+
 /ocr/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
