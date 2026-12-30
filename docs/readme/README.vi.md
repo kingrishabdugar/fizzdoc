@@ -71,7 +71,7 @@ Hầu hết công cụ tệp trực tuyến miễn phí bắt bạn tải hợp 
 - ✈️ **Chạy được khi không có mạng.** Mở một công cụ một lần, tắt Wi-Fi, nó vẫn hoạt động. Đây là cách dễ để kiểm tra rằng không có gì được tải lên.
 - ✏️ **Sửa chữ trong PDF bằng chính phông của nó.** Các dòng đã đổi được ghi lại trong PDF với đúng phông, cỡ chữ và màu của nó.
 - 🖼️ **Xóa nền** ảnh, GIF động và video, ở độ phân giải đầy đủ, bằng mô hình AI chạy trên thiết bị của bạn.
-- 🎙️ **Chuyển giọng nói thành văn bản ngay trên thiết bị** với Whisper: TXT, SRT hoặc VTT.
+- 🎙️ **Chuyển giọng nói thành văn bản ngay trên thiết bị** với TinyASR: TXT, SRT hoặc VTT.
 - 🆓 **Miễn phí mãi mãi.** Không tài khoản, không giới hạn hằng ngày, không watermark, không gói trả phí.
 - 🌍 **20 ngôn ngữ** trên trang web.
 - 📖 **Mã nguồn mở** theo giấy phép Apache-2.0.

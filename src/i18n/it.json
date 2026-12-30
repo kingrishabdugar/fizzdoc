@@ -11,7 +11,7 @@
     "footer.about": "Strumenti privati per documenti. I tuoi file vengono elaborati sul tuo dispositivo e non vengono mai caricati.",
     "footer.license": "Open source (Apache-2.0)",
     "footer.licenses": "Licenze di terze parti",
-    "footer.builtOn": "Realizzato con qpdf, pdf.js, pdf-lib, ONNX Runtime e Whisper",
+    "footer.builtOn": "Realizzato con qpdf, pdf.js, pdf-lib, ONNX Runtime e TinyASR",
     "star.title": "Gratuito e open source. Per sempre.",
     "star.text": "Niente pubblicità, niente account, nessun server che guarda i tuoi file. Se Fizzdoc ti ha fatto risparmiare tempo, una stella su GitHub aiuta altri a scoprirlo.",
     "star.button": "Metti una stella a Fizzdoc su GitHub",
@@ -436,14 +436,12 @@
     "ws.fmtVtt": "Sottotitoli web (.vtt)",
     "ws.fmtM4a": "M4A: leggero, si ascolta ovunque",
     "ws.fmtMp3": "MP3: si ascolta su qualsiasi dispositivo",
-    "ws.speechModel": "La prima volta il browser scarica il modello vocale ({mb} MB) una sola volta e lo conserva. Poi parte in pochi secondi, anche offline.",
-    "ws.speechEnglish": "Funziona meglio con l’inglese parlato in modo chiaro. Altre lingue e il parlato misto, come hindi con inglese, spesso escono sbagliati, quindi controlla il testo prima di usarlo.",
     "ws.chooseMedia": "Scegli un file audio o video",
     "app.setup": "Preparazione… configurazione una tantum: {done} di {total} MB. La prossima volta parte subito.",
     "error.NO_AUDIO_TRACK": "Questo browser non riesce a leggere l’audio di questo file. Prova con un file MP3, M4A, WAV o MP4.",
     "error.NO_SPEECH": "Nessun parlato trovato in questo file.",
     "error.SETUP_FAILED": "Non è stato possibile caricare il modello vocale. Controlla la connessione a internet per il download una tantum e riprova.",
-    "error.TRANSCRIBE_FAILED": "La trascrizione si è interrotta inaspettatamente. Prova con un file più breve, o con un portatile per le registrazioni lunghe.",
+    "error.TRANSCRIBE_FAILED": "La trascrizione si è interrotta inaspettatamente. Riprova, oppure usa un file più breve.",
     "ws.chooseVideo": "Scegli un video",
     "error.BAD_VIDEO": "Questo browser non riesce a leggere questo video. Prova un file MP4 o WebM, o l’ultima versione di Chrome o Edge.",
     "error.NO_VIDEO_ENCODER": "Questo browser non può salvare video. Usa l’ultima versione di Chrome, Edge o Safari.",
@@ -918,14 +916,24 @@
     "bg.sample": "Prova con questa foto",
     "bg.sampleAlt": "Una tazza di caffè su un tavolo di legno",
     "bg.beforeAfter": "Prima e dopo: scorri per confrontare",
-    "bg.remove": "Rimuovi sfondo"
+    "bg.remove": "Rimuovi sfondo",
+    "ws.speechPack": "Ogni lingua si scarica una sola volta (fino a {mb} MB) e resta su questo dispositivo. Dopo parte in pochi secondi, anche offline.",
+    "ws.speechCheck": "Funziona al meglio con un parlato chiaro, una lingua alla volta. Nomi, accenti marcati e rumore di fondo possono risultare sbagliati, quindi controlla il testo prima di usarlo.",
+    "sp.ready": "La tua registrazione",
+    "sp.about": "Circa {time} su questo dispositivo",
+    "sp.left": "Ancora circa {time}",
+    "sp.finding": "Sto capendo quale lingua viene parlata…",
+    "sp.listening": "In ascolto · {language}",
+    "sp.long": "Per questo dispositivo è un lavoro lungo. Un portatile o un dispositivo più recente farebbe prima. Per continuare qui, lascia aperta questa pagina.",
+    "error.NO_SPACE": "Non c’è abbastanza spazio libero per questa lingua. Libera un po’ di spazio su questo dispositivo, poi riprova.",
+    "sp.wrong": "Lingua sbagliata? Scegli quella giusta qui sotto e ricomincia."
   },
   "home": {
     "title": "Fizzdoc — Strumenti PDF, editor foto e rimozione sfondo gratis",
     "description": "Strumenti gratis nel browser: modifica e converti PDF, ritocca foto, rimuovi lo sfondo con l’IA, crea collage e trasforma la voce in testo. Nessun upload.",
     "h1": "Strumenti gratis per PDF, foto e audio che non vedono mai i tuoi file",
     "lede": "Ritocca le foto, rimuovi lo sfondo e crea collage. Modifica, comprimi, converti e fai l’OCR dei PDF. Trasforma la voce in testo, taglia l’audio e converti Word, Excel e PowerPoint. Tutto avviene nel tuo browser: i tuoi file non lasciano mai il tuo dispositivo.",
-    "what": "Fizzdoc è una raccolta gratuita e open source di strumenti per PDF, foto, audio, Word, Excel e PowerPoint che funziona interamente nel browser. I PDF sono elaborati con i motori qpdf, pdf.js e pdf-lib, il riconoscimento del testo usa Tesseract, la trascrizione usa Whisper e la rimozione dello sfondo il modello di IA BiRefNet, tutto sul tuo dispositivo: niente viene mai caricato su un server.",
+    "what": "Fizzdoc è una raccolta gratuita e open source di strumenti per PDF, foto, audio, Word, Excel e PowerPoint che funziona interamente nel browser. I PDF sono elaborati con i motori qpdf, pdf.js e pdf-lib, il riconoscimento del testo usa Tesseract, la trascrizione usa TinyASR e la rimozione dello sfondo il modello di IA BiRefNet, tutto sul tuo dispositivo: niente viene mai caricato su un server.",
     "faq": [
       [
         "I miei file vengono caricati da qualche parte?",
@@ -3380,13 +3388,13 @@
       "summary": "Trasforma il parlato di un file audio o video in testo o sottotitoli.",
       "action": "Trascrivi",
       "title": "Audio in Testo Gratis — Trascrivi, Senza Upload | Fizzdoc",
-      "description": "Trasforma il parlato di file MP3, M4A, WAV o video in testo o sottotitoli SRT gratis. Whisper gira nel browser, quindi nulla viene caricato.",
+      "description": "Trasforma il parlato di file MP3, M4A, WAV o video in testo o sottotitoli SRT gratis. Funziona nel browser: la registrazione non viene caricata.",
       "h1": "Converti audio in testo",
-      "lede": "Trascrivi interviste, lezioni, note vocali e riunioni. Il modello vocale Whisper gira sul tuo dispositivo, quindi la registrazione non lo lascia mai, e dopo una configurazione una tantum funziona anche offline.",
+      "lede": "Trascrivi interviste, lezioni, note vocali e riunioni. Scegli tra 39 lingue. Il modello vocale gira sul tuo dispositivo, quindi la registrazione non lo lascia mai, e dopo un unico download funziona anche offline.",
       "steps": [
         "Scegli un file audio o video (MP3, M4A, WAV, OGG, MP4 o WebM).",
         "Scegli la lingua parlata, oppure lascia il rilevamento automatico, e seleziona testo o sottotitoli.",
-        "Avvia. La prima volta il modello vocale viene scaricato una volta; poi leggi il testo e scaricalo."
+        "Avvia e segui il testo mentre compaiono le parole, poi scaricalo. Ogni lingua si scarica una sola volta."
       ],
       "faq": [
         [
@@ -3395,11 +3403,11 @@
         ],
         [
           "Quanto è accurato?",
-          "Fizzdoc usa Whisper tiny, una versione ridotta del modello vocale aperto di OpenAI che gira interamente nel tuo browser. Un parlato chiaro in italiano o inglese viene bene; registrazioni rumorose, accenti marcati e altre lingue sono più approssimativi, quindi rileggi il testo prima di affidarti a esso."
+          "Fizzdoc usa TinyASR, un modello vocale aperto che gira interamente nel tuo browser, con un download separato per ogni gruppo di lingue. Su 40 registrazioni di prova chiare per lingua, ha sbagliato circa 7 parole su 100 in inglese e 14 su 100 in hindi. Rumore, accenti marcati e due lingue nella stessa registrazione danno risultati più approssimativi, quindi rileggi il testo prima di affidarti a esso."
         ],
         [
           "Perché la prima volta è più lenta?",
-          "La prima volta il browser scarica il modello vocale (circa 58 MB) e lo conserva, così le volte successive parte in pochi secondi, anche offline. Trascrivere registrazioni lunghe richiede tempo: dipende dal dispositivo, e un portatile è molto più veloce di uno smartphone."
+          "La prima volta che usi una lingua, il browser la scarica (fino a 46 MB) e la conserva, così le volte successive parte in pochi secondi, anche offline. La pagina mostra più o meno quanto ci vorrà per la tua registrazione sul tuo dispositivo; se è molto lunga, un portatile è molto più veloce di uno smartphone."
         ],
         [
           "Fizzdoc è gratuito?",
@@ -3419,13 +3427,13 @@
       "summary": "Trascrivi una registrazione MP3 in testo.",
       "action": "Trascrivi MP3",
       "title": "MP3 in Testo Gratis — Trascrivi Audio, Senza Upload | Fizzdoc",
-      "description": "Converti un MP3 in testo gratis: nota vocale, podcast, lezione o chiamata registrata. Whisper trascrive nel browser, senza caricare il file.",
+      "description": "Converti un MP3 in testo gratis: note vocali, podcast, lezioni e chiamate. Trascritto nel tuo browser, mai caricato online. TXT o SRT.",
       "h1": "Converti MP3 in testo",
-      "lede": "Estrai le parole da un MP3: una nota vocale, una puntata di podcast, una lezione o una chiamata registrata. Whisper la trascrive direttamente nel browser, quindi nessun altro ascolta la registrazione.",
+      "lede": "Estrai le parole da un MP3: una nota vocale, una puntata di podcast, una lezione o una chiamata registrata. Fizzdoc la trascrive direttamente nel browser, quindi nessun altro ascolta la registrazione.",
       "steps": [
         "Scegli un file audio o video (MP3, M4A, WAV, OGG, MP4 o WebM).",
         "Scegli la lingua parlata, oppure lascia il rilevamento automatico, e seleziona testo o sottotitoli.",
-        "Avvia. La prima volta il modello vocale viene scaricato una volta; poi leggi il testo e scaricalo."
+        "Avvia e segui il testo mentre compaiono le parole, poi scaricalo. Ogni lingua si scarica una sola volta."
       ],
       "faq": [
         [
@@ -3438,7 +3446,7 @@
         ],
         [
           "Perché la prima volta è più lenta?",
-          "La prima volta il browser scarica il modello vocale (circa 58 MB) e lo conserva, così le volte successive parte in pochi secondi, anche offline. Trascrivere registrazioni lunghe richiede tempo: dipende dal dispositivo, e un portatile è molto più veloce di uno smartphone."
+          "La prima volta che usi una lingua, il browser la scarica (fino a 46 MB) e la conserva, così le volte successive parte in pochi secondi, anche offline. La pagina mostra più o meno quanto ci vorrà per la tua registrazione sul tuo dispositivo; se è molto lunga, un portatile è molto più veloce di uno smartphone."
         ],
         [
           "Fizzdoc è gratuito?",
@@ -3458,13 +3466,13 @@
       "summary": "Trascrivi il parlato di un video MP4 o WebM in testo.",
       "action": "Trascrivi video",
       "title": "Video in Testo Gratis — Trascrivi, Senza Upload | Fizzdoc",
-      "description": "Trascrivi il parlato di video MP4 o WebM in testo gratis. Fizzdoc legge solo l’audio e lo trascrive sul tuo dispositivo, senza caricare il video.",
+      "description": "Trascrivi il parlato di video MP4, MOV o WebM in testo o sottotitoli gratis. L’audio viene letto nel browser e il video non viene mai caricato.",
       "h1": "Converti video in testo",
       "lede": "Ottieni la trascrizione di una lezione, di una riunione registrata, di un reel o di un video scaricato. Fizzdoc legge la traccia audio del video e la trascrive sul tuo dispositivo.",
       "steps": [
         "Scegli un file audio o video (MP3, M4A, WAV, OGG, MP4 o WebM).",
         "Scegli la lingua parlata, oppure lascia il rilevamento automatico, e seleziona testo o sottotitoli.",
-        "Avvia. La prima volta il modello vocale viene scaricato una volta; poi leggi il testo e scaricalo."
+        "Avvia e segui il testo mentre compaiono le parole, poi scaricalo. Ogni lingua si scarica una sola volta."
       ],
       "faq": [
         [
@@ -3477,7 +3485,7 @@
         ],
         [
           "Quanto è accurato?",
-          "Fizzdoc usa Whisper tiny, una versione ridotta del modello vocale aperto di OpenAI che gira interamente nel tuo browser. Un parlato chiaro in italiano o inglese viene bene; registrazioni rumorose, accenti marcati e altre lingue sono più approssimativi, quindi rileggi il testo prima di affidarti a esso."
+          "Fizzdoc usa TinyASR, un modello vocale aperto che gira interamente nel tuo browser, con un download separato per ogni gruppo di lingue. Su 40 registrazioni di prova chiare per lingua, ha sbagliato circa 7 parole su 100 in inglese e 14 su 100 in hindi. Rumore, accenti marcati e due lingue nella stessa registrazione danno risultati più approssimativi, quindi rileggi il testo prima di affidarti a esso."
         ],
         [
           "Fizzdoc è gratuito?",
@@ -3497,7 +3505,7 @@
       "summary": "Crea sottotitoli SRT o VTT da un file video o audio.",
       "action": "Crea sottotitoli",
       "title": "Generatore di Sottotitoli Gratis — SRT e VTT, Senza Upload | Fizzdoc",
-      "description": "Crea sottotitoli SRT o VTT per i tuoi video gratis. Whisper ascolta l’audio nel browser, quindi il video non viene mai caricato su un server.",
+      "description": "Crea sottotitoli SRT o VTT da qualsiasi video o audio gratis. I tempi vengono creati nel browser e il video non viene mai caricato.",
       "h1": "Genera sottotitoli per un video",
       "lede": "Crea sottotitoli sincronizzati per un video in un colpo solo: Fizzdoc ascolta la traccia audio e scrive un file SRT o VTT per YouTube, VLC, Premiere, CapCut o qualsiasi lettore video.",
       "steps": [
@@ -3516,7 +3524,7 @@
         ],
         [
           "Quanto è accurato?",
-          "Fizzdoc usa Whisper tiny, una versione ridotta del modello vocale aperto di OpenAI che gira interamente nel tuo browser. Un parlato chiaro in italiano o inglese viene bene; registrazioni rumorose, accenti marcati e altre lingue sono più approssimativi, quindi rileggi il testo prima di affidarti a esso."
+          "Fizzdoc usa TinyASR, un modello vocale aperto che gira interamente nel tuo browser, con un download separato per ogni gruppo di lingue. Su 40 registrazioni di prova chiare per lingua, ha sbagliato circa 7 parole su 100 in inglese e 14 su 100 in hindi. Rumore, accenti marcati e due lingue nella stessa registrazione danno risultati più approssimativi, quindi rileggi il testo prima di affidarti a esso."
         ],
         [
           "Fizzdoc è gratuito?",

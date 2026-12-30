@@ -208,10 +208,10 @@ test('offline, Audio to Text works after one online run', async ({ browser, base
   const page = await context.newPage();
   const transcribe = async () => {
     await page.locator('#file-input').setInputFiles(file('speech.wav'));
-    await page.locator('select[name="language"]').selectOption('english');
+    await page.locator('select[name="language"]').selectOption('en');
     await page.getByRole('button', { name: 'Transcribe' }).click();
     await expect(page.locator('#status')).toContainText('Done — TXT', { timeout: 150_000 });
-    await expect(page.locator('.transcript-preview')).toContainText('ask not what your country can do for you');
+    await expect(page.locator('.transcript-preview')).toContainText(/ask not what your country can do for you/i);
   };
   await page.goto('/audio-to-text/');
   await page.evaluate(() => navigator.serviceWorker.ready);
@@ -772,15 +772,15 @@ test('transcribes speech on the device, with a one-time setup, and writes text a
   const seen = watch(page);
   await page.goto('/audio-to-text/');
   await expect(page.locator('.drop strong')).toHaveText('Choose an audio or video file');
-  await expect(page.locator('.options')).toContainText('downloads the speech model (58 MB) once');
-  await expect(page.locator('.options')).toContainText('Works best on clear English speech');
+  await expect(page.locator('.options')).toContainText('Each language downloads once (up to 46 MB)');
+  await expect(page.locator('.options')).toContainText('Works best on clear speech, one language at a time');
   await page.locator('#file-input').setInputFiles(file('speech.wav'));
-  await page.locator('select[name="language"]').selectOption('english');
+  await page.locator('select[name="language"]').selectOption('en');
   await page.getByRole('button', { name: 'Transcribe' }).click();
   // The first run downloads the model once, and says so.
   await expect(page.locator('#status')).toContainText('one-time setup', { timeout: 30_000 });
   await expect(page.locator('#status')).toContainText('Done — TXT', { timeout: 150_000 });
-  await expect(page.locator('.transcript-preview')).toContainText('ask not what your country can do for you');
+  await expect(page.locator('.transcript-preview')).toContainText(/ask not what your country can do for you/i);
   const text = await downloadBytes(page);
   expect(text.name).toBe('speech.txt');
   expect(text.bytes.toString()).toMatch(/fellow Americans/i);
@@ -789,6 +789,7 @@ test('transcribes speech on the device, with a one-time setup, and writes text a
   await page.goto('/subtitle-generator/');
   await expect(page.locator('select[name="format"]')).toHaveValue('srt');
   await page.locator('#file-input').setInputFiles(file('speech.wav'));
+  await page.locator('select[name="language"]').selectOption('en');
   const statuses: string[] = [];
   const timer = setInterval(async () => statuses.push(await page.locator('#status').innerText().catch(() => '')), 200);
   await page.getByRole('button', { name: 'Create subtitles' }).click();
@@ -806,6 +807,22 @@ test('transcribes speech on the device, with a one-time setup, and writes text a
     expect(request.body, request.url).toBeNull();
   }
   expect(seen.violations).toEqual([]);
+});
+
+test('shows how long a transcription takes, and Cancel really stops it', async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.goto('/audio-to-text/');
+  await page.locator('#file-input').setInputFiles(file('speech.wav'));
+  await expect(page.locator('.speech')).toContainText('on this device');
+  await page.locator('select[name="language"]').selectOption('en');
+  await page.getByRole('button', { name: 'Transcribe' }).click();
+  await expect.poll(() => page.workers().length).toBeGreaterThan(0);
+  await page.getByRole('button', { name: 'Cancel' }).click();
+  await expect(page.locator('#status')).toContainText('Canceled');
+  await expect.poll(() => page.workers().length, { timeout: 20_000 }).toBe(0);
+  // And it can be started again.
+  await page.getByRole('button', { name: 'Transcribe' }).click();
+  await expect(page.locator('.transcript-preview')).toContainText(/fellow Americans/i, { timeout: 90_000 });
 });
 
 test('says plainly when a file has no sound it can read', async ({ page }) => {
@@ -1424,7 +1441,7 @@ test('each tool page names the open-source engines that tool runs on', async ({ 
   expect(await engines('/merge-pdf/')).toEqual(expect.arrayContaining(['qpdf', 'pdf.js', 'pdf-lib']));
   expect(await engines('/remove-background/')).toEqual(expect.arrayContaining(['BiRefNet', 'ONNX Runtime']));
   expect(await engines('/remove-background/')).not.toContain('qpdf');
-  expect(await engines('/audio-to-text/')).toEqual(expect.arrayContaining(['Whisper', 'Transformers.js']));
+  expect(await engines('/audio-to-text/')).toEqual(expect.arrayContaining(['TinyASR', 'Mediabunny']));
   expect(await engines('/image-to-text/')).toContain('tesseract.js');
 });
 

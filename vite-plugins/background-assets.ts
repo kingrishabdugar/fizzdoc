@@ -2,7 +2,7 @@
 // Its WebAssembly file is over 25 MiB, too big for static hosts, so it goes out in parts with a
 // manifest, the same way the models do (see scripts/background-model.py); the page joins them and
 // keeps the result in the browser's cache. Devices without WebGPU use the smaller CPU build that
-// Audio to Text already serves under /whisper/ort/.
+// whisper-assets.ts already serves under /whisper/ort/.
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';

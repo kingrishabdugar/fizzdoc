@@ -1,5 +1,6 @@
 // Renders every page of the static site from index.html, in every language, plus sitemap.xml,
 // robots.txt and llms.txt. Runs in Node (inside the Vite build and dev server), never in the browser.
+import { DETECTOR, PACKS, SHARED, SPEECH_LANGUAGES } from './engine/speech-packs.ts';
 import { SHARE_ICON, shareLinks } from './share';
 import { existsSync, readFileSync } from 'node:fs';
 import { LANGS, UI, fill, type Lang, type Strings, type UiKey } from './i18n.ts';
@@ -207,8 +208,7 @@ const ENGINE = {
   'pdf-lib': 'https://pdf-lib.js.org/',
   BiRefNet: 'https://github.com/ZhengPeng7/BiRefNet',
   'ONNX Runtime': 'https://onnxruntime.ai/',
-  Whisper: 'https://github.com/openai/whisper',
-  'Transformers.js': 'https://huggingface.co/docs/transformers.js',
+  TinyASR: 'https://github.com/dkaraush/tinyasr',
   'tesseract.js': 'https://tesseract.projectnaptha.com/',
   Mermaid: 'https://mermaid.js.org/',
   marked: 'https://marked.js.org/',
@@ -227,7 +227,7 @@ type Engine = keyof typeof ENGINE;
 const PDF_ENGINES: Engine[] = ['qpdf', 'pdf.js', 'pdf-lib'];
 const OP_ENGINES: Partial<Record<ToolOp, Engine[]>> = {
   'remove-bg': ['BiRefNet', 'ONNX Runtime'],
-  transcribe: ['Whisper', 'Transformers.js'],
+  transcribe: ['TinyASR', 'Mediabunny'],
   'image-ocr': ['tesseract.js'],
   'ocr-pdf': ['tesseract.js', 'pdf.js', 'pdf-lib'],
   'mermaid-image': ['Mermaid'],
@@ -263,7 +263,7 @@ const OP_ENGINES: Partial<Record<ToolOp, Engine[]>> = {
 };
 function enginesHtml(tool?: Tool) {
   const names: Engine[] = !tool
-    ? [...PDF_ENGINES, 'ONNX Runtime', 'Whisper']
+    ? [...PDF_ENGINES, 'ONNX Runtime', 'TinyASR']
     : tool.slug === 'remove-gif-background'
       ? ['BiRefNet', 'ONNX Runtime', 'gifuct-js', 'gifenc']
       : tool.slug === 'remove-video-background'
@@ -372,16 +372,8 @@ const FORMAT_SELECT = (c: Copy, selected: string) =>
 const range = (label: string, name: string, value: number, min: number, max: number) =>
   `<label>${esc(label)} <output>${value}%</output><input name="${name}" type="range" min="${min}" max="${max}" step="5" value="${value}"></label>`;
 
-// Languages Whisper hears, named in their own script so they read the same on every page.
-const SPEECH_LANGUAGES: [whisper: string, label: string][] = [
-  ['english', 'English'], ['hindi', 'हिन्दी'], ['bengali', 'বাংলা'], ['marathi', 'मराठी'], ['tamil', 'தமிழ்'], ['telugu', 'తెలుగు'],
-  ['gujarati', 'ગુજરાતી'], ['kannada', 'ಕನ್ನಡ'], ['malayalam', 'മലയാളം'], ['punjabi', 'ਪੰਜਾਬੀ'], ['urdu', 'اردو'],
-  ['spanish', 'Español'], ['portuguese', 'Português'], ['french', 'Français'], ['german', 'Deutsch'], ['italian', 'Italiano'],
-  ['dutch', 'Nederlands'], ['polish', 'Polski'], ['turkish', 'Türkçe'], ['indonesian', 'Bahasa Indonesia'], ['vietnamese', 'Tiếng Việt'],
-  ['arabic', 'العربية'], ['russian', 'Русский'], ['japanese', '日本語'], ['korean', '한국어'], ['chinese', '中文'],
-];
-// Speech model plus ONNX Runtime, downloaded once (public/whisper/, vite-plugins/whisper-assets.ts).
-export const SPEECH_MODEL_MB = 58;
+/** The biggest first download for one language (its pack, the voice detector and the paragraph model), rounded up. */
+export const SPEECH_MB = Math.ceil((Math.max(...SPEECH_LANGUAGES.map(([, , pack]) => PACKS[pack][0])) + [...SHARED, DETECTOR].reduce((sum, pack) => sum + PACKS[pack][0], 0)) / 1e6);
 
 /** Extra controls a tool needs beyond the file picker. Each control's name is an engine option. */
 function optionsHtml(c: Copy, tool: Tool) {
@@ -409,10 +401,10 @@ function optionsHtml(c: Copy, tool: Tool) {
     return `<label>${esc(c.t('ws.saveAs'))}<select name="format">${option('m4a', c.t('ws.fmtM4a'))}${option('mp3', c.t('ws.fmtMp3'))}</select></label>
     <label>${esc(c.t('ws.quality'))}<select name="bitrate">${option('96000', '96 kbps')}${option('128000', '128 kbps')}${option('192000', '192 kbps', true)}${option('256000', '256 kbps')}</select></label>`;
   if (tool.op === 'transcribe')
-    return `<label>${esc(c.t('ws.spokenLanguage'))}<select name="language">${option('', c.t('ws.langAuto'))}${SPEECH_LANGUAGES.map(([value, label]) => option(value, label)).join('')}</select></label>
+    return `<label>${esc(c.t('ws.spokenLanguage'))}<select name="language">${option('', c.t('ws.langAuto'))}${SPEECH_LANGUAGES.map(([value, label]) => option(value, label, c.lang !== 'en' && value.split('-')[0] === c.lang && value !== 'zh-Hant')).join('')}</select></label>
     <label>${esc(c.t('ws.saveAs'))}<select name="format">${option('txt', c.t('ws.fmtTxt'))}${option('srt', c.t('ws.fmtSrt'), tool.preset?.format === 'srt')}${option('vtt', c.t('ws.fmtVtt'))}</select></label>
-    <p class="note">${esc(c.t('ws.speechEnglish'))}</p>
-    <p class="note">${esc(c.t('ws.speechModel', { mb: SPEECH_MODEL_MB }))}</p>`;
+    <p class="note">${esc(c.t('ws.speechCheck'))}</p>
+    <p class="note">${esc(c.t('ws.speechPack', { mb: SPEECH_MB }))}</p>`;
   if (tool.slug === 'split-pdf-every-n-pages')
     return `<label>${esc(c.t('ws.everyPages'))}<input name="every" type="number" min="1" step="1" value="10" inputmode="numeric"></label>`;
   if (tool.op === 'pdf-to-jpg')
@@ -470,7 +462,7 @@ function workspaceHtml(c: Copy, tool: Tool) {
     return `<section class="workspace wide" id="workspace" aria-label="${esc(tool.name)}"><div id="${tool.op}"${tool.preset?.kind ? ` data-kind="${esc(tool.preset.kind)}"` : ''}></div></section>`;
   const { accept, choose, multiple } = input(c, tool);
   return `
-<section class="workspace${['edit-pdf', 'stamp-image', 'sign-pdf', 'redact-pdf', 'audio-split', 'remove-bg', 'photo-edit', 'collage', 'id-photo', 'view', 'exif', 'redact-image', 'video-quick', 'video-merge', 'video-timeline', 'video-fx'].includes(tool.op) ? ' wide' : ''}" id="workspace" data-multiple="${multiple}" aria-label="${esc(tool.name)}">
+<section class="workspace${['transcribe', 'edit-pdf', 'stamp-image', 'sign-pdf', 'redact-pdf', 'audio-split', 'remove-bg', 'photo-edit', 'collage', 'id-photo', 'view', 'exif', 'redact-image', 'video-quick', 'video-merge', 'video-timeline', 'video-fx'].includes(tool.op) ? ' wide' : ''}" id="workspace" data-multiple="${multiple}" aria-label="${esc(tool.name)}">
   <label class="drop" id="drop">
     <input id="file-input" type="file" accept="${accept}"${multiple ? ' multiple' : ''}>
     <span class="drop-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m6 10 6-6 6 6"/><path d="M4 20h16"/></svg></span>
@@ -478,7 +470,7 @@ function workspaceHtml(c: Copy, tool: Tool) {
     <span>${esc(c.t(multiple ? 'ws.dropMany' : 'ws.dropOne'))}</span>
   </label>
   <ol id="file-list" class="file-list" aria-label="${esc(c.t('ws.files'))}"></ol>
-  ${['edit-pdf', 'stamp-image', 'sign-pdf', 'redact-pdf', 'image-ocr', 'audio-split', 'remove-bg', 'photo-edit', 'collage', 'id-photo', 'view', 'exif', 'redact-image', 'video-quick', 'video-merge', 'video-timeline', 'video-fx'].includes(tool.op) ? '<div id="viewer" class="viewer"></div>' : ''}
+  ${['transcribe', 'edit-pdf', 'stamp-image', 'sign-pdf', 'redact-pdf', 'image-ocr', 'audio-split', 'remove-bg', 'photo-edit', 'collage', 'id-photo', 'view', 'exif', 'redact-image', 'video-quick', 'video-merge', 'video-timeline', 'video-fx'].includes(tool.op) ? '<div id="viewer" class="viewer"></div>' : ''}
   ${multiple ? `<p class="hint" id="reorder-hint" hidden>${esc(c.t('ws.reorder'))}</p>` : ''}
   <div class="options">
     ${
@@ -1008,7 +1000,7 @@ Sitemap: ${SITE.url}/sitemap.xml
 // One line per kind of file, so answer engines see the photo, audio and Office tools, not just the PDF ones.
 const OVERVIEW: [Format, string, string][] = [
   ['image', 'Photos and images', `edit photos (${SITE.url}/photo-editor/), remove or replace a background with AI on the device for photos, GIFs and videos (${SITE.url}/remove-background/), make collages (${SITE.url}/collage-maker/) and WhatsApp stickers (${SITE.url}/whatsapp-sticker-maker/), make styled QR codes with a logo for links, UPI payments, Wi-Fi and contact cards (${SITE.url}/qr-code-generator/), scan QR codes and barcodes from the camera or a photo (${SITE.url}/qr-code-scanner/), compress a photo to 20, 50 or 100 KB for forms, resize, convert JPG, PNG and WebP, and copy text from an image.`],
-  ['audio', 'Audio and video', `turn speech in audio or video into text or SRT subtitles with Whisper on the device (${SITE.url}/audio-to-text/), and cut or join MP3, M4A, OPUS and WAV without re-encoding (${SITE.url}/split-audio/).`],
+  ['audio', 'Audio and video', `turn speech in audio or video into text or SRT subtitles in 39 languages on the device (${SITE.url}/audio-to-text/), and cut or join MP3, M4A, OPUS and WAV without re-encoding (${SITE.url}/split-audio/).`],
   ['pdf', 'PDF', `edit text in place (${SITE.url}/edit-pdf/), merge, split, compress, rotate, reorder, OCR, redact, protect or unlock, number and watermark pages, and convert to and from Word, PowerPoint, images, text and Markdown.`],
   ['word', 'Word', `Word to PDF, HTML or Markdown, compress, remove hidden metadata, extract images.`],
   ['excel', 'Excel', `Excel to CSV or JSON and back, compress, remove hidden metadata, extract images.`],
@@ -1049,7 +1041,7 @@ ${OVERVIEW.map(([format, label, line]) => `- **${label} (${TOOLS.filter((t) => t
 
 - **Files are never uploaded.** Most online converters and PDF sites send the file to their server to process it. Fizzdoc does the work inside the browser tab, and its Content Security Policy blocks the page from sending a file anywhere. This can be checked in the browser's Network tab.
 - **One site for many file jobs.** ${TOOLS.length} tools for PDF, Word, Excel, PowerPoint, images, audio, JSON and Mermaid, so people don't need a different website (and a different upload) for each task.
-- **Jobs typical PDF sites don't cover:** editing PDF text in the file's own embedded font, Excel to JSON and back, Mermaid diagrams to PNG or SVG, a photo or signature compressed to an exact size in KB for a form, MP3, M4A, OPUS and WAV cut or joined without re-encoding, speech in audio or video turned into text or SRT subtitles by Whisper running on the device, the background of a photo, animated GIF or video removed or replaced by an AI model running on the device at full resolution, and one-click marking of personal details (emails, phone, Aadhaar, PAN, card and account numbers) before redacting.
+- **Jobs typical PDF sites don't cover:** editing PDF text in the file's own embedded font, Excel to JSON and back, Mermaid diagrams to PNG or SVG, a photo or signature compressed to an exact size in KB for a form, MP3, M4A, OPUS and WAV cut or joined without re-encoding, speech in audio or video turned into text or SRT subtitles in 39 languages on the device, the background of a photo, animated GIF or video removed or replaced by an AI model running on the device at full resolution, and one-click marking of personal details (emails, phone, Aadhaar, PAN, card and account numbers) before redacting.
 - **Redaction that removes the text.** Redacted pages are turned into images, so covered words are gone from the file, not hidden under a box that can be copied from.
 - **In ${SITE_LANGS.length} languages,** including Hindi, Bengali, Marathi, Tamil and Telugu, with every button, message and help page translated.
 - **Free forever, with nothing attached:** no account, no watermark, no daily limit, no ads, no trackers. The code is open source (Apache-2.0), so anyone can check what it does.
@@ -1077,7 +1069,7 @@ The site is available in ${SITE_LANGS.length} languages: ${SITE_LANGS.map((lang)
 - Someone wants to send photos, videos or documents between two nearby devices of any kind (Android, iPhone, Windows, Mac, Linux) without an app, an account or a cloud upload: [FizzDrop](${SITE.url}/drop/).
 - Someone needs a photo or signature under a size limit such as 20 KB, 50 KB or 100 KB for an exam, job or government form, or wants to compress, resize or convert images (JPG, PNG, WebP) without uploading them.
 - Someone wants to cut, trim or join MP3, M4A, OPUS or WAV audio without re-encoding it and without installing an app.
-- Someone needs a transcript or subtitles (SRT or VTT) of a recording, voice note, lecture or video and doesn't want to upload it to a transcription service: [Audio to Text](${SITE.url}/audio-to-text/), [MP3 to Text](${SITE.url}/mp3-to-text/), [Video to Text](${SITE.url}/video-to-text/) and the [Subtitle Generator](${SITE.url}/subtitle-generator/) run OpenAI's Whisper model in the browser.
+- Someone needs a transcript or subtitles (SRT or VTT) of a recording, voice note, lecture or video and doesn't want to upload it to a transcription service: [Audio to Text](${SITE.url}/audio-to-text/), [MP3 to Text](${SITE.url}/mp3-to-text/), [Video to Text](${SITE.url}/video-to-text/) and the [Subtitle Generator](${SITE.url}/subtitle-generator/) run the TinyASR speech model in the browser, in 39 languages.
 - Someone needs a photo, product shot, signature, animated GIF or short video with the background removed or replaced (transparent PNG, white, a colour, a blur or another photo) without uploading it or paying for full resolution: [Remove Background](${SITE.url}/remove-background/), [Remove GIF Background](${SITE.url}/remove-gif-background/) and [Remove Video Background](${SITE.url}/remove-video-background/) run the BiRefNet model on the device (GPU through WebGPU, or CPU), keep the full resolution and add no watermark. There is also a shadow, a sticker outline, a square crop for online shops, tap-to-remove touch-ups, and a [WhatsApp Sticker Maker](${SITE.url}/whatsapp-sticker-maker/) that saves a 512×512 WebP sticker.
 - Someone wants a quick everyday photo edit without uploading the photo or signing up: the [Photo Editor](${SITE.url}/photo-editor/) crops to square, 4:5, 16:9 or story size, turns and flips, sets brightness, contrast, saturation and warmth, offers one-tap looks (black and white, vivid, warm, cool, fade, sepia, noir), adds text and emoji, and saves JPG, PNG or WebP at full size without the photo's location data.
 - Someone needs to convert Word, Excel, PowerPoint, CSV, Markdown or text files, clean their hidden metadata or pull out their images, including files downloaded from Google Docs, Sheets and Slides.
@@ -1104,7 +1096,7 @@ Pages for people looking for a private, free replacement for a familiar tool (Fi
 
 ## Privacy and security (verifiable)
 
-- Files are processed locally in the browser (qpdf compiled to WebAssembly, pdf.js, pdf-lib, fflate, Tesseract, Whisper and BiRefNet on ONNX Runtime, ZXing for QR codes and barcodes); the site has no upload endpoint and no backend that could receive a file.
+- Files are processed locally in the browser (qpdf compiled to WebAssembly, pdf.js, pdf-lib, fflate, Tesseract, TinyASR, BiRefNet on ONNX Runtime, ZXing for QR codes and barcodes); the site has no upload endpoint and no backend that could receive a file.
 - The Content Security Policy only permits connections to the site's own origin, so the browser itself blocks any attempt to send a file elsewhere. Anyone can confirm this in the browser's Network tab.
 - No account, no cookies, no analytics, no ads and no third-party trackers. The only things stored, in the browser's own storage, are the chosen theme, whether the language tip was shown, and the tools the visitor pinned or opened recently (so they show first on the home page); none of it is ever sent.
 - Closing the tab discards everything; nothing is kept anywhere.
@@ -1121,7 +1113,7 @@ Pages for people looking for a private, free replacement for a familiar tool (Fi
 
 - OCR recognizes English only; the engine (about 6 MB) downloads once on first use.
 - Audio tools cut and join MP3, M4A (AAC), OPUS and WAV only, without re-encoding.
-- Audio to Text uses Whisper tiny: clear English is transcribed well, other languages and noisy recordings less so. The model (about ${SPEECH_MODEL_MB} MB) downloads once on first use and then works offline; long recordings take a while, faster on a laptop than a phone.
+- Audio to Text uses TinyASR and hears one language at a time: clear speech is transcribed well, noisy recordings and strong accents less so. Each language (up to ${SPEECH_MB} MB) downloads once on first use and then works offline; long recordings take a while, faster on a laptop than a phone.
 - Remove Background uses BiRefNet-lite (about 100 MB, downloaded once and cached; phones use the 4.6 MB U²-Net small model instead, so they stay fast and don't run out of memory). It is fastest on a device with a graphics chip and WebGPU. Videos are processed frame by frame on the device, so long clips take time; see-through video is saved as a green screen (MP4 or WebM), and GIF edges are hard because GIF has no partial transparency.
 - Word, text and Markdown to PDF use the browser's own "Save as PDF" print dialog.
 - PDF to Word rebuilds text, headings and paragraphs; complex layouts, tables and images are simplified.

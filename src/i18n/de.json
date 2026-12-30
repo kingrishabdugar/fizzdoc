@@ -11,7 +11,7 @@
     "footer.about": "Private Dokumenten-Tools. Ihre Dateien werden auf Ihrem Gerät verarbeitet und niemals hochgeladen.",
     "footer.license": "Open Source (Apache-2.0)",
     "footer.licenses": "Drittanbieter-Lizenzen",
-    "footer.builtOn": "Basiert auf qpdf, pdf.js, pdf-lib, ONNX Runtime und Whisper",
+    "footer.builtOn": "Basiert auf qpdf, pdf.js, pdf-lib, ONNX Runtime und TinyASR",
     "star.title": "Kostenlos und Open Source. Für immer.",
     "star.text": "Keine Werbung, keine Konten, keine Server, die Ihre Dateien sehen. Wenn Fizzdoc Ihnen Zeit gespart hat, hilft ein Stern auf GitHub anderen, es zu finden.",
     "star.button": "Fizzdoc auf GitHub mit einem Stern versehen",
@@ -436,14 +436,12 @@
     "ws.fmtVtt": "Web-Untertitel (.vtt)",
     "ws.fmtM4a": "M4A — klein, läuft überall",
     "ws.fmtMp3": "MP3 — läuft auf jedem Gerät",
-    "ws.speechModel": "Beim ersten Mal lädt Ihr Browser das Sprachmodell ({mb} MB) einmalig herunter und behält es. Danach startet es in Sekunden, auch offline.",
-    "ws.speechEnglish": "Funktioniert am besten mit klar gesprochenem Englisch. Andere Sprachen und gemischte Sprache, etwa Hindi mit Englisch, werden oft falsch erkannt. Prüfen Sie den Text, bevor Sie ihn verwenden.",
     "ws.chooseMedia": "Audio- oder Videodatei auswählen",
     "app.setup": "Wird vorbereitet … einmalige Einrichtung: {done} von {total} MB. Beim nächsten Mal startet es sofort.",
     "error.NO_AUDIO_TRACK": "Dieser Browser kann den Ton dieser Datei nicht lesen. Versuchen Sie eine MP3-, M4A-, WAV- oder MP4-Datei.",
     "error.NO_SPEECH": "In dieser Datei wurde keine Sprache gefunden.",
     "error.SETUP_FAILED": "Das Sprachmodell konnte nicht geladen werden. Prüfen Sie Ihre Internetverbindung für den einmaligen Download und versuchen Sie es erneut.",
-    "error.TRANSCRIBE_FAILED": "Die Transkription wurde unerwartet beendet. Versuchen Sie eine kürzere Datei oder bei langen Aufnahmen einen Laptop.",
+    "error.TRANSCRIBE_FAILED": "Die Transkription wurde unerwartet beendet. Versuchen Sie es erneut oder verwenden Sie eine kürzere Datei.",
     "ws.chooseVideo": "Video auswählen",
     "error.BAD_VIDEO": "Dieser Browser kann dieses Video nicht lesen. Versuchen Sie eine MP4- oder WebM-Datei oder das neueste Chrome oder Edge.",
     "error.NO_VIDEO_ENCODER": "Dieser Browser kann keine Videos speichern. Bitte nutzen Sie das neueste Chrome, Edge oder Safari.",
@@ -918,14 +916,24 @@
     "bg.sample": "Mit diesem Foto testen",
     "bg.sampleAlt": "Eine Tasse Kaffee auf einem Holztisch",
     "bg.beforeAfter": "Vorher und nachher: zum Vergleichen schieben",
-    "bg.remove": "Hintergrund entfernen"
+    "bg.remove": "Hintergrund entfernen",
+    "ws.speechPack": "Jede Sprache wird nur einmal heruntergeladen (bis zu {mb} MB) und bleibt auf diesem Gerät. Danach startet sie in Sekunden, auch offline.",
+    "ws.speechCheck": "Funktioniert am besten bei deutlicher Sprache und nur einer Sprache auf einmal. Namen, starke Akzente und Hintergrundgeräusche können falsch erkannt werden, prüfen Sie den Text also, bevor Sie ihn verwenden.",
+    "sp.ready": "Ihre Aufnahme",
+    "sp.about": "Etwa {time} auf diesem Gerät",
+    "sp.left": "Noch etwa {time}",
+    "sp.finding": "Es wird ermittelt, welche Sprache gesprochen wird…",
+    "sp.listening": "Hört zu · {language}",
+    "sp.long": "Für dieses Gerät ist das eine lange Aufgabe. Ein Laptop oder ein neueres Gerät wäre schneller. Wenn Sie hier weitermachen, lassen Sie diese Seite geöffnet.",
+    "error.NO_SPACE": "Für diese Sprache ist nicht genug Speicherplatz frei. Schaffen Sie etwas Platz auf diesem Gerät und versuchen Sie es dann erneut.",
+    "sp.wrong": "Falsche Sprache? Wählen Sie unten die richtige und starten Sie neu."
   },
   "home": {
     "title": "Fizzdoc — Kostenlose PDF-Tools, Fotoeditor & Hintergrund entfernen",
     "description": "Kostenlose Tools im Browser: PDFs bearbeiten und umwandeln, Fotos bearbeiten, Hintergrund per KI entfernen, Collagen machen, Sprache in Text. Kein Upload.",
     "h1": "Kostenlose PDF-, Foto- und Audio-Tools, die deine Dateien nie sehen",
     "lede": "Fotos bearbeiten, Hintergründe entfernen und Collagen erstellen. PDFs bearbeiten, komprimieren, umwandeln und per OCR erkennen. Sprache in Text umwandeln, Audio schneiden und Word, Excel und PowerPoint umwandeln. Alles läuft in deinem Browser – deine Dateien verlassen nie dein Gerät.",
-    "what": "Fizzdoc ist eine kostenlose Open-Source-Sammlung von Tools für PDFs, Fotos, Audio, Word, Excel und PowerPoint, die komplett in deinem Browser läuft. PDFs werden mit den Engines qpdf, pdf.js und pdf-lib verarbeitet, die Texterkennung nutzt Tesseract, Sprache zu Text nutzt Whisper und das Entfernen von Hintergründen das KI-Modell BiRefNet, alles auf deinem eigenen Gerät – deshalb wird nie etwas auf einen Server hochgeladen.",
+    "what": "Fizzdoc ist eine kostenlose Open-Source-Sammlung von Tools für PDFs, Fotos, Audio, Word, Excel und PowerPoint, die komplett in deinem Browser läuft. PDFs werden mit den Engines qpdf, pdf.js und pdf-lib verarbeitet, die Texterkennung nutzt Tesseract, Sprache zu Text nutzt TinyASR und das Entfernen von Hintergründen das KI-Modell BiRefNet, alles auf deinem eigenen Gerät – deshalb wird nie etwas auf einen Server hochgeladen.",
     "faq": [
       [
         "Werden meine Dateien irgendwohin hochgeladen?",
@@ -3380,13 +3388,13 @@
       "summary": "Sprache aus einer Audio- oder Videodatei in Text oder Untertitel umwandeln.",
       "action": "Transkribieren",
       "title": "Audio zu Text Kostenlos, Lokal Transkribieren, Ohne Upload | Fizzdoc",
-      "description": "Sprache aus MP3-, M4A-, WAV- oder Videodateien kostenlos in Text oder SRT-Untertitel umwandeln. Whisper läuft im Browser, nichts wird hochgeladen.",
+      "description": "Sprache aus MP3-, M4A-, WAV- oder Videodateien kostenlos in Text oder SRT-Untertitel umwandeln. Läuft im Browser, nichts wird hochgeladen.",
       "h1": "Audio in Text umwandeln",
-      "lede": "Transkribieren Sie Interviews, Vorlesungen, Sprachnachrichten und Besprechungen. Das Sprachmodell Whisper läuft auf Ihrem Gerät, die Aufnahme verlässt es also nie, und nach einer einmaligen Einrichtung funktioniert es sogar offline.",
+      "lede": "Transkribieren Sie Interviews, Vorlesungen, Sprachnachrichten und Besprechungen. Wählen Sie aus 39 Sprachen. Das Sprachmodell läuft auf Ihrem Gerät, die Aufnahme verlässt es also nie, und nach einem einmaligen Download funktioniert es sogar offline.",
       "steps": [
         "Eine Audio- oder Videodatei auswählen (MP3, M4A, WAV, OGG, MP4 oder WebM).",
         "Die gesprochene Sprache wählen oder auf automatische Erkennung lassen und Text oder Untertitel auswählen.",
-        "Starten. Beim ersten Mal wird das Sprachmodell einmalig geladen; danach den Text lesen und herunterladen."
+        "Starten Sie, lesen Sie mit, während die Wörter erscheinen, und laden Sie dann den Text herunter. Jede Sprache wird nur einmal geladen."
       ],
       "faq": [
         [
@@ -3395,11 +3403,11 @@
         ],
         [
           "Wie genau ist es?",
-          "Fizzdoc nutzt Whisper tiny, eine kleine Version des offenen Sprachmodells von OpenAI, die komplett in Ihrem Browser läuft. Klare deutsche oder englische Sprache gelingt gut; Aufnahmen mit Rauschen, starken Akzenten und andere Sprachen werden ungenauer, lesen Sie den Text also durch, bevor Sie sich darauf verlassen."
+          "Fizzdoc nutzt TinyASR, ein offenes Sprachmodell, das komplett in Ihrem Browser läuft, mit einem eigenen Download für jede Sprachgruppe. Bei 40 klaren Testaufnahmen pro Sprache waren im Englischen etwa 7 von 100 Wörtern falsch, im Hindi 14 von 100. Rauschen, starke Akzente und zwei Sprachen in einer Aufnahme machen das Ergebnis ungenauer, lesen Sie den Text also durch, bevor Sie sich darauf verlassen."
         ],
         [
           "Warum ist der erste Durchlauf langsamer?",
-          "Beim ersten Mal lädt Ihr Browser das Sprachmodell (etwa 58 MB) herunter und behält es, sodass spätere Durchläufe in Sekunden starten, auch offline. Lange Aufnahmen zu transkribieren dauert: Die Geschwindigkeit hängt von Ihrem Gerät ab, und ein Laptop ist viel schneller als ein Smartphone."
+          "Wenn Sie eine Sprache zum ersten Mal nutzen, lädt Ihr Browser sie herunter (bis zu 46 MB) und behält sie, sodass spätere Durchläufe in Sekunden starten, auch offline. Die Seite zeigt, wie lange Ihre Aufnahme auf Ihrem Gerät ungefähr dauert; bei sehr langen ist ein Laptop viel schneller als ein Smartphone."
         ],
         [
           "Ist Fizzdoc kostenlos?",
@@ -3419,13 +3427,13 @@
       "summary": "Eine MP3-Aufnahme in Text transkribieren.",
       "action": "MP3 transkribieren",
       "title": "MP3 zu Text Kostenlos, Audio Transkribieren, Ohne Upload | Fizzdoc",
-      "description": "MP3 kostenlos in Text umwandeln: Sprachnachricht, Podcast, Vorlesung oder aufgezeichnetes Gespräch. Whisper transkribiert im Browser, ohne Upload.",
+      "description": "MP3 kostenlos in Text umwandeln: Sprachnachrichten, Podcasts, Vorlesungen und Anrufe. Im Browser transkribiert, ohne Upload. TXT oder SRT.",
       "h1": "MP3 in Text umwandeln",
-      "lede": "Holen Sie die Worte aus einer MP3: eine Sprachnachricht, eine Podcast-Folge, eine Vorlesung oder ein aufgezeichnetes Gespräch. Whisper transkribiert direkt in Ihrem Browser, sodass niemand sonst die Aufnahme hört.",
+      "lede": "Holen Sie die Worte aus einer MP3: eine Sprachnachricht, eine Podcast-Folge, eine Vorlesung oder ein aufgezeichnetes Gespräch. Fizzdoc transkribiert direkt in Ihrem Browser, sodass niemand sonst die Aufnahme hört.",
       "steps": [
         "Eine Audio- oder Videodatei auswählen (MP3, M4A, WAV, OGG, MP4 oder WebM).",
         "Die gesprochene Sprache wählen oder auf automatische Erkennung lassen und Text oder Untertitel auswählen.",
-        "Starten. Beim ersten Mal wird das Sprachmodell einmalig geladen; danach den Text lesen und herunterladen."
+        "Starten Sie, lesen Sie mit, während die Wörter erscheinen, und laden Sie dann den Text herunter. Jede Sprache wird nur einmal geladen."
       ],
       "faq": [
         [
@@ -3438,7 +3446,7 @@
         ],
         [
           "Warum ist der erste Durchlauf langsamer?",
-          "Beim ersten Mal lädt Ihr Browser das Sprachmodell (etwa 58 MB) herunter und behält es, sodass spätere Durchläufe in Sekunden starten, auch offline. Lange Aufnahmen zu transkribieren dauert: Die Geschwindigkeit hängt von Ihrem Gerät ab, und ein Laptop ist viel schneller als ein Smartphone."
+          "Wenn Sie eine Sprache zum ersten Mal nutzen, lädt Ihr Browser sie herunter (bis zu 46 MB) und behält sie, sodass spätere Durchläufe in Sekunden starten, auch offline. Die Seite zeigt, wie lange Ihre Aufnahme auf Ihrem Gerät ungefähr dauert; bei sehr langen ist ein Laptop viel schneller als ein Smartphone."
         ],
         [
           "Ist Fizzdoc kostenlos?",
@@ -3458,13 +3466,13 @@
       "summary": "Die Sprache aus einem MP4- oder WebM-Video in Text transkribieren.",
       "action": "Video transkribieren",
       "title": "Video zu Text Kostenlos, Lokal Transkribieren, Ohne Upload | Fizzdoc",
-      "description": "Sprache aus MP4- oder WebM-Videos kostenlos in Text transkribieren. Fizzdoc liest nur den Ton und transkribiert auf Ihrem Gerät, ohne Video-Upload.",
+      "description": "Sprache aus MP4-, MOV- oder WebM-Videos kostenlos in Text oder Untertitel umwandeln. Der Ton wird im Browser gelesen, ohne Video-Upload.",
       "h1": "Video in Text umwandeln",
       "lede": "Erstellen Sie ein Transkript einer Vorlesung, einer aufgezeichneten Besprechung, eines Reels oder eines heruntergeladenen Videos. Fizzdoc liest die Tonspur des Videos und transkribiert sie auf Ihrem Gerät.",
       "steps": [
         "Eine Audio- oder Videodatei auswählen (MP3, M4A, WAV, OGG, MP4 oder WebM).",
         "Die gesprochene Sprache wählen oder auf automatische Erkennung lassen und Text oder Untertitel auswählen.",
-        "Starten. Beim ersten Mal wird das Sprachmodell einmalig geladen; danach den Text lesen und herunterladen."
+        "Starten Sie, lesen Sie mit, während die Wörter erscheinen, und laden Sie dann den Text herunter. Jede Sprache wird nur einmal geladen."
       ],
       "faq": [
         [
@@ -3477,7 +3485,7 @@
         ],
         [
           "Wie genau ist es?",
-          "Fizzdoc nutzt Whisper tiny, eine kleine Version des offenen Sprachmodells von OpenAI, die komplett in Ihrem Browser läuft. Klare deutsche oder englische Sprache gelingt gut; Aufnahmen mit Rauschen, starken Akzenten und andere Sprachen werden ungenauer, lesen Sie den Text also durch, bevor Sie sich darauf verlassen."
+          "Fizzdoc nutzt TinyASR, ein offenes Sprachmodell, das komplett in Ihrem Browser läuft, mit einem eigenen Download für jede Sprachgruppe. Bei 40 klaren Testaufnahmen pro Sprache waren im Englischen etwa 7 von 100 Wörtern falsch, im Hindi 14 von 100. Rauschen, starke Akzente und zwei Sprachen in einer Aufnahme machen das Ergebnis ungenauer, lesen Sie den Text also durch, bevor Sie sich darauf verlassen."
         ],
         [
           "Ist Fizzdoc kostenlos?",
@@ -3497,7 +3505,7 @@
       "summary": "SRT- oder VTT-Untertitel aus einer Video- oder Audiodatei erstellen.",
       "action": "Untertitel erstellen",
       "title": "Untertitel-Generator Kostenlos, SRT und VTT, Ohne Upload | Fizzdoc",
-      "description": "SRT- oder VTT-Untertitel für Ihre Videos kostenlos erstellen. Whisper hört den Ton im Browser ab, das Video wird nie auf einen Server hochgeladen.",
+      "description": "SRT- oder VTT-Untertitel aus Video oder Audio kostenlos erstellen. Die Zeitmarken entstehen im Browser, das Video wird nie hochgeladen.",
       "h1": "Untertitel für ein Video erstellen",
       "lede": "Erstellen Sie zeitgenaue Untertitel für ein Video in einem Rutsch: Fizzdoc hört die Tonspur ab und schreibt eine SRT- oder VTT-Datei für YouTube, VLC, Premiere, CapCut oder jeden Videoplayer.",
       "steps": [
@@ -3516,7 +3524,7 @@
         ],
         [
           "Wie genau ist es?",
-          "Fizzdoc nutzt Whisper tiny, eine kleine Version des offenen Sprachmodells von OpenAI, die komplett in Ihrem Browser läuft. Klare deutsche oder englische Sprache gelingt gut; Aufnahmen mit Rauschen, starken Akzenten und andere Sprachen werden ungenauer, lesen Sie den Text also durch, bevor Sie sich darauf verlassen."
+          "Fizzdoc nutzt TinyASR, ein offenes Sprachmodell, das komplett in Ihrem Browser läuft, mit einem eigenen Download für jede Sprachgruppe. Bei 40 klaren Testaufnahmen pro Sprache waren im Englischen etwa 7 von 100 Wörtern falsch, im Hindi 14 von 100. Rauschen, starke Akzente und zwei Sprachen in einer Aufnahme machen das Ergebnis ungenauer, lesen Sie den Text also durch, bevor Sie sich darauf verlassen."
         ],
         [
           "Ist Fizzdoc kostenlos?",

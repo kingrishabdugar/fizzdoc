@@ -71,7 +71,7 @@ Die meisten kostenlosen Online-Datei-Tools wollen, dass du deinen Vertrag, deine
 - ✈️ **Funktioniert ohne Internet.** Öffne ein Tool einmal, schalte das Wi-Fi aus, und es läuft weiter. So lässt sich leicht prüfen, dass nichts hochgeladen wird.
 - ✏️ **PDF-Text in der eigenen Schrift bearbeiten.** Geänderte Zeilen werden im PDF mit dessen eigener Schrift, Größe und Farbe neu geschrieben.
 - 🖼️ **Hintergründe entfernen** bei Fotos, animierten GIFs und Videos, in voller Auflösung, mit einem AI-Modell, das auf deinem Gerät läuft.
-- 🎙️ **Sprache zu Text auf deinem Gerät** mit Whisper: TXT, SRT oder VTT.
+- 🎙️ **Sprache zu Text auf deinem Gerät** mit TinyASR: TXT, SRT oder VTT.
 - 🆓 **Für immer kostenlos.** Kein Konto, keine Tageslimits, kein Wasserzeichen, kein Premium-Tarif.
 - 🌍 **20 Sprachen** auf der Website.
 - 📖 **Open Source** unter Apache-2.0.

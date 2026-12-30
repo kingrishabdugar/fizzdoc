@@ -101,15 +101,15 @@ const TRANSCRIBE_IN = { accept: 'audio/*,video/*,.mp3,.m4a,.wav,.ogg,.oga,.opus,
 const TRANSCRIBE_STEPS = [
   'Choose an audio or video file (MP3, M4A, WAV, OGG, MP4 or WebM).',
   'Pick the spoken language, or leave it on auto-detect, and choose text or subtitles.',
-  'Start it. The first time, the speech model downloads once; then read the text and download it.',
+  'Start it and read along as the words appear, then download the text. Each language downloads once.',
 ];
 const TRANSCRIBE_ACCURACY: [string, string] = [
   'How accurate is it?',
-  'Fizzdoc uses Whisper tiny, a small version of OpenAI’s open speech model that runs fully in your browser. Clear English speech comes out well; noisy recordings, strong accents, other languages and mixed speech such as Hindi with English are much rougher, so read the text through before you rely on it.',
+  'Fizzdoc uses TinyASR, an open speech model that runs fully in your browser, with a separate download for each group of languages. On 40 clear test recordings per language it got about 7 words in 100 wrong in English and 14 in 100 in Hindi. Noise, strong accents and two languages in one recording come out rougher, so read the text through before you rely on it.',
 ];
 const TRANSCRIBE_FIRST_RUN: [string, string] = [
   'Why is the first run slower?',
-  'The first time, your browser downloads the speech model (about 58 MB) and keeps it, so later runs start in seconds, even offline. Transcribing takes a while for long recordings: speed depends on your device, and a laptop is much faster than a phone.',
+  'The first time you use a language, your browser downloads it (up to 46 MB) and keeps it, so later runs start in seconds, even offline. The page shows about how long your recording will take on your device; for a very long one, a laptop is much faster than a phone.',
 ];
 
 export const TOOLS: Tool[] = [
@@ -583,9 +583,9 @@ export const TOOLS: Tool[] = [
     action: 'Transcribe',
     title: 'Audio to Text Free — Transcribe on Your Device, No Upload | Fizzdoc',
     description:
-      'Turn speech in MP3, M4A, WAV or video files into text or SRT subtitles for free. Whisper runs in your browser, so the recording is never uploaded.',
+      'Turn speech in MP3, M4A, WAV or video files into text or SRT subtitles for free. It runs in your browser, so the recording is never uploaded.',
     h1: 'Convert audio to text',
-    lede: 'Transcribe interviews, lectures, voice notes and meetings. The Whisper speech model runs on your device, so the recording never leaves it, and after a one-time setup it works even offline.',
+    lede: 'Transcribe interviews, lectures, voice notes and meetings. Pick from 39 languages. The speech model runs on your device, so the recording never leaves it, and after a one-time download it works even offline.',
     steps: TRANSCRIBE_STEPS,
     faq: [PRIVACY_FAQ[0], TRANSCRIBE_ACCURACY, TRANSCRIBE_FIRST_RUN, PRIVACY_FAQ[1]],
     input: TRANSCRIBE_IN,
@@ -599,9 +599,9 @@ export const TOOLS: Tool[] = [
     action: 'Transcribe MP3',
     title: 'MP3 to Text Free — Transcribe MP3 Audio, No Upload | Fizzdoc',
     description:
-      'Convert MP3 audio to text for free: voice notes, podcasts, lectures and calls. Transcribed by Whisper in your browser, never uploaded. TXT or SRT.',
+      'Convert MP3 audio to text for free: voice notes, podcasts, lectures and calls. Transcribed in your browser, never uploaded. TXT or SRT.',
     h1: 'Convert MP3 to text',
-    lede: 'Get the words out of an MP3: a voice note, a podcast episode, a lecture or a recorded call. Whisper transcribes it right in your browser, so nobody else ever hears the recording.',
+    lede: 'Get the words out of an MP3: a voice note, a podcast episode, a lecture or a recorded call. Fizzdoc transcribes it right in your browser, so nobody else ever hears the recording.',
     steps: TRANSCRIBE_STEPS,
     faq: [
       PRIVACY_FAQ[0],
@@ -620,7 +620,7 @@ export const TOOLS: Tool[] = [
     action: 'Transcribe video',
     title: 'Video to Text Free — Transcribe MP4 Speech, No Upload | Fizzdoc',
     description:
-      'Turn speech in an MP4, MOV or WebM video into text or subtitles for free. Whisper reads the sound track in your browser; the video is never uploaded.',
+      'Turn speech in an MP4, MOV or WebM video into text or subtitles for free. The sound track is read in your browser; the video is never uploaded.',
     h1: 'Convert video to text',
     lede: 'Get a transcript of a lecture, a meeting recording, a reel or a video you downloaded. Fizzdoc reads the video’s sound track and transcribes it on your device.',
     steps: TRANSCRIBE_STEPS,
@@ -641,7 +641,7 @@ export const TOOLS: Tool[] = [
     action: 'Create subtitles',
     title: 'Subtitle Generator Free — Video to SRT Captions, No Upload | Fizzdoc',
     description:
-      'Create SRT or VTT subtitles from any video or audio for free. Timed captions are made by Whisper in your browser, and the video is never uploaded.',
+      'Create SRT or VTT subtitles from any video or audio for free. Timed captions are made in your browser, and the video is never uploaded.',
     h1: 'Generate subtitles from a video',
     lede: 'Make timed captions for a video in one go: Fizzdoc listens to the sound track and writes an SRT or VTT file for YouTube, VLC, Premiere, CapCut or any video player.',
     steps: [
@@ -3200,7 +3200,7 @@ export const HOME = {
     'Free tools in your browser: edit and convert PDFs, edit photos, remove backgrounds with AI, make collages and turn speech into text. No uploads, no sign-up.',
   h1: 'Free PDF, photo and audio tools that never see your files',
   lede: 'Edit photos, remove backgrounds and make collages. Edit, compress, convert and OCR PDFs. Turn speech into text, cut audio, and convert Word, Excel and PowerPoint. Everything runs in your browser — your files never leave your device.',
-  what: 'Fizzdoc is a free, open-source set of file tools for PDFs, photos, audio, Word, Excel and PowerPoint that runs entirely in your web browser. PDFs are processed with the qpdf, pdf.js and pdf-lib engines, text recognition uses Tesseract, speech to text uses Whisper, and background removal uses the BiRefNet AI model, all on your own device — so nothing is ever uploaded to a server.',
+  what: 'Fizzdoc is a free, open-source set of file tools for PDFs, photos, audio, Word, Excel and PowerPoint that runs entirely in your web browser. PDFs are processed with the qpdf, pdf.js and pdf-lib engines, text recognition uses Tesseract, speech to text uses TinyASR, and background removal uses the BiRefNet AI model, all on your own device — so nothing is ever uploaded to a server.',
   faq: [
     PRIVACY_FAQ[0],
     [

@@ -34,7 +34,7 @@
   <strong>No upload, no sign-up, no watermark, no limits. 20 languages.</strong>
 </p>
 
-<p align="center"><sub>Open source. Edits PDF text in the file’s own font, transcribes audio with Whisper on your device, and never hands your files to anyone.</sub></p>
+<p align="center"><sub>Open source. Edits PDF text in the file’s own font, transcribes audio in 39 languages on your device, and never hands your files to anyone.</sub></p>
 
 <p align="center">
   <a href="https://fizzdoc.com"><strong>Open Fizzdoc →</strong></a> &nbsp;·&nbsp;
@@ -76,7 +76,7 @@ Most free online file tools ask you to upload your contract, payslip, bank state
 | **Your file stays on your device** | No upload endpoint exists, and the CSP blocks connections to any other site |
 | **101 tools in one place** | PDF, Word, Excel, PowerPoint, images, audio, video, JSON and Mermaid |
 | **Edit PDF text in its own font** | Changed lines are rewritten inside the PDF with its embedded font, size and colour |
-| **Speech to text on the device** | Whisper runs in the browser: TXT, SRT or VTT, offline after a one-time download |
+| **Speech to text on the device** | 39 languages, words as they are heard, and a time estimate for your device: TXT, SRT or VTT, offline after a one-time download per language |
 | **Free forever** | No account, no daily limits, no watermark, no premium tier |
 | **20 languages** | Including Hindi, Chinese, Korean, Japanese and Spanish |
 | **Nothing to install** | Any modern browser, on phones too |
@@ -158,7 +158,7 @@ Most free online file tools ask you to upload your contract, payslip, bank state
 | **Excel** | [Excel → PDF](https://fizzdoc.com/excel-to-pdf/) · [Excel → CSV](https://fizzdoc.com/excel-to-csv/) · [CSV → Excel](https://fizzdoc.com/csv-to-excel/) · [Excel → JSON](https://fizzdoc.com/excel-to-json/) · [JSON → Excel](https://fizzdoc.com/json-to-excel/) · [Compress](https://fizzdoc.com/compress-excel/) · [Remove metadata](https://fizzdoc.com/remove-excel-metadata/) · [Extract images](https://fizzdoc.com/extract-images-from-excel/) |
 | **PowerPoint** | [Compress](https://fizzdoc.com/compress-powerpoint/) · [Remove metadata](https://fizzdoc.com/remove-powerpoint-metadata/) · [Extract images](https://fizzdoc.com/extract-images-from-powerpoint/) |
 | **Images** | [QR Code Generator](https://fizzdoc.com/qr-code-generator/) (logo, colours, frames; for [UPI](https://fizzdoc.com/upi-qr-code-generator/), [Wi-Fi](https://fizzdoc.com/wifi-qr-code-generator/), [WhatsApp](https://fizzdoc.com/whatsapp-qr-code-generator/), [contact cards](https://fizzdoc.com/vcard-qr-code-generator/); never expires) · [QR & Barcode Scanner](https://fizzdoc.com/qr-code-scanner/) (camera, photo or screenshot, offline) · [Remove background](https://fizzdoc.com/remove-background/) (AI on your device, full resolution) · [White background](https://fizzdoc.com/make-background-white/) · [Blur background](https://fizzdoc.com/blur-background/) · [Remove GIF background](https://fizzdoc.com/remove-gif-background/) · [Remove video background](https://fizzdoc.com/remove-video-background/) (no green screen, sound kept) · [WhatsApp sticker maker](https://fizzdoc.com/whatsapp-sticker-maker/) (text in fun fonts and emoji you drag into place) · [Photo editor](https://fizzdoc.com/photo-editor/) (crop to square or story size, turn, light and colour, looks, text and emoji) · [Collage maker](https://fizzdoc.com/collage-maker/) (2 to 9 photos, square, story or A4) · [Passport & ID photo maker](https://fizzdoc.com/passport-photo-maker/) (35×45 mm, 2×2 in, white background, 300 DPI 4×6/A4 sheet, KB limit) · [Compress](https://fizzdoc.com/compress-image/) (to [20 KB](https://fizzdoc.com/compress-image-to-20kb/), [50 KB](https://fizzdoc.com/compress-image-to-50kb/), [100 KB](https://fizzdoc.com/compress-image-to-100kb/) for forms) · [Resize](https://fizzdoc.com/resize-image/) (larger or smaller) · [Convert](https://fizzdoc.com/convert-image/) · [PNG → JPG](https://fizzdoc.com/png-to-jpg/) · [JPG → PNG](https://fizzdoc.com/jpg-to-png/) · [WebP → JPG](https://fizzdoc.com/webp-to-jpg/) · [JPG → WebP](https://fizzdoc.com/jpg-to-webp/) · [Image → Text](https://fizzdoc.com/image-to-text/) (select text right on the photo, like Live Text) · [Mermaid → PNG](https://fizzdoc.com/mermaid-to-png/) · [Mermaid → SVG](https://fizzdoc.com/mermaid-to-svg/) (diagrams from code, with a preview and ready-to-use examples) · [Passport & ID Photo Maker](https://fizzdoc.com/passport-photo-maker/) (35 × 45 mm, 2 × 2 in, print sheets) · [EXIF Viewer & Remover](https://fizzdoc.com/exif-viewer-remover/) (GPS, camera, date) · [Redact Image](https://fizzdoc.com/redact-image/) (black box or blur) |
-| **Audio** | [Cut & Split Audio](https://fizzdoc.com/split-audio/) (trim or split an MP3/M4A on a waveform, preview every part) · [Merge Audio](https://fizzdoc.com/merge-audio/) (listen before you download). No re-encoding, so no quality loss · [Convert Audio](https://fizzdoc.com/convert-audio/) (WAV, OPUS, OGG, WebM or FLAC to M4A or MP3) · [Audio to Text](https://fizzdoc.com/audio-to-text/) · [MP3 to Text](https://fizzdoc.com/mp3-to-text/) · [Video to Text](https://fizzdoc.com/video-to-text/) · [Subtitle Generator](https://fizzdoc.com/subtitle-generator/) (SRT/VTT): speech to text with OpenAI's Whisper running on your device; the model downloads once, then works offline |
+| **Audio** | [Cut & Split Audio](https://fizzdoc.com/split-audio/) (trim or split an MP3/M4A on a waveform, preview every part) · [Merge Audio](https://fizzdoc.com/merge-audio/) (listen before you download). No re-encoding, so no quality loss · [Convert Audio](https://fizzdoc.com/convert-audio/) (WAV, OPUS, OGG, WebM or FLAC to M4A or MP3) · [Audio to Text](https://fizzdoc.com/audio-to-text/) · [MP3 to Text](https://fizzdoc.com/mp3-to-text/) · [Video to Text](https://fizzdoc.com/video-to-text/) · [Subtitle Generator](https://fizzdoc.com/subtitle-generator/) (SRT/VTT): speech to text in 39 languages, running on your device; each language downloads once, then works offline |
 | **Video** | [Video Editor](https://fizzdoc.com/video-editor/) (cut, mute, louder, rotate) · [Compress Video](https://fizzdoc.com/compress-video/) (16 MB for WhatsApp) · [Extract Audio](https://fizzdoc.com/extract-audio-from-video/) · [Merge Videos](https://fizzdoc.com/merge-videos/) (speed, reverse) · [Video for Reels](https://fizzdoc.com/video-for-reels/) (9:16, 1:1, 4:5) · [Add Text](https://fizzdoc.com/add-text-to-video/) · [Add Music](https://fizzdoc.com/add-music-to-video/) · [Filters & Effects](https://fizzdoc.com/video-filters-effects/) (stickers, picture in picture) · [Voice-over](https://fizzdoc.com/video-voiceover/) (voice changer) |
 
 **Google Docs, Sheets and Slides** work too: download as .docx / .xlsx / .pptx and use the matching tool. Nothing is sent to Google.
@@ -249,13 +249,13 @@ When something genuinely can't be carried over (a digital signature, accessibili
   <a href="https://fizzdoc.com/architecture.html">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/assets/architecture-dark.png">
-      <img src="docs/assets/architecture-light.png" width="900" alt="Fizzdoc architecture: a build step prerenders static pages to Cloudflare Pages; a service worker keeps an offline copy; in the browser tab, the page controller hands files to the qpdf worker, pdf.js / pdf-lib / fflate, the OCR engine and the Whisper speech worker, and the result is saved straight back to the visitor's device">
+      <img src="docs/assets/architecture-light.png" width="900" alt="Fizzdoc architecture: a build step prerenders static pages to Cloudflare Pages; a service worker keeps an offline copy; in the browser tab, the page controller hands files to the qpdf worker, pdf.js / pdf-lib / fflate, the OCR engine and the speech worker, and the result is saved straight back to the visitor's device">
     </picture>
   </a>
 </p>
 
 - **Static site, zero backend.** Nothing to scale, nothing to breach, nothing to pay for.
-- **Lazy engines.** First load is about 15 KB of gzipped app code; each engine, including the Whisper speech model, downloads only when a tool needs it.
+- **Lazy engines.** First load is about 15 KB of gzipped app code; each engine, including the speech model, downloads only when a tool needs it.
 - **One registry drives everything.** Add a tool in `src/site.ts` and its page, SEO tags, sitemap entry and footer link appear in all 20 languages.
 
 Explore the interactive [architecture map](https://fizzdoc.com/architecture.html) or read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
@@ -391,7 +391,7 @@ Fizzdoc would not exist without these open-source projects and the people who ma
 | [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) | Runs the AI models in the browser, on the GPU (WebGPU) or CPU | [Microsoft](https://github.com/microsoft) and contributors |
 | [gifuct-js](https://github.com/matt-way/gifuct-js) and [gifenc](https://github.com/mattdesl/gifenc) | Read and write animated GIFs for GIF background removal | [@matt-way](https://github.com/matt-way) and [@mattdesl](https://github.com/mattdesl) |
 | [Mediabunny](https://github.com/Vanilagy/mediabunny) | Reads and writes videos for video background removal, keeping the sound | [@Vanilagy](https://github.com/Vanilagy) |
-| [Whisper](https://github.com/openai/whisper) and [Transformers.js](https://github.com/huggingface/transformers.js) | Speech to text, on the device | [OpenAI](https://github.com/openai) and [Hugging Face](https://github.com/huggingface) |
+| [TinyASR](https://github.com/dkaraush/tinyasr) | Speech to text, on the device | [dkaraush](https://github.com/dkaraush) and contributors |
 | [fflate](https://github.com/101arrowz/fflate) | Reads and writes Word, Excel, PowerPoint and ZIP files | [@101arrowz](https://github.com/101arrowz) |
 | [ggwave](https://github.com/ggerganov/ggwave) | Carries FizzDrop's connection code as sound | [@ggerganov](https://github.com/ggerganov) |
 | [Inter](https://github.com/rsms/inter) | The typeface | [@rsms](https://github.com/rsms) |

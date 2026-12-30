@@ -71,7 +71,7 @@ Kebanyakan alat file online gratis meminta Anda mengunggah kontrak, slip gaji, r
 - ✈️ **Tetap jalan tanpa internet.** Buka satu alat sekali, matikan Wi-Fi, dan alat itu tetap berfungsi. Cara mudah untuk memastikan tidak ada yang diunggah.
 - ✏️ **Edit teks PDF dengan font aslinya.** Baris yang diubah ditulis ulang di dalam PDF dengan font, ukuran, dan warna aslinya.
 - 🖼️ **Hapus latar belakang** dari foto, GIF animasi, dan video, dengan resolusi penuh, memakai model AI yang berjalan di perangkat Anda.
-- 🎙️ **Suara ke teks di perangkat Anda** dengan Whisper: TXT, SRT, atau VTT.
+- 🎙️ **Suara ke teks di perangkat Anda** dengan TinyASR: TXT, SRT, atau VTT.
 - 🆓 **Gratis selamanya.** Tanpa akun, tanpa batas harian, tanpa watermark, tanpa paket premium.
 - 🌍 **20 bahasa** di situs web.
 - 📖 **Open source** di bawah Apache-2.0.

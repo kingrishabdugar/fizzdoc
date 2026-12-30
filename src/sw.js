@@ -40,7 +40,7 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
   const url = new URL(request.url);
   if (request.method !== 'GET' || url.origin !== location.origin || request.headers.has('range')) return;
-  if (/^\/(bg|whisper)\/.*\.(onnx|wasm)(\.part\d+)?$/.test(url.pathname)) return;
+  if (/^\/speech\/|^\/(bg|whisper)\/.*\.(onnx|wasm)(\.part\d+)?$/.test(url.pathname)) return;
   if (request.mode === 'navigate') event.respondWith(networkFirst(event, PAGES, pageKey(request.url)));
   else if (url.pathname.startsWith('/assets/')) event.respondWith(cacheFirst(event));
   else event.respondWith(networkFirst(event, SHELL, request));

@@ -71,7 +71,7 @@
 - ✈️ **İnternet kapalıyken de çalışır.** Bir aracı bir kez açın, Wi-Fi'yi kapatın, çalışmaya devam eder. Hiçbir şeyin yüklenmediğini kontrol etmenin kolay yolu.
 - ✏️ **PDF metnini kendi yazı tipiyle düzenleyin.** Değiştirilen satırlar PDF'in içine kendi yazı tipi, boyutu ve rengiyle yeniden yazılır.
 - 🖼️ Fotoğrafların, hareketli GIF'lerin ve videoların **arka planını silin**, tam çözünürlükte, cihazınızda çalışan bir AI modeliyle.
-- 🎙️ Whisper ile **cihazınızda sesten metne** çeviri: TXT, SRT veya VTT.
+- 🎙️ TinyASR ile **cihazınızda sesten metne** çeviri: TXT, SRT veya VTT.
 - 🆓 **Sonsuza kadar ücretsiz.** Hesap yok, günlük sınır yok, filigran yok, premium paket yok.
 - 🌍 Sitede **20 dil**.
 - 📖 Apache-2.0 ile **açık kaynak**.

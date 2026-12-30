@@ -11,7 +11,7 @@
     "footer.about": "Privé-documenttools. Je bestanden worden op je eigen apparaat verwerkt en nooit geüpload.",
     "footer.license": "Open source (Apache-2.0)",
     "footer.licenses": "Licenties van derden",
-    "footer.builtOn": "Gebouwd op qpdf, pdf.js, pdf-lib, ONNX Runtime en Whisper",
+    "footer.builtOn": "Gebouwd op qpdf, pdf.js, pdf-lib, ONNX Runtime en TinyASR",
     "star.title": "Gratis en open source. Voor altijd.",
     "star.text": "Geen advertenties, geen accounts, geen servers die naar je bestanden kijken. Heeft Fizzdoc je tijd bespaard? Een ster op GitHub helpt meer mensen het te vinden.",
     "star.button": "Geef Fizzdoc een ster op GitHub",
@@ -436,14 +436,12 @@
     "ws.fmtVtt": "Webondertitels (.vtt)",
     "ws.fmtM4a": "M4A — klein, speelt overal af",
     "ws.fmtMp3": "MP3 — speelt op alles af",
-    "ws.speechModel": "De eerste keer downloadt je browser eenmalig het spraakmodel ({mb} MB) en bewaart dat. Daarna start het binnen een paar seconden, ook offline.",
-    "ws.speechEnglish": "Werkt het best met duidelijk gesproken Engels. Andere talen en gemengde spraak, zoals Hindi met Engels, gaan vaak mis, dus controleer de tekst voordat je hem gebruikt.",
     "ws.chooseMedia": "Kies een audio- of videobestand",
     "app.setup": "Voorbereiden… eenmalige installatie: {done} van {total} MB. De volgende keer start het meteen.",
     "error.NO_AUDIO_TRACK": "Deze browser kan het geluid in dit bestand niet lezen. Probeer een MP3-, M4A-, WAV- of MP4-bestand.",
     "error.NO_SPEECH": "Er is geen spraak gevonden in dit bestand.",
     "error.SETUP_FAILED": "Het spraakmodel kon niet worden geladen. Controleer je internetverbinding voor de eenmalige download en probeer het opnieuw.",
-    "error.TRANSCRIBE_FAILED": "De transcriptie is onverwacht gestopt. Probeer een korter bestand, of een laptop voor lange opnames.",
+    "error.TRANSCRIBE_FAILED": "De transcriptie is onverwacht gestopt. Probeer het opnieuw, of gebruik een korter bestand.",
     "ws.chooseVideo": "Kies een video",
     "error.BAD_VIDEO": "Deze browser kan deze video niet lezen. Probeer een MP4- of WebM-bestand, of de nieuwste Chrome of Edge.",
     "error.NO_VIDEO_ENCODER": "Deze browser kan geen video’s opslaan. Gebruik de nieuwste Chrome, Edge of Safari.",
@@ -918,14 +916,24 @@
     "bg.sample": "Probeer het met deze foto",
     "bg.sampleAlt": "Een kop koffie op een houten tafel",
     "bg.beforeAfter": "Voor en na: schuif om te vergelijken",
-    "bg.remove": "Achtergrond verwijderen"
+    "bg.remove": "Achtergrond verwijderen",
+    "ws.speechPack": "Elke taal wordt één keer gedownload (tot {mb} MB) en blijft op dit apparaat. Daarna start het binnen een paar seconden, ook offline.",
+    "ws.speechCheck": "Werkt het best bij duidelijke spraak, één taal tegelijk. Namen, sterke accenten en achtergrondgeluid kunnen fout gaan, dus controleer de tekst voordat je die gebruikt.",
+    "sp.ready": "Je opname",
+    "sp.about": "Ongeveer {time} op dit apparaat",
+    "sp.left": "Nog ongeveer {time}",
+    "sp.finding": "Uitzoeken welke taal er wordt gesproken…",
+    "sp.listening": "Luisteren · {language}",
+    "sp.long": "Dit is een lange klus voor dit apparaat. Een laptop of een nieuwer apparaat zou sneller zijn. Wil je hier doorgaan, houd deze pagina dan open.",
+    "error.NO_SPACE": "Er is niet genoeg vrije opslagruimte voor deze taal. Maak wat ruimte vrij op dit apparaat en probeer het opnieuw.",
+    "sp.wrong": "Verkeerde taal? Kies hieronder de juiste en begin opnieuw."
   },
   "home": {
     "title": "Fizzdoc — Gratis PDF-tools, foto-editor en achtergrond verwijderen",
     "description": "Gratis tools in je browser: pdf’s bewerken en omzetten, foto’s bewerken, achtergrond weghalen met AI, collages maken en spraak omzetten naar tekst. Geen upload.",
     "h1": "Gratis pdf-, foto- en audiotools die je bestanden nooit zien",
     "lede": "Bewerk foto’s, verwijder achtergronden en maak collages. Bewerk, comprimeer, converteer en OCR pdf’s. Zet spraak om naar tekst, knip audio en converteer Word, Excel en PowerPoint. Alles gebeurt in je browser — je bestanden verlaten nooit je apparaat.",
-    "what": "Fizzdoc is een gratis, open-source verzameling tools voor pdf’s, foto’s, audio, Word, Excel en PowerPoint die volledig in je webbrowser draait. Pdf’s worden verwerkt met de engines qpdf, pdf.js en pdf-lib, tekstherkenning gebruikt Tesseract, spraak naar tekst gebruikt Whisper en het verwijderen van achtergronden het AI-model BiRefNet, alles op je eigen apparaat — dus er wordt nooit iets naar een server geüpload.",
+    "what": "Fizzdoc is een gratis, open-source verzameling tools voor pdf’s, foto’s, audio, Word, Excel en PowerPoint die volledig in je webbrowser draait. Pdf’s worden verwerkt met de engines qpdf, pdf.js en pdf-lib, tekstherkenning gebruikt Tesseract, spraak naar tekst gebruikt TinyASR en het verwijderen van achtergronden het AI-model BiRefNet, alles op je eigen apparaat — dus er wordt nooit iets naar een server geüpload.",
     "faq": [
       [
         "Worden mijn bestanden ergens geüpload?",
@@ -3380,13 +3388,13 @@
       "summary": "Zet spraak in een audio- of videobestand om in tekst of ondertitels.",
       "action": "Transcriberen",
       "title": "Audio naar Tekst Gratis — Op je Apparaat, Geen Upload | Fizzdoc",
-      "description": "Zet spraak in MP3-, M4A-, WAV- of videobestanden gratis om in tekst of SRT-ondertitels. Whisper draait in je browser, dus je opname wordt nooit geüpload.",
+      "description": "Zet spraak in MP3-, M4A-, WAV- of videobestanden gratis om in tekst of SRT-ondertitels. Het draait in je browser, dus je opname blijft bij jou.",
       "h1": "Audio omzetten naar tekst",
-      "lede": "Transcribeer interviews, colleges, spraakberichten en vergaderingen. Het Whisper-spraakmodel draait op je eigen apparaat, dus de opname verlaat het nooit, en na een eenmalige installatie werkt het zelfs offline.",
+      "lede": "Transcribeer interviews, colleges, spraakberichten en vergaderingen. Kies uit 39 talen. Het spraakmodel draait op je eigen apparaat, dus de opname verlaat het nooit, en na een eenmalige download werkt het zelfs offline.",
       "steps": [
         "Kies een audio- of videobestand (MP3, M4A, WAV, OGG, MP4 of WebM).",
         "Kies de gesproken taal, of laat die op automatisch detecteren staan, en kies tekst of ondertitels.",
-        "Start het. De eerste keer wordt het spraakmodel eenmalig gedownload; daarna lees je de tekst en download je die."
+        "Start en lees mee terwijl de woorden verschijnen, en download daarna de tekst. Elke taal wordt één keer gedownload."
       ],
       "faq": [
         [
@@ -3395,11 +3403,11 @@
         ],
         [
           "Hoe nauwkeurig is het?",
-          "Fizzdoc gebruikt Whisper tiny, een kleine versie van het open spraakmodel van OpenAI dat volledig in je browser draait. Duidelijk Engels klinkt goed uit de bus; opnames met veel ruis, sterke accenten en andere talen gaan minder goed, dus lees de tekst door voordat je erop vertrouwt."
+          "Fizzdoc gebruikt TinyASR, een open spraakmodel dat volledig in je browser draait, met een aparte download voor elke groep talen. Bij 40 duidelijke testopnames per taal had het ongeveer 7 op de 100 woorden fout in het Engels en 14 op de 100 in het Hindi. Ruis, sterke accenten en twee talen in één opname gaan minder goed, dus lees de tekst door voordat je erop vertrouwt."
         ],
         [
           "Waarom is de eerste keer trager?",
-          "De eerste keer downloadt je browser het spraakmodel (ongeveer 58 MB) en bewaart dat, zodat latere keren binnen een paar seconden starten, ook offline. Transcriberen duurt bij lange opnames even: de snelheid hangt af van je apparaat, en een laptop is veel sneller dan een telefoon."
+          "De eerste keer dat je een taal gebruikt, downloadt je browser die (tot 46 MB) en bewaart hem, zodat latere keren binnen een paar seconden starten, ook offline. De pagina laat zien hoelang je opname ongeveer duurt op je apparaat; bij een heel lange is een laptop veel sneller dan een telefoon."
         ],
         [
           "Is Fizzdoc gratis?",
@@ -3419,13 +3427,13 @@
       "summary": "Zet een MP3-opname om in tekst.",
       "action": "MP3 transcriberen",
       "title": "MP3 naar Tekst Gratis — MP3 Uittypen, Geen Upload | Fizzdoc",
-      "description": "Zet MP3-audio gratis om in tekst: spraakberichten, podcasts, colleges en gesprekken. Whisper transcribeert in je browser, zonder upload. TXT of SRT.",
+      "description": "Zet MP3-audio gratis om in tekst: spraakberichten, podcasts, colleges en gesprekken. Getranscribeerd in je browser, zonder upload. TXT of SRT.",
       "h1": "MP3 omzetten naar tekst",
-      "lede": "Haal de woorden uit een MP3: een spraakbericht, een podcastaflevering, een college of een opgenomen gesprek. Whisper transcribeert het direct in je browser, dus niemand anders hoort de opname ooit.",
+      "lede": "Haal de woorden uit een MP3: een spraakbericht, een podcastaflevering, een college of een opgenomen gesprek. Fizzdoc transcribeert het direct in je browser, dus niemand anders hoort de opname ooit.",
       "steps": [
         "Kies een audio- of videobestand (MP3, M4A, WAV, OGG, MP4 of WebM).",
         "Kies de gesproken taal, of laat die op automatisch detecteren staan, en kies tekst of ondertitels.",
-        "Start het. De eerste keer wordt het spraakmodel eenmalig gedownload; daarna lees je de tekst en download je die."
+        "Start en lees mee terwijl de woorden verschijnen, en download daarna de tekst. Elke taal wordt één keer gedownload."
       ],
       "faq": [
         [
@@ -3438,7 +3446,7 @@
         ],
         [
           "Waarom is de eerste keer trager?",
-          "De eerste keer downloadt je browser het spraakmodel (ongeveer 58 MB) en bewaart dat, zodat latere keren binnen een paar seconden starten, ook offline. Transcriberen duurt bij lange opnames even: de snelheid hangt af van je apparaat, en een laptop is veel sneller dan een telefoon."
+          "De eerste keer dat je een taal gebruikt, downloadt je browser die (tot 46 MB) en bewaart hem, zodat latere keren binnen een paar seconden starten, ook offline. De pagina laat zien hoelang je opname ongeveer duurt op je apparaat; bij een heel lange is een laptop veel sneller dan een telefoon."
         ],
         [
           "Is Fizzdoc gratis?",
@@ -3458,13 +3466,13 @@
       "summary": "Transcribeer de spraak in een MP4- of WebM-video naar tekst.",
       "action": "Video transcriberen",
       "title": "Video naar Tekst Gratis — MP4 Uittypen, Geen Upload | Fizzdoc",
-      "description": "Zet spraak in een MP4-, MOV- of WebM-video gratis om in tekst of ondertitels. Whisper leest het geluid in je browser; de video wordt nooit geüpload.",
+      "description": "Zet spraak in een MP4-, MOV- of WebM-video gratis om in tekst of ondertitels. Het geluid wordt in je browser gelezen; de video blijft bij jou.",
       "h1": "Video omzetten naar tekst",
       "lede": "Krijg een transcript van een college, een vergaderopname, een reel of een gedownloade video. Fizzdoc leest het geluidsspoor van de video en transcribeert het op je eigen apparaat.",
       "steps": [
         "Kies een audio- of videobestand (MP3, M4A, WAV, OGG, MP4 of WebM).",
         "Kies de gesproken taal, of laat die op automatisch detecteren staan, en kies tekst of ondertitels.",
-        "Start het. De eerste keer wordt het spraakmodel eenmalig gedownload; daarna lees je de tekst en download je die."
+        "Start en lees mee terwijl de woorden verschijnen, en download daarna de tekst. Elke taal wordt één keer gedownload."
       ],
       "faq": [
         [
@@ -3477,7 +3485,7 @@
         ],
         [
           "Hoe nauwkeurig is het?",
-          "Fizzdoc gebruikt Whisper tiny, een kleine versie van het open spraakmodel van OpenAI dat volledig in je browser draait. Duidelijk Engels klinkt goed uit de bus; opnames met veel ruis, sterke accenten en andere talen gaan minder goed, dus lees de tekst door voordat je erop vertrouwt."
+          "Fizzdoc gebruikt TinyASR, een open spraakmodel dat volledig in je browser draait, met een aparte download voor elke groep talen. Bij 40 duidelijke testopnames per taal had het ongeveer 7 op de 100 woorden fout in het Engels en 14 op de 100 in het Hindi. Ruis, sterke accenten en twee talen in één opname gaan minder goed, dus lees de tekst door voordat je erop vertrouwt."
         ],
         [
           "Is Fizzdoc gratis?",
@@ -3497,7 +3505,7 @@
       "summary": "Maak SRT- of VTT-ondertitels van een video- of audiobestand.",
       "action": "Ondertitels maken",
       "title": "Ondertitels Maken Gratis — Video naar SRT, Geen Upload | Fizzdoc",
-      "description": "Maak gratis SRT- of VTT-ondertitels van elke video of audio. Whisper maakt de getimede ondertitels in je browser, en de video wordt nooit geüpload.",
+      "description": "Maak gratis SRT- of VTT-ondertitels van elke video of audio. De getimede ondertitels ontstaan in je browser en de video wordt nooit geüpload.",
       "h1": "Ondertitels maken van een video",
       "lede": "Maak in één keer getimede ondertitels voor een video: Fizzdoc luistert naar het geluidsspoor en schrijft een SRT- of VTT-bestand voor YouTube, VLC, Premiere, CapCut of elke videospeler.",
       "steps": [
@@ -3516,7 +3524,7 @@
         ],
         [
           "Hoe nauwkeurig is het?",
-          "Fizzdoc gebruikt Whisper tiny, een kleine versie van het open spraakmodel van OpenAI dat volledig in je browser draait. Duidelijk Engels klinkt goed uit de bus; opnames met veel ruis, sterke accenten en andere talen gaan minder goed, dus lees de tekst door voordat je erop vertrouwt."
+          "Fizzdoc gebruikt TinyASR, een open spraakmodel dat volledig in je browser draait, met een aparte download voor elke groep talen. Bij 40 duidelijke testopnames per taal had het ongeveer 7 op de 100 woorden fout in het Engels en 14 op de 100 in het Hindi. Ruis, sterke accenten en twee talen in één opname gaan minder goed, dus lees de tekst door voordat je erop vertrouwt."
         ],
         [
           "Is Fizzdoc gratis?",

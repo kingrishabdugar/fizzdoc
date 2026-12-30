@@ -195,7 +195,7 @@
       "id": "speech",
       "type": "backend",
       "label": "Speech worker",
-      "sublabel": "Whisper \u00b7 ONNX WASM",
+      "sublabel": "TinyASR \u00b7 WASM threads",
       "pos": [
         860,
         810
