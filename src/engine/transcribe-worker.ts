@@ -3,7 +3,8 @@
 // hour-long recording never sits in memory whole.
 import { ALL_FORMATS, BlobSource, Conversion, Input, Output, StreamTarget, WavOutputFormat } from 'mediabunny';
 import { speechThreads } from './cores';
-import { DETECTOR, PACKS, SHARED, SPEECH_BASE, SPEECH_LANGUAGES, packOf, pieces, type Pack } from './speech-packs';
+import { DETECTOR, SHARED, SPEECH_BASE, SPEECH_LANGUAGES, packOf, pieces, type Pack } from './speech-packs';
+import { joined, outOfSpace, SPEECH_CACHE, store } from './stored';
 import type { HelperStart } from './transcribe-helper';
 
 export interface Word {
@@ -25,59 +26,21 @@ export type FromTranscriber =
   | { type: 'error'; code: 'SETUP_FAILED' | 'TRANSCRIBE_FAILED' | 'NO_SPACE' };
 
 const post = (message: FromTranscriber) => (self as unknown as Worker).postMessage(message);
-class NoSpace extends Error {}
 
 const RATE = 16000; // what the engine listens at
 /** Sound goes in five seconds at a time: fed in slivers, the engine misses the first words. */
 const BLOCK = RATE * 5;
-const CACHE = 'fizzdoc-speech-1';
 
 // ---- One-time download -------------------------------------------------------------------------
 
-/** Downloads the pieces that aren't on this device yet, three at a time, keeping each as it lands. */
-async function fetchPacks(cache: Cache, packs: Pack[], builds: string[]) {
-  const missing: string[] = [];
-  for (const url of [...packs.flatMap(pieces), ...builds]) if (!(await cache.match(url))) missing.push(url);
-  if (!missing.length) return;
-  const total = packs.reduce((sum, pack) => sum + PACKS[pack][0], 0);
-  const { quota = Infinity, usage = 0 } = (await navigator.storage?.estimate?.()) ?? {};
-  if (quota - usage < total) throw new NoSpace();
-  let loaded = 0;
-  for (const pack of packs) loaded += PACKS[pack][0] * (1 - pieces(pack).filter((url) => missing.includes(url)).length / pieces(pack).length);
-  const report = () => post({ type: 'setup', loaded: Math.min(loaded, total), total });
-  report();
-  const next = async () => {
-    for (let url; (url = missing.shift()); ) {
-      for (let attempt = 0; ; attempt++) {
-        let got = 0;
-        try {
-          const response = await fetch(url);
-          if (!response.ok || !response.body) throw new Error(`${url}: ${response.status}`);
-          const chunks: Uint8Array[] = [];
-          const reader = response.body.getReader();
-          for (let read = await reader.read(); !read.done; read = await reader.read()) {
-            chunks.push(read.value);
-            got += read.value.length;
-            loaded += read.value.length;
-            report();
-          }
-          await cache.put(url, new Response(new Blob(chunks as BlobPart[])));
-          break;
-        } catch (error) {
-          loaded -= got;
-          if (attempt === 2) throw error;
-          await new Promise((resolve) => setTimeout(resolve, 1000 * 3 ** attempt));
-        }
-      }
-    }
-  };
-  await Promise.all([next(), next(), next()]);
-}
+/** Downloads the packs and engine builds that aren't on this device yet. */
+const fetchPacks = (cache: Cache, packs: Pack[], builds: string[]) =>
+  store(cache, [...packs.flatMap(pieces), ...builds.map((url): [string, number] => [url, 0])], (loaded, total) => post({ type: 'setup', loaded, total }));
 
 /** A pack, joined from its pieces and unpacked. */
 async function unpack(cache: Cache, pack: Pack) {
-  const parts = await Promise.all(pieces(pack).map(async (url) => (await cache.match(url))!.blob()));
-  return new Uint8Array(await new Response(new Blob(parts).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+  const packed = await joined(cache, pieces(pack).map(([url]) => url));
+  return new Uint8Array(await new Response(packed.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
 }
 
 // ---- The engine --------------------------------------------------------------------------------
@@ -233,7 +196,7 @@ async function listen(file: File, samples: Float32Array | undefined, start: (tot
 self.onmessage = async ({ data: { file, language, samples } }: MessageEvent<ToTranscriber>) => {
   let ready = false;
   try {
-    const cache = await caches.open(CACHE);
+    const cache = await caches.open(SPEECH_CACHE);
     void caches.delete('fizzdoc-whisper-1'); // the model this page used before
 
     let total = 0;
@@ -303,7 +266,6 @@ self.onmessage = async ({ data: { file, language, samples } }: MessageEvent<ToTr
     post({ type: 'done' });
   } catch (error) {
     console.error(error);
-    const full = error instanceof NoSpace || (error as Error)?.name === 'QuotaExceededError';
-    post({ type: 'error', code: full ? 'NO_SPACE' : ready ? 'TRANSCRIBE_FAILED' : 'SETUP_FAILED' });
+    post({ type: 'error', code: outOfSpace(error) ? 'NO_SPACE' : ready ? 'TRANSCRIBE_FAILED' : 'SETUP_FAILED' });
   }
 };

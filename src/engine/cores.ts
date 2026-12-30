@@ -15,3 +15,13 @@ export const threads = () => cores(self.crossOriginIsolated, navigator.userAgent
 
 /** Browsers refuse to start a thread from a copy of the loader saved before the headers were sent, so it has a new address. */
 export const loader = (url: string) => ({ mjs: `${url}?v=2` });
+
+/** WebGPU when the device has a usable GPU; the CPU otherwise. */
+export async function hasGpu() {
+  try {
+    const gpu = (navigator as Navigator & { gpu?: { requestAdapter(): Promise<unknown> } }).gpu;
+    return !!(gpu && (await gpu.requestAdapter()));
+  } catch {
+    return false;
+  }
+}

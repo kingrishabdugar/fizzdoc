@@ -6,7 +6,7 @@
 // The model sees the photo at 512x512 and returns a soft mask; matte.ts then fits it to the
 // full-size photo, so the cut-out keeps the photo's own resolution.
 import type * as Ort from 'onnxruntime-web';
-import { loader, threads } from './cores';
+import { hasGpu, loader, threads } from './cores';
 import { refine } from './matte';
 import matteUrl from './matte.wasm?url';
 
@@ -78,16 +78,6 @@ async function fetchAll(cache: Cache, wanted: Wanted[]) {
 }
 
 const bytes = async (cache: Cache, url: string) => new Uint8Array(await (await cache.match(url))!.arrayBuffer());
-
-/** WebGPU when the device has a usable GPU; the CPU otherwise. */
-async function hasGpu() {
-  try {
-    const gpu = (navigator as Navigator & { gpu?: { requestAdapter(): Promise<unknown> } }).gpu;
-    return !!(gpu && (await gpu.requestAdapter()));
-  } catch {
-    return false;
-  }
-}
 
 /** Phones with little memory get the small model straight away: the big one needs about 1.5 GB. */
 function pickModel(gpu: boolean): BackgroundModel {

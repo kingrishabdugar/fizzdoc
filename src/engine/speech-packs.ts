@@ -79,5 +79,7 @@ export const SPEECH_LANGUAGES: [code: string, label: string, pack: Pack][] = [
 ];
 
 export const packOf = (code: string) => SPEECH_LANGUAGES.find(([c]) => c === code)?.[2];
-/** The published pieces of a pack, in order. */
-export const pieces = (pack: Pack) => Array.from({ length: Math.ceil(PACKS[pack][0] / PIECE) }, (_, i) => `${SPEECH_BASE}${pack}.part${i}`);
+/** The published pieces of a pack, in order, with their sizes. */
+export const pieces = (pack: Pack) => inPieces(SPEECH_BASE + pack, PACKS[pack][0]);
+export const inPieces = (url: string, bytes: number) =>
+  Array.from({ length: Math.ceil(bytes / PIECE) }, (_, i): [url: string, bytes: number] => [`${url}.part${i}`, Math.min(PIECE, bytes - i * PIECE)]);
