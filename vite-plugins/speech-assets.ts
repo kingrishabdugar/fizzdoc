@@ -1,7 +1,7 @@
 // Downloads TinyASR's language packs and WebAssembly builds from a pinned commit, checks each against
 // its SHA-256, and publishes them under /speech/ in pieces. They are not in the repo: together they are
-// over half a gigabyte. Cloudflare Pages and the Docker image build with every language; elsewhere the
-// build takes English alone, unless SPEECH_PACKS says otherwise ("all", or names such as "bn,hi-mr-ur").
+// about half a gigabyte. Cloudflare Pages and the Docker image build with every language; elsewhere the
+// build takes English alone, unless SPEECH_PACKS says otherwise ("all", or names such as "en-ru-uk,hi-mr-ur").
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';

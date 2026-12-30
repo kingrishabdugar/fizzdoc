@@ -10,7 +10,6 @@ export const PIECE = 4 * 1024 * 1024;
 export const PACKS = {
   'en-ru-uk.tzf': [33_400_935, '5215d4e6c90b9c119f1267862d83833ba5b6ea9c28c5df4ebefe4265e26f2f53'],
   'hi-mr-ur.tzf': [31_845_599, '5f537351717b1770462a9d5b5c073e02a8f861b7610afcf517f7b7127cff3840'],
-  'bn.tzf': [35_834_382, 'acf676cdf33b97072f83224a5af7af105f1a4d86d7e448b6a4afc5d387cba791'],
   'gu-bn-pa-si-or-as.tzf': [38_290_793, '5199fb8981ed019731d7baa1b078043607814b9c10ee76f0ef741a4583d9c83d'],
   'ta-te-kn-ml.tzf': [38_749_394, '650a602c38c3472f0edc7aed79419fa059dc1b8887dc2e49e2333503add04853'],
   'en-es-it-pt.tzf': [32_201_841, '7f2dcfcf16abd076769291aff538afa48ae08697c1ec69b90c7b9896f28b2e20'],
@@ -39,7 +38,7 @@ export const DETECTOR: Pack = 'tinylid.bin';
 export const SPEECH_LANGUAGES: [code: string, label: string, pack: Pack][] = [
   ['en', 'English', 'en-ru-uk.tzf'],
   ['hi', 'हिन्दी', 'hi-mr-ur.tzf'],
-  ['bn', 'বাংলা', 'bn.tzf'],
+  ['bn', 'বাংলা', 'gu-bn-pa-si-or-as.tzf'],
   ['mr', 'मराठी', 'hi-mr-ur.tzf'],
   ['ta', 'தமிழ்', 'ta-te-kn-ml.tzf'],
   ['te', 'తెలుగు', 'ta-te-kn-ml.tzf'],
