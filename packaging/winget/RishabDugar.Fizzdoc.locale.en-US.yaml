@@ -5,6 +5,7 @@ PackageLocale: en-US
 Publisher: Rishab Dugar
 PublisherUrl: https://github.com/kingrishabdugar
 PublisherSupportUrl: https://github.com/kingrishabdugar/fizzdoc/issues
+PrivacyUrl: https://github.com/kingrishabdugar/fizzdoc#private-by-design-verify-it-yourself
 PackageName: Fizzdoc
 PackageUrl: https://fizzdoc.com
 License: Apache-2.0
