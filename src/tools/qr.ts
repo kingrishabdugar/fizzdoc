@@ -24,7 +24,7 @@ const FIELDS: Record<Kind, Field[]> = {
   vcard: [['first', 'text'], ['last', 'text'], ['phone', 'tel'], ['email', 'email'], ['org', 'text'], ['title', 'text'], ['website', 'url'], ['address', 'textarea']],
   event: [['summary', 'text'], ['start', 'datetime-local'], ['end', 'datetime-local'], ['location', 'text']],
   location: [['lat', 'number'], ['lng', 'number']],
-  crypto: [['coin', 'select', ['bitcoin', 'ethereum', 'litecoin']], ['wallet', 'text'], ['amount', 'number']],
+  crypto: [['coin', 'select', ['bitcoin', 'ethereum', 'litecoin', 'nano']], ['wallet', 'text'], ['amount', 'number']],
 };
 const KINDS = Object.keys(FIELDS) as Kind[];
 /** What a new code holds before anything is typed, so the preview is never empty. */

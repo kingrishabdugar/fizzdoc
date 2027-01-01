@@ -35,6 +35,15 @@ describe('QR payloads', () => {
     expect(payload('location', { lat: '19.0760', lng: '72.8777' })).toBe('geo:19.076,72.8777');
     expect(payload('crypto', { coin: 'ethereum', wallet: '0xabc', amount: '0.1' })).toBe('ethereum:0xabc?amount=0.1');
   });
+
+  it('writes a Nano link with the amount in raw (1 XNO = 10^30 raw)', () => {
+    const nano = 'nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3';
+    expect(payload('crypto', { coin: 'nano', wallet: ` ${nano} ` })).toBe(`nano:${nano}`);
+    expect(payload('crypto', { coin: 'nano', wallet: nano, amount: '1' })).toBe(`nano:${nano}?amount=1${'0'.repeat(30)}`);
+    expect(payload('crypto', { coin: 'nano', wallet: nano, amount: '0.1' })).toBe(`nano:${nano}?amount=1${'0'.repeat(29)}`);
+    expect(payload('crypto', { coin: 'nano', wallet: nano, amount: '2.000001' })).toBe(`nano:${nano}?amount=2000001${'0'.repeat(24)}`);
+    expect(payload('crypto', { coin: 'nano', wallet: nano, amount: 'abc' })).toBe(`nano:${nano}`);
+  });
 });
 
 describe('QR drawing', () => {

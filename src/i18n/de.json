@@ -510,6 +510,7 @@
     "qr.o.bitcoin": "Bitcoin",
     "qr.o.ethereum": "Ethereum",
     "qr.o.litecoin": "Litecoin",
+    "qr.o.nano": "Nano (XNO)",
     "qr.templates": "Vorlagen",
     "qr.t.classic": "Klassisch",
     "qr.t.rounded": "Abgerundet",

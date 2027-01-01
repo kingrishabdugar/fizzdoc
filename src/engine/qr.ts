@@ -15,6 +15,12 @@ const query = (pairs: [string, string | undefined][]) => {
   const kept = pairs.filter(([, value]) => value);
   return kept.length ? `?${kept.map(([key, value]) => `${key}=${encodeURIComponent(value!)}`).join('&')}` : '';
 };
+/** 0.1 (an amount in XNO) as 100000000000000000000000000000: Nano's nano: URI carries the amount in raw, 1 XNO = 10^30 raw. */
+const nanoRaw = (value = '') => {
+  const match = value.trim().match(/^(\d*)(?:\.(\d{0,30}))?$/);
+  if (!match || (!match[1] && !match[2])) return '';
+  return `${match[1]}${(match[2] ?? '').padEnd(30, '0')}`.replace(/^0+(?=\d)/, '');
+};
 /** 2026-11-20T09:30 (a datetime-local value) as 20261120T093000. */
 const stamp = (value = '') => value.replace(/[-:]/g, '').replace(/^(\d{8}T\d{4})$/, '$100');
 
@@ -68,6 +74,7 @@ export function payload(kind: Kind, f: Fields): string {
     case 'location':
       return f.lat && f.lng ? `geo:${Number(f.lat)},${Number(f.lng)}` : '';
     case 'crypto':
+      if (f.coin === 'nano') return f.wallet ? `nano:${f.wallet.trim()}${query([['amount', f.amount && nanoRaw(f.amount)]])}` : '';
       return f.wallet ? `${f.coin || 'bitcoin'}:${f.wallet.trim()}${query([['amount', f.amount]])}` : '';
   }
 }

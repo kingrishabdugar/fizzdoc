@@ -501,6 +501,7 @@
     "qr.o.bitcoin": "Bitcoin",
     "qr.o.ethereum": "Ethereum",
     "qr.o.litecoin": "Litecoin",
+    "qr.o.nano": "Nano (XNO)",
     "qr.templates": "టెంప్లేట్‌లు",
     "qr.t.classic": "క్లాసిక్",
     "qr.t.rounded": "గుండ్రని మూలలు",
